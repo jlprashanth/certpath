@@ -1,0 +1,191 @@
+# CertPath content format
+
+All course content is JSON under `content/`. The app and the service worker
+discover everything from `content/courses.json`, so **adding a course or a
+domain file needs no code changes** — only JSON, then a version bump (see the
+release checklist in `README.md`).
+
+```
+content/
+  courses.json            ← list of courses
+  ccao-f/
+    course.json           ← exam facts, domains, skills, list of domain files
+    d1.json … d6.json     ← lessons, questions and missions for one domain
+```
+
+Run `node scripts/check-content.mjs` after every change. It fails on the
+errors listed at the end of this page.
+
+---
+
+## `content/courses.json`
+
+```json
+{
+  "schemaVersion": 1,
+  "courses": [
+    { "id": "ccao-f", "title": "…", "code": "CCAO-F", "status": "active", "path": "content/ccao-f/" }
+  ]
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique. Used in URLs (`#/course/ccao-f`) and as the progress key. Never change it once people have progress. |
+| `title` | string | Shown on the course card. |
+| `code` | string | Short exam code, e.g. `CCAO-F`. |
+| `status` | `"active"` \| `"coming-soon"` | Coming-soon courses show a disabled card and need no files yet. |
+| `path` | string | Relative folder with a trailing `/`. No leading `/` (the site runs under `/<repo-name>/`). |
+
+## `content/<course>/course.json`
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "ccao-f",
+  "title": "…",
+  "code": "CCAO-F",
+  "exam": {
+    "items": { "total": 70, "scored": 60, "unscored": 10 },
+    "itemsNote": "optional plain-English note",
+    "timeMinutes": 120,
+    "format": "Scenario-based multiple choice…",
+    "passMark": { "score": 720, "scaleMin": 100, "scaleMax": 1000 },
+    "fee": { "amount": 99, "currency": "USD" },
+    "delivery": "optional, e.g. Pearson VUE — online or test center",
+    "validityMonths": 12,
+    "scoreReport": "optional",
+    "guideVersion": "1.1",
+    "guideEffectiveDate": "2026-12-07",
+    "officialGuideUrl": "https://…"
+  },
+  "framework": {
+    "title": "The AI Fluency 4Ds",
+    "summary": "optional",
+    "items": [ { "name": "Delegation", "text": "…" } ]
+  },
+  "domains": [ { "id": "d1", "title": "…", "weight": 15 } ],
+  "skills":  [ { "id": "1.1", "domainId": "d1", "title": "…", "summary": "…" } ],
+  "domainFiles": ["d1.json", "d2.json"]
+}
+```
+
+- `exam.items.scored + unscored` must equal `total` (when both are given).
+- `guideEffectiveDate` is `YYYY-MM-DD`; `officialGuideUrl` must be `https://`.
+- `framework` is optional; when present it is shown on the course page.
+- Domain `weight`s are percentages and **must total 100**.
+- Skill order in `skills` is the study order ("Continue" follows it).
+- Skill numbering is ours, not official. Summaries are our own plain words.
+- `domainFiles` are relative to the course folder. A `.json` file in the
+  folder that isn't listed triggers a warning (the app would never load it).
+
+## Domain files (`d1.json` …)
+
+```json
+{
+  "schemaVersion": 1,
+  "domainId": "d1",
+  "lessons":   [ … ],
+  "questions": [ … ],
+  "missions":  [ … ]
+}
+```
+
+Every item's `skillId` must exist in `course.json` **and belong to this
+file's `domainId`**. Ids must be unique across the whole course (lessons,
+questions and missions together). Convention: `l-<skill>-NN`,
+`q-<skill>-NN`, `m-<skill>-NN` (e.g. `q-2.3-04`). Never reuse or rename an id
+that has shipped — progress is stored by id.
+
+### Lesson
+
+```json
+{
+  "id": "l-1.1-01",
+  "skillId": "1.1",
+  "title": "What goes into a good prompt",
+  "estimatedMinutes": 2,
+  "reviewed": false,
+  "sections": {
+    "plainWords": "…",
+    "ruleOfThumb": "…",
+    "example": "…",
+    "commonTrap": "…"
+  }
+}
+```
+
+- Text is plain (no HTML/Markdown). A blank line (`\n\n`) starts a new
+  paragraph; a single `\n` is a line break.
+- Aim for ~2 minutes (≈200–300 words in total). Over 4 minutes warns.
+- The skill flow shows the first lesson for a skill.
+- `reviewed` is optional for lessons; `false` shows a "draft" note.
+
+### Question
+
+```json
+{
+  "id": "q-1.1-02",
+  "skillId": "1.1",
+  "stem": "Scenario… Which TWO …? (Select TWO.)",
+  "selectCount": 2,
+  "options": [
+    { "id": "a", "text": "…", "correct": true,  "why": "Correct. …" },
+    { "id": "b", "text": "…", "correct": false, "why": "…" }
+  ],
+  "takeaway": "One sentence to remember.",
+  "difficulty": 2,
+  "source": "Prompt construction",
+  "reviewed": false,
+  "shuffleOptions": true
+}
+```
+
+| Field | Notes |
+|---|---|
+| `stem` | A short scenario plus the question. If `selectCount` > 1 the stem **must** say "Select N" (word or digit, e.g. "(Select TWO.)"). If it mentions "Select N" at all, N must equal `selectCount`. |
+| `selectCount` | 1 for single answer; 2 for "Select TWO", etc. Scoring is all-or-nothing. |
+| `options` | At least `selectCount + 1`. Exactly `selectCount` have `correct: true`. **Every option needs a `why`** — shown after answering, for right and wrong options alike. |
+| option text | Options are shuffled, so never write "A and B", "all of the above" or "none of the above" (the check rejects the last three). |
+| `takeaway` | Shown after every answer and on the skill summary. |
+| `difficulty` | 1 (recall/obvious), 2 (apply), 3 (judgement between close options). |
+| `source` | The exam-guide skill name this item tests. |
+| `reviewed` | `true` only after a human has checked accuracy and wording. `false` shows a "draft" note. |
+| `shuffleOptions` | Optional, default `true`. |
+
+### Mission
+
+```json
+{
+  "id": "m-1.1-01",
+  "skillId": "1.1",
+  "title": "Upgrade a one-line prompt",
+  "goal": "…",
+  "steps": ["Do this in claude.ai on your personal account…", "…"],
+  "checklist": ["I did X", "I compared Y"],
+  "safetyNote": "Use made-up sample data only…",
+  "reviewed": false
+}
+```
+
+Missions are hands-on tasks in claude.ai on a **personal** account. The
+safety note is always shown; steps must only use non-sensitive sample data.
+
+---
+
+## What the check enforces
+
+**Errors (fail):** invalid JSON · missing/wrong-type required fields ·
+duplicate ids (courses, domains, skills, items, option ids) · unknown
+`skillId` or `domainId` · item in the wrong domain file · number of correct
+options ≠ `selectCount` · option without a `why` · stem's "Select N" ≠
+`selectCount`, or missing when `selectCount` > 1 · fewer options than
+`selectCount + 1` · "…of the above" options · domain weights ≠ 100 ·
+`difficulty` outside 1–3 · a file in `js/`, `css/` or `icons/` that's missing
+from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
+
+**Warnings (pass):** a skill with no lesson · a domain with no skills · a
+lesson over 4 minutes · a JSON file in a course folder not listed in
+`domainFiles`.
+
+It also prints a coverage table (lessons / questions / missions per skill).
