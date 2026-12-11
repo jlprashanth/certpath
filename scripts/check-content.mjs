@@ -1,0 +1,317 @@
+#!/usr/bin/env node
+// CertPath content check.
+// Usage: node scripts/check-content.mjs
+//
+// Validates every content file reachable from content/courses.json and
+// checks that the service worker's app-shell list matches the files on disk.
+// Exits with code 1 if any ERROR is found. WARNINGs never fail the check.
+
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const warnings = [];
+const err = (file, msg) => errors.push(`${file}: ${msg}`);
+const warn = (file, msg) => warnings.push(`${file}: ${msg}`);
+const rel = (p) => relative(ROOT, p) || '.';
+
+const COURSE_STATUSES = ['active', 'coming-soon'];
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+const SELECT_N = /\bselect\s+(one|two|three|four|five|six|\d+)\b/gi;
+
+function readJson(path) {
+  const file = rel(path);
+  if (!existsSync(path)) {
+    err(file, 'file not found');
+    return null;
+  }
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    err(file, `invalid JSON — ${e.message}`);
+    return null;
+  }
+}
+
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
+const isInt = (v) => Number.isInteger(v);
+
+function requireFields(file, where, obj, spec) {
+  if (!isObj(obj)) {
+    err(file, `${where} must be an object`);
+    return false;
+  }
+  let ok = true;
+  for (const [key, type] of Object.entries(spec)) {
+    const v = obj[key];
+    const good =
+      type === 'string' ? isStr(v)
+      : type === 'int' ? isInt(v)
+      : type === 'number' ? typeof v === 'number' && Number.isFinite(v)
+      : type === 'bool' ? typeof v === 'boolean'
+      : type === 'array' ? Array.isArray(v)
+      : type === 'object' ? isObj(v)
+      : true;
+    if (!good) {
+      err(file, `${where}: "${key}" is missing or not a ${type}`);
+      ok = false;
+    }
+  }
+  return ok;
+}
+
+// ---------- courses.json ----------
+const coursesPath = join(ROOT, 'content', 'courses.json');
+const coursesDoc = readJson(coursesPath);
+const coverageTables = [];
+
+if (coursesDoc) {
+  const file = rel(coursesPath);
+  if (!Array.isArray(coursesDoc.courses)) {
+    err(file, '"courses" must be an array');
+  } else {
+    const seen = new Set();
+    coursesDoc.courses.forEach((c, i) => {
+      const where = `courses[${i}]${c?.id ? ` (${c.id})` : ''}`;
+      if (!requireFields(file, where, c, { id: 'string', title: 'string', code: 'string', status: 'string', path: 'string' })) return;
+      if (seen.has(c.id)) err(file, `${where}: duplicate course id "${c.id}"`);
+      seen.add(c.id);
+      if (!COURSE_STATUSES.includes(c.status)) err(file, `${where}: status must be one of ${COURSE_STATUSES.join(', ')} (got "${c.status}")`);
+      if (!c.path.endsWith('/')) err(file, `${where}: path should end with "/" (got "${c.path}")`);
+      if (c.path.startsWith('/')) err(file, `${where}: path must be relative (no leading "/") so the app works under /<repo-name>/`);
+      const courseJson = join(ROOT, c.path, 'course.json');
+      if (c.status === 'active' || existsSync(courseJson)) {
+        checkCourse(c, courseJson);
+      }
+    });
+  }
+}
+
+// ---------- course.json + domain files ----------
+function checkCourse(entry, coursePath) {
+  const file = rel(coursePath);
+  const course = readJson(coursePath);
+  if (!course) return;
+
+  requireFields(file, 'course', course, {
+    id: 'string', title: 'string', code: 'string', exam: 'object',
+    domains: 'array', skills: 'array', domainFiles: 'array',
+  });
+  if (course.id && course.id !== entry.id) err(file, `course id "${course.id}" does not match courses.json id "${entry.id}"`);
+
+  // Exam facts
+  const exam = course.exam;
+  if (isObj(exam)) {
+    requireFields(file, 'exam', exam, {
+      items: 'object', timeMinutes: 'int', format: 'string', passMark: 'object', fee: 'object',
+      validityMonths: 'int', guideVersion: 'string', guideEffectiveDate: 'string', officialGuideUrl: 'string',
+    });
+    if (isObj(exam.items)) {
+      requireFields(file, 'exam.items', exam.items, { total: 'int' });
+      if (isInt(exam.items.scored) && isInt(exam.items.unscored) && exam.items.scored + exam.items.unscored !== exam.items.total) {
+        err(file, `exam.items: scored (${exam.items.scored}) + unscored (${exam.items.unscored}) ≠ total (${exam.items.total})`);
+      }
+    }
+    if (isObj(exam.passMark)) requireFields(file, 'exam.passMark', exam.passMark, { score: 'number', scaleMin: 'number', scaleMax: 'number' });
+    if (isObj(exam.fee)) requireFields(file, 'exam.fee', exam.fee, { amount: 'number', currency: 'string' });
+    if (isStr(exam.guideEffectiveDate) && !/^\d{4}-\d{2}-\d{2}$/.test(exam.guideEffectiveDate)) err(file, 'exam.guideEffectiveDate must be YYYY-MM-DD');
+    if (isStr(exam.officialGuideUrl) && !/^https:\/\//.test(exam.officialGuideUrl)) err(file, 'exam.officialGuideUrl must be an https:// URL');
+  }
+
+  if (course.framework !== undefined) {
+    if (requireFields(file, 'framework', course.framework, { title: 'string', items: 'array' })) {
+      course.framework.items.forEach((it, i) => requireFields(file, `framework.items[${i}]`, it, { name: 'string', text: 'string' }));
+    }
+  }
+
+  // Domains
+  const domainIds = new Set();
+  let weightTotal = 0;
+  (Array.isArray(course.domains) ? course.domains : []).forEach((d, i) => {
+    const where = `domains[${i}]${d?.id ? ` (${d.id})` : ''}`;
+    if (!requireFields(file, where, d, { id: 'string', title: 'string', weight: 'number' })) return;
+    if (domainIds.has(d.id)) err(file, `${where}: duplicate domain id "${d.id}"`);
+    domainIds.add(d.id);
+    weightTotal += d.weight;
+  });
+  if (Array.isArray(course.domains) && Math.abs(weightTotal - 100) > 1e-9) {
+    err(file, `domain weights total ${weightTotal}%, expected 100%`);
+  }
+
+  // Skills
+  const skills = new Map();
+  (Array.isArray(course.skills) ? course.skills : []).forEach((s, i) => {
+    const where = `skills[${i}]${s?.id ? ` (${s.id})` : ''}`;
+    if (!requireFields(file, where, s, { id: 'string', domainId: 'string', title: 'string', summary: 'string' })) return;
+    if (skills.has(s.id)) err(file, `${where}: duplicate skill id "${s.id}"`);
+    if (!domainIds.has(s.domainId)) err(file, `${where}: domainId "${s.domainId}" does not exist`);
+    skills.set(s.id, { ...s, lessons: 0, questions: 0, missions: 0 });
+  });
+  for (const d of domainIds) {
+    if (![...skills.values()].some((s) => s.domainId === d)) warn(file, `domain "${d}" has no skills`);
+  }
+
+  // Domain files
+  const itemIds = new Map(); // id -> file where first seen
+  const courseDir = dirname(coursePath);
+  const listed = new Set();
+  (Array.isArray(course.domainFiles) ? course.domainFiles : []).forEach((name) => {
+    if (!isStr(name)) return err(file, `domainFiles contains a non-string entry`);
+    if (listed.has(name)) err(file, `domainFiles lists "${name}" twice`);
+    listed.add(name);
+    checkDomainFile(join(courseDir, name), { domainIds, skills, itemIds });
+  });
+  // Files on disk that are not listed would never load in the app.
+  for (const f of readdirSync(courseDir)) {
+    if (f.endsWith('.json') && f !== 'course.json' && !listed.has(f)) {
+      warn(rel(join(courseDir, f)), 'not listed in course.json domainFiles, so the app will never load it');
+    }
+  }
+
+  for (const s of skills.values()) {
+    if (s.lessons === 0) warn(file, `skill ${s.id} "${s.title}" has no lesson`);
+  }
+  coverageTables.push({ course, skills });
+}
+
+function checkDomainFile(path, ctx) {
+  const file = rel(path);
+  const doc = readJson(path);
+  if (!doc) return;
+  if (!requireFields(file, 'file', doc, { domainId: 'string', lessons: 'array', questions: 'array', missions: 'array' })) return;
+  if (!ctx.domainIds.has(doc.domainId)) err(file, `domainId "${doc.domainId}" does not exist in course.json`);
+
+  const claimId = (id, where) => {
+    if (ctx.itemIds.has(id)) err(file, `${where}: duplicate id "${id}" (also used in ${ctx.itemIds.get(id)})`);
+    else ctx.itemIds.set(id, file);
+  };
+  const checkSkill = (skillId, where) => {
+    const s = ctx.skills.get(skillId);
+    if (!s) {
+      err(file, `${where}: skillId "${skillId}" does not exist`);
+      return null;
+    }
+    if (s.domainId !== doc.domainId) err(file, `${where}: skill ${skillId} belongs to ${s.domainId}, but this file is for ${doc.domainId}`);
+    return s;
+  };
+
+  doc.lessons.forEach((l, i) => {
+    const where = `lessons[${i}]${l?.id ? ` (${l.id})` : ''}`;
+    if (!requireFields(file, where, l, { id: 'string', skillId: 'string', title: 'string', sections: 'object', estimatedMinutes: 'number' })) return;
+    claimId(l.id, where);
+    const s = checkSkill(l.skillId, where);
+    if (s) s.lessons++;
+    requireFields(file, `${where}.sections`, l.sections, { plainWords: 'string', ruleOfThumb: 'string', example: 'string', commonTrap: 'string' });
+    if (l.estimatedMinutes > 4) warn(file, `${where}: estimatedMinutes is ${l.estimatedMinutes}; lessons should take about 2 minutes`);
+    if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
+  });
+
+  doc.questions.forEach((q, i) => {
+    const where = `questions[${i}]${q?.id ? ` (${q.id})` : ''}`;
+    if (!requireFields(file, where, q, {
+      id: 'string', skillId: 'string', stem: 'string', selectCount: 'int', options: 'array',
+      takeaway: 'string', difficulty: 'int', source: 'string', reviewed: 'bool',
+    })) return;
+    claimId(q.id, where);
+    const s = checkSkill(q.skillId, where);
+    if (s) s.questions++;
+    if (q.difficulty < 1 || q.difficulty > 3) err(file, `${where}: difficulty must be 1, 2 or 3 (got ${q.difficulty})`);
+    if (q.selectCount < 1) err(file, `${where}: selectCount must be at least 1`);
+
+    const optIds = new Set();
+    let correct = 0;
+    q.options.forEach((o, j) => {
+      const ow = `${where} option[${j}]${o?.id ? ` (${o.id})` : ''}`;
+      if (!isObj(o)) return err(file, `${ow} must be an object`);
+      if (!isStr(o.id)) err(file, `${ow}: "id" is missing`);
+      else if (optIds.has(o.id)) err(file, `${ow}: duplicate option id "${o.id}"`);
+      optIds.add(o.id);
+      if (!isStr(o.text)) err(file, `${ow}: "text" is missing`);
+      if (typeof o.correct !== 'boolean') err(file, `${ow}: "correct" must be true or false`);
+      if (!isStr(o.why)) err(file, `${ow}: every option needs a "why" explaining why it is right or wrong`);
+      if (o.correct === true) correct++;
+      if (isStr(o.text) && /\b(all|none|both) of the above\b/i.test(o.text)) err(file, `${ow}: "…of the above" options break when options are shuffled`);
+    });
+    if (q.options.length < q.selectCount + 1) err(file, `${where}: needs more options than selectCount (${q.options.length} options, select ${q.selectCount})`);
+    if (correct !== q.selectCount) err(file, `${where}: ${correct} option(s) marked correct but selectCount is ${q.selectCount}`);
+
+    const mentions = [...q.stem.matchAll(SELECT_N)].map((m) => {
+      const w = m[1].toLowerCase();
+      return NUMBER_WORDS[w] ?? Number(w);
+    });
+    for (const n of mentions) {
+      if (n !== q.selectCount) err(file, `${where}: stem says "Select ${n}" but selectCount is ${q.selectCount}`);
+    }
+    if (q.selectCount > 1 && mentions.length === 0) err(file, `${where}: selectCount is ${q.selectCount} but the stem doesn't say "Select ${q.selectCount}" (e.g. "(Select TWO.)")`);
+  });
+
+  doc.missions.forEach((m, i) => {
+    const where = `missions[${i}]${m?.id ? ` (${m.id})` : ''}`;
+    if (!requireFields(file, where, m, { id: 'string', skillId: 'string', title: 'string', goal: 'string', steps: 'array', checklist: 'array', safetyNote: 'string' })) return;
+    claimId(m.id, where);
+    const s = checkSkill(m.skillId, where);
+    if (s) s.missions++;
+    if (m.steps.length === 0) err(file, `${where}: needs at least one step`);
+    m.steps.forEach((st, j) => { if (!isStr(st)) err(file, `${where}: steps[${j}] must be a non-empty string`); });
+    m.checklist.forEach((c, j) => { if (!isStr(c)) err(file, `${where}: checklist[${j}] must be a non-empty string`); });
+  });
+}
+
+// ---------- App shell vs service worker ----------
+function checkShell() {
+  const swPath = join(ROOT, 'sw.js');
+  if (!existsSync(swPath)) return err('sw.js', 'file not found');
+  const src = readFileSync(swPath, 'utf8');
+  if (!/const APP_VERSION = '[^']+';/.test(src)) err('sw.js', "could not find `const APP_VERSION = '...';`");
+  const m = src.match(/const SHELL = \[([\s\S]*?)\];/);
+  if (!m) return err('sw.js', 'could not find `const SHELL = [ ... ];`');
+  const listed = new Set([...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1].replace(/^\.\//, '')));
+  for (const p of listed) {
+    if (p === '') continue; // './' = the start URL
+    if (!existsSync(join(ROOT, p))) err('sw.js', `SHELL lists "${p}" but that file doesn't exist`);
+  }
+  const walk = (dir) => readdirSync(join(ROOT, dir)).flatMap((f) => {
+    const p = `${dir}/${f}`;
+    return statSync(join(ROOT, p)).isDirectory() ? walk(p) : [p];
+  });
+  const onDisk = ['index.html', 'manifest.webmanifest', ...walk('js'), ...walk('css'), ...walk('icons').filter((p) => !p.endsWith('.svg') || p === 'icons/icon.svg')];
+  for (const p of onDisk) {
+    if (!listed.has(p)) err('sw.js', `"${p}" is part of the app but missing from SHELL, so it won't work offline`);
+  }
+}
+checkShell();
+
+// ---------- Report ----------
+const pad = (s, n) => String(s).padEnd(n);
+for (const { course, skills } of coverageTables) {
+  console.log(`\nCoverage — ${course.code} (${course.id})`);
+  const rows = [...skills.values()];
+  const w = Math.max(5, ...rows.map((s) => `${s.id} ${s.title}`.length)) + 2;
+  console.log(`${pad('Skill', w)}${pad('Lessons', 9)}${pad('Questions', 11)}Missions`);
+  console.log('-'.repeat(w + 28));
+  let lastDomain = null;
+  const totals = { lessons: 0, questions: 0, missions: 0 };
+  for (const s of rows) {
+    if (lastDomain && s.domainId !== lastDomain) console.log('');
+    lastDomain = s.domainId;
+    console.log(`${pad(`${s.id} ${s.title}`, w)}${pad(s.lessons, 9)}${pad(s.questions, 11)}${s.missions}`);
+    totals.lessons += s.lessons; totals.questions += s.questions; totals.missions += s.missions;
+  }
+  console.log('-'.repeat(w + 28));
+  console.log(`${pad('Total', w)}${pad(totals.lessons, 9)}${pad(totals.questions, 11)}${totals.missions}`);
+}
+
+if (warnings.length) {
+  console.log(`\n${warnings.length} warning(s):`);
+  for (const w of warnings) console.log(`  WARN  ${w}`);
+}
+if (errors.length) {
+  console.error(`\n${errors.length} error(s):`);
+  for (const e of errors) console.error(`  ERROR ${e}`);
+  console.error('\nContent check FAILED.');
+  process.exit(1);
+}
+console.log('\nContent check passed.');

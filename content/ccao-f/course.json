@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "ccao-f",
+  "title": "Claude Certified Associate – Foundations",
+  "code": "CCAO-F",
+  "exam": {
+    "items": { "total": 70, "scored": 60, "unscored": 10 },
+    "itemsNote": "Unscored items are mixed in and not identified, so treat every item as if it counts.",
+    "timeMinutes": 120,
+    "format": "Scenario-based multiple choice. Each item tells you how many answers to select.",
+    "passMark": { "score": 720, "scaleMin": 100, "scaleMax": 1000 },
+    "fee": { "amount": 99, "currency": "USD" },
+    "delivery": "Pearson VUE — online proctored or at a test center",
+    "validityMonths": 12,
+    "scoreReport": "Shows your percentage correct in each domain.",
+    "guideVersion": "1.1",
+    "guideEffectiveDate": "2026-12-07",
+    "officialGuideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+  },
+  "framework": {
+    "title": "The AI Fluency 4Ds",
+    "summary": "Four habits sit underneath every domain. Most questions are really testing one of them.",
+    "items": [
+      { "name": "Delegation", "text": "Decide what to hand to Claude, what to share, and what to keep for yourself." },
+      { "name": "Description", "text": "Say clearly what you want: the goal, the context, and what a good result looks like." },
+      { "name": "Discernment", "text": "Judge what comes back: is it accurate, complete and fit for its purpose?" },
+      { "name": "Diligence", "text": "Use AI responsibly, protect data, be open about AI use, and own the final result." }
+    ]
+  },
+  "domains": [
+    { "id": "d1", "title": "Task Definition and Prompting", "weight": 15 },
+    { "id": "d2", "title": "Output Evaluation and Quality Control", "weight": 20 },
+    { "id": "d3", "title": "Capability, Model, and Context Selection", "weight": 15 },
+    { "id": "d4", "title": "Workflow Design and Integration", "weight": 18 },
+    { "id": "d5", "title": "Configuration and Knowledge Management", "weight": 15 },
+    { "id": "d6", "title": "Responsible Use, Data Protection, and Governance", "weight": 17 }
+  ],
+  "skills": [
+    { "id": "1.1", "domainId": "d1", "title": "Prompt construction", "summary": "Build a prompt from the pieces that matter: the goal, who it's for, limits, sources to use, a role, the task itself, the output format, and any context Claude can't guess." },
+    { "id": "1.2", "domainId": "d1", "title": "Task decomposition and sequencing", "summary": "Break a big deliverable into stages, with a check-in after each one, instead of asking for everything in one go." },
+    { "id": "1.3", "domainId": "d1", "title": "Prompt diagnosis and iteration", "summary": "Work out why a prompt gave a weak result, then decide whether to tweak it, start a fresh chat, or try a different approach." },
+
+    { "id": "2.1", "domainId": "d2", "title": "Output evaluation and fitness for purpose", "summary": "Decide whether an output is ready to use, needs another pass, or needs a person to fix it." },
+    { "id": "2.2", "domainId": "d2", "title": "Hallucination detection and verification", "summary": "Spot made-up sources and invented details, and check claims against the real source before you rely on them." },
+    { "id": "2.3", "domainId": "d2", "title": "Review depth and escalation", "summary": "Match how carefully you review to how risky the output is — a rough internal draft needs less checking than something going to a customer." },
+    { "id": "2.4", "domainId": "d2", "title": "Output adaptation and format selection", "summary": "Reshape output for its audience and channel, and pick the right form: an artifact, structured data, code-run calculations for exact numbers, or a document made with a Skill." },
+
+    { "id": "3.1", "domainId": "d3", "title": "Capability selection", "summary": "Pick the right tool for the job: plain chat, Projects, Artifacts, research, code-run analysis, Skills, connectors or memory." },
+    { "id": "3.2", "domainId": "d3", "title": "Model and effort selection", "summary": "Trade off quality, speed and cost when choosing a model and how much effort to use — and know when the cheaper option is the right one." },
+    { "id": "3.3", "domainId": "d3", "title": "Context and memory management", "summary": "Know when to start fresh, summarize, move work into a Project, or lean on memory; keep memory tidy; use incognito chats when nothing should be remembered." },
+
+    { "id": "4.1", "domainId": "d4", "title": "End-to-end deliverable workflows", "summary": "Chain steps into a full piece of work, such as sourced research, then code-run analysis, then a practical plan." },
+    { "id": "4.2", "domainId": "d4", "title": "Delegation and workflow redesign", "summary": "Sort each step into done by AI, done by AI then checked by a person, or kept by a person — and avoid handing over too much." },
+    { "id": "4.3", "domainId": "d4", "title": "Repeatable workflow design", "summary": "Use Projects, Skills and connectors so a workflow gives consistent results every time and for every person, with clean handoffs." },
+    { "id": "4.4", "domainId": "d4", "title": "Capability communication", "summary": "Explain honestly to others what Claude does well and where it's unreliable, without hyping it or underselling it." },
+
+    { "id": "5.1", "domainId": "d5", "title": "Project configuration", "summary": "Set up a Project's instructions, knowledge, Skills and scoped memory, and keep separate workstreams in separate Projects." },
+    { "id": "5.2", "domainId": "d5", "title": "Connector and knowledge management", "summary": "Choose between uploading files and connecting a live source, and keep knowledge up to date and free of clutter." },
+    { "id": "5.3", "domainId": "d5", "title": "Persistent-instruction design", "summary": "Decide what belongs in standing Project instructions and what belongs in each individual request." },
+    { "id": "5.4", "domainId": "d5", "title": "Configuration lifecycle and degradation", "summary": "When results drift over time, find which layer changed: instructions, knowledge, a Skill version, or memory." },
+
+    { "id": "6.1", "domainId": "d6", "title": "Use-case appropriateness", "summary": "Judge whether a use is fine, fine with safeguards, or not appropriate — including third-party Skills and connectors and the Usage Policy." },
+    { "id": "6.2", "domainId": "d6", "title": "Data protection in practice", "summary": "Classify data and redact or anonymize it before uploading; use memory and incognito settings on purpose." },
+    { "id": "6.3", "domainId": "d6", "title": "Policy, ethics, and diligence", "summary": "Spot compliance gaps, bias and missing transparency; tell a policy gap from a training gap; and choose the right fix." }
+  ],
+  "domainFiles": ["d1.json", "d2.json", "d3.json", "d4.json", "d5.json", "d6.json"]
+}

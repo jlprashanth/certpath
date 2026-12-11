@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "domainId": "d1",
+  "lessons": [
+    {
+      "id": "l-1.1-01",
+      "skillId": "1.1",
+      "title": "What goes into a good prompt",
+      "estimatedMinutes": 2,
+      "reviewed": false,
+      "sections": {
+        "plainWords": "Claude only knows what you tell it. A strong prompt gives it the same briefing you'd give a smart new colleague on their first day.\n\nRun through this list and add whatever is missing: the goal (what the result is for), the audience (who will read it), constraints (length, tone, deadline, things to avoid), sources (files or facts to rely on), a role (the expertise to bring), the task (the actual action), the output format (bullets, table, email…), and any missing context Claude can't guess.",
+        "ruleOfThumb": "If a new colleague would need to ask you a question before starting, put the answer in the prompt.",
+        "example": "Weak: \"Write an email about the office move.\"\n\nStronger: \"You're helping an office manager. Write a short, friendly email to all 40 staff (audience) telling them we move to 12 Park Road on 3 March (task). Goal: nobody turns up at the old office. Mention that parking is limited and that desks will be packed by the movers (context). Under 150 words, no jargon (constraints). End with a 3-bullet checklist (format).\"",
+        "commonTrap": "Making the prompt longer is not the same as making it better. Extra detail only helps if it's something Claude needs and couldn't have guessed. Leaving out the audience or the goal hurts far more than leaving out polite filler."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1.1-01",
+      "skillId": "1.1",
+      "stem": "A team lead asks Claude to \"summarize this report.\" The summary that comes back is accurate, but it is far too technical for the company's board, who will read it before a 10-minute meeting. What is the most effective change to the prompt?",
+      "selectCount": 1,
+      "options": [
+        { "id": "a", "text": "State who will read the summary and why: board members with little technical background who need the key decisions before a short meeting.", "correct": true, "why": "Correct. The output was accurate but aimed at the wrong reader. Naming the audience and the purpose fixes the real gap in the prompt." },
+        { "id": "b", "text": "Ask Claude to make the summary shorter.", "correct": false, "why": "Length was not the main problem. A shorter summary can still be just as technical." },
+        { "id": "c", "text": "Switch to a more capable model and run the same prompt again.", "correct": false, "why": "The model did what it was asked. The prompt left out the audience, so a different model has no better way to guess it." },
+        { "id": "d", "text": "Add \"Be clear and professional\" to the end of the prompt.", "correct": false, "why": "This is vague. It doesn't tell Claude who the readers are or what they need, so the result is unlikely to change much." }
+      ],
+      "takeaway": "When an output is correct but misses the mark, check whether the prompt named the audience and the goal.",
+      "difficulty": 1,
+      "source": "Prompt construction",
+      "reviewed": false
+    },
+    {
+      "id": "q-1.1-02",
+      "skillId": "1.1",
+      "stem": "A marketing coordinator wants Claude to draft a product FAQ for a company website. The FAQ must use only facts from the attached product sheet, and the web team needs it as question-and-answer pairs they can paste into their site. Which TWO additions to the prompt matter most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        { "id": "a", "text": "Tell Claude to answer only from the attached product sheet and to flag any question the sheet can't answer.", "correct": true, "why": "Correct. This sets the source and a clear constraint, so Claude doesn't fill gaps with invented details." },
+        { "id": "b", "text": "Specify the output format: a list of question-and-answer pairs, one short answer per question.", "correct": true, "why": "Correct. The web team needs a specific format, so the prompt should say exactly what it is." },
+        { "id": "c", "text": "Ask Claude to be as creative as possible so the FAQ stands out.", "correct": false, "why": "Encouraging creativity works against the rule of using only the product sheet, and makes invented claims more likely." },
+        { "id": "d", "text": "Tell Claude it is the world's best copywriter.", "correct": false, "why": "A role can help, but flattery like this adds little. It doesn't fix the two real risks: the source of facts and the format." },
+        { "id": "e", "text": "Ask Claude to list every FAQ it has ever seen for similar products.", "correct": false, "why": "This pulls in outside material, which goes against the requirement to use only the product sheet." }
+      ],
+      "takeaway": "When facts must come from one place and the result must slot into a specific spot, say both in the prompt: the source and the format.",
+      "difficulty": 2,
+      "source": "Prompt construction",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-1.1-01",
+      "skillId": "1.1",
+      "title": "Upgrade a one-line prompt",
+      "goal": "See for yourself how adding the audience, goal, constraints and format changes the result.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Send a one-line prompt, for example: \"Write a notice about the new recycling rules.\"",
+        "Start a second new chat. Send the same request again, but add: the audience (e.g. neighbours in a block of flats), the goal, two constraints (length and tone) and an output format.",
+        "Put the two results side by side. Note which parts of your fuller prompt made the biggest difference.",
+        "Optional: ask Claude, \"What other information would have helped you write this?\" and see what it suggests."
+      ],
+      "checklist": [
+        "I sent a bare one-line prompt",
+        "I sent a fuller prompt with audience, goal, constraints and format",
+        "I compared the two results",
+        "I noted which addition helped most"
+      ],
+      "safetyNote": "Use made-up or everyday sample text only. Don't paste work documents, customer details or anything personal or confidential.",
+      "reviewed": false
+    }
+  ]
+}

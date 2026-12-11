@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "ccao-f",
+      "title": "Claude Certified Associate – Foundations",
+      "code": "CCAO-F",
+      "status": "active",
+      "path": "content/ccao-f/"
+    },
+    {
+      "id": "ccdv-f",
+      "title": "Course details to be added",
+      "code": "CCDV-F",
+      "status": "coming-soon",
+      "path": "content/ccdv-f/"
+    },
+    {
+      "id": "ccar-f",
+      "title": "Course details to be added",
+      "code": "CCAR-F",
+      "status": "coming-soon",
+      "path": "content/ccar-f/"
+    }
+  ]
+}
