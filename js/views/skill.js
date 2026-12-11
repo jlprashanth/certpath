@@ -1,0 +1,143 @@
+// Skill flow: lesson (one screen) → 3–5 questions with full feedback → summary.
+import { h, paragraphs, focusEl } from '../dom.js';
+import { t } from '../i18n.js';
+import { courseProgress, updateCourse } from '../store.js';
+import { recordAnswer, pickSkillQuestions, nextSkill } from '../learning.js';
+import { withCourse, coursePath, notFound } from './common.js';
+import { questionView } from './question.js';
+
+export default async function skillView({ params }) {
+  const { course, error } = await withCourse(params.courseId);
+  if (error) return error;
+  const skill = course.skillsById.get(params.skillId);
+  if (!skill) return notFound(t('errorSkillNotFound'));
+
+  const cp = courseProgress(course.id);
+  const lesson = (course.lessonsBySkill.get(skill.id) ?? [])[0] ?? null;
+  const questions = pickSkillQuestions(course, cp, skill.id, 5);
+  const missions = course.missionsBySkill.get(skill.id) ?? [];
+  const results = []; // { q, correct }
+
+  updateCourse(course.id, (c) => { c.lastSkillId = skill.id; });
+
+  const container = h('div', { class: 'flow' });
+  const view = {
+    title: `${skill.id} ${skill.title}`,
+    back: coursePath(course),
+    focusMode: true,
+    heading: null,
+    node: container,
+  };
+
+  function show({ node, heading }) {
+    container.replaceChildren(node);
+    view.heading = heading;
+    window.scrollTo({ top: 0 });
+    focusEl(heading);
+  }
+
+  function lessonStep() {
+    const s = lesson.sections;
+    const heading = h('h1', {}, lesson.title);
+    const section = (key, label, cls) => h('section', { class: `lesson-section ${cls}` }, h('h2', {}, label), paragraphs(s[key]));
+    return {
+      heading,
+      node: h('article', { class: 'lesson stack' },
+        h('p', { class: 'eyebrow' }, t('lessonEyebrow', { skill: skill.id, minutes: lesson.estimatedMinutes })),
+        heading,
+        lesson.reviewed === false ? h('p', { class: 'draft-note' }, t('lessonNotReviewed')) : null,
+        section('plainWords', t('lessonPlainWords'), 'plain'),
+        section('ruleOfThumb', t('lessonRuleOfThumb'), 'rule'),
+        section('example', t('lessonExample'), 'example'),
+        section('commonTrap', t('lessonCommonTrap'), 'trap'),
+        h('div', { class: 'actions' },
+          h('button', {
+            class: 'btn primary block',
+            type: 'button',
+            onclick: () => {
+              updateCourse(course.id, (c) => { c.lessonsSeen[lesson.id] = new Date().toISOString(); });
+              next(0);
+            },
+          }, questions.length ? t('lessonStartQuestions', { n: questions.length }) : t('lessonFinish')))),
+    };
+  }
+
+  function questionStep(i) {
+    const q = questions[i];
+    const last = i === questions.length - 1;
+    return questionView({
+      question: q,
+      eyebrow: `${t('questionEyebrow', { n: i + 1, total: questions.length })} · ${skill.id} ${skill.title}`,
+      onSubmit: (isCorrect) => {
+        results.push({ q, correct: isCorrect });
+        let outcome = 'none';
+        updateCourse(course.id, (c) => { outcome = recordAnswer(c, q.id, isCorrect); });
+        return outcome;
+      },
+      nextLabel: last ? t('seeSummary') : t('nextQuestion'),
+      onNext: () => next(i + 1),
+    });
+  }
+
+  function summaryStep() {
+    const correct = results.filter((r) => r.correct).length;
+    const missed = results.length - correct;
+    const upNext = nextSkill(course, courseProgress(course.id), skill.id);
+    const heading = h('h1', {}, t('summaryTitle'));
+    return {
+      heading,
+      node: h('section', { class: 'summary stack' },
+        h('p', { class: 'eyebrow' }, `${skill.id} ${skill.title}`),
+        heading,
+        results.length
+          ? h('p', { class: 'score' }, t('summaryScore', { correct, total: results.length }))
+          : h('p', {}, t('summaryNoQuestions')),
+        missed ? h('p', { class: 'muted' }, t('summaryMissed', { n: missed })) : null,
+        results.length ? [
+          h('h2', {}, t('summaryTakeaways')),
+          h('ul', { class: 'takeaway-list', role: 'list' }, results.map((r) =>
+            h('li', { class: r.correct ? 'good' : 'bad' },
+              h('span', { class: 'mark', 'aria-hidden': 'true' }, r.correct ? '✓' : '✗'),
+              h('span', { class: 'visually-hidden' }, r.correct ? t('resultCorrect') : t('resultIncorrect')),
+              h('span', {}, r.q.takeaway)))),
+        ] : null,
+        h('div', { class: 'actions stack-sm' },
+          upNext && upNext.id !== skill.id
+            ? h('a', { class: 'btn primary block', href: coursePath(course, 'skill', upNext.id) }, t('summaryNextSkill', { skill: `${upNext.id} ${upNext.title}` }))
+            : null,
+          missions.length ? h('a', { class: 'btn block', href: coursePath(course, 'mission', missions[0].id) }, t('summaryTryMission')) : null,
+          h('a', { class: 'btn block', href: coursePath(course) }, t('summaryBackToCourse')),
+          h('button', { class: 'btn ghost block', type: 'button', onclick: () => { results.length = 0; start(); } }, t('summaryRedo')))),
+    };
+  }
+
+  function next(i) {
+    if (i < questions.length) show(questionStep(i));
+    else show(summaryStep());
+  }
+
+  function emptyStep() {
+    const heading = h('h1', {}, t('skillEmptyTitle'));
+    return {
+      heading,
+      node: h('section', { class: 'stack' },
+        h('p', { class: 'eyebrow' }, `${skill.id} ${skill.title}`),
+        heading,
+        h('p', {}, t('skillEmptyText')),
+        missions.length ? h('a', { class: 'btn block', href: coursePath(course, 'mission', missions[0].id) }, t('summaryTryMission')) : null,
+        h('a', { class: 'btn block', href: coursePath(course) }, t('summaryBackToCourse'))),
+    };
+  }
+
+  function start() {
+    if (lesson) show(lessonStep());
+    else if (questions.length) next(0);
+    else show(emptyStep());
+  }
+
+  // First screen: rendered here so the app can place it, then focus its heading.
+  const first = lesson ? lessonStep() : questions.length ? questionStep(0) : emptyStep();
+  container.replaceChildren(first.node);
+  view.heading = first.heading;
+  return view;
+}
