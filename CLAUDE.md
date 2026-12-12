@@ -103,6 +103,9 @@ fails otherwise. Content files are discovered automatically.
   that repeats details from the stem.
 - A question must not reuse the situation of a lesson example in the same
   skill: same principle, different role, task and details.
+- Before writing a skill's questions, list its lesson examples and the
+  examples named in plainWords. No question may reuse their situation, even
+  with new names.
 - Missions use claude.ai on a personal account with made-up, non-sensitive
   sample data; always include a `safetyNote`.
 - `reviewed: true` once an independent review session, or the owner's master

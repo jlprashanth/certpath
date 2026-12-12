@@ -72,8 +72,18 @@ stable API behavior.
 
 ## Published figures
 
-None used in Domain 1. (Batch figures — 50% savings, up to 24 hours — arrive
-with D4 and must be cited from the Batch docs and listed here.)
+None used in Domain 1. Domain 4 uses the batch figures below.
+
+- **High.** Message Batches price: "All usage is charged at 50 percent of the
+  standard API prices" ([Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing),
+  "Pricing"; the guide also says 50%). — l-4C-01, q-4C-02, m-4C-01
+- **High — wording differs.** Processing window: the guide says "up to
+  24-hour processing window, no guaranteed latency SLA"; the docs say "most
+  batches completing within 1 hour" and "Batches expire if processing does
+  not complete within 24 hours" (Batch processing, "Batch limitations").
+  Items use both. — l-4C-01, q-4C-02, q-4C-03, m-4C-01
+- **Med.** Results are available for 29 days; a batch holds up to 100,000
+  requests or 256 MB. Not used in items; listed so a change is noticed.
 
 ## CLAUDE.md and rules — [Memory](https://code.claude.com/docs/en/memory), [Commands](https://code.claude.com/docs/en/commands)
 
@@ -101,7 +111,9 @@ Added on 2026-12-12 (M14, Domain 3).
   "works on". — l-3A-01, q-3A-06
 - **Med.** `paths` is the only frontmatter field read from a rule; other keys
   are ignored silently, and bad YAML makes the rule load as if it had no
-  `paths`. — q-3A-02
+  `paths`. — l-3A-01 (no question depends on it since M15)
+- **Med.** `paths` takes several patterns (a YAML list or a comma-separated
+  string) and the rule loads when a file matches any of them. — q-3A-02
 - **Low.** Glob semantics: `*` stays in one folder, `**` any depth; brace
   expansion allowed. — q-3A-06, l-3A-01
 
@@ -162,3 +174,63 @@ Added on 2026-12-12 (M14, Domain 3).
   spec, then write it to SPEC.md"). — l-3C-01, m-3C-01
 - **Low.** `Ctrl+O` opens the transcript viewer with detailed tool use. —
   m-1B-01 (D1 Step 0 fix)
+
+## Prompting — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+Added on 2026-12-12 (M15, Domain 4).
+
+- **Med — guide and docs differ.** Number of few-shot examples: the guide
+  (4.2) says "2-4 targeted few-shot examples" for ambiguous scenarios; the
+  docs tip says "Include 3–5 examples for best results". The lesson gives both,
+  each attributed; no question depends on a number. — l-4A-01
+- **Low.** Wrap examples in `<example>` tags (several in `<examples>`). —
+  m-4A-01
+
+## Structured output and tool_choice — [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+- **High — guide and docs differ.** Forced tool use: the guide teaches
+  `tool_choice` `{"type": "any"}` and `{"type": "tool", "name": …}` to
+  guarantee a call. The docs say Claude Fable 5.2, Mythos 5.2, Opus 5.5,
+  Sonnet 5.5, Fable 5.1 and Mythos 5.1 return a 400 error for both (and that
+  manual extended thinking rejects them on any model); they suggest `auto` with
+  `strict: true` tools, or structured outputs. Items teach the guide's options
+  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01
+  (and D2 skill 2A when it is built)
+- **Med — docs add to the guide.** `tool_choice` has a fourth value,
+  `{"type": "none"}`, which turns tools off; the guide names three. —
+  l-4B-01, q-4B-03
+- **High — guide and docs differ.** Structured output: the guide calls tool
+  use with a JSON schema "the most reliable approach for guaranteed
+  schema-compliant structured output". The docs now have JSON outputs
+  (`output_config.format` with `type: "json_schema"`) for the reply itself,
+  and `strict: true` for tool inputs; without strict mode, tool inputs can
+  have wrong types or miss required fields. Items teach tool use for the exam
+  and name both current features. — l-4B-01, q-4B-01, q-4B-05
+- **Med.** Schema features under strict mode and JSON outputs: type arrays
+  with `"null"` and string `format` values such as `date` are supported;
+  `minimum`, `maximum`, `minLength` and similar constraints are not;
+  `additionalProperties` must be `false`. — l-4B-01, q-4B-05
+- **Low.** With `any` or a forced tool, the reply starts with the
+  `tool_use` block, with no text before it. — m-4B-01
+
+## Message Batches — [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [Batch results](https://platform.claude.com/docs/en/api/messages/batches/results)
+
+- **High — guide and docs differ.** Tools in batches: the guide says the batch
+  API "does not support multi-turn tool calling within a single request". The
+  docs list tool use and multi-turn conversations as batchable, and say server
+  tools (web search, web fetch, code execution …) run a server-side loop
+  inside a batch request. Items teach the guide's rule for your own (client)
+  tools and note server tools in one line. — l-4C-01, q-4C-02
+- **Med.** Request fields `custom_id` (1–64 characters, letters, digits,
+  `-` and `_`) and `params`; batch fields `processing_status`
+  (`in_progress`, `canceling`, `ended`) and `request_counts`; result types
+  `succeeded`, `errored`, `canceled`, `expired`; results may come back in any
+  order. — l-4C-01, q-4C-01, m-4C-01
+- **Med.** An `errored` result with `invalid_request_error` must be fixed
+  before it is sent again; other errors can be retried as they are. —
+  q-4C-01, m-4C-01
+
+## Independent review — [Best practices (Claude Code)](https://code.claude.com/docs/en/best-practices)
+
+- **Med.** `/code-review` "reviews the diff in a fresh subagent that hasn't
+  seen your conversation". — m-4C-01

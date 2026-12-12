@@ -1,7 +1,932 @@
 {
   "schemaVersion": 1,
   "domainId": "d4",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-4A-01",
+      "skillId": "4A",
+      "title": "Say exactly what counts, then show it",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Words like \"be conservative\" leave Claude guessing where the line is; explicit criteria draw the line. When careful instructions still give uneven results, show a few worked examples, including the tricky cases and why each one went the way it did.",
+        "plainWords": "A review prompt that says \"check that comments are accurate\" lets Claude decide what counts, so it flags anything slightly off. \"Flag a comment only when the behavior it describes contradicts what the code does\" tells it exactly where the line is.\n\nGeneral caution is not a filter. \"Be conservative\" or \"only report high-confidence findings\" sounds safe, but it doesn't say which kinds of issue matter, so the noise stays and some real issues go. Write categories instead:\n• Report: bugs that change behavior, security flaws.\n• Skip: minor style, naming, and patterns this codebase uses on purpose.\n\nFalse positives cost more than their own number. When one category keeps crying wolf, developers stop reading the whole report, accurate categories included. A practical fix: switch the noisy category off for now, keep the accurate ones running, and bring it back once its criteria are rewritten and tested.\n\nSeverity needs the same care. \"High, medium, low\" means different things on different days, so define each level and give a short code example for each.\n\nWhen detailed instructions still give inconsistent output, few-shot examples (worked examples in the prompt) are the most effective fix. Use them to show:\n• the exact output format, such as location, issue, severity and suggested fix\n• how to decide an ambiguous case, with the reason one choice beat a plausible alternative\n• an acceptable pattern next to a genuine issue, so Claude stops flagging the harmless one\n• how to extract from documents laid out in different ways, so required fields aren't left empty or filled with invented values.\n\nKeep them few and aimed at the cases that go wrong. The guide says 2–4 targeted examples for ambiguous cases; the current prompting docs suggest 3–5. Examples that explain their reasoning let Claude carry the judgment to cases it has never seen. A list of rules only covers the cases someone thought of.",
+        "examples": [
+          {
+            "title": "QA: what counts as a coverage gap",
+            "body": "Situation: a test-automation engineer asks Claude to list missing tests in a pull request. With \"report untested code\", it lists every function without its own test file, and misses functions that have a test but never run one of their branches.\n\nGood move: add two worked examples to the prompt.\nExample 1: `apply_coupon()` has one test, with a valid code. The branch for an expired code never runs. Report it: that branch decides whether a customer is charged the full price.\nExample 2: `log_event()` has no test. Skip it: it only writes a log line, and a failure there can't change what the user sees.",
+            "why": "The examples show the reasoning (an untested branch that changes behavior matters; a log-only helper doesn't), so Claude can apply it to functions the examples never mention."
+          },
+          {
+            "title": "Developer: severity levels with a code example each",
+            "body": "Situation: a review bot labels a missing null check \"high\" on one pull request and \"low\" on the next. The prompt only says \"rate severity as high, medium or low\".\n\nGood move: define each level and attach an example.\n```markdown\n- High: wrong results or lost data in normal use.\n  e.g. tax added to every item, not only taxable ones\n- Medium: fails only on unusual input.\n  e.g. `user.address.city` when a user has no address\n- Low: works, but is harder to maintain.\n  e.g. the same 10-line block copied into two functions\n```",
+            "why": "Each label now points at a concrete kind of failure, so the same issue lands at the same level whoever wrote the code and whichever day the review runs."
+          },
+          {
+            "title": "Architect: pausing the category nobody trusts",
+            "body": "Situation: a review bot reports bugs, security issues and performance concerns. Developers dismiss about 70% of the performance findings, and the team lead sees they now skim past the security findings too, which are nearly always right.\n\nGood move: switch performance findings off for now and keep bugs and security on. Rewrite the performance criteria (report a database query inside a loop over request data; skip micro-optimizations), add examples, test them on last month's pull requests, then switch the category back on.",
+            "why": "Removing the noisy category quickly restores trust in the accurate ones, and the rewrite is tested before developers see it again."
+          }
+        ],
+        "ruleOfThumb": "Name what to report and what to skip. When wording isn't enough, show a few examples with the reasoning.",
+        "commonTrap": "Adding \"be conservative\" or \"only report findings you're confident about\" to cut false positives. It sounds like a fix, but Claude still doesn't know which issues matter, so the noise stays and real issues get dropped."
+      }
+    },
+    {
+      "id": "l-4B-01",
+      "skillId": "4B",
+      "title": "Structured output with tool use, and retries that can work",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "For data in a fixed shape, give Claude an extraction tool whose `input_schema` is that shape, and read the `input` of the `tool_use` block. A schema stops broken JSON, not wrong values: check the values in code, and retry with the exact error only when the answer is in the document.",
+        "plainWords": "An extraction tool is an ordinary tool definition: `name`, `description` and `input_schema` (a JSON Schema). Claude \"calls\" it, and the data you want is the call's `input`:\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"extract_invoice\",\n     \"input\": {\"vendor\": \"Acme Supplies\", \"due_date\": null, \"stated_total\": 120.5}}\n  ]\n}\n```\n\n`tool_choice` decides whether Claude must call a tool:\n• `{\"type\": \"auto\"}` (the default): it may reply in plain text instead.\n• `{\"type\": \"any\"}`: it must call a tool but picks which, useful when there are several extraction tools and the document type is unknown.\n• `{\"type\": \"tool\", \"name\": \"extract_metadata\"}`: it must call that tool, for example so a step runs before the steps that depend on it.\n`{\"type\": \"none\"}` turns tools off. The exam expects these options. Today, the docs say the newest models (such as Opus 5.5 and Sonnet 5.5) reject `any` and forced `tool` with an error, and point to `auto` with `strict: true` tools, or to structured outputs (`output_config.format`).\n\nTool use removes JSON syntax errors; `strict: true` also guarantees types and required fields. Neither stops semantic errors, such as line items that don't add up to the total or a value in the wrong field. Those need checks in your code.\n\nSchema design:\n• If a document may not contain a value, make the field nullable (`\"type\": [\"string\", \"null\"]`). A field that must be filled pushes Claude to invent something.\n• Give enums an `\"unclear\"` value for ambiguous cases, and `\"other\"` plus a detail string for categories you didn't list.\n• Put format rules in the prompt (dates as YYYY-MM-DD, durations in months): the schema alone doesn't tidy messy sources.\n\nValidation and retry: check the result in code (for example with Pydantic). On failure, send a follow-up with the original document, the failed extraction and the specific error. That fixes format and structure mistakes. It can't fix a value that isn't there, such as a figure that only exists in a file you didn't send; route those to a person.\n\nBuild checks into the output: `calculated_total` next to `stated_total` exposes misreads, and a `conflict_detected` boolean marks sources that contradict themselves. On review findings, a `detected_pattern` field shows which code patterns developers keep dismissing.",
+        "examples": [
+          {
+            "title": "QA: written test cases into automation steps",
+            "body": "Situation: a QA automation engineer extracts manual test cases into JSON steps, each with `action` and `expected_result`, for the test framework. The validator rejects one result: step 3's `action` reads \"Click Save and verify the banner says Saved\", and its `expected_result` is empty. Another case says \"use the login data from TC-12\", and TC-12 isn't in the file.\n\nGood move: send a follow-up with the test case, the failed JSON and the exact error (\"step 3: expected_result is empty; action contains a check\"). It comes back split correctly. For the TC-12 case, don't retry: mark it `needs_source` and send it to the tester.",
+            "why": "The first mistake is structural and the right text is in the document, so specific feedback fixes it. The login data isn't in what Claude received, so a retry could only produce a guess."
+          },
+          {
+            "title": "Developer: a schema that allows honest answers",
+            "body": "Situation: a developer designs the extraction tool for supplier invoices.\n```json\n{\n  \"name\": \"extract_invoice\",\n  \"description\": \"Extract billing fields from one supplier invoice.\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"vendor\": {\"type\": \"string\"},\n      \"due_date\": {\"type\": [\"string\", \"null\"], \"description\": \"YYYY-MM-DD, or null if not stated\"},\n      \"payment_terms\": {\"type\": \"string\", \"enum\": [\"net_30\", \"net_60\", \"on_receipt\", \"other\", \"unclear\"]},\n      \"payment_terms_detail\": {\"type\": [\"string\", \"null\"]},\n      \"stated_total\": {\"type\": [\"number\", \"null\"]},\n      \"calculated_total\": {\"type\": \"number\", \"description\": \"Sum of the line items\"},\n      \"conflict_detected\": {\"type\": \"boolean\"}\n    },\n    \"required\": [\"vendor\", \"due_date\", \"payment_terms\", \"payment_terms_detail\", \"stated_total\", \"calculated_total\", \"conflict_detected\"]\n  }\n}\n```\nEvery key is always present, but a missing date or total comes back as null.",
+            "why": "Null, \"unclear\" and \"other\" give Claude an honest answer when the invoice is silent, vague or unusual. The two totals let code catch a misread line, and `conflict_detected` marks an invoice that is wrong itself."
+          },
+          {
+            "title": "Architect: making a required step run first",
+            "body": "Situation: a pipeline enriches each contract by looking up the other party and converting currency. Enrichment needs the date, language and currency that `extract_metadata` returns, but with `auto` Claude sometimes goes straight to the enrichment tools.\n\nGood move: force the first call.\n```python\nmeta = client.messages.create(\n    model=MODEL, max_tokens=512, tools=TOOLS, messages=messages,\n    tool_choice={\"type\": \"tool\", \"name\": \"extract_metadata\"})\n```\nLater calls go back to `auto`.",
+            "why": "Forcing the named tool guarantees the step that later steps depend on. On the newest models, which reject this setting, send only `extract_metadata` in that first request and check in code that it was called before enrichment runs."
+          }
+        ],
+        "ruleOfThumb": "Schema for shape, code for meaning, null for missing. Retry only what the document can answer.",
+        "commonTrap": "Making every field required to \"get complete data\". When the document doesn't have the value, a required field pushes Claude to invent one, and the invented value looks exactly like a real one."
+      }
+    },
+    {
+      "id": "l-4C-01",
+      "skillId": "4C",
+      "title": "Batches for work that can wait, fresh eyes for review",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "The Message Batches API costs half as much but can take up to a day, so use it only for work nobody is waiting on. For review, a second Claude instance that didn't write the work catches more than the writer checking itself, and big reviews go better as focused passes.",
+        "plainWords": "The Message Batches API takes many Messages requests in one call. Each request has a `custom_id` you choose and the usual `params`. You poll until the batch's `processing_status` is `\"ended\"`, then read one result per request. Results can come back in any order, so match them by `custom_id`, never by position.\n\nThe trade-off, per the Batch processing docs: every request costs 50% of the standard price; most batches finish within an hour, but a batch can take up to 24 hours, and requests not processed by then expire. Nothing guarantees how fast yours will be. So:\n• Good fit: work nobody waits on, such as overnight reports, weekly audits and nightly test generation.\n• Bad fit: anything that blocks a person or a pipeline, such as a check that must pass before code can merge.\n\nDeadlines: a document waits for the next submission, then up to 24 hours in the batch. So the gap between submissions plus 24 hours must fit inside your deadline, with some margin. The guide's example: submitting every 4 hours meets a 30-hour deadline.\n\nTools: a batch request can't pause while your code runs a tool and then carry on. If Claude asks for one of your tools, that result simply ends with `stop_reason` `\"tool_use\"`. So a multi-step loop of tool calls doesn't fit in one batch request. (Current docs: server tools such as web search do run inside a batch request.)\n\nFailures: each result has a type, `succeeded`, `errored`, `canceled` or `expired`. Send a new batch with only the failed `custom_id`s, changed where the error calls for it. Before a large batch, refine the prompt on a small sample so most requests succeed the first time.\n\nReview: a model checking its own work in the same session still has the reasoning that produced it, so it tends to agree with itself. A second, independent instance, given the work but not the writer's reasoning, catches more than self-review instructions or extended thinking.\n\nBig reviews: one pass over many files spreads attention thin, and it can contradict itself. Run focused per-file passes for local issues, then a separate integration pass for how data moves between files. A verification pass can also report its confidence for each finding, so doubtful ones go to a person.",
+        "examples": [
+          {
+            "title": "QA: a second look at generated API tests",
+            "body": "Situation: a QA engineer has Claude write API tests for a password-reset endpoint from its spec, then asks in the same chat, \"Review these tests for gaps.\" The reply: \"The tests look complete.\"\n\nGood move: open a fresh session, give it only the spec and the test file, and ask what the tests miss. It points out that no test checks the spec's rule that a reset link expires after one hour, and that one test expects the old password to keep working after a reset.",
+            "why": "The first session reviewed with the same assumptions it wrote with. The fresh session saw only the spec and the tests, so it compared them instead of remembering why each test seemed right."
+          },
+          {
+            "title": "Developer: nightly summaries matched by custom_id",
+            "body": "Situation: every night a team summarizes the day's 3,000 support transcripts for a dashboard read the next morning. First they run the prompt on 50 transcripts with the normal Messages API and fix two problems. Then each transcript becomes one batch request:\n```json\n{\"custom_id\": \"ticket-48213\", \"params\": {\"model\": \"MODEL_ID\", \"max_tokens\": 512, \"messages\": [{\"role\": \"user\", \"content\": \"Summarize this transcript: …\"}]}}\n```\nIts result line comes back as:\n```json\n{\"custom_id\": \"ticket-48213\", \"result\": {\"type\": \"succeeded\", \"message\": {\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"…\"}]}}}\n```",
+            "why": "The ticket number as `custom_id` ties each summary to its ticket whatever order results arrive in. Testing on a sample first means few failures to send in a second batch."
+          },
+          {
+            "title": "Architect: one new field, four files",
+            "body": "Situation: a change adds `discount_code` to the checkout handler, the order event schema, the billing consumer and the email consumer.\n\nGood move: four per-file review passes (input checks, missing values, error handling in each file), then one integration pass that gets the four files' interfaces and follows `discount_code` from the handler, through the event, into both consumers. That pass finds that the email consumer reads `discountCode`.",
+            "why": "Each per-file pass has one file's detail to attend to. The integration pass looks only at how data crosses file boundaries, which no per-file pass can see."
+          }
+        ],
+        "ruleOfThumb": "Batch only what nobody waits for, and match results by `custom_id`. Review with a fresh instance, in focused passes.",
+        "commonTrap": "Asking the session that wrote something to \"now review it critically\". It still holds the reasoning that produced the work, so it mostly confirms its own choices, and extended thinking in that same session doesn't change that."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-4A-01",
+      "skillId": "4A",
+      "scenario": 5,
+      "covers": [
+        "4.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job posts about 15 comments per pull request. Developers dismiss most of them: naming suggestions, \"consider extracting a helper\", and remarks on a retry wrapper that the whole repository uses on purpose. The prompt says \"Only report issues you are highly confident about.\" What change will most improve precision?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace it with criteria: report bugs that change behavior and security flaws; skip naming, style and patterns used across the repo.",
+          "correct": true,
+          "why": "Correct. Categories tell Claude which kinds of issue matter. The dismissed comments all fall in the skip list, and real bugs are still reported."
+        },
+        {
+          "id": "b",
+          "text": "Change the line to \"Be conservative: when in doubt, leave it out\" so that borderline comments are dropped.",
+          "correct": false,
+          "why": "It is still a general instruction. Claude can be quite sure about a naming nit, so the nits stay, and some real but less obvious bugs may go."
+        },
+        {
+          "id": "c",
+          "text": "Have Claude rate each finding from 1 to 10 for confidence and post only the ones rated 8 or higher.",
+          "correct": false,
+          "why": "Confidence isn't the problem: the dismissed comments aren't uncertain, they're unwanted. A score doesn't say which categories to skip."
+        },
+        {
+          "id": "d",
+          "text": "Limit each review to the three most important findings, since developers read short reviews closely and act on more of what they read.",
+          "correct": false,
+          "why": "A pull request with five real bugs loses two of them, and on a clean pull request the top three can still be nits."
+        }
+      ],
+      "takeaway": "To cut false positives, write which categories to report and which to skip; general caution or confidence filters don't define what matters.",
+      "difficulty": 1,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-02",
+      "skillId": "4A",
+      "scenario": 4,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Developer Productivity with Claude. Your onboarding agent writes a summary of each legacy module: its purpose, its entry points, and the areas that are risky to change. The prompt describes this layout in a detailed paragraph, yet the summaries come out differently: some use headings, some are one long paragraph, and some leave out the entry points. What is the most effective fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a few complete example summaries in the target layout, so that the layout is shown rather than described.",
+          "correct": true,
+          "why": "Correct. When a detailed description still gives uneven output, worked examples are the most effective way to show the exact layout. Varying the modules keeps Claude from copying one example's content."
+        },
+        {
+          "id": "b",
+          "text": "Rewrite the paragraph as a longer specification that names every heading and the order they come in.",
+          "correct": false,
+          "why": "More description of the same kind already failed. Claude reads the words a little differently from run to run; an example leaves less to interpret."
+        },
+        {
+          "id": "c",
+          "text": "Reformat each summary afterward with a script that finds the three sections and moves them into place.",
+          "correct": false,
+          "why": "The script can only move sections that exist. It can't add missing entry points, and it breaks when the headings vary."
+        },
+        {
+          "id": "d",
+          "text": "Have the agent compare each summary with the layout paragraph and fix any differences before saving, to make the output consistent.",
+          "correct": false,
+          "why": "The check relies on the same paragraph that was already read inconsistently, so it repeats the same misreadings."
+        }
+      ],
+      "takeaway": "When detailed instructions still give inconsistent output, show a few examples of the exact format you want.",
+      "difficulty": 1,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-03",
+      "skillId": "4A",
+      "scenario": 6,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Structured Data Extraction. You extract the warranty period from product manuals. Some manuals state it in a specifications table, some in a sentence (\"Coverage lasts two years from the date of purchase\"), and some in a footnote. Tables work, but for the other layouts the field often comes back null even though the manual states it, and twice it held a period that the manual never mentions. Which TWO changes address this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add worked examples that extract the warranty from a table, a sentence and a footnote, each with its expected output.",
+          "correct": true,
+          "why": "Correct. Examples of each layout show Claude where the value can hide and how to turn a sentence into the field, which fixes the empty results."
+        },
+        {
+          "id": "b",
+          "text": "Include an example of a manual with no warranty statement, where the right output is null, so that absence is shown too.",
+          "correct": true,
+          "why": "Correct. Showing that null is the right answer when nothing is stated stops Claude from inventing a period to fill the field."
+        },
+        {
+          "id": "c",
+          "text": "Make the warranty field required, as the schema then makes Claude fill it for every manual.",
+          "correct": false,
+          "why": "A required field pushes Claude to put something there even when the manual is silent, which causes more invented periods, not fewer."
+        },
+        {
+          "id": "d",
+          "text": "Add \"Read the entire manual carefully before answering\" to the prompt.",
+          "correct": false,
+          "why": "Claude already reads the text; it doesn't recognize the sentence and footnote forms as the answer. An instruction to try harder doesn't show what to look for."
+        },
+        {
+          "id": "e",
+          "text": "Convert each manual to plain text and strip out its tables first, so that every manual reaches Claude in the same layout.",
+          "correct": false,
+          "why": "That breaks the one layout that works and does nothing for sentences and footnotes."
+        }
+      ],
+      "takeaway": "Use few-shot examples that cover each document layout, including one where the value is absent, to fix empty and invented extractions.",
+      "difficulty": 2,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-04",
+      "skillId": "4A",
+      "scenario": 6,
+      "covers": [
+        "4.1"
+      ],
+      "stem": "Structured Data Extraction. Your pipeline extracts supplier invoices and adds review flags for the accounts payable team. The \"possible duplicate\" flag is wrong about 80% of the time; it fires on monthly invoices that have the same amount. The \"amount mismatch\" flag is almost always right, but the clerks have started clearing both kinds of flag without reading them. What should you do first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the duplicate flag while you rewrite and test its criteria, and keep the mismatch flag on, since it is accurate.",
+          "correct": true,
+          "why": "Correct. One noisy flag is teaching clerks to ignore all flags. Pausing it restores trust in the accurate one, and the duplicate check comes back only once its criteria are tested."
+        },
+        {
+          "id": "b",
+          "text": "Keep both flags and add a confidence score to each one, so that the clerks can decide for themselves which flags are worth reading.",
+          "correct": false,
+          "why": "The clerks already clear flags unread. A number on each flag adds work without making the duplicate check right more often."
+        },
+        {
+          "id": "c",
+          "text": "Add \"Only flag duplicates when you are sure\" to the extraction prompt and keep both flags on.",
+          "correct": false,
+          "why": "A general caution doesn't say what makes two invoices duplicates, such as the same invoice number, so the flag keeps firing the same way."
+        },
+        {
+          "id": "d",
+          "text": "Remove all flags and send every invoice to manual review until the duplicate check is fixed.",
+          "correct": false,
+          "why": "That throws away the mismatch flag, which works, and multiplies the clerks' workload."
+        }
+      ],
+      "takeaway": "A high-false-positive category erodes trust in accurate ones; pause it while you fix its criteria, and keep the accurate categories running.",
+      "difficulty": 2,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-05",
+      "skillId": "4A",
+      "scenario": 5,
+      "covers": [
+        "4.1",
+        "4.2"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job flags every `except Exception:` block as a bug. In this repository, the top-level job runners catch broad exceptions on purpose: they log the error with its traceback and raise it again. Developers dismiss about 60% of these findings, yet last month a broad `except` in a helper that silently returned an empty list caused an outage, and the job had flagged it. Which TWO changes cut the false positives without losing findings like that one? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "State the criterion: flag a broad `except` only when it hides the error, as the outage helper did, by neither logging it nor raising it.",
+          "correct": true,
+          "why": "Correct. The line between the harmless pattern and the real bug is whether the error disappears. Saying so lets Claude keep the outage-type finding and drop the job-runner ones."
+        },
+        {
+          "id": "b",
+          "text": "Add two examples with reasons: a job runner that logs and raises (fine) and a helper that silently returns `[]` (a bug).",
+          "correct": true,
+          "why": "Correct. An acceptable pattern next to a genuine issue, each with its reasoning, teaches the distinction, and Claude can apply it to broad `except` blocks that look like neither example."
+        },
+        {
+          "id": "c",
+          "text": "Tell the reviewer to report a broad `except` only when it is highly confident that the block is a real bug and not an intentional pattern.",
+          "correct": false,
+          "why": "Claude is already confident that broad `except` blocks are risky; that is why it flags them. Confidence doesn't encode this repository's rule."
+        },
+        {
+          "id": "d",
+          "text": "Add the job-runner files to an ignore list so that the review job skips them.",
+          "correct": false,
+          "why": "It hides any real problem in those files and doesn't help when the same pattern appears in a new file."
+        },
+        {
+          "id": "e",
+          "text": "Remove error handling from the review categories, since it produces most of the dismissed findings.",
+          "correct": false,
+          "why": "That drops the category that caught a real outage. Pausing a noisy category can be a short-term step, but here the criteria can be fixed directly."
+        }
+      ],
+      "takeaway": "To separate an acceptable pattern from a real issue, state the deciding criterion and show one example of each with its reasoning.",
+      "difficulty": 3,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1); Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-06",
+      "skillId": "4A",
+      "scenario": 3,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent labels each source \"primary\" (original data or a first-hand account) or \"secondary\" (a report on others' work). Its prompt holds 25 rules, such as \"peer-reviewed article with its own experiment: primary\" and \"news story about a study: secondary\". New kinds of source keep getting mislabeled: a preprint, a dataset's landing page, a transcript of a conference talk. Which change is most likely to make the labels hold up on source types nobody has listed yet?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap most rules for a few worked examples of borderline sources, each explaining why it got its label and not the other.",
+          "correct": true,
+          "why": "Correct. Examples that show the reasoning (who produced the evidence, and whether the source reports it first-hand) let Claude apply the same judgment to kinds of source it hasn't seen."
+        },
+        {
+          "id": "b",
+          "text": "Add rules for preprints, dataset pages and talk transcripts, and add one more rule each time a new type of source is mislabeled.",
+          "correct": false,
+          "why": "Each rule fixes one case after it has failed. The list keeps growing and still covers only the types someone has already seen."
+        },
+        {
+          "id": "c",
+          "text": "Add 20 examples, one for each source type seen so far, each showing only the source and its label.",
+          "correct": false,
+          "why": "Labels without reasons teach Claude to match look-alikes. A source that looks like none of them gets no help, and the long list adds tokens to every call."
+        },
+        {
+          "id": "d",
+          "text": "Have the subagent give a confidence score with each label, so the coordinator can drop low-confidence sources.",
+          "correct": false,
+          "why": "Dropping sources loses evidence the report may need, and the score does nothing about why the labels are wrong."
+        }
+      ],
+      "takeaway": "Few-shot examples that explain why each case was decided help Claude generalize to new cases; more rules or label-only examples don't.",
+      "difficulty": 3,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-01",
+      "skillId": "4B",
+      "scenario": 1,
+      "covers": [
+        "4.3"
+      ],
+      "stem": "Customer Support Resolution Agent. After each conversation, the agent writes a case summary for the CRM with `customer_id`, `issue_type`, `resolution` and `refund_amount`. The system prompt says \"Reply only with JSON in this format\", and your code parses the reply text. About 2% of summaries fail to parse: a sentence before the JSON, a trailing comma, a missing quote. What is the most reliable fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Define a `record_case_summary` tool whose `input_schema` holds the four fields, and read the summary from the `tool_use` block's `input`.",
+          "correct": true,
+          "why": "Correct. Tool use with a JSON schema hands you the data as structured input, which removes JSON syntax errors. (Current docs also offer `strict: true` tools and structured outputs for the same goal.)"
+        },
+        {
+          "id": "b",
+          "text": "Add \"Return valid JSON only, with no other text\" in capital letters at the top of the system prompt.",
+          "correct": false,
+          "why": "A firmer instruction makes broken replies rarer but can't rule them out, so parse failures continue at a lower rate."
+        },
+        {
+          "id": "c",
+          "text": "Strip everything before the first `{` with a regular expression, so that a leading sentence no longer breaks the parser.",
+          "correct": false,
+          "why": "It patches one symptom. Trailing commas and missing quotes still fail, and a brace inside the text throws the regex off."
+        },
+        {
+          "id": "d",
+          "text": "Catch each parse failure and send the conversation back to Claude with a note, until the reply parses.",
+          "correct": false,
+          "why": "Each retry costs a call and still can't guarantee valid JSON. Removing syntax errors at the source is cheaper and more reliable."
+        }
+      ],
+      "takeaway": "For guaranteed schema-shaped output, define a tool with a JSON schema and read the `tool_use` input instead of parsing text.",
+      "difficulty": 1,
+      "source": "Enforce structured output using tool use and JSON schemas (4.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-02",
+      "skillId": "4B",
+      "scenario": 6,
+      "covers": [
+        "4.3"
+      ],
+      "stem": "Structured Data Extraction. Your schema for residential leases has a required number field, `security_deposit`, and an enum, `pets_allowed`, with the values \"yes\" and \"no\". Reviewers find two problems: leases that never mention a deposit come back with one month's rent as the deposit, and leases that say \"pets considered case by case\" come back as \"yes\". Which TWO schema changes fix this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Make `security_deposit` nullable, and describe null as \"the lease does not state a deposit\".",
+          "correct": true,
+          "why": "Correct. A nullable field gives Claude an honest answer when the lease is silent, so it no longer invents a value to satisfy the schema."
+        },
+        {
+          "id": "b",
+          "text": "Add \"unclear\" to the `pets_allowed` enum for leases that neither clearly allow nor forbid pets, so the ambiguity is recorded.",
+          "correct": true,
+          "why": "Correct. With only \"yes\" and \"no\", an ambiguous clause must be forced into one of them. \"unclear\" records the ambiguity so a person can read the clause."
+        },
+        {
+          "id": "c",
+          "text": "Leave both fields unchanged and add \"Never guess; leave a field empty if unsure\" to the prompt.",
+          "correct": false,
+          "why": "The schema still demands a number and a yes or no, so the prompt and the schema pull in opposite directions, and Claude is still pushed to fill the fields."
+        },
+        {
+          "id": "d",
+          "text": "Set `security_deposit` to 0 when the lease doesn't mention one, as the downstream system expects a number.",
+          "correct": false,
+          "why": "0 means \"no deposit\", which the lease never says. Downstream code can't tell a real zero from a missing value."
+        },
+        {
+          "id": "e",
+          "text": "Replace `pets_allowed` with a free-text `pets_policy` field to keep the lease's exact wording.",
+          "correct": false,
+          "why": "Free text keeps the wording but loses the consistent values that downstream filters and reports rely on."
+        }
+      ],
+      "takeaway": "Let schemas say \"not stated\" (nullable) and \"ambiguous\" (an \"unclear\" enum value) so Claude doesn't have to guess.",
+      "difficulty": 1,
+      "source": "Enforce structured output using tool use and JSON schemas (4.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-03",
+      "skillId": "4B",
+      "scenario": 6,
+      "covers": [
+        "4.3"
+      ],
+      "stem": "Structured Data Extraction. An insurance intake service receives uploads that may be a claim form, a repair estimate or a police report. Each type has its own extraction tool. With `tool_choice` set to `{\"type\": \"auto\"}`, about 4% of replies are a sentence such as \"This looks like a repair estimate\" with no tool call, and those records are lost. Which `tool_choice` setting fixes this?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "`{\"type\": \"any\"}`",
+          "correct": true,
+          "why": "Correct. `any` requires a tool call but lets Claude choose the tool that matches the document, which is what you need when the type is unknown. (The newest models now reject `any`; see the lesson for the current option.)"
+        },
+        {
+          "id": "b",
+          "text": "`{\"type\": \"tool\", \"name\": \"extract_claim_form\"}`, since claim forms are the most common upload",
+          "correct": false,
+          "why": "Every upload would go through the claim-form schema, including estimates and police reports, so their data would be squeezed into the wrong fields."
+        },
+        {
+          "id": "c",
+          "text": "`{\"type\": \"auto\"}`, with \"Always call one of the extraction tools\" added to the system prompt",
+          "correct": false,
+          "why": "The instruction makes text replies rarer, but `auto` still allows them, so some records are still lost."
+        },
+        {
+          "id": "d",
+          "text": "`{\"type\": \"none\"}`, with the three schemas described in the prompt so that Claude writes matching JSON as text",
+          "correct": false,
+          "why": "`none` turns tool calls off, so you are back to parsing text, with possible syntax errors and no schema behind the output."
+        }
+      ],
+      "takeaway": "Use `tool_choice` \"any\" to guarantee a tool call when several extraction tools exist and the document type is unknown; force a named tool only when that specific tool must run.",
+      "difficulty": 2,
+      "source": "Enforce structured output using tool use and JSON schemas (4.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-04",
+      "skillId": "4B",
+      "scenario": 6,
+      "covers": [
+        "4.4"
+      ],
+      "stem": "Structured Data Extraction. Your pipeline validates each extracted home purchase agreement. On failure, it sends a follow-up with the document, the failed extraction and the validation error. Five records failed today. For which TWO will that follow-up most likely succeed? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`closing_date` is \"June 5th, 2026\" but the schema expects YYYY-MM-DD; the agreement states the date clearly.",
+          "correct": true,
+          "why": "Correct. The value is in the document; only its format is wrong. Naming the field and the expected format gives Claude what it needs."
+        },
+        {
+          "id": "b",
+          "text": "The buyer's and seller's names are swapped compared with the agreement's own headings, which the validator checks.",
+          "correct": true,
+          "why": "Correct. A value in the wrong field is a structural mistake, and both names are in the document, so the specific error lets Claude put them right."
+        },
+        {
+          "id": "c",
+          "text": "`earnest_money` is null; the agreement says \"deposit as set out in Schedule B\", and Schedule B wasn't sent with it.",
+          "correct": false,
+          "why": "The amount isn't in what Claude received. A retry can only produce a guess; fetch Schedule B or send the record to a person."
+        },
+        {
+          "id": "d",
+          "text": "`agent_license_number` is null and the validator requires it, but the agreement never mentions an agent.",
+          "correct": false,
+          "why": "The information is absent from the source, so no feedback can recover it. The validator should accept null here."
+        },
+        {
+          "id": "e",
+          "text": "The agreement gives two different closing dates on different pages, so the validator rejects the record.",
+          "correct": false,
+          "why": "Claude didn't cause this; the document contradicts itself. A retry would just pick one date, so flag the conflict for a person instead."
+        }
+      ],
+      "takeaway": "Retrying with specific error feedback fixes format and structure mistakes; it can't recover information that isn't in the source.",
+      "difficulty": 2,
+      "source": "Implement validation, retry, and feedback loops for extraction quality (4.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-05",
+      "skillId": "4B",
+      "scenario": 6,
+      "covers": [
+        "4.3",
+        "4.4"
+      ],
+      "stem": "Structured Data Extraction. You extract hotel group-booking contracts with a tool and a JSON schema, and JSON syntax errors are gone. But in about 3% of records `check_out` is earlier than `check_in`. Some are misreads; in others the contract itself has a typo. A teammate suggests tightening the schema. Which TWO changes deal with this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a code check that `check_out` is after `check_in`, and on failure send Claude the document, the extraction and that specific error.",
+          "correct": true,
+          "why": "Correct. A schema can't express a rule that relates two fields, so this semantic check belongs in your code. A misread date is in the document's text, so a retry with the exact error usually fixes it."
+        },
+        {
+          "id": "b",
+          "text": "Add a `conflict_detected` boolean and a note, set when the contract's own dates contradict each other, so those records go to a person.",
+          "correct": true,
+          "why": "Correct. When the source is wrong, a retry has no right answer to find. Flagging the conflict keeps a typo in the contract from being \"corrected\" by a guess."
+        },
+        {
+          "id": "c",
+          "text": "Add `\"format\": \"date\"` to both fields to make the schema reject impossible stays.",
+          "correct": false,
+          "why": "A date format only checks that each value looks like a date. Both dates in a backward stay are valid dates."
+        },
+        {
+          "id": "d",
+          "text": "Turn on `strict: true` for the tool, as strict mode also checks how the values relate to each other.",
+          "correct": false,
+          "why": "Strict mode guarantees types and required fields. It doesn't compare one field with another."
+        },
+        {
+          "id": "e",
+          "text": "Add \"Make sure check-out comes after check-in\" to the extraction prompt.",
+          "correct": false,
+          "why": "With no check you never learn which records broke the rule, and for contracts with a typo it pushes Claude to change the source's dates silently."
+        }
+      ],
+      "takeaway": "Schemas stop syntax errors, not semantic ones: check cross-field rules in code, retry misreads with the error, and flag sources that contradict themselves.",
+      "difficulty": 3,
+      "source": "Enforce structured output using tool use and JSON schemas (4.3); Implement validation, retry, and feedback loops for extraction quality (4.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4B-06",
+      "skillId": "4B",
+      "scenario": 5,
+      "covers": [
+        "4.4"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job posts findings as structured JSON with file, line, issue and severity. Developers dismiss about 35% of them. You want to find out which kinds of code trigger the dismissed findings, so you can fix the prompt where it matters most. What should you add?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A `detected_pattern` field on each finding naming the code construct behind it, so that dismissals can be counted per pattern.",
+          "correct": true,
+          "why": "Correct. With the construct recorded in a consistent field, you can count dismissals per pattern, find the few that cause most of them, and rewrite the criteria for those."
+        },
+        {
+          "id": "b",
+          "text": "A required free-text reason that developers fill in each time they dismiss a finding.",
+          "correct": false,
+          "why": "It adds friction, many reasons will say little more than \"not relevant\", and free text is hard to group. It records the developer's view, not what the reviewer reacted to."
+        },
+        {
+          "id": "c",
+          "text": "A self-reported confidence score on each finding, and hide findings below a threshold, since uncertain findings get dismissed most.",
+          "correct": false,
+          "why": "This filters by Claude's sense of certainty without showing which code constructs cause the dismissals, so it doesn't tell you what to fix."
+        },
+        {
+          "id": "d",
+          "text": "A weekly job that has Claude read all review comments and dismissals and write a summary of the common complaints.",
+          "correct": false,
+          "why": "A summary is a reasonable start, but it varies from week to week and gives no dependable counts per construct to track after each prompt change."
+        }
+      ],
+      "takeaway": "Add a `detected_pattern` field to structured findings so dismissals can be analyzed per pattern and the criteria fixed where they fail.",
+      "difficulty": 3,
+      "source": "Implement validation, retry, and feedback loops for extraction quality (4.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-01",
+      "skillId": "4C",
+      "scenario": 3,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Multi-Agent Research System. Overnight, the document analysis step summarizes 2,000 papers with the Message Batches API, one request per paper, with the paper's id as `custom_id`. The results show 1,951 `succeeded`, 37 `errored` because the paper was longer than the context window, and 12 `expired`. What should you do next?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send a new batch with only the 49 failed `custom_id`s, splitting each of the 37 long papers into sections first.",
+          "correct": true,
+          "why": "Correct. Only the failed requests need another try, and the long papers need a change before they can succeed. The `custom_id`s tell you exactly which papers they are."
+        },
+        {
+          "id": "b",
+          "text": "Submit the full batch of 2,000 papers again with a larger `max_tokens`, so the failed ones get another chance to finish.",
+          "correct": false,
+          "why": "It pays a second time for the 1,951 papers that already worked, and `max_tokens` limits the reply, not the input, so the long papers still fail."
+        },
+        {
+          "id": "c",
+          "text": "Send a new batch with the 49 failed requests, unchanged.",
+          "correct": false,
+          "why": "The 12 expired requests may well succeed this time, but the 37 long papers will fail again for the same reason. The docs say a request with an invalid-request error must be fixed before it is sent again."
+        },
+        {
+          "id": "d",
+          "text": "Move all 2,000 papers to the real-time Messages API so that each failure can be handled as it happens.",
+          "correct": false,
+          "why": "It doubles the cost of the whole job to deal with 49 requests, and the long papers are still too long there."
+        }
+      ],
+      "takeaway": "Handle batch failures by `custom_id`: send only the failed requests, changed where needed (for example, chunking documents that were too long).",
+      "difficulty": 1,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-02",
+      "skillId": "4C",
+      "scenario": 5,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your platform team wants to cut API costs by moving some Claude workloads to the Message Batches API. Which TWO are good candidates? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A weekend job that drafts missing docstrings for every module in the monorepo, for owners to review on Monday.",
+          "correct": true,
+          "why": "Correct. Nobody is waiting on it, and a weekend leaves plenty of room for a batch that takes up to 24 hours."
+        },
+        {
+          "id": "b",
+          "text": "A monthly scan of all repositories for calls to a retiring API version, so team leads get a migration report.",
+          "correct": true,
+          "why": "Correct. A monthly report can tolerate a day's delay, so the lower batch price comes at no real cost."
+        },
+        {
+          "id": "c",
+          "text": "The bot that answers developers' questions in pull request comments, which they expect to see answered within a few minutes.",
+          "correct": false,
+          "why": "Developers are waiting. Most batches finish within an hour, but nothing guarantees it, so some answers could arrive the next day."
+        },
+        {
+          "id": "d",
+          "text": "An agent that fixes a failing test by calling your test-runner tool and reading its output between steps.",
+          "correct": false,
+          "why": "A batch request can't pause while your code runs a tool and then continue, so a loop of tool calls doesn't fit in one batch request."
+        },
+        {
+          "id": "e",
+          "text": "A step that labels each new pull request by risk, so the right reviewers are assigned as soon as it opens.",
+          "correct": false,
+          "why": "Assignment is wanted right away. With a batch, some pull requests could wait most of a day for reviewers."
+        }
+      ],
+      "takeaway": "Use batches for latency-tolerant work nobody is waiting on; keep anything people wait for, and multi-step tool loops, on the real-time API.",
+      "difficulty": 1,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-03",
+      "skillId": "4C",
+      "scenario": 6,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Structured Data Extraction. Scanned customs declarations arrive at any time of day, and each must be extracted within 36 hours of arriving. You plan to collect them and submit them to the Message Batches API on a fixed schedule, and you assume a batch can take up to 24 hours. Which schedule guarantees the deadline?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Submit whatever has arrived every 8 hours.",
+          "correct": true,
+          "why": "Correct. The worst case is a declaration that just missed a submission: up to 8 hours waiting plus up to 24 in the batch, 32 hours in all, inside 36 with some margin."
+        },
+        {
+          "id": "b",
+          "text": "Submit once a day at 02:00, when the queue is quietest.",
+          "correct": false,
+          "why": "A declaration arriving at 02:01 waits almost 24 hours for the next run, then up to 24 more: close to 48 hours."
+        },
+        {
+          "id": "c",
+          "text": "Submit every 16 hours to keep the number of batches low.",
+          "correct": false,
+          "why": "The worst case is 16 hours of waiting plus 24 in the batch, 40 hours in all, past the deadline. Fewer, larger batches don't make the requests any cheaper."
+        },
+        {
+          "id": "d",
+          "text": "Submit each time 500 declarations have collected, since full batches use the API most efficiently.",
+          "correct": false,
+          "why": "On a slow day the 500th declaration may take days to arrive, so the early ones miss the deadline. The schedule has to be set by time, not by count."
+        }
+      ],
+      "takeaway": "Pick a batch submission interval so that the longest wait for a submission plus the 24-hour batch window fits inside the deadline.",
+      "difficulty": 2,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-04",
+      "skillId": "4C",
+      "scenario": 4,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Developer Productivity with Claude. Your agent generates data-access classes for 20 database tables and then, in the same session, reviews them with the instruction \"Review the code you just wrote and list any problems.\" It reports no issues, but engineers later find that two classes never close their database cursors. What change is most likely to catch issues like this?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have a separate Claude instance review the classes, with the code and the team's conventions but not the generating conversation.",
+          "correct": true,
+          "why": "Correct. The generating session holds the reasoning behind every choice, so it tends to confirm them. A fresh instance reads the code as it is."
+        },
+        {
+          "id": "b",
+          "text": "Turn on extended thinking for the review step so the same session reasons for longer before it answers.",
+          "correct": false,
+          "why": "Longer reasoning in the same session still starts from the same assumptions. The guide favors an independent instance over extended thinking for this."
+        },
+        {
+          "id": "c",
+          "text": "Give a reviewer instance the full generating conversation so it understands why each choice was made.",
+          "correct": false,
+          "why": "That hands the reviewer the reasoning that hid the problem, which removes the independence that makes a second review useful."
+        },
+        {
+          "id": "d",
+          "text": "Change the instruction to \"Review your code as a strict senior engineer would, and look closely for resource leaks and unclosed connections.\"",
+          "correct": false,
+          "why": "Naming the bug you already found is hindsight, and a new role in the same session doesn't remove that session's own reasoning."
+        }
+      ],
+      "takeaway": "Review generated work with an independent instance that doesn't have the generator's reasoning; self-review in the same session tends to approve its own choices.",
+      "difficulty": 2,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-05",
+      "skillId": "4C",
+      "scenario": 6,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Structured Data Extraction. A mortgage-review step sends one loan file to Claude in a single request: the application, three pay stubs, two bank statements, an appraisal and a credit report, about 90 pages. Claude extracts the key fields and checks them. Results are uneven: thorough for the first documents and thin for the last, and once it called the income both \"consistent\" and \"inconsistent\" in the same output. It also missed that the income on the application doesn't match the pay stubs. Which TWO changes address these problems? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Extract and check each document in its own focused pass, so each one gets full attention.",
+          "correct": true,
+          "why": "Correct. One document per pass removes the dilution behind the thin results for later documents, and each pass has one set of facts to report on."
+        },
+        {
+          "id": "b",
+          "text": "Add a separate pass that takes the per-document results and compares values across documents, such as income and account balances.",
+          "correct": true,
+          "why": "Correct. Checks across documents need their own pass, with the extracted values side by side. That is how the income mismatch gets caught."
+        },
+        {
+          "id": "c",
+          "text": "Put the application and the credit report first in the request, as the most important documents should get the most of Claude's attention.",
+          "correct": false,
+          "why": "Reordering moves the thin coverage onto other documents. It neither removes the dilution nor adds a comparison across documents."
+        },
+        {
+          "id": "d",
+          "text": "Ask for a confidence score on each extracted field, and send fields with low scores to a person.",
+          "correct": false,
+          "why": "That can help route doubtful fields, but it doesn't fix thin coverage, and the missed mismatch never appeared as a field to score."
+        },
+        {
+          "id": "e",
+          "text": "Add \"Give every document equal attention and keep your conclusions consistent\" to the instructions.",
+          "correct": false,
+          "why": "The problems come from the shape of the task, one long pass over everything, not from missing instructions."
+        }
+      ],
+      "takeaway": "Split large reviews into focused per-item passes plus a separate integration pass that compares across items.",
+      "difficulty": 3,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-06",
+      "skillId": "4C",
+      "scenario": 5,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job's findings are mostly right, but each week a few wrong ones reach developers. The team wants to post solid findings automatically and send doubtful ones to a human reviewer first. Which design fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a verification pass in a fresh instance that rechecks each finding and reports its confidence; queue low-confidence ones for a person.",
+          "correct": true,
+          "why": "Correct. An independent pass that scores each finding gives you something to route on. Check the scores against findings people have already judged before you trust a threshold."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Only report findings you are highly confident about\" to the review prompt and post everything that remains.",
+          "correct": false,
+          "why": "A general caution doesn't make the reviewer more precise, and nothing would reach the human queue, so the wrong findings still go straight to developers."
+        },
+        {
+          "id": "c",
+          "text": "Route by severity: post low-severity findings automatically and send high-severity ones to a human first, as mistakes cost most there.",
+          "correct": false,
+          "why": "Severity is how bad an issue would be, not how likely the finding is to be right. A wrong low-severity finding still reaches developers."
+        },
+        {
+          "id": "d",
+          "text": "At the end of the review, ask the same session to rate its confidence in each of its findings, and queue the low-rated ones.",
+          "correct": false,
+          "why": "The scores come from the session that produced the findings, with the same reasoning behind them, so it tends to rate its own findings highly."
+        }
+      ],
+      "takeaway": "Route review findings with a verification pass that reports per-finding confidence, run independently of the reviewer that produced them.",
+      "difficulty": 3,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-4A-01",
+      "skillId": "4A",
+      "title": "Rewrite a noisy review prompt",
+      "goal": "Turn a vague review prompt into explicit report and skip criteria, severity levels with examples and a few worked cases, then predict (or test) how it handles six made-up snippets.",
+      "steps": [
+        "Pick your path. Path A sends real requests and needs an API key (optional). Path B needs no key: open \"Prompting best practices\" on platform.claude.com, read \"Use examples effectively\", and note how examples are wrapped in `<example>` tags. Claude Code path (Pro plan): save the snippets from step 3 as small files in an empty scratch folder. Paper: work in a notebook.",
+        "Start from this vague system prompt: \"Review the code. Be conservative and only report high-confidence issues.\" Write a better one with three parts: what to report, what to skip, and severity levels with one short code example each.",
+        "Read these six made-up snippets:\n1. `discount = price * 0.10` in a function whose docstring says \"15% off\"\n2. a variable named `tmp2`\n3. `query = f\"SELECT * FROM users WHERE id = {user_id}\"`\n4. `except Exception: return []`\n5. the same 8-line helper copied into two files\n6. `except Exception as e: log.error(e); raise`\nFor each, write whether your prompt reports it and at what severity.",
+        "Add two worked examples for the cases you found hardest, each with one sentence on why it is reported or skipped. On Path B, write the request body as JSON, for example:\n```json\n{\n  \"model\": \"MODEL_ID\",\n  \"max_tokens\": 1024,\n  \"system\": \"Report: … Skip: … Severity: …\\n<examples><example>…</example></examples>\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Review snippet 4: …\"}]\n}\n```",
+        "Path A: send each snippet with the vague prompt and with yours, and compare the replies. Claude Code path: ask for a review of the scratch folder with each prompt. Path B and Paper: compare your predictions with the key below.",
+        "Check: snippets 1, 3 and 4 are worth reporting (a wrong result, SQL built from input, an error that disappears). Snippets 2 and 5 belong on a skip list (naming, duplication) unless your criteria say otherwise. Snippet 6 is acceptable: it logs and raises. Exact severities depend on your definitions; what matters is that the definitions, not the day, decide them."
+      ],
+      "checklist": [
+        "My prompt lists what to report and what to skip, with no \"be conservative\"",
+        "Each severity level has a short code example",
+        "I added worked examples, each with a reason",
+        "I predicted all six snippets before checking"
+      ],
+      "safetyNote": "Use only the made-up snippets here; don't paste code from work or from any private repository. On Path A, keep your API key out of files you share, and keep `max_tokens` small. On the Claude Code path, work in an empty scratch folder.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4B-01",
+      "skillId": "4B",
+      "title": "Design an extraction tool and decide what a retry can fix",
+      "goal": "Write an extraction tool for a made-up offer letter, predict the `tool_use` reply, and sort validation errors into ones a retry can fix and ones it can't.",
+      "steps": [
+        "Pick your path. Path A runs real requests and needs an API key (optional). Path B needs no key: on platform.claude.com, read the tool definition example and \"Forcing tool use\" in \"Define tools\", then the request and response JSON in \"Strict tool use\". Claude Code path (Pro plan): you can run step 4 with `claude -p` instead of the API. Paper: work in a notebook.",
+        "Read this made-up letter: \"Offer for Sam Rivera (sample). Role: Data Analyst. Start date: 3rd of March 2027. Salary: 68,000 per year. Bonus: to be discussed after probation. Benefits: see the attached handbook.\" (No handbook is attached.)",
+        "Write an `extract_offer` tool: `name`, `description` and an `input_schema` with `candidate_name`, `role`, `start_date` (YYYY-MM-DD), `salary_amount` (number or null), `bonus_policy` (enum: \"none\", \"fixed\", \"discretionary\", \"other\", \"unclear\") with `bonus_detail`, and `benefits_summary` (string or null). Decide which fields are required.",
+        "Predict the reply to a request with `tool_choice` `{\"type\": \"tool\", \"name\": \"extract_offer\"}`: its `stop_reason`, and the `tool_use` block's `input`. Path A: send it. If the model rejects forced tool use (the \"Define tools\" page lists which models do), use `auto` with `strict: true` on the tool. Claude Code path: run `claude -p` with `--output-format json` and `--json-schema` holding your schema, and read `structured_output`. Path B: find the table of models that reject forced tool use and write down what the docs suggest instead.",
+        "Your validator reports three errors: (a) `start_date` is \"3rd of March 2027\"; (b) `benefits_summary` is null and your rule requires it; (c) `salary_amount` is 68, not 68000. For each, decide whether a follow-up with the document, the failed extraction and the error can fix it. Write that follow-up message for one error that can be fixed.",
+        "Check: `stop_reason` is `\"tool_use\"` and there is no text block before the call. `start_date` should be \"2027-03-03\". `bonus_policy` is \"unclear\" (nothing is promised yet), with the wording in `bonus_detail`. `benefits_summary` is null: the handbook isn't attached, so a retry can't fix (b); drop the rule or send the letter to a person. A retry can fix (a) and (c): the right values are in the letter."
+      ],
+      "checklist": [
+        "My schema lets missing values be null and has \"unclear\" and \"other\" in the enum",
+        "I predicted `stop_reason` and the `tool_use` input before checking",
+        "I sorted each validation error into \"retry can fix\" or \"needs a person or a source\"",
+        "My follow-up includes the document, the failed extraction and the exact error"
+      ],
+      "safetyNote": "Use only the made-up letter here; never paste a real offer letter, salary or personal details. On Path A, keep your API key out of files you share and keep `max_tokens` small. On the Claude Code path, run in an empty scratch folder.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4C-01",
+      "skillId": "4C",
+      "title": "Plan a batch run and an independent review",
+      "goal": "Write a small batch request, predict what the API returns, decide what to send again after failures, pick a submission schedule for a deadline, and compare self-review with a fresh reviewer.",
+      "steps": [
+        "Pick your path. Path A uses the API and needs a key (optional). Path B needs no key: open \"Batch processing\" on platform.claude.com and read the create request, the batch object it returns, and the example results. Claude Code path (Pro plan): used in step 6. Paper: work in a notebook.",
+        "Write a batch request body with three made-up product reviews (\"Arrived fast, works great\", \"Broke after a week\", \"It's fine\"). Give each a `custom_id` (\"review-001\" to \"review-003\") and `params` asking for one word: positive, negative or mixed.",
+        "Predict the batch object right after you create it: its `processing_status` and its `request_counts`. Then predict how you know it has finished, and whether results come back in the order you sent them. Path A: create the batch, poll it, and compare.",
+        "These made-up results came back:\n```text\n{\"custom_id\": \"review-002\", \"result\": {\"type\": \"succeeded\", \"message\": {\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"negative\"}]}}}\n{\"custom_id\": \"review-001\", \"result\": {\"type\": \"errored\", \"error\": {\"type\": \"error\", \"error\": {\"type\": \"invalid_request_error\", \"message\": \"…\"}}}}\n{\"custom_id\": \"review-003\", \"result\": {\"type\": \"expired\"}}\n```\nWhich requests go into a new batch, and which one must you change before sending it?",
+        "Deadline: reviews arrive all day and each needs a label within 42 hours; assume a batch can take up to 24 hours. Which of these submission gaps meet the deadline: every 6, 12 or 24 hours?",
+        "Independent review. Claude Code path: in one session, ask Claude to write a small made-up function that turns \"1h30m\" into minutes, with tests, then ask the same session to review it. Start a fresh session (or run `/code-review`, which reviews the diff in a fresh subagent) and ask for a review of the same files. Compare the two reviews. Other paths: list what a fresh reviewer should receive (the code, the requirements) and what it shouldn't (the writer's conversation).",
+        "Check: right after creation, `processing_status` is `\"in_progress\"` and `request_counts` shows 3 processing. It has finished when `processing_status` is `\"ended\"`. Results can arrive in any order, so match them by `custom_id`. Send review-001 and review-003 in a new batch; fix review-001's request first, because an invalid request fails again unchanged. Gaps of 6 and 12 hours meet the deadline (30 and 36 hours at worst); 24 hours doesn't (48)."
+      ],
+      "checklist": [
+        "Every request in my batch has a unique `custom_id`",
+        "I predicted `processing_status` and `request_counts` before checking",
+        "I chose which failed requests to send again, and which needed a fix first",
+        "I worked out the submission gap from the deadline",
+        "I compared a self-review with a fresh reviewer (or listed what each should see)"
+      ],
+      "safetyNote": "Use only the made-up reviews and the sample function. On Path A, keep your API key out of files you share, keep `max_tokens` small, and cancel the batch if you no longer need it. On the Claude Code path, work in an empty scratch folder.",
+      "reviewed": false
+    }
+  ]
 }

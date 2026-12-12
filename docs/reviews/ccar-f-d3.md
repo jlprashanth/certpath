@@ -1,9 +1,9 @@
 # Review log — CCAR-F Domain 3 (Claude Code Configuration & Workflows)
 
 Written on 2026-12-12 (milestone M14) by the session that wrote the content.
-This is the **author's** verification log, not an independent review: every
-item is `reviewed: false` until an independent session or the owner's master
-review checks it.
+This is the **author's** verification log. The owner's master review of D3 is
+done (see "M15 Step 0" at the end): all D3 items are `reviewed: true` except
+the three questions rewritten in M15, which wait for the next review.
 
 ## Sources
 
@@ -32,10 +32,11 @@ domain. No item uses their situations or wording:
 - Commands/skills items test CLAUDE.md-vs-skill placement, `context: fork` and
   `allowed-tools`, and personal variants, not where to save a team command.
 - Plan-mode items use a one-function stack-trace fix, a legacy job scheduler
-  with an exploding discovery phase, and a choice between two search designs.
-- Path-rule items use GraphQL schema files, a CI context-cost problem and a
-  glob that misses subfolders; lessons use Dockerfiles. No item uses test files
-  for path rules.
+  with an exploding discovery phase, and a "small" field rename in unfamiliar
+  code with hidden readers.
+- Path-rule items use API specs that need two patterns, a CI context-cost
+  problem and a glob that misses subfolders; lessons use Dockerfiles. No item
+  uses test files for path rules.
 - CI items use JSON-schema output for inline comments, duplicate comments on
   new commits, and same-session self-review. `-p` appears only as the given
   way to run, never as the fix for a hang.
@@ -47,8 +48,8 @@ domain. No item uses their situations or wording:
 | Item | Covers | Scenario | Product statements and where they were checked |
 |---|---|---|---|
 | l-3A-01 | 3.1, 3.3 | — | Three levels as the guide names them; managed policy and `CLAUDE.local.md` added from Memory ("Choose where to put CLAUDE.md files"). Concatenation, load order, on-demand subfolder files, conflicts: Memory ("How CLAUDE.md files load", "Write effective instructions"). `/memory` vs `/context all`: Memory, Commands. `@path` relative to the importing file; imports don't save context: Memory ("Import additional files", "My CLAUDE.md is too large"). Rules without frontmatter load at launch; `paths:` YAML list: Memory ("Path-specific rules"). |
-| q-3A-01 | 3.1 | 2 | User-level file "Only you (all projects)"; project file shared "via source control"; `CLAUDE.local.md` "add to `.gitignore`": Memory table. |
-| q-3A-02 | 3.3 | 4 | "`paths` is the only field Claude Code reads from a rule; any other field is ignored without an error": Memory ("Rule frontmatter reference"). |
+| q-3A-01 | 3.1 | 5 | (Rewritten in M15.) `CLAUDE.local.md`: "Personal project-specific preferences; add to `.gitignore`", "Only you (current project)"; user file "Only you (all projects)"; project file shared "via source control": Memory table. |
+| q-3A-02 | 3.3 | 4 | (Rewritten in M15.) "You can specify multiple patterns" in `paths`; a rule applies when Claude works with files "matching the specified patterns"; imports load with the importing file: Memory ("Path-specific rules", "Import additional files"). |
 | q-3A-03 | 3.1 | 2 | Guide 3.1 skill (`/memory` to verify loaded files). Current behavior in the why: Memory ("View and edit with `/memory`", "Claude isn't following my CLAUDE.md"). |
 | q-3A-04 | 3.3, 3.1 | 5 | Path-scoped rules load only on matching files; imports "don't reduce its context cost"; multi-step procedures belong in a skill: Memory ("When to add to CLAUDE.md"). `--max-turns` "(print mode only)": CLI reference. |
 | q-3A-05 | 3.1 | 4 | Concatenation, launch vs on-demand loading, arbitrary choice on conflict: Memory. |
@@ -78,7 +79,7 @@ domain. No item uses their situations or wording:
 | q-3C-03 | 3.4 | 4 | Guide 3.4 (plan mode for multi-file and unfamiliar work; Explore subagent to prevent context exhaustion); Subagents (Explore keeps results "out of your main conversation context"). |
 | q-3C-04 | 3.5 | 6 | Guide 3.5 (input/output examples; specific test cases with example input and expected output for edge cases). |
 | q-3C-05 | 3.5 | 2 | Guide 3.5 (one detailed message for interacting issues; sequential for independent ones). |
-| q-3C-06 | 3.4 | 2 | Guide 3.4 (plan mode for choosing between integration approaches with different infrastructure; plan then execute). Explore can't edit: Subagents. |
+| q-3C-06 | 3.4 | 2 | (Rewritten in M15.) Guide 3.4 (plan mode for multi-file and architectural changes; "enables safe codebase exploration and design before committing to changes"; direct execution for simple, well-scoped changes). |
 | m-3C-01 | 3.4, 3.5 | — | Plan-mode entry, the "No, keep planning" option and blocked edits: Permission modes ("Analyze before you edit with plan mode", "Review and approve a plan"). Interview prompt: Best practices. Not run end to end in this session (no Claude Code login here). |
 
 ## Coverage
@@ -87,8 +88,8 @@ Task statement → questions: 3.1 → 4 (q-3A-01, 03, 04, 05) · 3.2 → 3
 (q-3B-01, 03, 06) · 3.3 → 3 (q-3A-02, 04, 06) · 3.4 → 3 (q-3C-01, 03, 06) ·
 3.5 → 3 (q-3C-02, 04, 05) · 3.6 → 3 (q-3B-02, 04, 05).
 
-Scenario → questions: 2 Code Generation with Claude Code × 8 · 4 Developer
-Productivity with Claude × 5 · 5 Claude Code for Continuous Integration × 4 ·
+Scenario → questions: 2 Code Generation with Claude Code × 7 · 4 Developer
+Productivity with Claude × 5 · 5 Claude Code for Continuous Integration × 5 ·
 6 Structured Data Extraction × 1. (Scenarios 1 and 3 are Agent SDK systems
 without a Claude Code angle, so none are set there.)
 
@@ -113,3 +114,28 @@ options (3C has 3); single-answer items have 4 options.
    outputs are known; a reviewer may feel it is too close to a right answer.
 6. Missions m-3A-01, m-3B-01 and m-3C-01 were not run end to end here; files
    and commands follow the docs exactly.
+
+## M15 Step 0 — fixes after the master review (2026-12-12)
+
+The owner's master review found three questions that repeated a lesson example
+from their own skill with only the names changed. Each was rewritten in a new
+situation that tests the same principle with the same kind of right answer,
+and set back to `reviewed: false`:
+
+| Item | Was | Now |
+|---|---|---|
+| q-3A-01 | A rule in `~/.claude/CLAUDE.md` that a new hire never gets: the same as l-3A-01's QA example (fixture rule a contractor never gets). | Scenario 5. A rule in a gitignored `CLAUDE.local.md` that the CI review job and two teammates never see. Right answer still "move it into the committed project CLAUDE.md". Source: Memory table and "Set up a project CLAUDE.md". |
+| q-3A-02 | One `**/*.graphql` glob for files in a dozen packages: the same as l-3A-01's Dockerfile example. | A rule that needs two patterns (`api/specs/**/*.yaml` and `**/*.openapi.json`); right answer adds a second entry to `paths` rather than widening the glob, copying the rule or importing it in a subfolder. Source: Memory ("You can specify multiple patterns"). |
+| q-3C-06 | Two search designs with different infrastructure: the same as l-3C-01's job-queue example. | A field rename the ticket calls "small" in code new to the engineer, with event consumers and names built from strings that a text search misses. Right answer: plan mode first, then execute. Not a monolith split (sample question 5). Source: Guide 3.4. |
+
+CLAUDE.md now says: "Before writing a skill's questions, list its lesson
+examples and the examples named in plainWords. No question may reuse their
+situation, even with new names."
+
+The master review is done, so every other D3 lesson, question and mission is
+now `reviewed: true`, and so is q-1A-02 (D1).
+
+Not changed, for the reviewer: q-3C-01 (a one-function fix with a stack trace)
+matches a phrase in l-3C-01's plainWords ("a single-file fix with a clear stack
+trace"). That phrase is the guide's own description of when to use direct
+execution, not a worked situation, so the question was left as it is.
