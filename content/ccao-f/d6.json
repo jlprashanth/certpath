@@ -7,7 +7,7 @@
       "skillId": "6.1",
       "title": "Green, amber or red: is this a job for Claude?",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Sort every proposed use like a traffic light: green is fine, amber is fine only with safeguards you can name, and red means don't. Write one line saying why, so others can follow your call.",
         "plainWords": "Before a new use of Claude becomes a habit, sort it into one of three outcomes and write down why:\n• Appropriate: a task Claude does well, with the usual check. Drafting, summarizing, brainstorming and analysis for your own team usually land here.\n• Appropriate with safeguards: fine only if named protections are in place, such as a qualified person who reviews and decides, telling people AI was involved, removing personal data, or limiting what a tool can do.\n• Not appropriate: no safeguard makes it acceptable, because the Usage Policy or your organization's policy rules it out.\n\nFour questions get you there:\n1. Does the task suit Claude? Drafting, summarizing and sorting are strong fits. Work nobody can check, or where one error does serious harm, needs a person in charge.\n2. Does it decide something about a person? Anthropic's Usage Policy (anthropic.com/legal/aup) treats decisions about people's jobs, pay, performance, admission to education, housing, credit, insurance, health care and legal matters as high-risk. There, a qualified person must really review the output, with the power to change it, before it's used, and the person affected must be told AI was involved. That includes internal recommendations that screen, rank, evaluate or decide something about a specific person. General information, and drafts that don't screen, rank, evaluate or decide anything about a person (such as interview questions written from a job description), are outside it.\n3. What will it touch? Which data, and which tools. For a third-party Skill or connector, ask who made it and what it can reach or run. Skills that colleagues share, or that you upload, aren't reviewed by Anthropic and can carry scripts, so read the files first and look for anything that sends data elsewhere. A connector acts with your account's access: check its label (Verified, Community or Custom) and the permissions it asks for, and turn off what you don't need.\n4. Do the Usage Policy and your organization's policy allow it? The Usage Policy rules out, for example, fake reviews, posing as a real person, secretly scoring people's trustworthiness, and inferring people's emotions except for medical or safety reasons.\n\nThe written reason matters. \"Amber: Claude drafts, the panel decides, candidates are told\" lets the next person check your call.",
@@ -67,7 +67,7 @@
       "skillId": "6.3",
       "title": "Find the gap, then fix the right thing",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "When AI use goes wrong, hold what happened up against the policy. If the policy doesn't cover it, that's a policy gap: change the rule. If it does and people didn't follow it, that's a training gap: help people apply the rule. Fix the wrong one and the problem stays.",
         "plainWords": "Start with the facts: what people actually did, and what the policy says about it. Then sort the gap:\n• Policy gap: the policy is silent or unclear on this case, so even a careful reader couldn't tell what to do. It never mentions connectors, recordings or a new kind of task, for example. Fix: the policy owner decides, writes the rule down, and tells people.\n• Training gap: the policy covers it, but people don't know the rule or don't apply it, perhaps because it's buried on page nine or has no examples. Fix: training with real examples, a checklist, or a reminder where the work happens. A new rule won't help if the old one wasn't read.\n• Sometimes both: fix each part.\n\nA quick test: if someone had read and understood the policy, would they have done the right thing? Yes means a training gap. No, or \"it doesn't say\", means a policy gap.\n\nLook for three ethical risks as well:\n• Bias: outputs that treat people or groups differently for the same facts, or defaults that leave some people out. Compare outputs across groups, and use the same criteria for everyone.\n• Transparency failures: people aren't told AI was involved where they'd expect to know or where a policy requires it, or content is presented as something it isn't, such as a paraphrase shown as a quote.\n• Diligence lapses: unchecked output sent on, a required review skipped, or data shared carelessly. Whoever sends the work still owns it.\n\nA good corrective action names the gap, targets its cause, has an owner and is in proportion. Banning AI outright rarely closes a gap; it moves the problem somewhere harder to see.",
@@ -164,7 +164,7 @@
       "takeaway": "Not every use needs extra safeguards: internal drafting from a published source, with the usual check, is appropriate.",
       "difficulty": 1,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.1-03",
@@ -506,7 +506,7 @@
       "takeaway": "With a connector, classification decides what Claude gets: pick the files the task needs yourself, and don't let it search where restricted files are.",
       "difficulty": 3,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-06",
@@ -776,7 +776,7 @@
       "takeaway": "Sort each finding on its own: covered but not followed is a training gap, not covered is a policy gap, and following the rule is no gap.",
       "difficulty": 3,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
