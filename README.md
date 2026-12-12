@@ -40,19 +40,27 @@ js/
   sw-client.js          service worker registration + update banner
   i18n.js               t() helper
   strings/en.js         every UI string (add a language by copying this)
-  dom.js                tiny DOM helpers
+  dom.js                tiny DOM helpers (text nodes only)
+  richtext.js           parser for paragraphs, `inline code` and fenced code blocks
   views/                one module per screen
 content/
   courses.json          course list
   ccao-f/course.json    exam facts, domains, skills
   ccao-f/d1.json … d6   lessons, questions, missions per domain
+  ccar-f/course.json    exam facts, scenarios, task statements, skills
+  ccar-f/d1.json … d5   lessons, questions, missions per domain
 icons/                  original app icons (regenerate: npm run icons)
 scripts/
   check-content.mjs     content validator + coverage table
+  content-rules.mjs     code-fence, scenario and task-statement rules
+  answer-cues.mjs       answer-giveaway checks
   serve.mjs             local server that mimics GitHub Pages' /certpath/
   make-icons.mjs        renders icons/*.png from the SVG design
 tests/
   learning.test.mjs     unit tests (review schedule, storage migration)
+  answer-cues.test.mjs  unit tests for the answer-giveaway checks
+  richtext.test.mjs     unit tests for the code/paragraph parser
+  content-rules.test.mjs unit tests for fence, scenario and coverage rules
   smoke.mjs             browser smoke test with iPhone emulation
 docs/CONTENT-FORMAT.md  JSON format reference
 ```

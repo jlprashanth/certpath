@@ -31,6 +31,8 @@ function examFacts(course) {
     e.delivery ? [t('examDelivery'), e.delivery] : null,
     [t('examValidity'), t('examValidityValue', { months: e.validityMonths })],
     e.scoreReport ? [t('examScoreReport'), e.scoreReport] : null,
+    e.prerequisites ? [t('examPrereq'), e.prerequisites] : null,
+    e.intendedCandidate ? [t('examCandidate'), e.intendedCandidate] : null,
     [t('examGuide'), t('examGuideValue', { version: e.guideVersion, date: formatDate(e.guideEffectiveDate) })],
   ].filter(Boolean);
 
@@ -50,6 +52,21 @@ function framework(course) {
     f.summary ? h('p', {}, f.summary) : null,
     h('ul', { class: 'fw-list', role: 'list' }, f.items.map((it) =>
       h('li', {}, h('strong', {}, it.name), ' — ', it.text))));
+}
+
+// The exam's scenarios (CCAR-F), collapsed: each with its summary and main domains.
+function scenarios(course) {
+  const list = course.scenarios ?? [];
+  if (!list.length) return null;
+  return h('details', { class: 'card scenarios' },
+    h('summary', {}, h('h2', {}, t('scenariosTitle'))),
+    h('p', { class: 'muted small' }, t('scenariosIntro', { n: list.length })),
+    h('ol', { class: 'scenario-list', role: 'list' }, list.map((sc) => h('li', {},
+      h('h3', {}, t('scenarioLabel', { n: sc.id, title: sc.title })),
+      h('p', {}, sc.summary),
+      sc.primaryDomains?.length
+        ? h('p', { class: 'muted small' }, `${t('scenarioPrimary')}: ${sc.primaryDomains.map((d) => course.domainsById.get(d)?.title ?? d).join(', ')}`)
+        : null))));
 }
 
 function skillRow(course, cp, skill) {
@@ -92,18 +109,28 @@ export default async function courseView({ params }) {
   const continueHref = target ? coursePath(course, 'skill', target.id) : null;
   const heading = h('h1', {}, course.title);
 
+  const hasContent = (d) => (course.skillsByDomain.get(d.id) ?? []).some((s) => skillStats(course, cp, s.id).hasContent);
+  const firstWithContent = course.domains.find(hasContent);
   const domains = course.domains.map((d) => {
     const ds = domainStats(course, cp, d.id);
     const label = `${d.title}: ${t('domainProgress', { started: ds.skillsStarted, total: ds.skills })}`;
-    return h('li', { class: 'card domain' },
-      h('details', { open: ds.skillsStarted > 0 || d.id === course.domains[0].id },
+    // A domain with no lessons or questions yet shows "Coming soon" instead of progress.
+    const ready = hasContent(d);
+    return h('li', { class: `card domain${ready ? '' : ' is-coming-soon'}` },
+      h('details', { open: ds.skillsStarted > 0 || d === firstWithContent },
         h('summary', {},
           h('span', { class: 'domain-head' },
             h('h3', {}, d.title),
             h('span', { class: 'badge' }, t('domainWeight', { weight: d.weight }))),
-          progressBar(ds.skills ? (100 * ds.skillsStarted) / ds.skills : 0, label),
-          h('span', { class: 'muted small' },
-            [t('domainProgress', { started: ds.skillsStarted, total: ds.skills }), ds.pct !== null ? t('skillPercent', { pct: ds.pct }) : null].filter(Boolean).join(' · '))),
+          ready
+            ? [
+              progressBar(ds.skills ? (100 * ds.skillsStarted) / ds.skills : 0, label),
+              h('span', { class: 'muted small' },
+                [t('domainProgress', { started: ds.skillsStarted, total: ds.skills }), ds.pct !== null ? t('skillPercent', { pct: ds.pct }) : null].filter(Boolean).join(' · ')),
+            ]
+            : h('span', { class: 'domain-soon' },
+              h('span', { class: 'badge badge-muted' }, t('domainComingSoon')),
+              h('span', { class: 'muted small' }, t('domainComingSoonText')))),
         h('ul', { class: 'skill-list', role: 'list' }, (course.skillsByDomain.get(d.id) ?? []).map((s) => skillRow(course, cp, s)))));
   });
 
@@ -130,6 +157,7 @@ export default async function courseView({ params }) {
         h('a', { class: 'btn small', href: coursePath(course, 'missions') }, t('viewMissions'))),
       examFacts(course),
       framework(course),
+      scenarios(course),
       h('h2', {}, t('domainsTitle')),
       h('ul', { class: 'domain-list', role: 'list' }, domains)),
   };

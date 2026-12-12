@@ -6,7 +6,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs 8080",
     "check": "node scripts/check-content.mjs",
-    "test": "node --test tests/learning.test.mjs tests/answer-cues.test.mjs",
+    "test": "node --test tests/learning.test.mjs tests/answer-cues.test.mjs tests/richtext.test.mjs tests/content-rules.test.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "icons": "node scripts/make-icons.mjs"
   },

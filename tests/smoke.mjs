@@ -25,6 +25,10 @@ const course = JSON.parse(readFileSync(join(ROOT, 'content/ccao-f/course.json'),
 const totalQuestions = course.domainFiles
   .map((f) => JSON.parse(readFileSync(join(ROOT, 'content/ccao-f', f), 'utf8')).questions.length)
   .reduce((a, b) => a + b, 0);
+// CCAR-F: domains land one per session, so some may have no content yet.
+const ccar = JSON.parse(readFileSync(join(ROOT, 'content/ccar-f/course.json'), 'utf8'));
+const ccarFiles = ccar.domainFiles.map((f) => JSON.parse(readFileSync(join(ROOT, 'content/ccar-f', f), 'utf8')));
+const ccarEmptyDomains = ccarFiles.filter((f) => f.lessons.length + f.questions.length === 0).length;
 
 function pickBrowser() {
   if (process.env.BROWSER !== 'chromium') {
@@ -71,6 +75,8 @@ async function run() {
     });
     step('home renders and the service worker controls the page');
     assert.equal(await page.locator('.course-card.is-disabled').count(), 1, 'one coming-soon course (CCDV-F)');
+    await page.getByRole('link', { name: /CCAR-F/ }).waitFor();
+    step('CCAR-F is an active course on the home screen');
 
     // ---- Safari tip: only when navigator.standalone is false; dismissal is remembered ----
     assert.equal(await page.locator('.tip').count(), 0, 'no tip outside iPhone Safari');
@@ -150,6 +156,60 @@ async function run() {
     await page.getByRole('button', { name: 'Mark done' }).click();
     await page.getByRole('button', { name: 'Mark not done' }).waitFor();
     step('mission checklist and Mark done');
+
+    // ---- CCAR-F course page: scenarios collapsed, no framework card, empty domains say Coming soon ----
+    await page.goto(`${BASE}#/course/ccar-f`);
+    await page.getByRole('heading', { name: /Architect – Foundations/ }).waitFor();
+    const scen = page.locator('details.scenarios');
+    assert.equal(await scen.evaluate((el) => el.open), false, 'scenarios start collapsed');
+    await scen.locator('summary').click();
+    await page.getByRole('heading', { name: 'Scenario 1: Customer Support Resolution Agent' }).waitFor();
+    assert.equal(await scen.locator('.scenario-list > li').count(), ccar.scenarios.length, 'all scenarios listed');
+    assert.equal(await page.locator('.framework').count(), 0, 'no framework card for a course without one');
+    assert.equal(await page.locator('.domain.is-coming-soon').count(), ccarEmptyDomains, 'domains without content say Coming soon');
+    step(`CCAR-F course page: ${ccar.scenarios.length} scenarios collapsed, no framework card, ${ccarEmptyDomains} domains coming soon`);
+
+    // ---- Rich text: code blocks and a scenario label, rendered by the app's own modules ----
+    const rendered = await page.evaluate(async () => {
+      const { paragraphs, inlineRich } = await import('./js/dom.js');
+      const { questionView } = await import('./js/views/question.js');
+      const box = document.createElement('div');
+      box.id = 'rich-test';
+      box.style.width = '300px';
+      box.append(...paragraphs('Check `stop_reason`:\n\n```json\n{"stop_reason": "tool_use", "content": [{"type": "tool_use", "name": "lookup_order", "input": {"order_id": "A-1001"}}]}\n```\n\nThen <b>stop</b>.'));
+      const label = document.createElement('label');
+      label.append(...inlineRich('Run:\n```bash\nclaude -p "review"\n```'));
+      box.append(label);
+      const q = questionView({
+        question: { id: 'x', stem: 'Stem with `code`.', selectCount: 1, options: [{ id: 'a', text: 'A', correct: true, why: 'w' }, { id: 'b', text: 'B', correct: false, why: 'w' }], takeaway: 't' },
+        eyebrow: 'Q', scenario: 'Scenario 3: Multi-Agent Research System', onSubmit: () => ({}), nextLabel: 'n', onNext: () => {},
+      });
+      box.append(q.node);
+      document.body.append(box);
+      const pre = box.querySelector('.code-block pre.code-scroll code');
+      const scroll = box.querySelector('.code-block .code-scroll');
+      const out = {
+        inlineCode: box.querySelector('p code.code-inline')?.textContent,
+        lang: box.querySelector('.code-lang')?.textContent,
+        json: pre ? JSON.parse(pre.textContent).content[0].name : null,
+        overflowX: getComputedStyle(scroll).overflowX,
+        scrolls: scroll.scrollWidth > scroll.clientWidth,
+        mono: /mono|menlo|consolas/i.test(getComputedStyle(pre).fontFamily),
+        escaped: box.querySelector('b') === null && box.textContent.includes('<b>stop</b>'),
+        phrasingBlock: label.querySelector('span.code-block code')?.textContent,
+        noPreInLabel: label.querySelector('pre') === null,
+        scenario: box.querySelector('.scenario-label')?.textContent,
+        scenarioBeforeStem: box.querySelector('.scenario-label + .stem') !== null,
+      };
+      box.remove();
+      return out;
+    });
+    assert.deepEqual(rendered, {
+      inlineCode: 'stop_reason', lang: 'json', json: 'lookup_order', overflowX: 'auto', scrolls: true, mono: true,
+      escaped: true, phrasingBlock: 'claude -p "review"', noPreInLabel: true,
+      scenario: 'Scenario 3: Multi-Agent Research System', scenarioBeforeStem: true,
+    });
+    step('code renders escaped and monospace, long lines scroll sideways; scenario label sits above the stem');
 
     // ---- Review queue ----
     await page.goto(`${BASE}#/course/ccao-f/review`);

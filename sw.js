@@ -18,6 +18,7 @@ const SHELL = [
   './js/dom.js',
   './js/i18n.js',
   './js/learning.js',
+  './js/richtext.js',
   './js/store.js',
   './js/sw-client.js',
   './js/strings/en.js',

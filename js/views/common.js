@@ -30,3 +30,10 @@ export async function withCourse(courseId) {
 }
 
 export const coursePath = (course, ...rest) => ['#/course', course.id, ...rest].join('/');
+
+/** "Scenario 3: Multi-Agent Research System" for a question that names a scenario, else null. */
+export function scenarioName(course, question) {
+  if (question.scenario === undefined) return null;
+  const sc = (course.scenarios ?? []).find((x) => x.id === question.scenario);
+  return sc ? t('scenarioLabel', { n: sc.id, title: sc.title }) : null;
+}

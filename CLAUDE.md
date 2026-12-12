@@ -29,12 +29,18 @@ Users are beginners: plain English, short screens, fast.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `sw.js`, `icons/`
 - `js/app.js` router + chrome · `js/views/*.js` one module per screen
   (each returns `{ title, node, heading, back, focusMode }`)
+- `js/richtext.js` parser for paragraphs, `inline code` and fenced code
+  blocks (used by `js/dom.js` and the content check)
 - `js/data.js` content loading · `js/learning.js` review queue + stats ·
   `js/store.js` localStorage, `SCHEMA_VERSION`, migrations, export/import
 - `content/courses.json`, `content/<course>/course.json`, `content/<course>/dN.json`
 - `scripts/check-content.mjs`, `scripts/serve.mjs`, `scripts/make-icons.mjs`
 - `scripts/answer-cues.mjs` (answer-giveaway checks used by the content check)
-- `tests/learning.test.mjs`, `tests/answer-cues.test.mjs` (node:test), `tests/smoke.mjs` (Playwright)
+- `scripts/content-rules.mjs` (code fences, ```json parsing, scenario and
+  task-statement coverage rules used by the content check)
+- `tests/learning.test.mjs`, `tests/answer-cues.test.mjs`,
+  `tests/richtext.test.mjs`, `tests/content-rules.test.mjs` (node:test, all
+  run by `npm test`), `tests/smoke.mjs` (Playwright)
 - Full format reference: `docs/CONTENT-FORMAT.md`
 
 **New JS/CSS/icon file?** Add it to `SHELL` in `sw.js` — the content check
@@ -52,6 +58,11 @@ fails otherwise. Content files are discovered automatically.
     (the old single `example` string still displays, but new lessons use `examples`)
   - question: `id, skillId, stem, selectCount, options [{id, text, correct, why}], takeaway, difficulty 1–3, source, reviewed`
   - mission: `id, skillId, title, goal, steps[], checklist[], safetyNote`
+  - optional on questions: `scenario` (1–6, shown above the stem) and
+    `covers` (task statement ids); optional in course.json: `scenarios`,
+    `taskStatements`, skill `covers` (CCAR-F uses all of them)
+- Any text field may hold `inline code` and fenced blocks (```json … ```);
+  fences must close and ```json must parse (the check fails otherwise).
 - Ids are unique per course and permanent (progress is keyed by id).
   Convention `l-1.1-01`, `q-1.1-01`, `m-1.1-01`.
 
@@ -98,10 +109,30 @@ fails otherwise. Content files are discovered automatically.
   review, has checked the item against the official guide; leave doubtful
   items `false`. New items start `false`.
 
+## CCAR-F (Architect) differences
+
+Same formats and quality rules as above, with these changes (M13):
+
+- Skill ids are `1A`–`5C` (task statements keep the guide's `1.1`–`5.6`).
+  Items: `l-1A-01`, `q-1A-01`, `m-1A-01`.
+- Lesson examples: exactly 1 QA / test-automation example + 2
+  developer/architect examples.
+- Code: JSON first, then short Python; Markdown or YAML for CLAUDE.md and
+  rules files; bash for CLI commands. No TypeScript.
+- Every question is set in one of the guide's 6 scenarios, names it in the
+  stem, and stores `scenario` and `covers`. Within a domain, every task
+  statement is covered by at least 2 questions.
+- Missions are API-optional: a Claude Code (Pro plan) or API path, a no-key
+  path (read real request/response JSON in the docs and predict), and a paper
+  version.
+- Product facts are checked against code.claude.com, docs.claude.com and
+  platform.claude.com and logged in `docs/reviews/ccar-f-d*.md`; anything that
+  could change goes in `docs/reviews/ccar-f-watchlist.md`.
+
 ## Release checklist
 
 1. `node scripts/check-content.mjs` passes.
-2. `node --test tests/learning.test.mjs tests/answer-cues.test.mjs` passes; run `node tests/smoke.mjs` if Playwright is available.
+2. `npm test` passes; run `node tests/smoke.mjs` if Playwright is available.
 3. **Bump `APP_VERSION` in `sw.js`** — otherwise installed apps keep the old code.
 4. Changed the stored progress shape? Bump `SCHEMA_VERSION` in `js/store.js`
    and add a migration (never edit old migrations).
