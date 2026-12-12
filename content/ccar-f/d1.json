@@ -1,7 +1,315 @@
 {
   "schemaVersion": 1,
   "domainId": "d1",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-1A-01",
+      "skillId": "1A",
+      "title": "The agent loop, and how to split a big job",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "An agent is a loop: Claude asks for a tool, your code runs it and hands back the result, and the loop ends when Claude says it is finished. For big jobs, use a fixed chain of steps when you know the steps in advance, and a plan that adapts when you will only find them along the way.",
+        "plainWords": "Every reply from the Messages API carries a `stop_reason`. It is the only reliable signal for what to do next:\n• `\"tool_use\"`: Claude wants one or more tools run. Your code runs each `tool_use` block, then sends the whole conversation back with a user message holding one `tool_result` per call, matched by `tool_use_id`. Then you call the API again.\n• `\"end_turn\"`: Claude has finished. Use the answer.\n• Anything else (`\"max_tokens\"`, `\"refusal\"` and others) isn't a normal finish. Handle it on purpose.\n\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"Let me check that order.\"},\n    {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"lookup_order\", \"input\": {\"order_id\": \"A-1001\"}}\n  ]\n}\n```\n\nNotice the text block: Claude often writes a sentence and asks for a tool in the same reply. So \"the reply has text\" doesn't mean \"done\", and neither does a phrase like \"I'm finished\". An iteration cap (`max_turns` in the Agent SDK) is a safety net that marks a run as unfinished, not the normal way to stop.\n\nBecause every result goes back into the history, Claude decides the next tool from what it has learned so far. That is model-driven: you give tools and a goal, not a hard-coded sequence.\n\nSplitting big jobs:\n• Prompt chaining, a fixed sequence, suits predictable work with known parts. Example: review each file on its own, then run one cross-file pass for how the files fit together. Each pass stays focused, so attention isn't spread thin.\n• Dynamic decomposition suits open-ended work. Example: \"add tests to a legacy codebase\": map the structure, find the high-impact areas, write a prioritized plan, and change the plan as new dependencies turn up.",
+        "examples": [
+          {
+            "title": "QA: a test-run agent that quit halfway",
+            "body": "Situation: a test-automation engineer builds an agent that runs the regression suite through a `run_tests` tool and files bug reports. The loop stops when the reply text contains \"done\". After the first batch, Claude replies \"Done with the login tests, now starting the payment tests\" together with a `tool_use` block. The loop stops, and the payment tests never run.\n\nGood move: stop only on `stop_reason`. Keep going while it is `\"tool_use\"`; finish on `\"end_turn\"`.",
+            "why": "The word \"done\" described one batch, not the whole job. `stop_reason` is set by the API for exactly this decision, so it can't be fooled by wording."
+          },
+          {
+            "title": "Developer: the loop in a few lines of Python",
+            "body": "Situation: a developer writes the loop for a small support agent.\n\n```python\nwhile True:\n    response = client.messages.create(\n        model=MODEL, max_tokens=1024, tools=TOOLS, messages=messages)\n    messages.append({\"role\": \"assistant\", \"content\": response.content})\n    if response.stop_reason != \"tool_use\":\n        break  # \"end_turn\": done; anything else: handle it below\n    results = [run_tool(block) for block in response.content\n               if block.type == \"tool_use\"]\n    messages.append({\"role\": \"user\", \"content\": results})\n```\n\n`run_tool` returns a `tool_result` block with the matching `tool_use_id`.",
+            "why": "Both the assistant turn and the results are appended, so the next call sees everything that happened. All results for one turn go back in a single user message."
+          },
+          {
+            "title": "Architect: a fixed chain or an adaptive plan?",
+            "body": "Situation: an architect designs two workflows.\n1. A nightly docs job: pull the docstrings from changed files, check them against the style guide, then publish. The steps are the same every night.\n2. Moving a service off a deprecated HTTP library. Nobody knows every call site yet, and each file opened reveals wrappers and helpers that use it.\n\nGood move: a prompt chain for the first, a dynamic plan for the second: map where the library is used, rank the riskiest call sites, and re-plan as new ones turn up.",
+            "why": "A chain is cheap and predictable when the steps are known. When the next step depends on what you just found, a fixed sequence either misses things or does needless work."
+          }
+        ],
+        "ruleOfThumb": "Loop while `stop_reason` is `\"tool_use\"`, stop on `\"end_turn\"`, and handle anything else on purpose. Chain steps you can list in advance; plan adaptively when each finding decides the next step.",
+        "commonTrap": "Deciding the agent is finished because the reply contains text, contains a word like \"done\", or hit an iteration cap. Claude often writes a sentence and calls a tool in the same reply; only `stop_reason` tells you which it is."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1A-01",
+      "skillId": "1A",
+      "scenario": 1,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Customer Support Resolution Agent. Your loop sends the conversation to the Messages API and gets back this reply:\n\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"I'll pull up your account.\"},\n    {\"type\": \"tool_use\", \"id\": \"toolu_7Q\", \"name\": \"get_customer\", \"input\": {\"email\": \"sam@example.com\"}}\n  ]\n}\n```\n\nWhat should your code do next?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `get_customer` and send back a `tool_result` with `tool_use_id` \"toolu_7Q\", so Claude can take the next step.",
+          "correct": true,
+          "why": "Correct. `\"tool_use\"` means Claude is waiting for a result. Returning it, matched by id, lets Claude reason about the next step."
+        },
+        {
+          "id": "b",
+          "text": "Show \"I'll pull up your account.\" to the customer and end the turn, since the reply already contains text for them.",
+          "correct": false,
+          "why": "The text is a progress note, not an answer. Ending here leaves the tool call unanswered and the customer with nothing."
+        },
+        {
+          "id": "c",
+          "text": "Run `get_customer` and send its raw result straight to the customer as the reply to their message.",
+          "correct": false,
+          "why": "Claude never sees the result, so it can't check it, explain it, or decide what to do next."
+        },
+        {
+          "id": "d",
+          "text": "Send the same messages again with a note asking Claude to give its final answer.",
+          "correct": false,
+          "why": "Asking again ignores the tool request. The loop should do what `stop_reason` asks: run the tool and return the result."
+        }
+      ],
+      "takeaway": "A `\"tool_use\"` stop means: run the requested tools and send the results back, matched by `tool_use_id`. Text in the same reply is not a finish signal.",
+      "difficulty": 1,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-02",
+      "skillId": "1A",
+      "scenario": 4,
+      "covers": [
+        "1.6"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks the agent: \"Add useful tests to our 12-year-old payroll service. It has almost none.\" Which way of breaking down the work fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Map the service and find its riskiest areas first, then write a prioritized test plan that adapts as dependencies turn up.",
+          "correct": true,
+          "why": "Correct. This is open-ended work on unknown code. An adaptive plan starts from what the mapping finds and adjusts as it learns more."
+        },
+        {
+          "id": "b",
+          "text": "A fixed chain: generate tests for each file in alphabetical order, then run the whole suite once at the end.",
+          "correct": false,
+          "why": "A fixed order spends as much effort on trivial files as on risky ones, and the plan never learns from what it finds."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the complete set of tests in a single request, with the whole codebase in context.",
+          "correct": false,
+          "why": "One huge request spreads attention thin and gives no chance to prioritize or adjust."
+        },
+        {
+          "id": "d",
+          "text": "Write the tool sequence into the system prompt (Glob, then Read every file, then Write tests) so every run follows the same path.",
+          "correct": false,
+          "why": "A hard-coded sequence removes the model's ability to choose the next step from what it found. Reading every file up front also wastes context."
+        }
+      ],
+      "takeaway": "Open-ended tasks on unfamiliar code call for dynamic decomposition: map, prioritize, then adapt the plan as you learn.",
+      "difficulty": 1,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-03",
+      "skillId": "1A",
+      "scenario": 3,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Multi-Agent Research System. The coordinator sometimes stops after its first round of searches, and sometimes keeps calling tools long after the report is written. Its loop ends when the reply text includes \"FINAL REPORT\", or after 10 iterations. Which TWO changes fix the stopping logic? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue while `stop_reason` is `\"tool_use\"` and finish when it is `\"end_turn\"`.",
+          "correct": true,
+          "why": "Correct. The API sets `stop_reason` for exactly this decision, whatever words the reply contains."
+        },
+        {
+          "id": "b",
+          "text": "Keep an iteration cap only as a safety net, and treat a run that hits it as unfinished.",
+          "correct": true,
+          "why": "Correct. A cap protects against runaway loops, but a run that hits it should be treated as incomplete, not as done."
+        },
+        {
+          "id": "c",
+          "text": "Raise the cap to 25 iterations so long research runs have room to finish.",
+          "correct": false,
+          "why": "The cap is still the main stopping rule. Some runs would still be cut off, and finished runs would still be judged by a phrase."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude to always write \"FINAL REPORT\" in capitals when it is done, to make the phrase easier to detect.",
+          "correct": false,
+          "why": "Parsing wording for loop control is the anti-pattern here. A heading or a quote can contain the phrase, and Claude can omit it."
+        },
+        {
+          "id": "e",
+          "text": "End the loop as soon as a reply contains any text block, since tool calls come without text.",
+          "correct": false,
+          "why": "Replies often hold a text block and a `tool_use` block together, so this would stop in the middle of the work."
+        }
+      ],
+      "takeaway": "Stop on `stop_reason`, not on phrases or text; an iteration cap is a safety net that marks a run as unfinished.",
+      "difficulty": 2,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-04",
+      "skillId": "1A",
+      "scenario": 5,
+      "covers": [
+        "1.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your pipeline reviews every pull request in three steps: security, error handling, then test coverage. The steps never change, and each writes findings in the same format. A teammate proposes replacing them with an agent that plans its own review path for each pull request. What is the best response?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the fixed chain, since every pull request needs the same three checks in the same order.",
+          "correct": true,
+          "why": "Correct. Predictable, multi-aspect reviews are what prompt chaining is for. Each step stays focused, and results stay consistent from one pull request to the next."
+        },
+        {
+          "id": "b",
+          "text": "Switch to the planning agent, because a plan for each pull request will find more issues.",
+          "correct": false,
+          "why": "Adaptive plans earn their cost on open-ended investigation. Here the work is known in advance, so they add variation without adding coverage."
+        },
+        {
+          "id": "c",
+          "text": "Merge the three checks into one prompt so the reviewer sees everything together.",
+          "correct": false,
+          "why": "One prompt with three jobs dilutes attention. Separate, focused passes are the reason the chain works."
+        },
+        {
+          "id": "d",
+          "text": "Let the agent choose its steps for each pull request, with a cap of three tool calls.",
+          "correct": false,
+          "why": "The cap limits cost but not variation: different pull requests would get different checks, which is the opposite of what a review gate needs."
+        }
+      ],
+      "takeaway": "Use prompt chaining for predictable work with known parts; save dynamic decomposition for open-ended investigation.",
+      "difficulty": 2,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-05",
+      "skillId": "1A",
+      "scenario": 1,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Customer Support Resolution Agent. A reply arrives with `stop_reason` `\"tool_use\"` and two `tool_use` blocks: `lookup_order` for order 7731 and `get_customer` for the same customer. Which TWO steps are correct? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run both calls, then return both `tool_result` blocks together in one user message.",
+          "correct": true,
+          "why": "Correct. Results for every call in a turn go back together in a single user message."
+        },
+        {
+          "id": "b",
+          "text": "Give each `tool_result` the `tool_use_id` of the call it answers, so Claude can match them up.",
+          "correct": true,
+          "why": "Correct. The id is how Claude matches each result to its request."
+        },
+        {
+          "id": "c",
+          "text": "Send each result in its own user message, one per API call, in the same order the calls appeared in the reply.",
+          "correct": false,
+          "why": "Splitting results across messages breaks the expected shape. The docs call one message per result the wrong pattern for parallel calls."
+        },
+        {
+          "id": "d",
+          "text": "Run only the first call and let Claude request the second one again on the next turn.",
+          "correct": false,
+          "why": "Claude asked for both because it needs both. Dropping one adds a round trip and may make Claude repeat itself."
+        },
+        {
+          "id": "e",
+          "text": "Put a short text note before the `tool_result` blocks explaining what was looked up.",
+          "correct": false,
+          "why": "In a message that returns tool results, the `tool_result` blocks must come first; any text goes after them."
+        }
+      ],
+      "takeaway": "Answer every tool call from a turn in one user message, `tool_result` blocks first, each with its matching `tool_use_id`.",
+      "difficulty": 3,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-06",
+      "skillId": "1A",
+      "scenario": 4,
+      "covers": [
+        "1.6",
+        "1.1"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks the agent to find out why the nightly data export started failing last week. The agent follows a hard-coded sequence: Grep the logs for \"ERROR\", Read the three newest log files, then summarize. It summarizes old errors from an unrelated service and misses that a config file changed. Which redesign fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the agent the tools and the goal, and let it pick each next step from what the last result showed, since the cause is unknown.",
+          "correct": true,
+          "why": "Correct. This is an open-ended investigation. When Claude picks the next tool from what it just learned, it can follow a clue like a config change that no fixed script anticipated."
+        },
+        {
+          "id": "b",
+          "text": "Add more fixed steps (check the config files, then git history, then the deploy log) so the sequence also covers this kind of failure.",
+          "correct": false,
+          "why": "It patches this failure, but the next one will need different steps. A growing decision tree is still blind to what it finds."
+        },
+        {
+          "id": "c",
+          "text": "Keep the sequence but run it on a more capable model with a larger context window.",
+          "correct": false,
+          "why": "The model never got the chance to choose; it followed the script. A bigger model following the same script reads the same files."
+        },
+        {
+          "id": "d",
+          "text": "Split the job into a fixed chain of three prompts (logs, config, deploys), each summarized before a final merge.",
+          "correct": false,
+          "why": "Chaining suits work whose parts are known in advance. Here nobody knows yet which part matters, so the chain may still look in the wrong places."
+        }
+      ],
+      "takeaway": "For investigations, let the model choose each next step from what it found; fixed sequences and chains suit only work whose steps are known.",
+      "difficulty": 3,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-1A-01",
+      "skillId": "1A",
+      "title": "Trace an agent loop turn by turn",
+      "goal": "Follow one support request through the tool loop, decide at each reply whether the loop continues, write the message your code sends back, and choose a decomposition for two jobs.",
+      "steps": [
+        "Pick your path. Path A runs real code and needs an API key (optional). Path B needs no key: open \"How tool use works\" and \"Handle tool calls\" on platform.claude.com and read their request and response JSON. Paper: print or copy the three replies in the next step.",
+        "Read these three replies, which your loop receives in order. For each, write \"continue\" or \"stop\", and why.\nReply 1:\n```json\n{\"stop_reason\": \"tool_use\", \"content\": [{\"type\": \"text\", \"text\": \"Let me find that order.\"}, {\"type\": \"tool_use\", \"id\": \"toolu_A\", \"name\": \"lookup_order\", \"input\": {\"order_id\": \"SAMPLE-1\"}}]}\n```\nReply 2:\n```json\n{\"stop_reason\": \"tool_use\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_B\", \"name\": \"get_customer\", \"input\": {\"email\": \"pat@example.com\"}}]}\n```\nReply 3:\n```json\n{\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"Order SAMPLE-1 arrives Friday.\"}]}\n```",
+        "Write the user message your code sends after Reply 1, as JSON. It needs a `tool_result` block with the right `tool_use_id` and some made-up content, such as `{\"status\": \"shipped\"}`.",
+        "Path A only: run the Python loop from the lesson with one fake `lookup_order` tool that always returns `{\"status\": \"shipped\"}`. Print `stop_reason` on every turn and compare with your predictions. Path B: find the docs example where a reply holds both text and a `tool_use` block, and note what the docs say the loop does next.",
+        "Decompose two jobs on paper. Job 1: every Friday, check each changed file for missing docstrings, then write one summary. Job 2: find out why the test suite got 40% slower this month. For each, choose \"fixed chain\" or \"adaptive plan\" and write one sentence on why.",
+        "Check your answers: Reply 1 continue (text plus a tool call), Reply 2 continue, Reply 3 stop. After Reply 1 the message is `{\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_A\", \"content\": \"{\\\"status\\\": \\\"shipped\\\"}\"}]}`. Job 1 is a fixed chain; Job 2 is an adaptive plan."
+      ],
+      "checklist": [
+        "I marked each reply \"continue\" or \"stop\" from `stop_reason`, not from its text",
+        "I wrote the `tool_result` message with the matching `tool_use_id`",
+        "I chose a fixed chain or an adaptive plan for both jobs and gave a reason",
+        "I compared my answers with the key (and, on Path A, with real output)"
+      ],
+      "safetyNote": "Use only the made-up order SAMPLE-1 and the example.com address. On Path A, keep your API key out of any file you share or commit, keep `max_tokens` small, and let the fake tool return fixed data so nothing touches a real system.",
+      "reviewed": false
+    }
+  ]
 }

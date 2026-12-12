@@ -211,6 +211,20 @@ async function run() {
     });
     step('code renders escaped and monospace, long lines scroll sideways; scenario label sits above the stem');
 
+    // ---- CCAR-F real content: a lesson with code, and a question with its scenario label ----
+    const firstCcarLesson = ccarFiles.flatMap((f) => f.lessons)[0];
+    if (firstCcarLesson) {
+      const skillQs = ccarFiles.flatMap((f) => f.questions).filter((q) => q.skillId === firstCcarLesson.skillId);
+      await page.goto(`${BASE}#/course/ccar-f/skill/${firstCcarLesson.skillId}`);
+      await page.getByRole('heading', { name: firstCcarLesson.title }).waitFor();
+      assert.ok(await page.locator('.lesson .code-block pre code').count() > 0, 'the lesson shows at least one code block');
+      assert.ok(await page.locator('.lesson code.code-inline').count() > 0, 'the lesson shows inline code');
+      await page.getByRole('button', { name: /Start questions/ }).click();
+      const sc = ccar.scenarios.find((x) => x.id === skillQs[0].scenario);
+      await page.locator('.scenario-label', { hasText: `Scenario ${sc.id}: ${sc.title}` }).waitFor();
+      step(`CCAR-F skill ${firstCcarLesson.skillId}: lesson code renders; question shows "Scenario ${sc.id}: ${sc.title}"`);
+    }
+
     // ---- Review queue ----
     await page.goto(`${BASE}#/course/ccao-f/review`);
     await page.getByText('1 coming up later').waitFor();
