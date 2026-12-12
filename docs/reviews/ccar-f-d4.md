@@ -155,3 +155,9 @@ The owner's master review of Domain 4 is done.
 l-4C-01 already says "A verification pass can also report its confidence for
 each finding, so doubtful ones go to a person", which matches the guide; no
 change.
+
+## M17 Step 0 — q-4C-06 reviewed (2026-12-12)
+
+| Item | Change | Why |
+|---|---|---|
+| q-4C-06 | `reviewed: true`; no text change. | The owner's master review checked the M16 rewrite against Guide 4.6 and 5.5. Every D4 item is now reviewed. |

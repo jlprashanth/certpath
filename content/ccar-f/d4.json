@@ -856,7 +856,7 @@
       "takeaway": "Route review findings by a confidence reported for each finding in a verification pass, with the cutoff checked against findings people have already judged.",
       "difficulty": 3,
       "source": "Design multi-instance and multi-pass review architectures (4.6)",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [

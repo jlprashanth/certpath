@@ -283,7 +283,8 @@ Added on 2026-12-12 (M16, Domain 2).
 - **Med — guide convention, not spec.** `errorCategory`, `isRetryable` and
   `retriable` are the guide's fields for the error's content; the MCP spec
   defines only `isError` and a content array. The guide spells the retry flag
-  both ways. — l-2B-01, q-2B-03, q-2B-06, m-2B-01
+  both ways; items say "In one place the guide spells the flag `retriable`;
+  it means the same as `isRetryable`" (M17). — l-2B-01, q-2B-03, q-2B-06, m-2B-01
 - **Med.** Project servers from `.mcp.json` need approval in interactive
   sessions; `claude -p` and the Agent SDK load them without asking. `claude
   mcp add … --scope project|user`, `claude mcp list`, `claude mcp remove

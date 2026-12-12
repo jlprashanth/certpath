@@ -179,3 +179,15 @@ Reason clause on 23% of right and 33% of wrong options (gap 10). Openers: "add"
    principle (the guide's wording, paraphrased); q-2C-05 is the only worked
    case. Same handling as q-3C-01 in D3.
 6. Missions m-2A-01, m-2B-01 and m-2C-01 were not run end to end here.
+
+## M17 Step 0 — the retry flag's spelling and the master review (2026-12-12)
+
+The owner's master review of Domain 2 is done.
+
+| Item | Change | Why |
+|---|---|---|
+| l-2B-01, q-2B-06 (option b's why), m-2B-01 (step 7) | "(The guide also writes this as `retriable: false`.)" and the two similar notes now read: "(In one place the guide spells the flag `retriable`; it means the same as `isRetryable`.)" | The old wording could be read as "retriable" being a kind of error. Guide 2.2 uses `isRetryable` in its skill line and `retriable: false` once, in its knowledge line on business-rule errors; both name the same flag. |
+| Every D2 lesson, question and mission | `reviewed: true`. | Master review done. |
+
+Doubt 4 above still stands as a note: no item writes `errorCategory:
+"business"`.
