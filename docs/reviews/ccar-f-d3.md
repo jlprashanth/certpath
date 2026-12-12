@@ -54,3 +54,16 @@ domain. No item uses their situations or wording:
 | q-3A-05 | 3.1 | 4 | Concatenation, launch vs on-demand loading, arbitrary choice on conflict: Memory. |
 | q-3A-06 | 3.3 | 2 | Glob table (`src/components/*.tsx` → "not in subfolders"; `src/**/*`); rules load during the session on Read/Write/Edit: Memory ("Path-specific rules"). |
 | m-3A-01 | 3.1, 3.3 | — | File layout follows the Memory page examples. A "Loaded" line appears for subfolder CLAUDE.md files: Memory ("Claude isn't following my CLAUDE.md"). Not run end to end in this session (no Claude Code login here). |
+
+### Skill 3B — Commands, skills and CI (3.2, 3.6)
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-3B-01 | 3.2, 3.6 | — | `.claude/commands/` (project) vs `~/.claude/commands/` (personal): Guide 3.2; Skills ("Command files … the older format and still works"). Skill locations `.claude/skills/<name>/SKILL.md`, `~/.claude/skills/<name>/SKILL.md`: Skills table. `context: fork`, `allowed-tools`, `argument-hint` as the guide teaches them; current meanings in one paragraph: Skills ("Frontmatter reference", "Pre-approve tools for a skill", "Run skills in a subagent"). Commands merged into skills; skill wins a name clash: Skills note and "Resolve skills that share a name". `-p`/`--print`, `--output-format json`, `--json-schema` → `structured_output`, `--allowedTools`, `--max-turns`: CLI reference, Headless. Independent review instance: Guide 3.6; Best practices (`/code-review` in "a fresh subagent that hasn't seen your conversation"). Example 2's `$ARGUMENTS`: Skills ("Pass arguments to skills"). Example 3's schema is valid JSON (checked by the content check). |
+| q-3B-01 | 3.2 | 2 | Guide 3.2 (skills on demand vs CLAUDE.md always loaded); Skills intro ("a skill's body loads only when it's used"); Memory ("If an entry is a multi-step procedure … move it to a skill"). |
+| q-3B-02 | 3.6 | 5 | `--output-format json` + `--json-schema`, result in `structured_output`; `stream-json` is a stream of messages: Headless ("Get structured output", "Stream responses"). |
+| q-3B-03 | 3.2 | 4 | Guide 3.2 (`context: fork` for verbose output; `allowed-tools` to restrict). The why of the `allowed-tools` option states the current behavior (pre-approval; `disallowed-tools` removes tools): Skills. Option e: `description` is what Claude reads to decide when to use the skill: Skills table. |
+| q-3B-04 | 3.6 | 5 | Guide 3.6 (include prior findings; report only new or still-unaddressed issues). |
+| q-3B-05 | 3.6 | 5 | Guide 3.6 (session context isolation; CLAUDE.md as CI context). `--max-turns`: CLI reference. |
+| q-3B-06 | 3.2 | 2 | Guide 3.2 (personal variants under different names). Same-name clash: Skills ("Enterprise over personal, and personal over project"). |
+| m-3B-01 | 3.2, 3.6 | — | SKILL.md keys and `$ARGUMENTS`: Skills. `argument-hint` "shown during autocomplete": Skills table. Forked skills run in the background in interactive sessions: Skills ("Run skills in a subagent"). `structured_output`, and its absence when a run ends without valid output: Headless. Schema checked as valid JSON. Not run end to end in this session (no Claude Code login here). |

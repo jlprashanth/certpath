@@ -104,3 +104,46 @@ Added on 2026-12-12 (M14, Domain 3).
   `paths`. — q-3A-02
 - **Low.** Glob semantics: `*` stays in one folder, `**` any depth; brace
   expansion allowed. — q-3A-06, l-3A-01
+
+## Commands and skills — [Skills](https://code.claude.com/docs/en/skills)
+
+- **High — guide and docs differ.** Commands vs skills: the guide treats
+  `.claude/commands/` (project) and `~/.claude/commands/` (personal) as the
+  home of custom slash commands, with skills as a separate feature. The docs
+  say "Custom commands have been merged into skills": command files still
+  work (same frontmatter except `name` and `paths`), skills are preferred for
+  new work, and a skill wins a name clash with a command. Lesson teaches the
+  guide's locations plus one line on the merge. — l-3B-01, q-3B-01, m-3B-01
+- **High — guide and docs differ.** `allowed-tools`: the guide says it
+  restricts a skill's tools ("limiting to file write operations to prevent
+  destructive actions"). The docs say it lists "Tools Claude can temporarily
+  use without asking permission" and that unlisted tools still work under
+  normal permissions; `disallowed-tools` removes tools. Items teach the
+  guide's meaning and say the current one in a why. If the exam is updated,
+  q-3B-03 option b needs a new text (`disallowed-tools: Edit, Write`). —
+  l-3B-01, q-3B-03, m-3B-01
+- **Med — wording differs.** `argument-hint`: the guide says it prompts for
+  required parameters when a skill is invoked without arguments; the docs
+  describe a "Hint shown during autocomplete". Lesson says it "shows what to
+  type after the name". — l-3B-01, m-3B-01
+- **Med — docs add to the guide.** `context: fork`: runs in a subagent that
+  doesn't see the conversation history; in interactive sessions it runs in the
+  background by default (`background: false` waits); with `-p` or the SDK it
+  waits; `agent` picks the subagent type (default `general-purpose`). —
+  l-3B-01, q-3B-03, m-3B-01
+- **Med.** Name clashes: enterprise over personal over project; a personal
+  skill with the team skill's name shadows it for that user. — q-3B-06,
+  l-3B-01
+
+## Claude Code in CI — [CLI reference](https://code.claude.com/docs/en/cli-reference), [Headless](https://code.claude.com/docs/en/headless)
+
+- **Med.** `-p` / `--print`; `--output-format` `text` | `json` |
+  `stream-json`; `--json-schema` (print mode only) puts the checked result in
+  `structured_output`, and the field is absent when the run ends without valid
+  output. — l-3B-01, q-3B-02, m-3B-01
+- **Med — docs add to the guide.** `--allowedTools` / `--allowed-tools`
+  pre-approves tools; to restrict tools the docs point to `--tools`. Since
+  v2.1.302, `-p` runs start in Manual mode and deny calls that need approval
+  unless something allows them. — l-3B-01
+- **Med.** `--max-turns`: "Limit the number of agentic turns (print mode
+  only)". — l-3B-01, q-3A-04, q-3B-05

@@ -31,6 +31,36 @@
         "ruleOfThumb": "Team rules go in the repository, personal ones in your home folder, and a rule for one kind of file gets a `paths:` glob.",
         "commonTrap": "Putting team conventions in `~/.claude/CLAUDE.md`. They work on your machine, so you never notice that nobody else has them. A close second: copying the same rules into many subfolder CLAUDE.md files when one glob rule would cover them all."
       }
+    },
+    {
+      "id": "l-3B-01",
+      "skillId": "3B",
+      "title": "Commands, skills, and Claude Code in CI",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A command or skill is a saved procedure you run by name: keep it in the repository to share it, or in your home folder to keep it to yourself. In CI, run Claude Code with `-p` so it does the job and exits, and ask for JSON that your script can read.",
+        "plainWords": "Commands and skills turn a procedure you would otherwise retype into a name you call.\n• `.claude/commands/<name>.md` in the repository is a project command: every teammate gets it on clone or pull. `~/.claude/commands/` holds your personal ones.\n• Skills live in folders: `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/<name>/SKILL.md` (personal). YAML frontmatter at the top controls how the skill runs.\n\nThree frontmatter keys the exam names:\n• `context: fork` runs the skill in its own subagent context. Long output, such as a codebase analysis or a brainstorm, stays out of your main conversation; only the result comes back.\n• `allowed-tools` limits which tools the skill can use while it runs.\n• `argument-hint` shows what to type after the name, such as `[table-name]`, so people supply the parameter the skill needs.\n\nTo change a team skill for yourself only, copy it to `~/.claude/skills/` under a new name. The team's version stays as it is.\n\nSkill or CLAUDE.md? CLAUDE.md loads in every session, so universal standards go there. A skill loads when it is invoked, so task-specific workflows go there.\n\nCurrent product: custom commands have been merged into skills. Files in `.claude/commands/` still work, and a skill wins if both share a name. `allowed-tools` now pre-approves the listed tools instead of blocking the rest; `disallowed-tools` removes tools.\n\nIn CI there is nobody to answer a prompt:\n• `claude -p \"…\"` (or `--print`) runs once, prints the result and exits.\n• `--output-format json` returns JSON. Add `--json-schema` and the checked result arrives in a `structured_output` field your script can post as inline comments.\n• `--allowedTools` lists tools the run may use without asking; `--max-turns` caps the agentic turns.\n• CI runs read the project CLAUDE.md, so put testing standards, fixtures and review criteria there.\n• Review with a fresh Claude Code instance, not the session that wrote the code: that session is anchored on its own reasoning.\n• When the review runs again after new commits, include the earlier findings and ask only for new or still-open issues.",
+        "examples": [
+          {
+            "title": "QA: CI test suggestions that stop repeating",
+            "body": "Situation: a nightly CI job asks Claude Code to suggest new test cases for changed checkout code. Half of the suggestions duplicate tests that already exist, and the rest invent their own test customers.\n\nGood move: the prompt names the existing test files for that module, so Claude reads them first. The project CLAUDE.md lists the shared fixtures (`make_customer()`, `make_cart()`) and what makes a test worth adding: a new branch, a past bug, a boundary value.",
+            "why": "Claude can skip only the duplicates it can see. Standards written in CLAUDE.md reach every CI run without anyone pasting them into a prompt."
+          },
+          {
+            "title": "Developer: a skill that says what it needs",
+            "body": "Situation: a team skill drafts a database migration, but people often call it without a table name and get a vague draft.\n\nGood move: `.claude/skills/new-migration/SKILL.md` becomes:\n```markdown\n---\nname: new-migration\ndescription: Drafts a reversible migration for one table.\nargument-hint: \"[table-name] [change]\"\nallowed-tools: Read, Grep, Glob, Write\n---\nDraft a reversible migration for $ARGUMENTS.\nNever edit a migration that already exists.\n```\nTyping `/new-migration` now shows `[table-name] [change]` as a hint.",
+            "why": "The hint tells people which parameters to give. In the exam's terms, the short tool list keeps the skill to reading and writing files."
+          },
+          {
+            "title": "Architect: a CI check a script can read",
+            "body": "Situation: an architect adds a pipeline step that lists breaking API changes and fails the build on any \"high\" one.\n```bash\nclaude -p \"List breaking changes between api/old.yaml and api/new.yaml\" \\\n  --output-format json \\\n  --json-schema '{\"type\":\"object\",\"properties\":{\"breaking\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"severity\":{\"type\":\"string\",\"enum\":[\"high\",\"low\"]}},\"required\":[\"path\",\"severity\"]}}},\"required\":[\"breaking\"]}'\n```\nThe script reads `structured_output.breaking` and fails on any high item.",
+            "why": "`-p` runs once and exits, so nothing waits for input. The schema fixes the shape of the answer, so the script reads fields instead of guessing at prose."
+          }
+        ],
+        "ruleOfThumb": "Share it by committing it (`.claude/commands/`, `.claude/skills/`); keep it personal in `~/.claude/`. In CI: `-p`, JSON with a schema, and a fresh reviewer.",
+        "commonTrap": "Reviewing code in the same session that wrote it. The session already believes its own reasoning, so it tends to approve its own mistakes. Run the review as a separate, independent Claude Code call."
+      }
     }
   ],
   "questions": [
@@ -286,6 +316,258 @@
       "difficulty": 3,
       "source": "Apply path-specific rules for conditional convention loading (3.3)",
       "reviewed": false
+    },
+    {
+      "id": "q-3B-01",
+      "skillId": "3B",
+      "scenario": 2,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Code Generation with Claude Code. Your team has two kinds of guidance for Claude Code: (1) coding standards for naming and error handling that apply to every change, and (2) a 12-step procedure for preparing a hotfix release, used about twice a month. Where should each one go?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Standards in the project CLAUDE.md; the hotfix procedure in a project skill.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md loads in every session, which suits rules that always apply. A skill loads when it is invoked, which suits a procedure used now and then."
+        },
+        {
+          "id": "b",
+          "text": "Both in the project CLAUDE.md, under separate headings so Claude can find each one.",
+          "correct": false,
+          "why": "It works, but the 12 steps load into every session to serve two days a month, and long CLAUDE.md files are followed less reliably."
+        },
+        {
+          "id": "c",
+          "text": "Both as project skills, so neither one takes up context until someone needs it.",
+          "correct": false,
+          "why": "Standards that apply to every change must be present every time. A skill loads on demand, so on most tasks the standards wouldn't be there."
+        },
+        {
+          "id": "d",
+          "text": "The standards as a project skill, and the hotfix procedure in the project CLAUDE.md.",
+          "correct": false,
+          "why": "This is the wrong way round: the always-needed rules would load only on demand, and the rare procedure would load in every session."
+        }
+      ],
+      "takeaway": "Always-relevant standards go in CLAUDE.md; task-specific workflows go in skills that load on demand.",
+      "difficulty": 1,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-02",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. A pipeline step runs `claude -p` to review each pull request, and a script turns the review into inline comments. Claude replies in prose, and the script's regex sometimes attaches a comment to the wrong line. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add `--output-format json` with a `--json-schema` requiring file, line and message for each finding.",
+          "correct": true,
+          "why": "Correct. With a schema, the checked result arrives as fields in `structured_output`, so the script reads exact values instead of parsing prose."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Reply only in JSON\" to the prompt and parse whatever comes back.",
+          "correct": false,
+          "why": "A request in the prompt usually works, but nothing checks it; one malformed reply still breaks the script."
+        },
+        {
+          "id": "c",
+          "text": "Switch to `--output-format stream-json` so the script sees each finding as it is written.",
+          "correct": false,
+          "why": "Streaming gives a series of events, not findings in a fixed shape. The script would still have to dig the comments out of text."
+        },
+        {
+          "id": "d",
+          "text": "Keep the prose, make the regex stricter, and ask Claude to start every finding with FILE: and LINE: labels.",
+          "correct": false,
+          "why": "Better than before, but it is still a text agreement that nothing enforces. One reworded finding slips past the regex."
+        }
+      ],
+      "takeaway": "For machine-read CI output, use `--output-format json` with `--json-schema`, not prose and a regex.",
+      "difficulty": 1,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-03",
+      "skillId": "3B",
+      "scenario": 4,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Developer Productivity with Claude. Engineers use a project skill, `/map-deps`, to map how an unfamiliar service depends on others. Each run fills the main conversation with hundreds of lines of file listings, and twice it has edited a config file while \"tidying up\". Which TWO frontmatter changes address this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`context: fork`, so the skill runs in its own subagent context and returns only a summary.",
+          "correct": true,
+          "why": "Correct. A forked skill does its noisy work in a separate context; the main conversation gets the result, not the listings."
+        },
+        {
+          "id": "b",
+          "text": "`allowed-tools: Read, Grep, Glob`, limiting the skill to read-only tools while it runs.",
+          "correct": true,
+          "why": "Correct for the exam: the guide teaches `allowed-tools` as the way to restrict a skill's tools. In current Claude Code it pre-approves the listed tools instead, and `disallowed-tools` is what removes Edit and Write."
+        },
+        {
+          "id": "c",
+          "text": "`argument-hint: \"[service-name]\"`, so engineers name one service instead of the whole repository.",
+          "correct": false,
+          "why": "The hint helps people pass the right parameter, but it neither isolates the output nor stops edits."
+        },
+        {
+          "id": "d",
+          "text": "`name: map-deps-personal`, with the skill moved to `~/.claude/skills/` so its output stays on each engineer's machine.",
+          "correct": false,
+          "why": "Scope decides who has the skill, not where its output goes or what it may touch. It also takes the skill away from the team."
+        },
+        {
+          "id": "e",
+          "text": "`description: Maps dependencies. Keep output brief and never edit files.`",
+          "correct": false,
+          "why": "Worth saying, but the description is text the model reads; it doesn't change how the skill runs or what it can do."
+        }
+      ],
+      "takeaway": "Use `context: fork` to keep a skill's verbose output out of the main session, and (on the exam) `allowed-tools` to restrict what it can do.",
+      "difficulty": 2,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-04",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job runs on every push to a pull request. After a developer pushes two fix-up commits, the bot posts a second full set of comments that repeats the issues from the first run, including ones already fixed. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give Claude the previous run's findings and ask it to report only new issues or ones still open.",
+          "correct": true,
+          "why": "Correct. With the earlier findings in context, Claude can tell what was fixed, what is still open and what is new, so comments aren't duplicated."
+        },
+        {
+          "id": "b",
+          "text": "Have the posting script skip any comment whose text exactly matches a comment the bot posted earlier.",
+          "correct": false,
+          "why": "Claude words the same issue differently from run to run, so exact matching misses most duplicates, and it can't spot issues that were fixed."
+        },
+        {
+          "id": "c",
+          "text": "Review only the files changed by the newest commit.",
+          "correct": false,
+          "why": "Issues still open in files the commit didn't touch drop out of view, and so do problems that span files."
+        },
+        {
+          "id": "d",
+          "text": "Delete the bot's earlier comments before it posts the new set, to keep the thread clean.",
+          "correct": false,
+          "why": "Developers lose the discussion attached to each comment, and the repeated issues still come back on every push."
+        }
+      ],
+      "takeaway": "When a review runs again on new commits, give it the earlier findings and ask only for new or still-open issues.",
+      "difficulty": 2,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-05",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. A pipeline step asks Claude Code to fix a failing test and then, in the same session, to review the fix before merge. The review approves nearly everything, and it never checks the team's rules on test fixtures and retry limits, which live on a wiki page. Which TWO changes help most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the review as a separate Claude Code call that gets only the diff and the criteria.",
+          "correct": true,
+          "why": "Correct. The writing session is anchored on its own reasoning. An independent instance reads the change fresh and is more likely to question it."
+        },
+        {
+          "id": "b",
+          "text": "Put the fixture rules, retry limits and review criteria in the project CLAUDE.md, so every CI run loads them.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md is how CI-invoked Claude Code gets project context. A wiki page reaches no run unless someone pastes it in."
+        },
+        {
+          "id": "c",
+          "text": "Keep one session, but have the review prompt tell Claude to act as a strict reviewer who has never seen the code.",
+          "correct": false,
+          "why": "The prompt changes the tone, not the context: the session still holds every assumption it made while writing the fix."
+        },
+        {
+          "id": "d",
+          "text": "Raise `--max-turns` for the review step so it has room to look deeper.",
+          "correct": false,
+          "why": "More turns don't change what the reviewer knows or believes. The problems are the shared context and the missing criteria."
+        },
+        {
+          "id": "e",
+          "text": "Copy the wiki rules into each developer's `~/.claude/CLAUDE.md`.",
+          "correct": false,
+          "why": "The CI runner doesn't have any developer's home folder, so the pipeline still runs without the rules."
+        }
+      ],
+      "takeaway": "Review with an independent Claude Code instance, and give CI runs their standards through the project CLAUDE.md.",
+      "difficulty": 3,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-06",
+      "skillId": "3B",
+      "scenario": 2,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Code Generation with Claude Code. The team's `/scaffold-endpoint` skill lives in `.claude/skills/scaffold-endpoint/`. One developer wants a version that also writes a load-test stub, for personal use only, and still wants to run the team's version. What should the developer do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy the skill to `~/.claude/skills/scaffold-endpoint-load/` and add the load-test step there.",
+          "correct": true,
+          "why": "Correct. A personal skill with its own name sits beside the team's. Nobody else is affected, and both versions stay available."
+        },
+        {
+          "id": "b",
+          "text": "Copy the skill to `~/.claude/skills/scaffold-endpoint/`, keeping the same name, and add the load-test step there.",
+          "correct": false,
+          "why": "Teammates aren't affected, but the names clash: current Claude Code runs the personal skill over the project one, so the developer loses the team's version and drifts from it unnoticed."
+        },
+        {
+          "id": "c",
+          "text": "Edit the team's SKILL.md locally and never commit the change.",
+          "correct": false,
+          "why": "An uncommitted edit to a shared file gets in the way of every pull, and it is one careless commit away from changing the skill for everyone."
+        },
+        {
+          "id": "d",
+          "text": "Add the load-test step to a `CLAUDE.local.md`, as the skill will read it each time it runs.",
+          "correct": false,
+          "why": "`CLAUDE.local.md` loads into every session, not with the skill, so the step would leak into unrelated work."
+        }
+      ],
+      "takeaway": "Make personal variants of team skills in `~/.claude/skills/` under a different name, so you neither change nor shadow the shared one.",
+      "difficulty": 3,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -309,6 +591,28 @@
         "I can say why `~/.claude/CLAUDE.md` never reaches teammates"
       ],
       "safetyNote": "Use a new, empty practice folder with only the made-up files above. Don't run this inside a real repository, and don't put real names, keys or customer data in any CLAUDE.md. Delete the folder when you are done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3B-01",
+      "skillId": "3B",
+      "title": "Build a skill, then run it like CI",
+      "goal": "Write a project skill with the exam's frontmatter keys, run Claude Code non-interactively with JSON output and a schema, and sort guidance into CLAUDE.md or a skill.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: on code.claude.com, open \"Extend Claude with skills\" (read \"Frontmatter reference\" and \"Run skills in a subagent\") and \"Run Claude Code programmatically\" (read \"Get structured output\"). Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `skills-lab`, create a made-up file `notes/meeting.txt` with three lines: \"Decision: move standup to 9:30\", \"Action: Sam books the room\", \"Action: Lee shares the agenda\". Then create `.claude/skills/action-items/SKILL.md`:\n```markdown\n---\nname: action-items\ndescription: Lists the action items in one notes file.\nargument-hint: \"[notes-file]\"\ncontext: fork\nallowed-tools: Read\n---\nRead $ARGUMENTS and list every action item with its owner, one per line.\n```",
+        "Claude Code path: start `claude` in the folder and type `/action-items` without pressing Enter: the hint `[notes-file]` should appear. Then run `/action-items notes/meeting.txt`. The work runs in a separate subagent, and only the list comes back to your conversation (it may arrive a moment later).",
+        "Claude Code path: exit, then run the same job the way a CI script would:\n```bash\nclaude -p \"List the action items in notes/meeting.txt\" --output-format json --json-schema '{\"type\":\"object\",\"properties\":{\"items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"owner\":{\"type\":\"string\"},\"task\":{\"type\":\"string\"}},\"required\":[\"owner\",\"task\"]}}},\"required\":[\"items\"]}'\n```\nFind the `structured_output` field in the reply. (On Windows, run it in Git Bash or WSL; other shells quote differently.) No-key path: from the docs, write down which field holds the schema-checked result, and what happens when a run ends without valid structured output.",
+        "Paper (everyone): sort each item into CLAUDE.md or a skill: (1) \"Use snake_case for Python names\"; (2) \"How to cut a release: 9 steps\"; (3) \"Run the tests with `make test`\"; (4) \"Draft a customer-facing changelog from merged pull requests\". Then write the frontmatter for a skill that brainstorms three alternative designs without cluttering the main conversation, and asks for a `[feature]`.",
+        "Check your answers: (1) and (3) go in CLAUDE.md; (2) and (4) are skills. Your frontmatter needs a `description`, `context: fork` and `argument-hint: \"[feature]\"`. When a run ends without valid structured output, the reply has no `structured_output` field, so a CI script must check for it. On the exam, `allowed-tools` restricts a skill's tools; in current Claude Code it pre-approves them, and `disallowed-tools` removes tools."
+      ],
+      "checklist": [
+        "I wrote SKILL.md frontmatter with `context: fork`, `allowed-tools` and `argument-hint`",
+        "I ran (or read about) `claude -p` with `--output-format json` and `--json-schema`, and found `structured_output`",
+        "I sorted the four items into CLAUDE.md or a skill",
+        "I can say why a team command or skill goes in the repository and a personal one in `~/.claude/`"
+      ],
+      "safetyNote": "Use a new, empty practice folder and only the made-up meeting notes. Don't point Claude Code or the `-p` command at a real repository or a real CI system, and don't put real names or work data in the notes. Delete the folder when you are done.",
       "reviewed": false
     }
   ]
