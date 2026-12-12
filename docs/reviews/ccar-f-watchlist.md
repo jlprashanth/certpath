@@ -69,6 +69,13 @@ stable API behavior.
   text. — l-1A-01, q-1A-01, q-1A-03, q-1A-05, m-1A-01
 - **Low.** Agent SDK `max_turns` ends a run with `error_max_turns`. —
   l-1A-01, q-1A-03
+- **High — model-dependent.** On Claude Opus 5.5 the short notes between tool
+  calls arrive as progress-update `thinking` blocks, not `text` blocks (empty
+  `thinking` field at the default `display: "omitted"`); thinking blocks must
+  be passed back unchanged (append-only conversation, prefix check). Source:
+  [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5),
+  "Behavior differences" and "Thinking blocks are tied to the model and the
+  conversation". Added M16. — l-1A-01
 
 ## Published figures
 

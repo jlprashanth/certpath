@@ -117,3 +117,12 @@ The owner's master review of Domain 1 is done. Changes:
 | All other D1 lessons, questions and missions | `reviewed: true`. | Master review done. |
 
 Doubts 1–5 above stay on the watch list; none needed a content change.
+
+## M16 Step 0 — thinking blocks between tool calls (2026-12-12)
+
+| Item | Change | Source |
+|---|---|---|
+| l-1A-01 | plainWords: after the text-block paragraph, added "On some newer models, such as Opus 5.5, those short notes between tool calls arrive as thinking blocks instead of text blocks. Pick blocks by their type, pass thinking blocks back unchanged, and let stop_reason decide what happens next." `reviewed: true` (owner's master review). | [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), "Behavior differences": "Text between tool calls comes back in thinking blocks. The short notes the model writes between tool calls arrive as progress-update `thinking` blocks rather than `text` blocks." Same page, "Thinking blocks are tied to the model and the conversation": the API checks that nothing before a thinking block has changed; "Keep the conversation append-only". Fetched 2026-12-12. |
+
+The added sentence doesn't change any question: no D1 question depends on
+where the notes between tool calls arrive. Added to the watch list.

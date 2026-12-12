@@ -142,3 +142,16 @@ Per skill: 2 easy, 2 medium, 2 hard; 4A and 4C have 2 "Select TWO" items with
 5. **l-4C-01, batches and client tools.** The statement that a client-tool
    call ends a batch request with `"tool_use"` is an inference from how tool
    use works, not a sentence in the Batches page.
+
+## M16 Step 0 — q-4C-06 and the master review (2026-12-12)
+
+The owner's master review of Domain 4 is done.
+
+| Item | Change | Why |
+|---|---|---|
+| q-4C-06 | Right option is now the guide's pattern word for word in substance: a verification pass that reports a confidence for each finding, the cutoff checked against findings people have already judged, low-confidence findings queued for a person. "In a fresh instance" is gone. Option d (the same session rates each of its own findings) is replaced by one overall confidence score for the whole run, which can't separate solid findings from doubtful ones. Takeaway rewritten to match. `reviewed: false`. | On the exam, "the model reports a confidence for each finding" may be the right answer (Guide 4.6: "verification passes where the model self-reports confidence alongside each finding to enable calibrated review routing"), so the item must not teach against a same-session confidence rating. Calibrating on findings people already judged: Guide 5.5 / appendix ("calibration with labeled validation sets"). Doubt 2 above is resolved by this change. |
+| Every other D4 lesson, question and mission | `reviewed: true`. | Master review done. |
+
+l-4C-01 already says "A verification pass can also report its confidence for
+each finding, so doubtful ones go to a person", which matches the guide; no
+change.
