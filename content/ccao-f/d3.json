@@ -1,7 +1,290 @@
 {
   "schemaVersion": 1,
   "domainId": "d3",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-3.1-01",
+      "skillId": "3.1",
+      "title": "The right tool for the job",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Picking a Claude capability is like packing a bag: take what the trip needs, not everything you own. First name what the task needs that a plain chat can't give, then add the one tool that gives it.",
+        "plainWords": "Most tasks need only a plain chat. Reach for something more when the task needs something a chat can't give it:\n• Plain chat: a one-off question or draft where you can paste in everything Claude needs.\n• Project: work you come back to, with the same files (its knowledge) and standing instructions every time.\n• Artifact: something you'll keep editing, come back to or share, like a document, a table or a small tool. It opens beside the chat.\n• Research: a question that needs many sources gathered, compared and cited. For one quick fact, an ordinary chat that searches the web is enough.\n• Code-run analysis: exact numbers or charts from a data file, or a real Excel, Word, PowerPoint or PDF file.\n• Skill: a procedure or template you want followed the same way every time, in any chat.\n• Connector: live information from an app such as Google Drive, Gmail or a calendar, instead of a pasted copy that goes out of date.\n• Memory: context about you and your work that carries from one chat to the next, so you don't repeat it.\n\nTools combine. A weekly report might use a Project for the standing instructions, a connector for this week's data and code for the totals. But each extra tool adds setup and uses more of your plan's usage, so pick the smallest set that does the job.\n\nMost of these are on every plan. Research needs a paid plan, and at work your admin decides what's turned on. Names and menus differ between versions of claude.ai, but the idea stays the same.",
+        "examples": [
+          {
+            "title": "QA: a release test summary every sprint",
+            "body": "Situation: a QA lead writes the same release summary every two weeks: pass rates per feature from an exported results file, written up in the team's format.\n\nGood move: set up a Project with the summary format and the team's quality bar as instructions. Each sprint, upload the new results file in a chat there, ask Claude to calculate the pass rates with code, then ask for the summary.",
+            "why": "The Project holds what stays the same, so the lead doesn't explain it again. Code gets the numbers exact. The results file changes every sprint, so it goes into the chat, not the Project's knowledge."
+          },
+          {
+            "title": "Marketing: a quick fact or a real scan?",
+            "body": "Situation: a marketing manager wants two things: a rival's current list price for one product, and an overview of how five rivals position themselves, with sources.\n\nGood move: ask for the single price in an ordinary chat, where Claude can search the web, and open the link it gives. Use Research for the five-rival overview, then open the key citations.",
+            "why": "One fact takes a search or two. Research is built for questions that need many sources gathered and compared, and its citations make the overview checkable."
+          },
+          {
+            "title": "HR: a one-off reply",
+            "body": "Situation: an HR advisor needs a short, kind reply to one employee who asked to move their start date by a week. A colleague suggests setting up a Project for it.\n\nGood move: use a plain chat. Paste the request and the facts (the new date works and the manager has agreed) and ask for a three-sentence reply.",
+            "why": "Everything Claude needs fits in one message, and the task won't come back. A Project would add setup without making the reply any better."
+          }
+        ],
+        "ruleOfThumb": "Ask what the task needs that a plain chat can't give. If nothing, stay in chat; if something, add the one tool that fills the gap.",
+        "commonTrap": "Reaching for the most powerful-sounding tool, such as Research for a fact you could check in seconds, or a Project for a one-off email. The opposite trap is forcing a chat to do a job it isn't built for, like adding up a large spreadsheet in its written reply."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-3.1-01",
+      "skillId": "3.1",
+      "stem": "A marketing manager on the company's Team plan needs a two-page overview of how five competitors price and position their project-management software, for a strategy meeting next week. Leadership will want to see where each claim came from. Which approach fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use Research, since it gathers and cites many current sources for each competitor.",
+          "correct": true,
+          "why": "Correct. The task needs many current sources gathered and compared, with citations leadership can check. That is what Research is built for."
+        },
+        {
+          "id": "b",
+          "text": "Ask in a plain chat for an overview from what Claude already knows, since these are well-known products.",
+          "correct": false,
+          "why": "Claude's own knowledge may be out of date and comes without sources to check. Prices change often, and leadership wants to see where each claim came from."
+        },
+        {
+          "id": "c",
+          "text": "Set up a Project with the brand guide as knowledge and ask for the overview there.",
+          "correct": false,
+          "why": "A Project helps with recurring work and a consistent voice. The need here is current facts from many sources, which a Project doesn't provide."
+        },
+        {
+          "id": "d",
+          "text": "Upload last year's competitor deck and ask Claude to update the figures in it.",
+          "correct": false,
+          "why": "Claude can't update figures it doesn't have. Without current sources it would guess, or repeat last year's numbers."
+        }
+      ],
+      "takeaway": "When a question needs many current sources gathered, compared and cited, use Research.",
+      "difficulty": 1,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-02",
+      "skillId": "3.1",
+      "stem": "An HR analyst has a spreadsheet of 2,400 anonymized training records. For a slide at Thursday's leadership meeting, they need the exact completion rate for each department and a simple bar chart. Which request fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the file and ask Claude to use code for the rates and the chart, so every row counts.",
+          "correct": true,
+          "why": "Correct. Exact figures from a large file should come from code, which works through every row the same way. Code can make the chart from the same results."
+        },
+        {
+          "id": "b",
+          "text": "Turn on Research, as it reads large amounts of material and cites where each figure comes from.",
+          "correct": false,
+          "why": "Research gathers information from the web and connected apps. The data is already in the analyst's file; what's needed is an exact calculation."
+        },
+        {
+          "id": "c",
+          "text": "Paste the first 200 rows into a chat and ask Claude to estimate the rates for the whole file.",
+          "correct": false,
+          "why": "A sample gives an estimate, not the exact rates the slide needs, and nothing says the first 200 rows are typical."
+        },
+        {
+          "id": "d",
+          "text": "Ask for the rates in Claude's written reply, then build the chart by hand.",
+          "correct": false,
+          "why": "Adding up 2,400 rows in a written reply is where slips happen. A chart built by hand is only as good as the numbers under it."
+        }
+      ],
+      "takeaway": "For exact numbers or charts from a data file, ask Claude to use code.",
+      "difficulty": 1,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-03",
+      "skillId": "3.1",
+      "stem": "Every Monday, an operations manager writes the same supplier performance report. It follows the same instructions and uses the same two reference documents each week, plus the latest delivery log, which the warehouse team updates daily in Google Drive. The manager works on it alone, in their own account. Which TWO choices set this up best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A Project holding the report instructions and the two reference documents.",
+          "correct": true,
+          "why": "Correct. The instructions and reference documents don't change, so they belong in a Project, where every chat can use them."
+        },
+        {
+          "id": "b",
+          "text": "The Google Drive connector, so Claude reads the current delivery log.",
+          "correct": true,
+          "why": "Correct. The log changes daily. A connector reads the current version instead of a copy that goes out of date."
+        },
+        {
+          "id": "c",
+          "text": "Download the delivery log each Monday and add the new copy to the Project's knowledge.",
+          "correct": false,
+          "why": "This works, but it adds a manual step every week, and last week's copy stays in the knowledge unless someone removes it, so Claude can mix them up. A connector reads the current log directly."
+        },
+        {
+          "id": "d",
+          "text": "Rely on memory to carry the report instructions and format from one Monday to the next.",
+          "correct": false,
+          "why": "Memory carries general context about you and your work; it isn't built to hold a report's exact instructions. Project instructions apply to every chat in the Project."
+        },
+        {
+          "id": "e",
+          "text": "Run Research each Monday so the report covers the suppliers' latest public news.",
+          "correct": false,
+          "why": "The report is about delivery performance from the company's own log, not the suppliers' public news. Research would add time and usage without answering the question."
+        }
+      ],
+      "takeaway": "Put what stays the same in a Project, and use a connector for data that keeps changing.",
+      "difficulty": 2,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-04",
+      "skillId": "3.1",
+      "stem": "An operations lead uses Claude every day for many unrelated tasks: emails, meeting notes and planning. They turned memory off months ago. Now, in almost every new chat, they explain again what their role is, who is on their team and where their main projects stand, which changes from week to week. What would help most?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn memory back on so Claude carries this context forward, and review what it saves.",
+          "correct": true,
+          "why": "Correct. Memory is built for this: context about your role, your people and your ongoing work that carries from chat to chat. Reviewing it now and then keeps it accurate as projects change."
+        },
+        {
+          "id": "b",
+          "text": "Move all of their work into one Project, so every chat shares the same background.",
+          "correct": false,
+          "why": "One Project for unrelated tasks mixes everything together, and chats in a Project don't see each other unless material is added to its knowledge. A Project suits a defined body of related work."
+        },
+        {
+          "id": "c",
+          "text": "Write a Skill that describes their role, team and projects for Claude to load when needed.",
+          "correct": false,
+          "why": "A Skill holds a procedure for doing a kind of task. It isn't meant for facts about you that change every week."
+        },
+        {
+          "id": "d",
+          "text": "Keep a short profile of their role, team and projects in a note and paste it into each new chat.",
+          "correct": false,
+          "why": "This works, but it's the repeated effort they want to avoid, and the note goes stale every week unless they keep editing it."
+        }
+      ],
+      "takeaway": "For context about you and your work that should follow you into new chats, use memory, and review what it saves.",
+      "difficulty": 2,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-05",
+      "skillId": "3.1",
+      "stem": "A school events coordinator is planning the spring concert with Claude. Which TWO pairings of task and Claude capability fit best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A plain chat for a short reply to one parent asking when the concert starts.",
+          "correct": true,
+          "why": "Correct. A one-off reply, with facts the coordinator can paste in, needs nothing more than a chat."
+        },
+        {
+          "id": "b",
+          "text": "An artifact for the volunteer sign-up sheet the team keeps updating and sharing.",
+          "correct": true,
+          "why": "Correct. An artifact opens beside the chat and can be edited, revisited and shared, which suits a sheet the team keeps updating."
+        },
+        {
+          "id": "c",
+          "text": "Research for the principal's welcome speech, so the speech draws on many sources.",
+          "correct": false,
+          "why": "A welcome speech needs the school's own message and tone, not a sourced report. Research would add time and usage without making the speech better."
+        },
+        {
+          "id": "d",
+          "text": "A Project for the one-off parent reply, so the school's details are on hand.",
+          "correct": false,
+          "why": "A Project pays off for recurring work with shared files. For one short reply, it adds setup without improving the answer."
+        },
+        {
+          "id": "e",
+          "text": "Memory to store the concert's seating plan, ready for any chat that needs it.",
+          "correct": false,
+          "why": "Memory carries general context about you across chats; it isn't a place to store a document like a seating plan. Keep the plan in a file or an artifact."
+        }
+      ],
+      "takeaway": "Match each task to what it needs: a chat for one-offs, an artifact for something you keep editing and share, and bigger tools only when the task calls for them.",
+      "difficulty": 3,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-06",
+      "skillId": "3.1",
+      "stem": "A customer-support team lead wants every incident summary the team writes with Claude to follow the same five-part structure and wording rules. Team members write these summaries in several different Projects and in ordinary chats. The company is on a Team plan where members can share Skills. Which setup fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a shared Skill with the structure and wording rules, so it loads wherever a summary is written.",
+          "correct": true,
+          "why": "Correct. A Skill holds a procedure for one kind of task, loads when that task comes up, and works across chats and Projects. Sharing it gives everyone the same version."
+        },
+        {
+          "id": "b",
+          "text": "Add the structure to the instructions of the team's main Project, since most summaries start there.",
+          "correct": false,
+          "why": "Project instructions apply only inside that Project. Summaries written in other Projects or in ordinary chats wouldn't follow the structure."
+        },
+        {
+          "id": "c",
+          "text": "Ask each team member to turn on memory and tell Claude the structure once.",
+          "correct": false,
+          "why": "Memory is personal and isn't built to hold an exact procedure, so results would differ from person to person, and there is no single version to update."
+        },
+        {
+          "id": "d",
+          "text": "Have everyone paste the structure into their personal instructions in Settings, so it applies to every chat.",
+          "correct": false,
+          "why": "Personal instructions apply to every conversation, not just incident summaries, and each person keeps their own copy, so the copies drift apart when the structure changes."
+        }
+      ],
+      "takeaway": "For a procedure people must follow the same way wherever they work, use a shared Skill rather than Project instructions or personal settings.",
+      "difficulty": 3,
+      "source": "Capability selection",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-3.1-01",
+      "skillId": "3.1",
+      "title": "Three tasks, three tools",
+      "goal": "Try three small tasks with made-up data, see which Claude capability fits each one, and practice saying why.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Plain chat: ask \"Write a two-sentence thank-you to a colleague who covered my shift on Friday.\" Notice that nothing more than a chat was needed.",
+        "Code: paste this made-up data, \"Week 1: 42 orders. Week 2: 37 orders. Week 3: 51 orders. Week 4: 46 orders.\", and ask \"Use code to calculate the total and the weekly average, and make a small bar chart.\" Check the total yourself: it should be 176.",
+        "Artifact: ask \"Make a one-page checklist for welcoming a new volunteer, as an artifact I can edit.\" Change one line, either yourself or by asking Claude.",
+        "Without running anything, write which tool you would choose for each of these, and why: a single fact you need today; an overview of five competitors with sources; a weekly report built from a file a colleague updates every day.",
+        "If Claude can't run code or make files, turn on Settings → Capabilities → \"Create and edit files\" (called \"Code execution and file creation\" in older layouts). If something still isn't available, note what you would have used."
+      ],
+      "checklist": [
+        "I used a plain chat for a one-off task",
+        "I had exact numbers calculated with code and checked the total",
+        "I made an artifact and changed one line in it",
+        "I matched three more tasks to a capability and said why"
+      ],
+      "safetyNote": "Use only the made-up data in the steps. Don't upload work files, customer data or anything with real names in it.",
+      "reviewed": false
+    }
+  ]
 }
