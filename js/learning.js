@@ -4,9 +4,10 @@
 
 // A missed question comes back after REVIEW_INTERVALS_DAYS[step] days.
 // Each right answer on a due review moves it one step along; a wrong answer
-// sends it back to step 0. CLEAR_AFTER right answers in a row clears it.
+// sends it back to step 0. CLEAR_AFTER right answers in a row clears it, so a
+// missed question comes back after 1 day, then 3 days, then 7 days.
 export const REVIEW_INTERVALS_DAYS = [1, 3, 7];
-export const CLEAR_AFTER = 2;
+export const CLEAR_AFTER = 3;
 
 
 /** Local midnight `days` days after `date`, so "next day" means tomorrow, whatever the hour. */
@@ -67,13 +68,19 @@ export function reviewQueue(course, cp, now = new Date()) {
   return { due: items.filter((i) => i.due), later: items.filter((i) => !i.due) };
 }
 
-/** Pick up to `max` questions for a skill session: unseen first, then last-wrong, then the rest. */
-export function pickSkillQuestions(course, cp, skillId, max = 5) {
+/**
+ * Pick up to `max` questions for a skill session: questions due for review
+ * first, then unseen ones, then the rest (last answered wrong before last
+ * answered right). The picked questions keep their course order.
+ */
+export function pickSkillQuestions(course, cp, skillId, max = 5, now = new Date()) {
   const qs = course.questionsBySkill.get(skillId) ?? [];
   const rank = (q) => {
+    const item = cp.review[q.id];
+    if (item && isDue(item, now)) return 0;
     const a = cp.answers[q.id];
-    if (!a) return 0;
-    return a.last ? 2 : 1;
+    if (!a) return 1;
+    return a.last ? 3 : 2;
   };
   return qs
     .map((q, i) => ({ q, i, r: rank(q) }))
