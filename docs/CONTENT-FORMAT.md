@@ -148,7 +148,7 @@ that has shipped — progress is stored by id.
 | `options` | At least `selectCount + 1`. Exactly `selectCount` have `correct: true`. **Every option needs a `why`** — shown after answering, for right and wrong options alike. |
 | option text | Options are shuffled, so never write "A and B", "all of the above" or "none of the above" (the check rejects the last three). |
 | `takeaway` | Shown after every answer and on the skill summary. |
-| `difficulty` | 1 (recall/obvious), 2 (apply), 3 (judgement between close options). |
+| `difficulty` | 1 (recall/obvious), 2 (apply), 3 (judgment between close options). |
 | `source` | The exam-guide skill name this item tests. |
 | `reviewed` | `true` only after a human has checked accuracy and wording. `false` shows a "draft" note. |
 | `shuffleOptions` | Optional, default `true`. |
@@ -190,6 +190,11 @@ from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
 
 **Warnings (pass):** a skill with no lesson · a domain with no skills · a
 lesson over 4 minutes · a JSON file in a course folder not listed in
-`domainFiles`.
+`domainFiles` · a domain where the correct answer is the longest option in
+more than 40% of questions.
+
+It also prints, per domain, how often the correct answer is the longest
+option (ties count). Learners notice when the right answer is usually the
+longest — or never the longest — so aim for roughly a quarter.
 
 It also prints a coverage table (lessons / questions / missions per skill).
