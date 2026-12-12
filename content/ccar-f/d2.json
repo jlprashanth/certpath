@@ -31,6 +31,36 @@
         "ruleOfThumb": "Describe tools so a stranger could choose between them, and give each agent only the tools its job needs.",
         "commonTrap": "Patching wrong tool picks with keyword rules in the system prompt (\"if the message mentions X, call Y\"). They fire on messages you didn't mean and can override good descriptions. Fix the descriptions first."
       }
+    },
+    {
+      "id": "l-2B-01",
+      "skillId": "2B",
+      "title": "Tool errors the agent can act on, and MCP servers at the right scope",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A tool error should say what went wrong and whether trying again can help, like a good error message tells a person what to do next. Share team MCP servers in a committed `.mcp.json` with `${VARIABLES}` for secrets; keep personal ones in your own `~/.claude.json`.",
+        "plainWords": "An MCP tool marks a failed call with `isError: true` in its result. The flag alone, or a bare \"Operation failed\", leaves the agent guessing: it may repeat a call that can never work, or give up on one that would work a second later. Put the details in the error's text:\n```json\n{\n  \"errorCategory\": \"transient\",\n  \"isRetryable\": true,\n  \"message\": \"The order service timed out.\"\n}\n```\n`isRetryable` says whether the same call can succeed if tried again. The guide's four kinds of error:\n• transient (timeout, service unavailable): retry.\n• validation (bad input, such as a malformed date): fix the input, then call again.\n• business (a policy says no, such as a final-sale item): don't retry; explain it to the customer. (The guide also writes this as `retriable: false`.)\n• permission (the agent isn't allowed): don't retry; escalate or ask.\n\nA search that ran fine and found nothing is not an error: return a normal result with an empty list. As an error, it makes the agent retry or escalate for nothing.\n\nA subagent retries its own transient errors and passes up only what it can't fix, with what it tried and any partial results.\n\n(Spelling: MCP uses `isError`; the Claude API's `tool_result` block and the Python Agent SDK use `is_error`.)\n\nMCP servers in Claude Code:\n• Project scope: `.mcp.json` at the repository root, committed, so the whole team gets the same servers.\n• User scope: `~/.claude.json`, for personal or experimental servers.\n`claude mcp add --scope project` writes to `.mcp.json`; `--scope user` writes to `~/.claude.json`. Today's docs add a third scope, local (the default): also in `~/.claude.json`, but for one project only.\n\nNever put a secret in `.mcp.json`. Write `${GITHUB_TOKEN}` and let each person set the variable (`${VAR:-default}` adds a fallback).\n\nTools from all configured servers are discovered at connection time and available together. (Today, tool search loads tool names first and full definitions when needed.) If the agent picks a built-in tool over a more capable MCP tool, the MCP tool's description is too thin: say what it can do and what it returns. Use existing community servers for standard systems such as Jira; build your own for team-specific workflows.\n\nResources, unlike tools, expose content to read: issue summaries, a documentation tree, database schemas. A catalog shared as a resource shows what exists without exploratory tool calls.",
+        "examples": [
+          {
+            "title": "QA: a test-data tool whose errors say what to do",
+            "body": "Situation: a test-automation agent creates accounts on a staging system with an MCP tool, `create_test_account`. When the email is already taken, the tool returns \"Operation failed\". The agent sends the identical call five times, then marks the test \"blocked by environment\".\n\nGood move: return the reason and whether a repeat can work.\n```json\n{\n  \"errorCategory\": \"validation\",\n  \"isRetryable\": false,\n  \"message\": \"The email qa-user-17@example.test is already in use. Call again with a different email.\"\n}\n```\nStaging outages now return `\"transient\"` with `isRetryable: true`.",
+            "why": "The agent changes the email instead of repeating a call that can't work, and the test report no longer blames the environment for a data clash."
+          },
+          {
+            "title": "Architect: a community server and a custom one, shared by the team",
+            "body": "Situation: a team wants its agents to read and update Jira tickets and to request sign-off through the team's own release process.\n\nGood move: use an existing community Jira server, and write a small custom server with only `request_signoff` and `get_signoff_status`. Both go in the committed `.mcp.json`, with secrets as variables:\n```json\n{\n  \"mcpServers\": {\n    \"jira\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"<jira-mcp-package>\"],\n      \"env\": {\"JIRA_API_TOKEN\": \"${JIRA_API_TOKEN}\"}\n    },\n    \"signoff\": {\n      \"type\": \"http\",\n      \"url\": \"https://signoff.internal.example/mcp\",\n      \"headers\": {\"Authorization\": \"Bearer ${SIGNOFF_TOKEN}\"}\n    }\n  }\n}\n```",
+            "why": "The standard system gets a maintained server for free; custom code covers only what is unique to the team. Every teammate gets both servers, and each person's tokens stay in their own environment."
+          },
+          {
+            "title": "Architect: a schema catalog as a resource",
+            "body": "Situation: a developer-productivity agent uses a database MCP server. To find the right table it calls `describe_table` on one table after another, often 30 calls before any real work.\n\nGood move: the server exposes the schema catalog as a resource (every table with a one-line purpose and its key columns). `describe_table` and `run_query` stay as tools for the actual work.",
+            "why": "The agent sees what exists in one read instead of exploring by trial and error, and the tools stay for actions."
+          }
+        ],
+        "ruleOfThumb": "Errors say what happened and whether to retry; secrets live in variables, never in `.mcp.json`.",
+        "commonTrap": "Treating \"nothing found\" as an error, or hiding a real failure as an empty result. Both make the agent act on something false: it retries a search that worked, or tells a customer they have no orders when the database was down."
+      }
     }
   ],
   "questions": [
@@ -287,6 +317,264 @@
       "difficulty": 3,
       "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
       "reviewed": false
+    },
+    {
+      "id": "q-2B-01",
+      "skillId": "2B",
+      "scenario": 2,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Code Generation with Claude Code. A developer set up the team's design-system MCP server, which looks up approved UI components, in their own `~/.claude.json`, with the server's access token typed into the entry. Teammates' sessions don't have the server, and new hires keep asking how to get it. Which TWO steps make it a shared team server? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the server's entry into `.mcp.json` at the repository root and commit that file.",
+          "correct": true,
+          "why": "Correct. Project scope is for shared team tooling: everyone who clones the repository gets the same server. (`claude mcp add --scope project` writes to the same file.)"
+        },
+        {
+          "id": "b",
+          "text": "Replace the token with `${DESIGN_SYSTEM_TOKEN}` and have each developer set that variable.",
+          "correct": true,
+          "why": "Correct. Environment variable expansion keeps the secret out of the repository while the configuration itself is shared."
+        },
+        {
+          "id": "c",
+          "text": "Commit the entry with the token as it is, as the repository is private to the company.",
+          "correct": false,
+          "why": "Anyone with repository access, and every clone, fork and backup, then holds a working token. A private repository is not a secret store."
+        },
+        {
+          "id": "d",
+          "text": "Send each teammate a copy of the developer's `~/.claude.json` to place in their own home folder unchanged.",
+          "correct": false,
+          "why": "That file holds the developer's personal servers and credentials, and the copies drift apart as soon as anyone changes theirs."
+        },
+        {
+          "id": "e",
+          "text": "Describe the server, its address and its purpose in the project CLAUDE.md so Claude Code connects to it.",
+          "correct": false,
+          "why": "CLAUDE.md gives Claude instructions; it doesn't configure MCP servers. Nothing would connect."
+        }
+      ],
+      "takeaway": "Shared MCP servers go in a committed `.mcp.json`, with secrets written as `${VARIABLES}` that each person sets.",
+      "difficulty": 1,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-02",
+      "skillId": "2B",
+      "scenario": 3,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent calls an MCP tool, `search_archive`, to find internal reports on a topic. When a query matches nothing, the tool returns `isError: true` with \"Search failed\". The subagent retries three times, and the final report lists the archive as \"unavailable\" although it was working. What should the tool return when a query matches nothing?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A normal result, without `isError`, holding an empty list of reports plus the exact query that was run.",
+          "correct": true,
+          "why": "Correct. The search worked and the answer is \"none\". A successful empty result lets the subagent move on and report a gap in the evidence, not an outage."
+        },
+        {
+          "id": "b",
+          "text": "`isError: true` with `isRetryable: false`, so the subagent stops retrying the search.",
+          "correct": false,
+          "why": "It ends the retries, but it still says the search failed, so the report still calls the archive unavailable."
+        },
+        {
+          "id": "c",
+          "text": "`isError: true` with `errorCategory` \"transient\", so the coordinator can decide whether to try later.",
+          "correct": false,
+          "why": "Nothing went wrong, so there is nothing to try later. Calling it transient sends the system after a failure that didn't happen."
+        },
+        {
+          "id": "d",
+          "text": "`isError: true` with the archive's raw status code and query text for the coordinator to interpret.",
+          "correct": false,
+          "why": "The coordinator gets more detail about a failure that never happened. A query with no matches is a successful answer."
+        }
+      ],
+      "takeaway": "A query that runs and finds nothing is a successful, empty result, not an error.",
+      "difficulty": 1,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-03",
+      "skillId": "2B",
+      "scenario": 4,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Developer Productivity with Claude. The agent updates tickets through an MCP tool, `update_ticket`, which returns \"Operation failed\" for every problem. Logs show the agent calling it five times in a row when the engineer isn't allowed to close tickets in the FIN project, and giving up at once when the tracker briefly answers \"service unavailable\". Which TWO changes to the tool's error responses fix this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "For a missing permission, return `errorCategory` \"permission\", `isRetryable: false` and the missing permission.",
+          "correct": true,
+          "why": "Correct. The agent learns that repeating the call can't help, and it can tell the engineer what access to ask for."
+        },
+        {
+          "id": "b",
+          "text": "For \"service unavailable\", return `errorCategory` \"transient\" and `isRetryable: true`, as a retry often works.",
+          "correct": true,
+          "why": "Correct. The agent now knows a short wait and a retry are worth it, instead of giving up on a blip."
+        },
+        {
+          "id": "c",
+          "text": "Have the tool retry every failure up to three times with exponential backoff before it returns any error to the agent.",
+          "correct": false,
+          "why": "One rule for every error spends retries on problems that can't change, such as a missing permission, and still hides why the call failed."
+        },
+        {
+          "id": "d",
+          "text": "Return the tracker's raw HTTP status code and full response body, so the agent has every detail it could need.",
+          "correct": false,
+          "why": "The agent has to guess what a 403 or a 503 means for its next move. A category and a retry flag say it directly."
+        },
+        {
+          "id": "e",
+          "text": "Add to the system prompt: \"If update_ticket fails, explain the failure to the engineer in plain words and stop.\"",
+          "correct": false,
+          "why": "The agent would stop on blips that a retry fixes, and it still couldn't explain a failure it can't see."
+        }
+      ],
+      "takeaway": "Return an error category and a retry flag, so the agent retries transient failures and stops on permission errors.",
+      "difficulty": 2,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-04",
+      "skillId": "2B",
+      "scenario": 4,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Developer Productivity with Claude. Your agent has an MCP tool, `find_references`, described only as \"Finds references.\" It searches all 40 of the company's repositories and returns each caller of a function with its repository, file and line. Engineers asking \"Who calls `charge_card`?\" get answers from Grep over the current repository, and callers elsewhere are missed. What should you change first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Expand the description of `find_references`: what it searches, what it returns, and when it beats a text search.",
+          "correct": true,
+          "why": "Correct. The agent picks tools by their descriptions. \"Finds references\" doesn't say this tool can do what Grep can't, so the agent falls back on the built-in it knows."
+        },
+        {
+          "id": "b",
+          "text": "Remove Grep from the agent's tools, so it has no choice but to use `find_references` for searches.",
+          "correct": false,
+          "why": "Grep is still the right tool for text searches in the current repository, such as finding an error message. Removing it trades one bad choice for another."
+        },
+        {
+          "id": "c",
+          "text": "Add a line to the system prompt telling the agent to prefer MCP tools over built-in tools whenever both could work.",
+          "correct": false,
+          "why": "A blanket rule pushes the agent toward MCP tools even when a built-in fits better, and the tool's description still says nothing useful."
+        },
+        {
+          "id": "d",
+          "text": "Rename `find_references` to `grep_all_repos` so it sounds like the tool the agent already uses.",
+          "correct": false,
+          "why": "A clearer name helps a little, but the description still doesn't say what the tool returns or when to choose it over Grep."
+        }
+      ],
+      "takeaway": "If the agent prefers a built-in tool over a more capable MCP tool, describe the MCP tool's capabilities and outputs in detail.",
+      "difficulty": 2,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-05",
+      "skillId": "2B",
+      "scenario": 3,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent works with the company's report library through an MCP server. Before each task it calls `search_library` 15–20 times with broad queries just to learn which reports, years and topics exist, and only then starts the real analysis. What change best cuts these exploratory calls?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Expose the library's catalog (titles, years, topics) as an MCP resource, and keep `search_library` as a tool.",
+          "correct": true,
+          "why": "Correct. Resources are for content the agent should be able to see, such as a catalog; tools are for actions. With the catalog visible, the subagent doesn't have to discover it by searching."
+        },
+        {
+          "id": "b",
+          "text": "Add a `list_all_reports` tool to the server that returns the whole catalog, with titles, years and topics, in one call.",
+          "correct": false,
+          "why": "Closer, but a catalog is content, not an action, and as a tool the subagent still has to decide to call it. The guide's pattern exposes catalogs as resources."
+        },
+        {
+          "id": "c",
+          "text": "Paste the full catalog into the subagent's system prompt each time the system is deployed.",
+          "correct": false,
+          "why": "The catalog goes stale as reports are added, and every task carries the whole list in its context whether it needs it or not."
+        },
+        {
+          "id": "d",
+          "text": "Raise the subagent's turn limit so the exploration no longer crowds out the analysis.",
+          "correct": false,
+          "why": "It accepts the wasted calls instead of removing them."
+        }
+      ],
+      "takeaway": "Expose content catalogs as MCP resources so agents can see what exists without exploratory tool calls; keep tools for actions.",
+      "difficulty": 3,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-06",
+      "skillId": "2B",
+      "scenario": 1,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Customer Support Resolution Agent. You are reviewing how your MCP tools report problems. Which TWO tool results are designed well? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`lookup_order` when the order database times out: `isError: true`, `errorCategory` \"transient\", `isRetryable: true` and a short description.",
+          "correct": true,
+          "why": "Correct. The agent knows a retry is worth it, and the description helps if it later has to explain a delay."
+        },
+        {
+          "id": "b",
+          "text": "`process_refund` for an order past the 30-day refund window: `isError: true`, `isRetryable: false` and an explanation to pass on to the customer.",
+          "correct": true,
+          "why": "Correct. A business-rule error shouldn't be retried, and a customer-friendly explanation lets the agent tell the customer why (the guide writes this flag as `retriable: false`)."
+        },
+        {
+          "id": "c",
+          "text": "`lookup_order` when the email given has no orders: `isError: true`, `errorCategory` \"validation\" and `isRetryable: false`.",
+          "correct": false,
+          "why": "The lookup worked and found nothing. That is a successful, empty result, and marking it as an error makes the agent treat a normal answer as a failure."
+        },
+        {
+          "id": "d",
+          "text": "`get_customer` when the agent's service account can't read closed accounts: `errorCategory` \"permission\" and `isRetryable: true`.",
+          "correct": false,
+          "why": "A missing permission won't change on a second try. It should be marked not retryable, so the agent escalates instead of repeating the call."
+        },
+        {
+          "id": "e",
+          "text": "`process_refund` for every kind of failure: `isError: true` with the text \"Operation failed\".",
+          "correct": false,
+          "why": "A uniform message hides whether to retry, explain or escalate, so the agent can't choose a sensible recovery."
+        }
+      ],
+      "takeaway": "A good tool error names its category and whether a retry can help; business-rule errors also carry an explanation for the customer.",
+      "difficulty": 3,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -311,6 +599,29 @@
         "I can say what `auto`, `any` and a forced `tool` each guarantee"
       ],
       "safetyNote": "Use only the made-up library data, in a new, empty practice folder. Don't connect a real MCP server or a real account. On Path A, keep your API key out of files and keep `max_tokens` small.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2B-01",
+      "skillId": "2B",
+      "title": "Design tool errors and set up a practice MCP config",
+      "goal": "Write structured errors for a made-up tool, decide what the agent should do with each, and set up a project and a personal MCP server in a practice folder without putting a secret in any file.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Handling errors with is_error\" in \"Handle tool calls\", and on code.claude.com read \"MCP installation scopes\" and \"Environment variable expansion in .mcp.json\" in the MCP page. Claude Code path (Pro plan): steps 4–6. Paper: steps 2, 3 and 7 in a notebook.",
+        "Made-up tool for a meeting-room app: `book_room(room, date, hours)`. Write the error JSON (`errorCategory`, `isRetryable`, `message`) for: (a) the booking service timed out; (b) the date is \"next Tuesday-ish\"; (c) the room is reserved for the board that day by company rule; (d) the user isn't allowed to book executive rooms. Then write the result for \"no rooms are free that day\".",
+        "Next to each, write what the agent should do: retry, fix the input, explain to the user, or escalate. Path A: define `book_room`, ask Claude to book a room, and answer its `tool_use` with a `tool_result` that has `\"is_error\": true` and your (c) JSON as its `content`. Read whether Claude retries or explains.",
+        "Claude Code path: make a new, empty practice folder and open a terminal in it (you need Node.js for `npx`). Create `.mcp.json`:\n```json\n{\n  \"mcpServers\": {\n    \"practice-files\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \".\"],\n      \"env\": {\"PRACTICE_TOKEN\": \"${PRACTICE_TOKEN}\"}\n    }\n  }\n}\n```\nThis is the reference file-system server, limited to this folder. `PRACTICE_TOKEN` is a made-up variable it ignores; it's there to practice expansion.",
+        "Run `claude mcp list` before setting the variable and read the missing-variable warning. Set it to a made-up value (`export PRACTICE_TOKEN=made-up-123`; in PowerShell, `$env:PRACTICE_TOKEN = \"made-up-123\"`) and list again. Start `claude` in the folder, approve the project server when asked, and run `/mcp` to see the server and its tools.",
+        "Add a personal server at user scope, check it, then remove it: `claude mcp add --scope user practice-notes -- npx -y @modelcontextprotocol/server-filesystem <full path to your practice folder>`, then `claude mcp list` (both servers appear), then `claude mcp remove practice-notes --scope user`.",
+        "Check: (a) transient, retryable; (b) validation, not retryable as it is: fix the date and call again; (c) a business rule: not retryable, with a message the user can read (the guide also writes `retriable: false`); (d) permission, not retryable: escalate or tell the user. \"No rooms free\" is a normal result with an empty list, not an error. Your `.mcp.json` holds `${PRACTICE_TOKEN}`, never a value."
+      ],
+      "checklist": [
+        "Each error has a category, a retry flag and a message a person can read",
+        "My \"no rooms free\" result is a normal result, not an error",
+        "My `.mcp.json` uses `${…}` for the token, and no secret is in any file",
+        "I know which scope writes to `.mcp.json` and which writes to `~/.claude.json`"
+      ],
+      "safetyNote": "Work in a new, empty practice folder with made-up data and a made-up token. The only server here is the reference file-system server limited to that folder; don't connect a real MCP server to a real account, and remove the user-scope server when you finish.",
       "reviewed": false
     }
   ]

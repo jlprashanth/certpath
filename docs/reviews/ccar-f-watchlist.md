@@ -258,3 +258,36 @@ Added on 2026-12-12 (M16, Domain 2).
   l-2A-01, m-2A-01
 - **Low.** `.claude/agents/*.md` `tools` field limits a subagent's tools. —
   m-2A-01 (see Subagents above)
+
+## MCP servers and errors — [Claude Code MCP](https://code.claude.com/docs/en/mcp), [SDK MCP](https://code.claude.com/docs/en/agent-sdk/mcp), [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), MCP spec 2025-11-25 (tools, resources)
+
+- **High — guide and docs differ.** Scopes: the guide names two, project
+  (`.mcp.json`, shared) and user (`~/.claude.json`, "personal/experimental").
+  The docs have three: local (the default for `claude mcp add`, stored in
+  `~/.claude.json` under the project's path, suggested for "personal
+  development servers, experimental configurations"), project and user. Items
+  teach the guide's two and give local in one line. — l-2B-01, q-2B-01,
+  m-2B-01
+- **High — guide and docs differ.** Discovery: the guide says tools from all
+  servers are discovered at connection time and available at once. Claude
+  Code's tool search (on by default) loads only tool names and server
+  instructions at start and full definitions when needed. One line in the
+  lesson; no question depends on it. — l-2B-01
+- **Med.** `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`,
+  `url` and `headers`; an unset variable gives a warning and stays unexpanded;
+  credential names such as `ANTHROPIC_API_KEY` read as empty in a remote
+  server's `url` and `headers`. — l-2B-01, q-2B-01, m-2B-01
+- **Med — spelling differs.** MCP results use `isError`; the Claude API's
+  `tool_result` and the Python Agent SDK's tool handlers use `is_error`. —
+  l-2B-01, m-2B-01
+- **Med — guide convention, not spec.** `errorCategory`, `isRetryable` and
+  `retriable` are the guide's fields for the error's content; the MCP spec
+  defines only `isError` and a content array. The guide spells the retry flag
+  both ways. — l-2B-01, q-2B-03, q-2B-06, m-2B-01
+- **Med.** Project servers from `.mcp.json` need approval in interactive
+  sessions; `claude -p` and the Agent SDK load them without asking. `claude
+  mcp add … --scope project|user`, `claude mcp list`, `claude mcp remove
+  <name> --scope <scope>`. — m-2B-01
+- **Low.** Resources are application-driven content (files, schemas); tools
+  are model-controlled actions. Claude Code mentions resources as
+  `@server:protocol://path`. — l-2B-01, q-2B-05
