@@ -31,6 +31,36 @@
         "ruleOfThumb": "Mark the draft against the brief, the sources and your field's standards, not against how well it reads.",
         "commonTrap": "Treating smooth writing as a sign of quality. The other trap is sending everything back to Claude: if the fix needs a decision, a missing fact or a sign-off only a person can give, another prompt won't produce it."
       }
+    },
+    {
+      "id": "l-2.2-01",
+      "skillId": "2.2",
+      "title": "Check the claim, not the confidence",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Claude can sound just as sure about something it made up, like a friend giving confident directions to a place they've never been. Before you rely on a specific claim, check it against a real source.",
+        "plainWords": "Claude uses the same confident voice whether a detail is solid or invented. Made-up content tends to turn up in a few familiar places:\n• Citations: a study, article or report that sounds real but doesn't exist, or exists but doesn't say what Claude claims.\n• Confident specifics: exact figures, dates, names, quotes and percentages, especially ones your sources don't contain.\n• Inconsistencies: a number that changes between paragraphs, or a summary that contradicts its own table.\n• Bias: one side of an issue presented as the whole picture, or unfair assumptions about a group of people.\n\nThree ways to check:\n• Source check: open the document you gave Claude and find the passage behind each key claim.\n• Citation review: open each cited link or reference. Does it exist, and does it say what Claude says it does?\n• Independent confirmation: for claims that aren't in your sources, check an authoritative source yourself, such as the official website or the original report.\n\nAsking Claude \"Is this accurate?\" is not verification. It may simply agree with itself, or fix one detail and add another. Checking means looking at something outside the answer.\n\nYou don't have to check every word. Focus on what someone will act on or repeat: numbers, names, quotes, dates and anything surprising. If you can't confirm a claim, remove it or mark it as unconfirmed.",
+        "examples": [
+          {
+            "title": "Education: a reading list with a book that doesn't exist",
+            "body": "Situation: a teacher asked Claude for six books about climate change for teenagers, with authors and a one-line summary of each.\n\nCheck: the teacher searched the library catalog for each title. Five are real. One title-and-author pair doesn't exist anywhere.\n\nGood move: remove it, ask Claude for a replacement, and look that one up too.",
+            "why": "Titles and authors are exactly the kind of confident specifics that can be invented. A quick catalog search catches the fake before students go looking for it."
+          },
+          {
+            "title": "QA: a bug report with an invented error code",
+            "body": "Situation: a tester pasted rough notes from a failed login test and asked Claude to write the bug report. The report reads well, but it says \"error code AUTH-401\" and \"fails in about 30% of attempts\". The notes say the screen showed only \"Login failed\", and that the tester tried three times and it failed every time.\n\nGood move: compare the report with the notes line by line, remove the error code, and replace the percentage with what was seen: \"failed 3 out of 3 tries\".",
+            "why": "Developers act on exact details, so an invented error code could send them hunting in the wrong place. Checking each specific against the tester's own notes keeps the report to what really happened."
+          },
+          {
+            "title": "Communications: a figure in a speech",
+            "body": "Situation: Claude's draft speech for a hospital's volunteer evening says \"Our volunteers gave 14,000 hours last year.\" The figure wasn't in the notes the communications officer provided.\n\nGood move: ask the volunteer coordinator for the real figure from the hospital's records, and use that. Don't ask Claude to confirm its own number.",
+            "why": "The figure came from nowhere the officer can point to, so only an outside source can confirm it. Claude agreeing with itself wouldn't prove anything."
+          }
+        ],
+        "ruleOfThumb": "The more specific and important a claim is, the more it needs a source you've opened yourself.",
+        "commonTrap": "Trusting a claim because it has a citation, a precise number or a confident tone. Those are exactly where invented details hide. The opposite trap is deleting every specific to be safe: check them, keep what's confirmed, and remove or flag the rest."
+      }
     }
   ],
   "questions": [
@@ -261,6 +291,234 @@
       "difficulty": 3,
       "source": "Output evaluation and fitness for purpose",
       "reviewed": false
+    },
+    {
+      "id": "q-2.2-01",
+      "skillId": "2.2",
+      "stem": "An HR coordinator asks Claude for a short staff-intranet article on the benefits of taking regular breaks. They don't provide any sources. The draft says that \"a 2019 university study found hourly breaks raise productivity by 23%.\" What should the coordinator do before publishing?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the study and confirm it exists and says what the draft claims; if it can't be found, cut the claim.",
+          "correct": true,
+          "why": "Correct. A specific study and figure that nobody supplied could be invented. Finding the original is the only way to know."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude whether the study is real and to add a link, so readers can look it up for themselves.",
+          "correct": false,
+          "why": "Claude confirming its own claim isn't independent, and a link it adds could be wrong too. The coordinator needs to find the study."
+        },
+        {
+          "id": "c",
+          "text": "Keep the claim but change \"23%\" to \"noticeably\", since a softer claim is less likely to be challenged.",
+          "correct": false,
+          "why": "This still tells staff a study found the result, and the study may not exist. Softening an unchecked claim doesn't make it true."
+        },
+        {
+          "id": "d",
+          "text": "Publish it as written, since an intranet article is low-risk and staff are unlikely to look up the study.",
+          "correct": false,
+          "why": "Low stakes can justify a lighter review, but not repeating research that may be made up. Checking one claim takes minutes."
+        }
+      ],
+      "takeaway": "A specific citation you didn't supply must be found and checked before you rely on it.",
+      "difficulty": 1,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.2-02",
+      "skillId": "2.2",
+      "stem": "An operations analyst uploads a 30-page supplier contract and asks Claude for a summary. The summary says the supplier must deliver within five business days of an order. The analyst plans to build that figure into the team's planning schedule. What is the best way to verify it?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the delivery clause in the contract itself and confirm the figure there before using it.",
+          "correct": true,
+          "why": "Correct. The contract is the source, and it's in hand. Checking the clause itself is quick and settles it."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to quote the clause it used, so the analyst can see exactly where the five days came from.",
+          "correct": false,
+          "why": "A quote helps you find the clause, but it's still Claude's text, and a quote can be wrong too. Open the contract and read the clause."
+        },
+        {
+          "id": "c",
+          "text": "Compare it with the delivery time the previous supplier offered, since contracts in the same industry tend to match.",
+          "correct": false,
+          "why": "Another supplier's terms say nothing about what this contract says. The check has to be against this contract."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude for a second summary in a new chat and see whether the two agree on the delivery time.",
+          "correct": false,
+          "why": "Two answers from Claude agreeing isn't independent confirmation; both come from the same kind of reading. The contract is the only real check."
+        }
+      ],
+      "takeaway": "When a claim comes from a document you have, verify it in that document, not in Claude's answer.",
+      "difficulty": 1,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.2-03",
+      "skillId": "2.2",
+      "stem": "An education coordinator uses Claude with web search to help write a grant application for a reading-tutoring program. The draft says that \"students in programs like ours gain two grade levels in reading in a year\", citing a linked research report. It also says the state education department recommends tutoring for all struggling readers. Which TWO steps best verify these claims? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the linked report and check that it contains the claim and the figure as written.",
+          "correct": true,
+          "why": "Correct. A citation only helps if the source really says what the draft claims. Reading it is the check."
+        },
+        {
+          "id": "b",
+          "text": "Check the state education department's own website for the recommendation the draft describes.",
+          "correct": true,
+          "why": "Correct. The department is the authority for its own recommendations, so its website is the independent source to check."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to add two more sources for each claim, so the application looks well supported.",
+          "correct": false,
+          "why": "More citations aren't more proof. Each new one would need checking too, and none of this confirms the original claims."
+        },
+        {
+          "id": "d",
+          "text": "Click each link to make sure it opens a real page, since a working link shows the source is genuine.",
+          "correct": false,
+          "why": "A link can work and still not support the claim, or say something different. You have to read what the page says."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude in a new chat whether the figures are right, so the check isn't swayed by the first chat.",
+          "correct": false,
+          "why": "A new chat is still Claude checking Claude. Independent confirmation means a source outside the answer."
+        }
+      ],
+      "takeaway": "Verify a cited claim by reading the source itself; a working link, more citations or Claude's own check don't confirm it.",
+      "difficulty": 2,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.2-04",
+      "skillId": "2.2",
+      "stem": "A project manager pastes in three weekly status emails and asks Claude for a summary for the project sponsor. The summary opens with \"the project is on budget\", but a later paragraph says \"spending is 8% over plan after the vendor invoice.\" What is the best response?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the three status emails to see which statement is right, then correct the summary to match.",
+          "correct": true,
+          "why": "Correct. A contradiction means at least one claim is wrong. The emails are the source, so they settle it."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to make the summary consistent, so both statements agree before it goes to the sponsor.",
+          "correct": false,
+          "why": "Claude may make it consistent by picking the wrong version. The project manager needs to know which one is true, and only the emails show that."
+        },
+        {
+          "id": "c",
+          "text": "Delete the paragraph about the vendor invoice, since the opening line is what the sponsor will read first.",
+          "correct": false,
+          "why": "This keeps whichever statement comes first, not whichever is true. If spending really is over plan, the sponsor gets the wrong picture."
+        },
+        {
+          "id": "d",
+          "text": "Add a note that the budget figures are still being confirmed, since the sponsor needs the summary today.",
+          "correct": false,
+          "why": "The answer is in the emails already pasted in, so it can be confirmed now. Sending a known contradiction just passes the problem on."
+        }
+      ],
+      "takeaway": "When an output contradicts itself, settle it from the source, not by asking Claude to choose.",
+      "difficulty": 2,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.2-05",
+      "skillId": "2.2",
+      "stem": "A communications manager gives Claude the full transcript of a 40-minute staff town hall and asks for a newsletter summary with quotes from the director. The summary includes four quotes. Three appear word for word in the transcript. The fourth, \"We will not cut a single job this year,\" doesn't appear, although the director did talk about staffing in general terms. What should the manager do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop the fourth quote, or replace it with the director's actual words on staffing from the transcript.",
+          "correct": true,
+          "why": "Correct. A quote must match the source. The director never made this promise, and the transcript has their real words to use instead."
+        },
+        {
+          "id": "b",
+          "text": "Change it to a paraphrase, \"the director said no jobs would be cut\", so it no longer claims to be exact.",
+          "correct": false,
+          "why": "Tempting, but the problem isn't the quotation marks. The director never made that promise, and a paraphrase still says they did."
+        },
+        {
+          "id": "c",
+          "text": "Keep it, since it fairly sums up the director's comments on staffing and quotes make the article stronger.",
+          "correct": false,
+          "why": "Talking about staffing in general isn't promising no job cuts. Staff would read it as a commitment the director never made."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to check all four quotes against the transcript and fix any that don't match, so nothing slips through.",
+          "correct": false,
+          "why": "The manager has already found the problem, and Claude produced it in the first place. Its re-check isn't independent; the transcript is."
+        }
+      ],
+      "takeaway": "A quote must match the source word for word; a claim the speaker never made can't be rescued by rewording it.",
+      "difficulty": 3,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.2-06",
+      "skillId": "2.2",
+      "stem": "An operations manager uses Claude with web search to research a new rule on rest breaks for delivery drivers, to update the company's driver policy. Claude's answer cites a government transport agency page, an industry blog and a law firm's article, and says the rule takes effect on March 1. The policy will go to 200 drivers and must be right. Which TWO steps best verify the answer before the policy is written? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the government agency page and confirm the rule and its start date there.",
+          "correct": true,
+          "why": "Correct. The agency that sets the rule is the authoritative source. Checking it directly confirms both the rule and the date."
+        },
+        {
+          "id": "b",
+          "text": "Treat claims made only by the blog or the law firm as unconfirmed until an official source backs them up.",
+          "correct": true,
+          "why": "Correct. Secondary sources can be out of date or simplified. Claims only they make need official backing before they go into policy."
+        },
+        {
+          "id": "c",
+          "text": "Count how many of the three sources give March 1, since agreement between sources confirms the date.",
+          "correct": false,
+          "why": "Sources often copy each other, so three saying the same thing can all trace back to one error. Authority matters more than agreement."
+        },
+        {
+          "id": "d",
+          "text": "Rely on the law firm's article, since lawyers summarize regulations for a living and explain them in plain terms.",
+          "correct": false,
+          "why": "A law firm's article can be helpful background, but it's still someone else's summary. The rule itself is on the agency's page."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude which of the three sources is most reliable, so the manager knows which one to base the policy on.",
+          "correct": false,
+          "why": "This leaves the judgment, and the check, to the tool that wrote the answer. The manager can see which source is official and open it."
+        }
+      ],
+      "takeaway": "For facts that must be right, confirm them in the authoritative original source; agreement between other sources isn't proof.",
+      "difficulty": 3,
+      "source": "Hallucination detection and verification",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -285,6 +543,29 @@
         "I named at least one thing only a person could decide"
       ],
       "safetyNote": "Use only the made-up fact sheet. Don't paste real work documents, real names or contact details.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2.2-01",
+      "skillId": "2.2",
+      "title": "Open the sources yourself",
+      "goal": "See how well a sourced summary holds up when you open its sources and check each claim.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Pick a public topic you know a little about, such as how a well-known national park was founded or the history of a famous bridge.",
+        "Ask: \"Search the web and write a 150-word summary of [your topic], with a source for each claim.\" If Claude answers without sources, ask it to search the web and cite them. Depending on your version of claude.ai, web search may be a setting you turn on or something Claude does when it helps.",
+        "Choose three claims that contain a specific detail: a date, a number or a name.",
+        "Open the source cited for each one. Mark each claim: confirmed, the source says something different, or not in the source.",
+        "For any claim that isn't confirmed, find an authoritative source yourself, such as an official website, and check it there.",
+        "Finally, ask Claude: \"Are all of these claims accurate?\" Compare its answer with what you found. Why isn't its answer the same as your check?"
+      ],
+      "checklist": [
+        "I opened three cited sources myself",
+        "I marked each claim as confirmed, different or not in the source",
+        "I checked an unconfirmed claim against an authoritative source",
+        "I can explain why asking Claude to confirm isn't verification"
+      ],
+      "safetyNote": "Choose a public topic and don't share personal information. Only open links you're comfortable visiting, and don't sign in to anything from a cited link.",
       "reviewed": false
     }
   ]
