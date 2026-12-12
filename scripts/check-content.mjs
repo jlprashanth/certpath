@@ -20,6 +20,9 @@ const rel = (p) => relative(ROOT, p) || '.';
 const COURSE_STATUSES = ['active', 'coming-soon'];
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
 const SELECT_N = /\bselect\s+(one|two|three|four|five|six|\d+)\b/gi;
+// Answer-length bias: if the right answer is usually the longest option,
+// candidates learn to pick the longest. Warn above this share, per domain.
+const LONGEST_CORRECT_WARN = 0.4;
 
 function readJson(path) {
   const file = rel(path);
@@ -156,13 +159,14 @@ function checkCourse(entry, coursePath) {
 
   // Domain files
   const itemIds = new Map(); // id -> file where first seen
+  const lengthStats = []; // one entry per domain file
   const courseDir = dirname(coursePath);
   const listed = new Set();
   (Array.isArray(course.domainFiles) ? course.domainFiles : []).forEach((name) => {
     if (!isStr(name)) return err(file, `domainFiles contains a non-string entry`);
     if (listed.has(name)) err(file, `domainFiles lists "${name}" twice`);
     listed.add(name);
-    checkDomainFile(join(courseDir, name), { domainIds, skills, itemIds });
+    checkDomainFile(join(courseDir, name), { domainIds, skills, itemIds, lengthStats });
   });
   // Files on disk that are not listed would never load in the app.
   for (const f of readdirSync(courseDir)) {
@@ -174,7 +178,7 @@ function checkCourse(entry, coursePath) {
   for (const s of skills.values()) {
     if (s.lessons === 0) warn(file, `skill ${s.id} "${s.title}" has no lesson`);
   }
-  coverageTables.push({ course, skills });
+  coverageTables.push({ course, skills, lengthStats });
 }
 
 function checkDomainFile(path, ctx) {
@@ -209,6 +213,9 @@ function checkDomainFile(path, ctx) {
     if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
   });
 
+  const lengths = { file, domainId: doc.domainId, total: 0, longest: 0 };
+  ctx.lengthStats.push(lengths);
+
   doc.questions.forEach((q, i) => {
     const where = `questions[${i}]${q?.id ? ` (${q.id})` : ''}`;
     if (!requireFields(file, where, q, {
@@ -237,6 +244,14 @@ function checkDomainFile(path, ctx) {
     });
     if (q.options.length < q.selectCount + 1) err(file, `${where}: needs more options than selectCount (${q.options.length} options, select ${q.selectCount})`);
     if (correct !== q.selectCount) err(file, `${where}: ${correct} option(s) marked correct but selectCount is ${q.selectCount}`);
+
+    // Is a correct option the longest one (ties count)?
+    const sized = q.options.filter((o) => isObj(o) && isStr(o.text));
+    if (sized.length > 0) {
+      const max = Math.max(...sized.map((o) => o.text.length));
+      lengths.total++;
+      if (sized.some((o) => o.correct === true && o.text.length === max)) lengths.longest++;
+    }
 
     const mentions = [...q.stem.matchAll(SELECT_N)].map((m) => {
       const w = m[1].toLowerCase();
@@ -302,6 +317,20 @@ for (const { course, skills } of coverageTables) {
   }
   console.log('-'.repeat(w + 28));
   console.log(`${pad('Total', w)}${pad(totals.lessons, 9)}${pad(totals.questions, 11)}${totals.missions}`);
+}
+
+for (const { course, lengthStats } of coverageTables) {
+  const withQuestions = lengthStats.filter((s) => s.total > 0);
+  if (withQuestions.length === 0) continue;
+  console.log(`\nCorrect answer is the longest option — ${course.code} (warn above ${Math.round(LONGEST_CORRECT_WARN * 100)}%)`);
+  for (const s of withQuestions) {
+    const share = s.longest / s.total;
+    const pct = Math.round(share * 100);
+    console.log(`  ${pad(s.domainId, 6)}${pad(`${s.longest} of ${s.total}`, 10)}${pct}%`);
+    if (share > LONGEST_CORRECT_WARN) {
+      warn(s.file, `the correct answer is the longest option in ${s.longest} of ${s.total} questions (${pct}%); vary option lengths so length doesn't give the answer away`);
+    }
+  }
 }
 
 if (warnings.length) {
