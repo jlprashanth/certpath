@@ -1,7 +1,1130 @@
 {
   "schemaVersion": 1,
   "domainId": "d4",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-4.1-01",
+      "skillId": "4.1",
+      "title": "From question to plan: check every handoff",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A deliverable workflow is a relay race: each step hands the baton to the next. Check the baton at every handoff, because a mistake passed on early gets carried all the way to the finish.",
+        "plainWords": "Research, analysis and planning work usually runs through the same four steps:\n• Requirements: what must the final piece answer, for whom, and for which decision? Ask Claude to restate the request as a list of questions and the data each one needs, and fix that list before anything else.\n• Research with sources: gather facts with sources you can open, using research (on paid plans), web search, or documents you provide.\n• Analysis with code: when numbers must be exact, have Claude run code on the data instead of working them out in its head.\n• Synthesis: turn the checked findings into a plan people can act on: actions, owners, dates, and how you'll know it worked.\n\nEach step treats the one before it as true. A wrong figure in the research becomes a wrong chart, and then a confident recommendation built on it. Checking only at the end is harder: a polished plan hides where the mistake came in, and fixing it means redoing every step after it.\n\nSo check at each handoff, before the next step uses the output:\n• After requirements: does the list match what the person asking really needs?\n• After research: open the sources behind the facts you'll use.\n• After analysis: did it use all the data, and does one figure match when you work it out yourself?\n• After synthesis: does every action trace back to a checked finding?\n\nPass on only the checked result, such as a short list of findings, not the whole long chat. In newer versions of claude.ai, Claude can work through several steps on its own from one request. You can still ask it to stop after each step and show its sources and working, so you can check before it moves on.",
+        "examples": [
+          {
+            "title": "QA: a test plan that starts from the right requirements",
+            "body": "Situation: a QA analyst uses Claude to go from a user story to test cases, and later to a test summary for the release meeting.\n\nGood move: first, ask Claude to list every requirement it finds in the story. The analyst compares the list with the story and sees it left out \"orders over $500 need a manager's approval\". They add it, and only then ask for test cases from the corrected list.",
+            "why": "If that rule had been missed at the start, no test would have covered it, and the summary would have reported \"all tests passed\" for a release with an untested rule."
+          },
+          {
+            "title": "Operations: a staffing plan for the holiday rush",
+            "body": "Situation: an operations manager asks Claude to analyze last year's hourly sales with code, then suggest staffing levels for each store.\n\nGood move: before asking for the plan, they compare the analysis with a figure they already trust. Claude's December total is $40,000 lower than the finance report. The code had skipped rows with a blank store name. They fix the data and redo the analysis before moving on.",
+            "why": "One comparison with a trusted total caught the gap. Without it, the plan would have put too few staff in the busiest stores, and nothing in the finished plan would have shown why."
+          },
+          {
+            "title": "HR: a hybrid-work proposal built on research",
+            "body": "Situation: an HR advisor uses research to see how similar companies handle hybrid work, then asks Claude to turn the findings into a proposal for leadership.\n\nGood move: between the two steps, they open the sources behind the five findings they plan to use. One describes a law in another country that doesn't apply to them. They drop it and pass only the four checked findings to the next step.",
+            "why": "The proposal now rests only on findings that apply to the company. Had the foreign rule gone through, it would have shaped the proposal and looked just as well sourced as the rest."
+          }
+        ],
+        "ruleOfThumb": "Before a step's output feeds the next step, check it: the brief matches the need, the sources say what's claimed, the numbers add up, and every action traces back to a finding.",
+        "commonTrap": "Checking only the finished plan. By then a mistake from the first step has flowed into every step after it, and the polished result hides where it came in. The other trap is feeding the whole long chat into the next step instead of a short, checked list of findings."
+      }
+    },
+    {
+      "id": "l-4.2-01",
+      "skillId": "4.2",
+      "title": "Claude, Claude plus a check, or a person",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Hand out the steps of a process like jobs on a team: give Claude what it does well, check what matters, and keep the parts that need a person's judgment, care or signature.",
+        "plainWords": "Go through the process one step at a time and ask four questions:\n• Can it be undone? A draft can be fixed. A payment, a message to 500 customers or a decision told to an employee can't easily be taken back.\n• What's at stake if it's wrong? Money, safety, someone's job, the company's name.\n• Does it need human judgment or empathy? Weighing someone's situation, a hard conversation, a relationship that matters.\n• Who is accountable? If a person must stand behind it (sign it, explain it, answer for it), a person decides it.\n\nThen put each step in one of three groups:\n• Claude does it: low stakes, easy to undo, mistakes easy to spot. Sorting, reformatting, first drafts for your own use, pulling details out of documents.\n• Claude does it, then a person checks: useful work where a mistake would matter. Anything that goes out, numbers someone will act on, summaries of rules.\n• A person keeps it: decisions about people (hiring, pay, discipline), confidential decisions, delivering hard news, key relationships, final sign-off. Claude can still help a person prepare, such as listing points to cover, but the decision and the conversation stay human.\n\nWatch for over-delegation: a step that needs a person handed to Claude, or a check dropped because the first results looked good. A warning sign is when Claude's output reaches customers or staff and nobody has looked at it.\n\nRedesign, don't bolt on. Adding Claude to each old step keeps the old shape of the work. Ask what the process is for, then rebuild it. When Claude drafts in minutes, the slow part becomes review, so plan for that: a checklist, who approves, what gets flagged to a person. Some steps disappear, such as copying details between forms, and new ones appear, such as a check before anything is sent.",
+        "examples": [
+          {
+            "title": "QA: sorting last night's failed tests",
+            "body": "Situation: a nightly test run fails 60 tests. Until now, one tester read every failure log by hand.\n\nGood move: paste the failure messages and have Claude group them by likely cause and draft one bug report per group (Claude does it). A tester confirms each group and edits the reports before filing them (Claude, then a person). The QA lead decides whether the release is blocked (a person keeps it).",
+            "why": "Grouping is fast to check and easy to redo. A wrong bug report wastes developers' time, so it gets a check. The release call carries accountability, so it stays with the lead."
+          },
+          {
+            "title": "HR: screening applications for an open role",
+            "body": "Situation: an HR advisor gets 120 applications for a coordinator role and wants Claude's help.\n\nGood move: Claude drafts a short summary of each application against the published requirements, and the advisor checks the summaries against the applications. The hiring panel decides who is interviewed and who gets the offer, and a person calls the finalists.",
+            "why": "Summaries save reading time and are easy to check. Choosing people is a judgment someone must be able to explain and answer for, so it stays with the panel."
+          },
+          {
+            "title": "Project management: rebuilding the weekly status cycle",
+            "body": "Situation: a project manager collects updates by email from eight team leads, copies them into a template and writes a summary for the sponsor. A colleague suggests asking Claude to write the summary at the end.\n\nGood move: redesign instead. Team leads fill in the same short form each week. Claude drafts the summary and lists missing updates and new risks. The project manager checks it, decides what to raise with the sponsor, and has that conversation.",
+            "why": "The slow part was chasing and copying, not writing. The redesign removes it and moves the manager's time to the judgment calls."
+          }
+        ],
+        "ruleOfThumb": "Easy to undo and easy to check: Claude. Matters if wrong: Claude, then a person checks. Needs judgment, care or someone's signature: a person.",
+        "commonTrap": "Handing over too much because the first results were good: letting Claude's output go straight to customers or staff, or letting it make a call about a person. Good results are a reason to keep the check light, not to drop it, and the accountable person still owns the result."
+      }
+    },
+    {
+      "id": "l-4.3-01",
+      "skillId": "4.3",
+      "title": "Same result every time, for everyone",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A repeatable workflow is like a good recipe card: anyone can pick it up and cook the same dish. Write the steps down, keep the ingredients in one shared place, and test it with someone who didn't write it.",
+        "plainWords": "If a recurring task depends on whoever writes the prompt that day, the results will vary from week to week and from person to person. To make it repeatable:\n• Write the steps down: what goes in, the steps in order, where a person checks, what the result looks like, and what \"done\" means.\n• Put the fixed parts in a shared setup, not in anyone's head. A Project holds standing instructions and reference files, so everyone starts from the same base. A Skill holds a procedure or format Claude should follow the same way wherever it's used. A connector reads the current version of a live file instead of last month's copy. Code-run steps give the same numbers from the same data every time.\n• Keep each request short: only what changes this time, such as this week's file or this event's details.\n• Test it: have two people run it on the same data, or run it on two past weeks where you know the answer. If results differ, find what each person did differently and move that into the setup.\n\nHandoffs. When a colleague takes over, the workflow can't live in your head or your old chats. Chats in a shared Project stay private unless you share them, and Claude in a new chat doesn't see your past ones. So write decisions and quirks into the Project's instructions or knowledge. Check access: edit rights on the Project if they'll maintain it, their own connection to each connector (a connector uses each person's own account), and access to any Skill. Then do one run together and let them do the next while you watch.\n\nSharing Projects and Skills with colleagues is a Team and Enterprise feature, and admins decide what's turned on. Names and menus also differ between versions of claude.ai.",
+        "examples": [
+          {
+            "title": "QA: a weekly test summary anyone on the team can write",
+            "body": "Situation: each tester writes the weekly test summary differently. One gives pass rates, another lists bugs, and a third forgets blocked tests.\n\nGood move: the QA lead writes the steps and the five-section format into a Skill the team uses, puts the release scope and severity definitions in the team's Project, and has code calculate the pass rates. Two testers then run it on the same test export and compare.",
+            "why": "The format and the numbers no longer depend on who writes the summary. Comparing two runs on the same data shows anything still left to chance."
+          },
+          {
+            "title": "Operations: from improvised prompts to a written routine",
+            "body": "Situation: each week, a store manager pastes the staff roster into Claude and asks something slightly different, and sometimes misses a shift without a first-aider.\n\nGood move: write three fixed checks into the Project's instructions: every shift has a first-aider, nobody works over 40 hours, and any gaps are listed. Code adds up the hours. Test it on two past rosters where the problems are already known.",
+            "why": "Fixed checks run the same way every week. Testing on rosters with known answers shows the routine catches what it should before anyone relies on it."
+          },
+          {
+            "title": "Education: handing over the term attendance report",
+            "body": "Situation: a school administrator is handing the term attendance report to a colleague. Over time, the know-how ended up in their chats, such as \"leave out the week of the school trip\".\n\nGood move: write the steps and these decisions into the Project's instructions and knowledge, then run the report together once. Next term, the colleague runs it while the administrator watches.",
+            "why": "The colleague can't see the administrator's chats, so anything left there is lost. Written steps and a supervised run carry the know-how across."
+          }
+        ],
+        "ruleOfThumb": "Fixed parts in the shared setup, changing parts in the request, steps written down, and a test run by someone else before you call it repeatable.",
+        "commonTrap": "Calling a workflow repeatable because it works well for you. If it relies on your own prompt wording, your old chats, what Claude remembers about you or your own access, it breaks when someone else runs it."
+      }
+    },
+    {
+      "id": "l-4.4-01",
+      "skillId": "4.4",
+      "title": "Tell people what Claude can really do",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Describe Claude like a very fast new assistant who is sometimes confidently wrong: great at first drafts and sorting, needs a check on facts and figures, and never the one who signs off.",
+        "plainWords": "Managers, colleagues and clients who rarely use AI will make decisions based on what you tell them. Give them an honest picture, in their terms, for the task they care about:\n• What Claude does well here: drafting, summarizing, reorganizing, comparing documents, spotting patterns, calculating with code, turning notes into plans.\n• Where it's unreliable: it can state wrong facts or quote sources incorrectly while sounding sure, miss things in long documents, and lack your organization's context unless you give it. Its knowledge may also be out of date unless it searches.\n• What a person still does: which checks stay, who reviews, who decides.\n• What to expect: realistic gains (\"first drafts in minutes, then a review\"), not promises (\"no mistakes\", \"no checking needed\").\n\nAvoid both extremes. Hype (\"it knows everything\", \"we can drop the review\") leads people to skip checks, and the first mistake destroys trust. Underselling (\"it's just autocomplete\", \"it's useless for real work\") throws away real time savings.\n\nBefore a rollout, set expectations in writing: what Claude will be used for, what it will do, what people will check, what success looks like, and how long the trial runs. Use results from a short trial on your own work rather than general claims.\n\nWhen someone trusts it too much, agree on what it's good at, then show a specific kind of mistake it can make and the check that catches it. When someone dismisses it, take the concern seriously, then show one concrete task it did well and the check you kept.",
+        "examples": [
+          {
+            "title": "QA: can we skip test design now?",
+            "body": "Situation: a delivery manager asks whether Claude can \"write all our test cases now, so we can skip test design\".\n\nGood answer: \"It drafts test cases from a user story quickly and often suggests edge cases we'd miss. But it can miss business rules that aren't written down, or expect behavior the story never describes. So a tester still reviews each set against the requirements and decides what's covered. In our two-week trial, drafting got much faster, and the reviews still caught some wrong expected results.\"",
+            "why": "It gives the real benefit and the real limit, says who keeps checking, and rests on the team's own trial rather than a general claim."
+          },
+          {
+            "title": "Project management: setting expectations before a rollout",
+            "body": "Situation: a project manager is rolling out Claude for meeting summaries across a 30-person department.\n\nGood move: send a one-page note before the rollout. It says what Claude is for (summaries of internal meetings from notes), what to watch for (names, decisions, numbers and action owners can be wrong), who checks (the meeting owner, before sending), what success looks like after a month (time saved, fewer missed actions), and how to report problems.",
+            "why": "People know what to expect and what's still their job, so a mistake doesn't come as a shock and nobody sends a summary unchecked."
+          },
+          {
+            "title": "HR: a manager who thinks it's useless",
+            "body": "Situation: in a meeting, an HR manager says, \"AI just makes things up. It's no use for policy work.\"\n\nGood answer: \"You're right that it can make things up, so we wouldn't use it unchecked. Where it helped in our trial was drafting FAQ answers from our own handbook: HR checked each one against the policy, and the drafts saved about half the writing time.\"",
+            "why": "It agrees with the real limit instead of arguing, and answers with one specific task, the check that was kept, and a result from the team's own work."
+          }
+        ],
+        "ruleOfThumb": "For the task in question, say what Claude does well, where it slips, who checks, and what to expect, in plain words, with no promises.",
+        "commonTrap": "Overselling Claude to win support, or waving it off to sound careful. Hype leads people to skip checks; underselling stops them from using real gains. Either way, trust drops the first time reality doesn't match what they were told."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-4.1-01",
+      "skillId": "4.1",
+      "stem": "An operations analyst is preparing a recommendation on whether to open a second warehouse. Claude's research step has gathered regional shipping rates and warehouse rents, each with a source. Next, Claude will use these figures in a code-run cost comparison and then draft the recommendation. What should the analyst do before the comparison step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the sources behind the rates and rents, so every figure is confirmed before the comparison uses it.",
+          "correct": true,
+          "why": "Correct. The cost comparison will treat these figures as true. Checking them now stops a wrong rent or rate from flowing into the numbers and then into the recommendation."
+        },
+        {
+          "id": "b",
+          "text": "Go ahead with the comparison and check every figure once the recommendation is drafted, so all the checking happens in one pass.",
+          "correct": false,
+          "why": "One pass at the end sounds efficient, but by then a wrong figure has shaped both the comparison and the recommendation, and fixing it means redoing both."
+        },
+        {
+          "id": "c",
+          "text": "Paste the whole research chat into the comparison step, so Claude has every detail it found.",
+          "correct": false,
+          "why": "The full chat carries unchecked claims and dead ends into the next step. Pass on only the figures you have checked."
+        },
+        {
+          "id": "d",
+          "text": "Leave out the research figures and have the code-run comparison work out shipping rates from the company's own order data.",
+          "correct": false,
+          "why": "Code calculates exactly from the data it's given, but the order data doesn't contain market rates or rents. The comparison needs the outside figures, checked."
+        }
+      ],
+      "takeaway": "Check a step's output before the next step uses it; a mistake that slips through early spreads into everything after it.",
+      "difficulty": 1,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-02",
+      "skillId": "4.1",
+      "stem": "Leadership asks an HR manager for a plan to reduce staff turnover in the first year of employment. The manager will use Claude for research, an analysis of exit-survey data and the final plan. What is the best first step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to turn the request into the questions the plan must answer, and confirm that list with leadership.",
+          "correct": true,
+          "why": "Correct. Requirements come first. A confirmed list of questions keeps the research and the analysis aimed at what leadership needs to decide."
+        },
+        {
+          "id": "b",
+          "text": "Start the research on turnover best practices, so the plan is grounded in sources from the beginning.",
+          "correct": false,
+          "why": "Sources matter, but without agreed questions the research may chase topics leadership doesn't care about, and every later step inherits that."
+        },
+        {
+          "id": "c",
+          "text": "Upload the exit-survey data and have Claude analyze it with code, then shape the plan around whatever the numbers show.",
+          "correct": false,
+          "why": "Analysis without a question tends to produce interesting numbers that don't answer the request. Decide what you need to know first."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude for a full draft plan now, then add sources and figures that back it up.",
+          "correct": false,
+          "why": "This works backward: the conclusions come first and the evidence is fitted to them afterward, so weak points stay hidden."
+        }
+      ],
+      "takeaway": "Start a deliverable workflow by agreeing on the questions it must answer; research and analysis follow from them.",
+      "difficulty": 1,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-03",
+      "skillId": "4.1",
+      "stem": "An education program manager is preparing a recommendation on after-school tutoring. The research step has been checked. In the analysis step, Claude used code on the district's attendance spreadsheet and reports a 94% attendance rate across all sessions, which seems high to the manager. Which TWO checks should come before Claude uses this result to draft the recommendation? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm the analysis used the whole spreadsheet, since a partial range of rows or dates can inflate a rate.",
+          "correct": true,
+          "why": "Correct. A high rate can come from analyzing only part of the data, such as one term or only the sessions with complete records. Checking coverage finds that quickly."
+        },
+        {
+          "id": "b",
+          "text": "Work out one school's attendance rate in the spreadsheet yourself to make sure it matches Claude's figure.",
+          "correct": true,
+          "why": "Correct. One figure you calculate on your own shows whether the code counted what you meant, for example how it treated canceled sessions."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to explain the result in plainer words, so the school board can follow it.",
+          "correct": false,
+          "why": "Plain words matter in the final recommendation, but they don't tell you whether 94% is right. Check the number before polishing how it's said."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude show the same analysis as a different kind of chart, to see whether the result still holds up from another angle.",
+          "correct": false,
+          "why": "A new chart shows the same numbers in a new way. If the calculation is wrong, the chart is wrong too."
+        },
+        {
+          "id": "e",
+          "text": "Move on to the recommendation, since results from code are calculated exactly.",
+          "correct": false,
+          "why": "Code does exactly what it was told, on the data it was given. A wrong filter or missing rows still give an exact-looking wrong number."
+        }
+      ],
+      "takeaway": "Before an analysis feeds a plan, check that it covered all the data and that one figure matches your own calculation.",
+      "difficulty": 2,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-04",
+      "skillId": "4.1",
+      "stem": "A marketing manager ran a three-step workflow to split next quarter's ad budget across regions: Claude summarized the campaign brief, ran a code-based analysis of sales by region, and drafted a budget plan. The plan recommends cutting the North region's budget because it ranks last. The manager then notices that the sales data lists \"North\" and \"north\" as separate regions, and the analysis treated them as two. What should the manager do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fix the region names in the data and redo the analysis, checking its figures so the new plan rests on correct numbers.",
+          "correct": true,
+          "why": "Correct. The error came in at the data, so everything built on it is suspect. Redo the steps from there, and check the corrected figures before they feed the plan."
+        },
+        {
+          "id": "b",
+          "text": "Edit the plan to drop the cut for North and keep the rest of its recommendations.",
+          "correct": false,
+          "why": "Splitting North in two also changed the ranking of the other regions, so the rest of the plan rests on the same wrong numbers."
+        },
+        {
+          "id": "c",
+          "text": "Tell Claude, in the chat where it drafted the plan, that the two names are the same region and ask it to revise the plan.",
+          "correct": false,
+          "why": "Claude may adjust the text without redoing the calculation, and there would be no checked figures behind the new plan. Fix the data and redo the analysis first."
+        },
+        {
+          "id": "d",
+          "text": "Send the plan with a note that the North figures may be understated, so readers can weigh the cut themselves.",
+          "correct": false,
+          "why": "A caveat warns readers but leaves a recommendation the manager already knows is built on a mistake."
+        }
+      ],
+      "takeaway": "When an early step was wrong, fix it there and redo every step built on it; patching the final plan leaves the error underneath.",
+      "difficulty": 2,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-05",
+      "skillId": "4.1",
+      "stem": "Each month, a project management office runs a three-step workflow: Claude summarizes 25 project status reports, code calculates each department's on-time rate, and Claude drafts recommendations for the steering committee. Last month it recommended a review of the Facilities department, whose on-time rate had dropped to 40%. In fact, two Facilities projects were finished: their reports said \"closed\", and the summary step had listed them as late. Which TWO changes would best stop this from happening again? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give Claude the status words the reports use and what each means, so it flags any word that isn't on the list.",
+          "correct": true,
+          "why": "Correct. The mistake started when Claude guessed what \"closed\" meant. Defined terms and a flag for unknown words stop the guess at the source."
+        },
+        {
+          "id": "b",
+          "text": "Check the summary step's status list against the reports, starting with projects marked late, before any calculation.",
+          "correct": true,
+          "why": "Correct. This is the handoff where the error slipped through. A check here catches it before the calculation and the recommendations build on it."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude, in the recommendations step, to point out any figure that looks surprising before it recommends anything.",
+          "correct": false,
+          "why": "It sounds like a safety net, but that step sees only the on-time rates, not the original reports. It can't tell a misread status from a real drop."
+        },
+        {
+          "id": "d",
+          "text": "Merge the three steps into one request so that Claude sees the reports and the figures together and can catch its own mistakes.",
+          "correct": false,
+          "why": "One request removes the handoffs where a person could check, and Claude would still be guessing what \"closed\" means."
+        },
+        {
+          "id": "e",
+          "text": "Have the steering committee compare each recommendation with the department figures before acting on it.",
+          "correct": false,
+          "why": "A final review helps, but the figures themselves were wrong. The committee would see a 40% rate that looks real."
+        }
+      ],
+      "takeaway": "Fix a workflow at the step where errors enter, and check that step's output before later steps build on it.",
+      "difficulty": 3,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-06",
+      "skillId": "4.1",
+      "stem": "An operations director asks for an actionable plan to reduce customer delivery complaints. Claude researched good practices, with sources, and a code-run analysis of the complaint log found three causes: late deliveries (48%), damaged goods (30%) and wrong items (22%). Claude's draft plan lists 12 well-sourced actions, but half target problems that rarely appear in the log, and none has an owner or a date. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude rebuild the plan around the three causes found, with a suggested owner, date and measure for each action.",
+          "correct": true,
+          "why": "Correct. Synthesis turns the findings into action. Tying each action to a measured cause, with an owner, a date and a measure for the director to confirm, makes the plan fit this company and usable."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to research more sources, so every action in the plan is backed by stronger evidence.",
+          "correct": false,
+          "why": "The actions are already sourced. The gap is that the plan ignores what the company's own data shows and can't be acted on."
+        },
+        {
+          "id": "c",
+          "text": "Keep the five actions with the strongest sources and send those to the director.",
+          "correct": false,
+          "why": "Strong sources show that an action works somewhere, not that it fixes this company's main causes. Some of the five may target the rare problems."
+        },
+        {
+          "id": "d",
+          "text": "Send the plan as drafted, since each action is backed by a cited source that the director can open and check for themselves.",
+          "correct": false,
+          "why": "Citations make the actions credible, but the plan still doesn't follow from the analysis or say who does what by when."
+        }
+      ],
+      "takeaway": "A good plan follows from the checked findings: each action tied to a measured cause, with an owner, a date and a measure.",
+      "difficulty": 3,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-01",
+      "skillId": "4.2",
+      "stem": "An operations coordinator processes supplier invoices in three steps: pull the invoice number, amount and due date from each PDF into a spreadsheet; match each invoice to a purchase order; approve the payment. They want to use Claude. Which split of the work fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude pulls out the details and matches each invoice; the coordinator checks mismatches and approves every payment.",
+          "correct": true,
+          "why": "Correct. Pulling out details and matching are easy to check and to redo. A payment is hard to take back and someone must answer for it, so a person approves it."
+        },
+        {
+          "id": "b",
+          "text": "Claude pulls out the details, matches them and approves payments under $1,000; the coordinator approves larger ones.",
+          "correct": false,
+          "why": "A threshold feels sensible, but it lets money leave on a match nobody checked. Approving a payment carries accountability whatever the amount."
+        },
+        {
+          "id": "c",
+          "text": "The coordinator keeps all three steps, since any mistake involving money is serious.",
+          "correct": false,
+          "why": "This hands over too little. Pulling details from PDFs is exactly the kind of work Claude does well, and the coordinator's check catches its mistakes."
+        },
+        {
+          "id": "d",
+          "text": "Claude does all three steps, and the coordinator reviews a monthly list of payments to catch any problems.",
+          "correct": false,
+          "why": "A monthly review finds mistakes after the money has gone. The step that can't be undone needs a person before it happens."
+        }
+      ],
+      "takeaway": "Give Claude the steps that are easy to check and undo; keep a person on steps that can't be taken back.",
+      "difficulty": 1,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-02",
+      "skillId": "4.2",
+      "stem": "An HR manager must tell an employee that their role is being eliminated in a restructuring. Which part of this work is right to hand to Claude?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A general checklist of what such a meeting should cover, which the manager adapts to the company's policy.",
+          "correct": true,
+          "why": "Correct. A general checklist uses no personal details, is easy to check, and helps the manager prepare. The decision and the conversation stay with people."
+        },
+        {
+          "id": "b",
+          "text": "The letter the employee receives after the meeting, sent straight from the manager's account to avoid delays.",
+          "correct": false,
+          "why": "A letter like this has legal and personal weight and can't be unsent. It needs a person's review and approval before it goes."
+        },
+        {
+          "id": "c",
+          "text": "Choosing which of two similar roles to eliminate, by comparing their job descriptions.",
+          "correct": false,
+          "why": "This is a decision about people's jobs. It needs human judgment and someone accountable for it, so it stays with the manager and HR."
+        },
+        {
+          "id": "d",
+          "text": "Replying to the employee's follow-up questions about severance, so the answers are quick and consistent.",
+          "correct": false,
+          "why": "These replies affect someone's livelihood and need care and accountability. Claude can help draft, but a person answers."
+        }
+      ],
+      "takeaway": "Claude can help a person prepare for a hard conversation; decisions about people and the conversation itself stay human.",
+      "difficulty": 1,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-03",
+      "skillId": "4.2",
+      "stem": "A marketing team is setting up a process for handling online reviews of its products. Which TWO assignments are sound? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude sorts new reviews by topic and tone for the team's weekly report, so trends are easy to spot.",
+          "correct": true,
+          "why": "Correct. Sorting for an internal report is low stakes and easy to correct, so Claude can do it on its own."
+        },
+        {
+          "id": "b",
+          "text": "Claude drafts replies to negative reviews, and a team member edits and posts each one.",
+          "correct": true,
+          "why": "Correct. Drafting saves time, and public replies under the brand's name get a person's check because they can't be taken back once seen."
+        },
+        {
+          "id": "c",
+          "text": "Claude replies to all reviews under the brand's account, and a team member checks a sample each week.",
+          "correct": false,
+          "why": "Public replies can't be unsent, and some complaints need judgment. A weekly sample finds problems only after customers have seen them."
+        },
+        {
+          "id": "d",
+          "text": "A team member reads and tags every review by hand before Claude sees any of them, to keep the tags accurate.",
+          "correct": false,
+          "why": "This hands over too little. Tagging is work Claude does well, and mistakes are easy to spot and fix later."
+        },
+        {
+          "id": "e",
+          "text": "Claude decides which reviewers get a refund offer, based on how serious each complaint sounds.",
+          "correct": false,
+          "why": "Offering money is a decision someone must stand behind, and it needs judgment about each case. Claude can flag cases; a person decides."
+        }
+      ],
+      "takeaway": "Let Claude do internal, easy-to-fix work; have a person check anything public; keep decisions about money with a person.",
+      "difficulty": 2,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-04",
+      "skillId": "4.2",
+      "stem": "A school's admissions office answers about 300 inquiry emails a week. Today, a staff member reads each email, looks up the answer in a 40-page FAQ and types a reply, and a supervisor spot-checks a few. The office wants to use Claude. Which plan redesigns the process instead of adding Claude to the old steps?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude drafts replies from the FAQ and flags what it can't answer; staff check and send drafts and handle flagged emails.",
+          "correct": true,
+          "why": "Correct. The work is rebuilt around Claude drafting and people checking, and staff time moves to the unusual or sensitive emails that need them."
+        },
+        {
+          "id": "b",
+          "text": "Staff keep typing each reply, then paste it into Claude so the wording is polished before it's sent.",
+          "correct": false,
+          "why": "This bolts Claude onto the end of the old process. The slow part, reading and looking things up, stays the same."
+        },
+        {
+          "id": "c",
+          "text": "Claude answers every inquiry automatically from the FAQ, and the supervisor's spot-check is dropped as no longer needed.",
+          "correct": false,
+          "why": "This hands over too much. Replies go to families unchecked, and emails the FAQ doesn't cover get a guess instead of a person."
+        },
+        {
+          "id": "d",
+          "text": "Each staff member gets a Claude chat for finding FAQ answers faster, and the rest of the process stays as it is.",
+          "correct": false,
+          "why": "This speeds up one step but keeps the old shape: staff still read and type every reply. It's a bolt-on, not a redesign."
+        }
+      ],
+      "takeaway": "Redesign the process around what Claude does well and where people are needed, instead of adding Claude to each old step.",
+      "difficulty": 2,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-05",
+      "skillId": "4.2",
+      "stem": "A communications team prepares the CEO's monthly update to all staff: collect department highlights, draft the update, check names and figures, and the CEO approves and sends it. Claude has drafted the last three updates without a single error. A team member suggests some changes. Which TWO of them hand over too much? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap the check of names and figures for a quarterly spot-check, since the last three drafts were clean.",
+          "correct": true,
+          "why": "Correct. Three clean drafts don't mean the next one is clean. Dropping the check means a wrong figure could reach every employee in the CEO's name."
+        },
+        {
+          "id": "b",
+          "text": "When the CEO is traveling, send Claude's draft on the usual date if the CEO hasn't replied within a day.",
+          "correct": true,
+          "why": "Correct. The update speaks for the CEO, who is accountable for it. Sending without their approval removes the sign-off step."
+        },
+        {
+          "id": "c",
+          "text": "Have Claude collect the highlights from the department reports and list any department that sent nothing.",
+          "correct": false,
+          "why": "This is sound. Collecting and listing are easy to check, and the list of gaps helps the team chase them."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude mark each figure in the draft with the report it came from, to make the check faster.",
+          "correct": false,
+          "why": "This is sound. It keeps the human check and makes it quicker."
+        },
+        {
+          "id": "e",
+          "text": "Have Claude adapt the approved update for the staff chat channel, with a team member checking it before posting.",
+          "correct": false,
+          "why": "This is sound. The content is already approved, and a person checks the new version before it goes out."
+        }
+      ],
+      "takeaway": "Good results are a reason to keep the check light, not to drop it; the accountable person's sign-off stays.",
+      "difficulty": 3,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.2-06",
+      "skillId": "4.2",
+      "stem": "A customer-service manager uses Claude to draft replies to complaints, and a team member checks each one before it's sent. A complaint arrives from a long-standing client: a mistake in their order made them miss their own deadline, and they say they may take their business elsewhere. Claude's draft is accurate and apologetic. What is the best way to handle this one?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The manager calls the client, using Claude's draft only to prepare what to cover, and decides any offer.",
+          "correct": true,
+          "why": "Correct. A relationship at risk needs a person's judgment and care, and any offer is a decision the manager must answer for. Claude helps them prepare."
+        },
+        {
+          "id": "b",
+          "text": "Send Claude's draft once the team member confirms the facts, since it's accurate and already apologizes.",
+          "correct": false,
+          "why": "The usual check covers accuracy, but this case is about keeping a relationship. A written reply from the queue can feel like a form letter at the worst moment."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to add a discount to the draft so the client is more likely to stay, and send it after the usual check.",
+          "correct": false,
+          "why": "Deciding on compensation is a judgment call with money at stake, and the client still gets a form-style reply instead of a person."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude write a warmer version that sounds more personal, and send it from the manager's own account.",
+          "correct": false,
+          "why": "A warmer draft under the manager's name looks personal without being personal. The client needs the manager's attention, not a better template."
+        }
+      ],
+      "takeaway": "When a relationship is at stake, a person takes the step; Claude can help them prepare.",
+      "difficulty": 3,
+      "source": "Delegation and workflow redesign",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-01",
+      "skillId": "4.3",
+      "stem": "Five press officers each use Claude to write media advisories for company events. The advisories vary: the sections come in different orders, and some leave out the media contact or the parking details. The team is on a Team plan and wants every advisory to come out the same way. What would help most?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree one template and checklist in a shared Project's instructions, so each request only gives the event's details.",
+          "correct": true,
+          "why": "Correct. The parts that never change live in one shared setup, so every officer starts from the same base. Each request adds only what's new."
+        },
+        {
+          "id": "b",
+          "text": "Have each officer save the prompt that works best for them and reuse it, word for word, for every advisory they write.",
+          "correct": false,
+          "why": "Each officer gets steady results, but five saved prompts still give five different styles. The team needs one shared setup."
+        },
+        {
+          "id": "c",
+          "text": "Have the team lead edit every advisory into the right format before it goes out, to keep them uniform across all five officers.",
+          "correct": false,
+          "why": "This fixes the output by hand every time and depends on one person. The workflow itself stays inconsistent."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude in each chat to follow the team's usual advisory format.",
+          "correct": false,
+          "why": "Claude doesn't know the team's usual format unless it's written down and given to it. Each chat would guess differently."
+        }
+      ],
+      "takeaway": "Put the parts that never change in one shared setup; each request adds only what's new.",
+      "difficulty": 1,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-02",
+      "skillId": "4.3",
+      "stem": "An operations analyst built a weekly inventory forecast in a Project on the company's Team plan. They are moving to another team, and a colleague will own the forecast from now on. Over the months, the analyst made several decisions in chats, such as leaving out a discontinued product line. What matters most for a clean handoff?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write those decisions and the steps into the Project's instructions or knowledge, and give the colleague edit access.",
+          "correct": true,
+          "why": "Correct. Claude in a new chat sees the Project's instructions and knowledge, not earlier chats, and each person's chats in a shared Project stay private. Decisions carry over only if they're written into the setup."
+        },
+        {
+          "id": "b",
+          "text": "Share a link to the latest forecast chat, so the colleague can see how it was done last time.",
+          "correct": false,
+          "why": "A shared chat is a view-only snapshot of one conversation. The decisions are spread across many chats, and a snapshot isn't a setup the colleague can maintain."
+        },
+        {
+          "id": "c",
+          "text": "Leave the setup as it is, since the colleague can ask Claude in the Project what the analyst usually did and why.",
+          "correct": false,
+          "why": "Claude in the colleague's chat can't see the analyst's past chats. It can't report decisions that were never written into the Project."
+        },
+        {
+          "id": "d",
+          "text": "Ask the colleague to build their own version of the forecast from scratch, with the analyst on hand to answer questions.",
+          "correct": false,
+          "why": "Starting over throws away a tested setup, and the new version may differ from the forecast people rely on."
+        }
+      ],
+      "takeaway": "For a clean handoff, write the decisions into the shared setup and give the new owner the access to maintain it.",
+      "difficulty": 1,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-03",
+      "skillId": "4.3",
+      "stem": "Two coordinators take turns producing a weekly portfolio summary with Claude from the same project tracker. Their summaries differ: one lists risks by project and the other by severity, and their on-time percentages sometimes differ for the same week. Which TWO changes would make the summaries consistent? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write one agreed structure for the summary into the setup both coordinators share, in place of their own prompts.",
+          "correct": true,
+          "why": "Correct. When the structure lives in the shared setup, such as Project instructions or a Skill, it no longer depends on who writes the request."
+        },
+        {
+          "id": "b",
+          "text": "Write down what counts as on time, and have code calculate the percentages so they match whoever runs it.",
+          "correct": true,
+          "why": "Correct. Different numbers for the same week usually mean different definitions or estimates. One written definition, calculated with code, gives the same answer every time."
+        },
+        {
+          "id": "c",
+          "text": "Give each coordinator alternate months instead of alternate weeks, so each month at least looks the same.",
+          "correct": false,
+          "why": "This hides the differences between people instead of removing them, and the numbers would still shift from month to month."
+        },
+        {
+          "id": "d",
+          "text": "Ask each coordinator to tell Claude that this week's summary must match last week's.",
+          "correct": false,
+          "why": "Claude doesn't see the other coordinator's chats, and \"match\" doesn't say which structure or definition to use."
+        },
+        {
+          "id": "e",
+          "text": "Have both coordinators use the most capable model at high effort, since the percentages keep coming out differently.",
+          "correct": false,
+          "why": "The model isn't the cause. The coordinators are working from different structures and definitions, and any model follows what it's given."
+        }
+      ],
+      "takeaway": "Consistent results across people come from a shared structure and written definitions, with code for the numbers.",
+      "difficulty": 2,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-04",
+      "skillId": "4.3",
+      "stem": "A marketing analyst produces a monthly social-media report by uploading the platform's export and asking Claude to \"summarize performance\". Each month the report highlights different measures, so leadership can't compare one month with the next. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the fixed measures, their definitions and the layout in standing instructions, with code doing the math.",
+          "correct": true,
+          "why": "Correct. Fixed measures and a fixed layout make each month comparable, and code gives the same result from the same data every time."
+        },
+        {
+          "id": "b",
+          "text": "Paste last month's report into each new chat and ask Claude to follow the same pattern and pick the same measures.",
+          "correct": false,
+          "why": "This helps, but it copies last month's choices and any mistakes, depends on someone remembering, and never defines how each measure is calculated."
+        },
+        {
+          "id": "c",
+          "text": "Let Claude pick the measures that changed most each month, because those are what leadership should see.",
+          "correct": false,
+          "why": "Highlighting changes can be useful, but if the measures change every month, there's no trend to compare. Keep the core measures fixed."
+        },
+        {
+          "id": "d",
+          "text": "Turn on memory so that Claude remembers which measures it used last month.",
+          "correct": false,
+          "why": "Memory is background about you, not a reliable record of exact definitions. The measures belong in written instructions."
+        }
+      ],
+      "takeaway": "Runs stay comparable when the measures, their definitions and the layout are written into the setup, not left to each request.",
+      "difficulty": 2,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-05",
+      "skillId": "4.3",
+      "stem": "An education coordinator runs the term enrollment report in a Project on the school district's Team plan. The Project holds the instructions and the reporting guide, and the coordinator uses the Google Drive connector to read the live enrollment sheet. A colleague will take over the report and maintain it from next term. Which TWO steps does the handoff need? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Share the Project with the colleague with permission to edit it, since they'll be updating it.",
+          "correct": true,
+          "why": "Correct. The colleague will maintain the report, so they need to change its instructions and guide. View-only access lets them use the Project but not update it."
+        },
+        {
+          "id": "b",
+          "text": "Have the colleague connect Google Drive from their own account and check that they can open the enrollment sheet.",
+          "correct": true,
+          "why": "Correct. A connector works through each person's own account and permissions, so the coordinator's connection doesn't carry over."
+        },
+        {
+          "id": "c",
+          "text": "Share the Project with view-only access, so the colleague can't change the tested setup by mistake.",
+          "correct": false,
+          "why": "Protecting the setup sounds careful, but the colleague will own the report. Without edit access they can't update the instructions or the guide when things change."
+        },
+        {
+          "id": "d",
+          "text": "Keep the coordinator's Google Drive connection in the Project, so the colleague can start next term without any setup.",
+          "correct": false,
+          "why": "Connectors aren't part of the Project. Each person connects their own account, and Claude can reach only what that person can open."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude in the Project to remember the coordinator's usual steps for the colleague to pick up later.",
+          "correct": false,
+          "why": "Memory is background built up from chats, not a set of steps everyone can see. Write the steps into the Project's instructions."
+        }
+      ],
+      "takeaway": "A handoff needs the new owner to have edit access to the setup and their own connection to every source it reads.",
+      "difficulty": 3,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-06",
+      "skillId": "4.3",
+      "stem": "An HR operations team wants anyone on the team to be able to produce the monthly headcount report with Claude. In a trial, the team lead's reports were right. When two colleagues ran it, one got different totals and the other's commentary had a different structure. The lead had typed a long prompt with tips the others didn't have. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the lead's tips into the shared instructions, have code do the totals, and test it with both colleagues on one month.",
+          "correct": true,
+          "why": "Correct. The know-how moves out of one person's prompt into the shared setup, and testing with other people on the same data shows whether anything is still left to chance."
+        },
+        {
+          "id": "b",
+          "text": "Have the team lead run the report every month, since their version already works.",
+          "correct": false,
+          "why": "This works until the lead is away. The goal was a workflow anyone can run, and this one still depends on one person."
+        },
+        {
+          "id": "c",
+          "text": "Ask each colleague to write their own detailed prompt, using the lead's as a model and adding anything they think is missing.",
+          "correct": false,
+          "why": "Three detailed prompts still give three versions of the report. The steps need to live in one shared setup."
+        },
+        {
+          "id": "d",
+          "text": "Have each colleague turn on memory so Claude learns over time how the lead likes the report.",
+          "correct": false,
+          "why": "Memory comes from each person's own chats and isn't an exact set of steps. It wouldn't give the colleagues the lead's tips reliably."
+        }
+      ],
+      "takeaway": "A workflow is repeatable only when the know-how is in the shared setup and someone other than its author has tested it.",
+      "difficulty": 3,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-01",
+      "skillId": "4.4",
+      "stem": "An operations director with little experience of AI asks the operations manager: \"Can Claude take over our supplier contract reviews?\" The manager has used Claude to summarize contracts for a few months. Which answer gives the most accurate picture?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It summarizes contracts and flags unusual clauses quickly, but it can misread details, so a contracts expert still checks and decides.",
+          "correct": true,
+          "why": "Correct. It names what Claude does well for this task, where it can slip, and who keeps the decision, without overstating or understating."
+        },
+        {
+          "id": "b",
+          "text": "Yes. It reads contracts faster and more accurately than people, so we could stop the manual reviews.",
+          "correct": false,
+          "why": "This overstates it. Claude is fast, but it can misread or miss clauses, and someone still has to answer for what the company signs."
+        },
+        {
+          "id": "c",
+          "text": "No. AI can't be trusted with anything legal, so contracts should stay entirely manual.",
+          "correct": false,
+          "why": "This understates it. Summaries and flagged clauses save real time, as long as a person checks them and makes the call."
+        },
+        {
+          "id": "d",
+          "text": "Mostly. On the most capable model, its reviews are reliable enough that routine contracts could safely go ahead without a separate check.",
+          "correct": false,
+          "why": "A stronger model may make fewer mistakes, but it still makes some. Routine contracts still bind the company, so someone checks."
+        }
+      ],
+      "takeaway": "Describe what Claude does well for the task, where it can slip, and who keeps the decision.",
+      "difficulty": 1,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-02",
+      "skillId": "4.4",
+      "stem": "A customer support team lead is rolling out Claude to draft replies to customer emails. Their manager says: \"Great, so next quarter the team can handle 50% more emails, and we can drop the reply checks.\" Nothing has been measured yet. What is the best response?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Propose a four-week trial measuring time per reply with the check included, so targets are based on real results.",
+          "correct": true,
+          "why": "Correct. It sets expectations from the team's own evidence and keeps the check in the plan, instead of promising a number nobody has measured."
+        },
+        {
+          "id": "b",
+          "text": "Agree to the 50% target, since a stretch goal will push the team to make the most of the tool.",
+          "correct": false,
+          "why": "Agreeing to an unmeasured target is overpromising. If the gain is smaller, the team either misses it or cuts corners on checks."
+        },
+        {
+          "id": "c",
+          "text": "Tell the manager that AI drafts are too unreliable to save real time, so the team's targets should stay exactly as they are.",
+          "correct": false,
+          "why": "This undersells it. Drafting usually does save time; the point is to measure how much, with the check included."
+        },
+        {
+          "id": "d",
+          "text": "Accept the target and keep doing the checks without mentioning them to the manager.",
+          "correct": false,
+          "why": "Hiding the check sets the team up to miss the target and leaves the manager with a wrong picture of what Claude does."
+        }
+      ],
+      "takeaway": "Set expectations from measured results on your own work, with the human check included, not from hopes.",
+      "difficulty": 1,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-03",
+      "skillId": "4.4",
+      "stem": "A training manager ran a four-week pilot using Claude to write quiz questions from course materials. First drafts took far less time, but reviewers found that about one in ten questions had the wrong answer marked as correct. Leadership asks for a recommendation. Which TWO statements belong in an honest update? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude sharply cut the time it took to write a first draft of each quiz in the pilot.",
+          "correct": true,
+          "why": "Correct. The time saving was real and measured. Leaving it out would undersell what the pilot showed."
+        },
+        {
+          "id": "b",
+          "text": "About one in ten answer keys were wrong, so a subject expert should keep checking every quiz before use.",
+          "correct": true,
+          "why": "Correct. It states the measured weakness and the check that handles it. Leadership needs both to decide."
+        },
+        {
+          "id": "c",
+          "text": "The errors were minor and should fade over the coming months as people get used to working with the tool.",
+          "correct": false,
+          "why": "Nothing in the pilot shows the errors will fade. A wrong answer key teaches learners the wrong thing, which isn't minor."
+        },
+        {
+          "id": "d",
+          "text": "The wrong answer keys show that Claude isn't suitable for writing training materials, even with reviewers in place.",
+          "correct": false,
+          "why": "This undersells it. Reviewers caught the errors, and the time saved was real. The pilot supports using Claude with a check."
+        },
+        {
+          "id": "e",
+          "text": "With a better prompt, every answer key should come out right, so review can be lighter after launch.",
+          "correct": false,
+          "why": "A better prompt may reduce errors, but nothing shows it removes them. Lightening review before measuring again is overpromising."
+        }
+      ],
+      "takeaway": "An honest update reports both the measured gain and the measured weakness, with the check that handles it.",
+      "difficulty": 2,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-04",
+      "skillId": "4.4",
+      "stem": "A project coordinator tells the team: \"Claude quoted the clause number in its summary of the vendor contract, so the delivery dates must be right. We don't need to open the contract.\" The project manager wants to correct this without putting the team off using Claude. What should they say?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Summaries save real time, but a quoted clause doesn't prove the detail is right, so dates for the plan get checked in the contract.",
+          "correct": true,
+          "why": "Correct. It keeps what works, explains the specific weakness (a citation isn't proof), and names the check. That corrects the belief without dismissing the tool."
+        },
+        {
+          "id": "b",
+          "text": "Claude can't be relied on with contracts, so the team should go back to reading them in full.",
+          "correct": false,
+          "why": "This swings to underselling. The summaries are useful; the fix is a targeted check on the details that matter."
+        },
+        {
+          "id": "c",
+          "text": "Nothing to the team; the project manager checks the dates in the contract before the plan goes out.",
+          "correct": false,
+          "why": "A quiet check fixes this plan but leaves the team believing a citation proves accuracy, and the mistake comes back next time."
+        },
+        {
+          "id": "d",
+          "text": "Claude is right most of the time, so checking a date now and then is enough.",
+          "correct": false,
+          "why": "\"Most of the time\" isn't good enough for dates a plan depends on, and \"now and then\" leaves it to chance which ones get checked."
+        }
+      ],
+      "takeaway": "Answer over-trust by keeping what works, naming the specific weakness, and saying which check stays.",
+      "difficulty": 2,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-05",
+      "skillId": "4.4",
+      "stem": "A school principal says: \"I tried AI once and it invented a quote from a famous author. I don't want staff wasting time on it.\" The deputy principal thinks Claude could help teachers draft the weekly parent newsletter and adapt reading passages for different levels. Which TWO responses would be most effective? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree that invented quotes do happen, and describe the check: names, facts and quotes confirmed before anything goes out.",
+          "correct": true,
+          "why": "Correct. It takes the concern seriously and shows how the risk is handled, instead of arguing it away."
+        },
+        {
+          "id": "b",
+          "text": "Suggest a short trial on the parent newsletter, and report back on the time it saved and what reviewers had to fix.",
+          "correct": true,
+          "why": "Correct. A small trial on one task replaces opinions on both sides with evidence from the school's own work."
+        },
+        {
+          "id": "c",
+          "text": "Explain that newer AI models no longer make things up the way older ones did, so that one bad experience is now out of date.",
+          "correct": false,
+          "why": "This overstates it. Newer models can still produce confident errors, and the principal would be right to distrust the claim."
+        },
+        {
+          "id": "d",
+          "text": "Agree to drop the idea for now, since staff support matters more than any time saved.",
+          "correct": false,
+          "why": "This gives up on a concern that has a practical answer. A check and evidence from a trial can meet the principal's worry."
+        },
+        {
+          "id": "e",
+          "text": "Share a detailed article on everything AI can do for schools, to show the principal the full potential of the tool.",
+          "correct": false,
+          "why": "A general list of possibilities doesn't answer the principal's concern or show what Claude does for these tasks, with which checks."
+        }
+      ],
+      "takeaway": "Answer a skeptic by agreeing with the real limit, showing the check, and offering evidence from a small trial.",
+      "difficulty": 3,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-06",
+      "skillId": "4.4",
+      "stem": "A marketing consultant proposes using Claude to write first drafts of a client's monthly blog posts. The client asks: \"So will the posts be written by AI? And how much faster will this be?\" In the consultant's two-month trial, drafts took about a third of the usual time, the editor still revised every post for the brand's voice, and editing caught two factual errors. Which answer is best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude writes first drafts; our editor revises every post for your voice and checks the facts. Drafting took a third of the time; editing took as long as before.",
+          "correct": true,
+          "why": "Correct. It says who does what, where the human check stays, and what changed and what didn't, matching the trial."
+        },
+        {
+          "id": "b",
+          "text": "Claude drafts and our editor reviews, so the posts will be ready about three times faster overall.",
+          "correct": false,
+          "why": "Close, but it stretches the result. Only drafting got three times faster; editing took as long as before, so the overall gain is smaller."
+        },
+        {
+          "id": "c",
+          "text": "Claude drafts and our editor reviews; errors were rare, so the editor can focus on your brand voice rather than facts.",
+          "correct": false,
+          "why": "The trial found factual errors. Dropping the fact check understates the risk; the editor needs to check both."
+        },
+        {
+          "id": "d",
+          "text": "We use Claude lightly, mostly for ideas; the posts are essentially written by our team.",
+          "correct": false,
+          "why": "This understates Claude's part and misleads the client. Being open about how the work is made is part of setting honest expectations."
+        }
+      ],
+      "takeaway": "Tell stakeholders exactly what Claude does, what people still do, and what the trial showed, without stretching or hiding either.",
+      "difficulty": 3,
+      "source": "Capability communication",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-4.1-01",
+      "skillId": "4.1",
+      "title": "A three-step mini workflow, checked at each step",
+      "goal": "Run a small extract, calculate and plan workflow with made-up data, check the output at each handoff, and see how an early mistake would have spread.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat. If Claude can't run code, turn on Settings → Capabilities → \"Create and edit files\" (called \"Code execution and file creation\" in older layouts).",
+        "Step 1, extract: paste these made-up notes and ask \"Turn these notes into a table of month, volunteers and hours per volunteer. Use the corrected figure where there is one.\" Notes: \"Volunteer days. January: 12 volunteers, 3 hours each. February: 9 volunteers, 4 hours each. March: 15 volunteers, 2 hours each. April: 11 volunteers, 3 hours each. Correction: March was 13 volunteers, not 15.\"",
+        "Check 1: compare the table with the notes. March should show 13 volunteers. If it doesn't, correct it before going on.",
+        "Step 2, calculate: ask \"Use code to calculate the total volunteer hours for each month and for all four months, and the monthly average.\"",
+        "Check 2: work out the total yourself: 36 + 36 + 26 + 33 = 131 hours, an average of 32.75 a month. If Claude's figures differ, find out why before going on.",
+        "Step 3, plan: ask \"Using only the checked table and totals above, suggest a three-step plan to raise volunteer hours by 10% next quarter. Give each step a role responsible and a date.\"",
+        "Check 3: does the plan start from 131 hours, so a target of about 144? Does every step follow from the numbers?",
+        "Think it through: if March had stayed at 15 volunteers, the total would have been 135 hours. Write one sentence on how that mistake would have changed the plan, and which check would have caught it."
+      ],
+      "checklist": [
+        "I checked the table against the notes before calculating",
+        "I checked the total myself before asking for the plan",
+        "I checked that the plan started from the checked figures",
+        "I wrote down how an early mistake would have spread"
+      ],
+      "safetyNote": "Use only the made-up figures in the steps. Don't paste real volunteer, staff or customer data. Keep prompts short: the whole mission needs only three requests.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4.2-01",
+      "skillId": "4.2",
+      "title": "Sort a process into three groups",
+      "goal": "Sort the steps of a made-up hiring process into done by Claude, done by Claude then checked by a person, or kept by a person, and explain each choice.",
+      "steps": [
+        "Read this made-up process for hiring a summer assistant at a small bookshop: 1. Write the job ad from the owner's notes. 2. Post the ad on the shop's website. 3. Sort 60 applications by whether they meet the three listed requirements. 4. Choose who to interview. 5. Book interview times. 6. Interview the candidates. 7. Decide who gets the offer. 8. Send the offer email. 9. Send \"not this time\" emails to everyone else.",
+        "On paper or in a note, put each step in one group: Claude does it; Claude does it, then a person checks; or a person keeps it. For each, write a few words using the four questions: can it be undone, what's at stake, does it need judgment or care, and who is accountable?",
+        "In claude.ai on your personal account, start a new chat. Paste the process and ask: \"Sort these nine steps into three groups: Claude does it, Claude does it and a person checks, or a person keeps it. Give a one-line reason for each.\"",
+        "Compare Claude's answer with yours. Pick one step where you disagree and decide which answer you'd stand behind, and why.",
+        "Redesign: if Claude did step 3, what new check would you add, and which step would change most? Write two sentences."
+      ],
+      "checklist": [
+        "I sorted all nine steps before asking Claude",
+        "I gave a reason for each step using the four questions",
+        "I compared my sort with Claude's and settled one disagreement",
+        "I wrote how the process would change if Claude did step 3"
+      ],
+      "safetyNote": "Use only the made-up bookshop process. Don't paste real job applications, names or any personal details about candidates or staff.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4.3-01",
+      "skillId": "4.3",
+      "title": "Make a weekly note repeatable",
+      "goal": "Turn a small recurring task into a Project with written instructions, test it on two different inputs, and write a short handoff note.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: weekly team note\".",
+        "Set its instructions: \"Turn the notes I paste into a weekly team note with exactly three sections: Done, Next, Help needed. At most 120 words. Plain words. Don't add anything that isn't in the notes. If a section has nothing, write: Nothing this week.\"",
+        "Start a chat in the Project and paste these made-up notes: \"Finished the new visitor sign-in sheet. Booked the room for the March training. Next: order name badges, send the training agenda. Need someone to cover the front desk on Friday morning.\"",
+        "Start a second chat in the same Project and paste: \"Updated the supplier contact list. Next: plan the spring clean-up day.\" Notice that there is nothing for Help needed.",
+        "Compare the two notes. Same three sections, in the same order? Did the second one say \"Nothing this week\"? If anything varied, add a line to the instructions that fixes it.",
+        "Write a five-line handoff note for a made-up colleague: what goes in, where the instructions live, what to check before sending, what to do if a section is empty, and who to ask."
+      ],
+      "checklist": [
+        "I put the fixed parts in the Project's instructions",
+        "I ran the same setup on two different inputs and compared them",
+        "I fixed one thing that varied, or confirmed nothing did",
+        "I wrote a five-line handoff note"
+      ],
+      "safetyNote": "Use only the made-up notes in the steps. Don't paste real work updates, names or anything confidential. You can delete the practice Project afterward.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4.4-01",
+      "skillId": "4.4",
+      "title": "Write an honest \"what to expect\" note",
+      "goal": "Explain a made-up use of Claude to people new to AI, without hype or underselling, and practice answering a skeptic and an over-enthusiast.",
+      "steps": [
+        "Pick a made-up use case, for example: a community library wants to use Claude to draft replies to common questions from members, such as opening hours and how to renew a book.",
+        "Without Claude, write five short lines for the library's volunteers: what Claude will do; what it does well here; where it can go wrong; who checks what before a reply is sent; and what to expect in the first month.",
+        "In claude.ai on your personal account, start a new chat, paste your note and ask: \"Point out any line that promises too much or too little, and say why in one sentence each.\"",
+        "Decide which suggestions you agree with and edit your note. Keep the check in it.",
+        "Ask: \"Reply in one sentence as a volunteer who thinks AI is useless, then as one who wants it to answer members with no check.\" Write your own one- or two-sentence answer to each."
+      ],
+      "checklist": [
+        "I wrote what Claude does well and where it can go wrong for this use",
+        "I named who checks what",
+        "I set a realistic expectation without promises",
+        "I answered both a skeptic and an over-enthusiast"
+      ],
+      "safetyNote": "Use a made-up use case and made-up details. Don't paste real member, customer or staff information, or your organization's internal documents.",
+      "reviewed": false
+    }
+  ]
 }

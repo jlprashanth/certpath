@@ -614,7 +614,7 @@
       "takeaway": "Check an output for bias against the source itself: what does it leave out, and does it claim things about a group that the source doesn't support?",
       "difficulty": 2,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-01",

@@ -140,7 +140,7 @@ Lesson l-3.3-01, questions q-3.3-01 to q-3.3-06 (2 easy, 2 medium, 2 hard;
 | Rely on memory (and its limits) | q-3.3-04 c, q-3.3-06 b; lesson common trap |
 | Memory hygiene: review, edit, delete | q-3.3-03, q-3.3-05 a, q-3.3-06 a; lesson HR example; m-3.3-01 steps 1–2 |
 | Project memory vs. account memory | q-3.3-05 |
-| Incognito chats: when they fit, and their limits | q-3.3-02; lesson communications example; q-3.3-03 d, q-3.3-05 c as wrong picks; m-3.3-01 step 3 |
+| Incognito chats: when they fit, and their limits | q-3.3-02; lesson operations example; q-3.3-03 d, q-3.3-05 c as wrong picks; m-3.3-01 step 3 |
 
 Choices worth a reviewer's look:
 
@@ -155,3 +155,22 @@ Choices worth a reviewer's look:
 - The lesson says claude.ai "may condense older parts" of a long chat. The
   Help Center describes automatic context management when code execution is
   on; the lesson hedges it and gives no sizes.
+
+## M8 Step 0 — fixes after the master review (2026-12-12)
+
+- **q-3.1-05 b.** An artifact suits something one person keeps updating and
+  shares; it isn't a sheet the whole team edits. The option now reads "An
+  artifact for the volunteer schedule the coordinator keeps updating and
+  shares with the team", and its `why` says the coordinator keeps it up to
+  date for others to read. This makes b the longest option in the question;
+  D3's longest-correct share goes from 22% to 28% (under the 40% warning).
+- **l-3.3-01, third example.** The old "Communications: a chat nobody needs
+  to keep" (a personal note on a personal account) repeated q-3.3-02, so the
+  lesson gave that question away. It is now "Operations: rehearsing a
+  difficult customer call": a support lead role-plays an angry customer with
+  an invented name, order and complaint in an incognito chat, so the made-up
+  details don't end up in memory as facts about real work. The Help Center
+  basis is unchanged ([Use incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats):
+  not saved to history or memory).
+- **Review flags.** The owner's master review is done, so every D3 lesson,
+  question and mission is now `reviewed: true`, and so is q-2.2-07 in D2.
