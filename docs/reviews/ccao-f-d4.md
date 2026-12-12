@@ -224,3 +224,23 @@ Choices worth a reviewer's look:
   differ (an HR manager on policy work; a principal after a bad experience),
   and the question asks for two moves, one of which (a small trial) the
   example only implies.
+
+## M9 Step 0 — fixes after the master review (2026-12-12)
+
+- **q-4.2-05.** The stem asked which TWO changes "hand over too much", so the
+  right answers are the bad moves, which is easy to misread. The question now
+  reads: "Which TWO suggestions should the team turn down because they hand
+  over too much? (Select TWO.)" Options and answers are unchanged.
+- **q-4.3-05.** Google Drive files can be added only to a *private* Project's
+  knowledge; in a Project that isn't private the Drive option is dimmed
+  ([Google Drive connector docs](https://claude.com/docs/connectors/google/drive),
+  and "Use Google Workspace connectors": "This option will be disabled for
+  shared projects"). This Project is about to be shared, so the stem now says
+  the coordinator turns on the Google Drive connector in each chat to read the
+  live enrollment sheet. Options a–c and e still fit unchanged. Option d's
+  text still works as the distractor ("keep the coordinator's connection in
+  the Project"); its `why` now says the connection belongs to the
+  coordinator's account and is turned on chat by chat, not stored in the
+  Project.
+- **Reviewed.** The owner's master review of Domain 4 is done, so every D4
+  lesson, question and mission is now `reviewed: true`.
