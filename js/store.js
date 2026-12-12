@@ -155,6 +155,25 @@ export function reset() {
   return save();
 }
 
+// ---------- Device flags ----------
+// Tiny "already seen / dismissed" markers for this device. They are kept apart
+// from progress on purpose: they are not exported, imported or reset.
+const FLAG_PREFIX = 'certpath.flag.';
+
+export function getDeviceFlag(name) {
+  try {
+    return localStorage.getItem(FLAG_PREFIX + name) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setDeviceFlag(name) {
+  try {
+    localStorage.setItem(FLAG_PREFIX + name, '1');
+  } catch { /* best effort: the tip may show again next time */ }
+}
+
 export function approxSizeKb() {
   return Math.max(1, Math.round(JSON.stringify(state).length / 1024));
 }

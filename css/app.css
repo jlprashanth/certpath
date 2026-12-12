@@ -250,6 +250,17 @@ main {
 .actions { margin-top: 24px; }
 .plain-list li + li { margin-top: 8px; }
 
+/* ---------- Tip (e.g. the Safari / Home Screen note) ---------- */
+.tip {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.tip h2 { font-size: 1rem; margin-bottom: 4px; }
+.tip .btn { margin-top: 10px; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

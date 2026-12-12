@@ -1,9 +1,29 @@
 import { h, progressBar } from '../dom.js';
 import { t } from '../i18n.js';
 import { loadCourses, loadCourse } from '../data.js';
-import { courseProgress } from '../store.js';
+import { courseProgress, getDeviceFlag, setDeviceFlag } from '../store.js';
 import { courseStats } from '../learning.js';
 import { messageView } from './common.js';
+
+const SAFARI_TIP_FLAG = 'safariTipDismissed';
+
+// iPhone/iPad Safari, not opened from the Home Screen (navigator.standalone is
+// undefined elsewhere, so only an explicit false shows the tip).
+function safariTip() {
+  if (navigator.standalone !== false || getDeviceFlag(SAFARI_TIP_FLAG)) return null;
+  const tip = h('aside', { class: 'tip', 'aria-labelledby': 'tip-h' },
+    h('h2', { id: 'tip-h' }, t('safariTipTitle')),
+    h('p', {}, t('safariTipText')),
+    h('button', {
+      class: 'btn small',
+      type: 'button',
+      onclick: () => {
+        setDeviceFlag(SAFARI_TIP_FLAG);
+        tip.remove();
+      },
+    }, t('safariTipDismiss')));
+  return tip;
+}
 
 export default async function home() {
   let courses;
@@ -46,6 +66,7 @@ export default async function home() {
     node: h('section', { class: 'stack' },
       heading,
       h('p', { class: 'lead' }, t('homeIntro')),
+      safariTip(),
       h('ul', { class: 'card-list', role: 'list' }, cards),
       h('p', { class: 'muted small center' }, h('a', { href: '#/about' }, t('unofficialShort')))),
   };
