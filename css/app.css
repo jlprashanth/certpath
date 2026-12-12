@@ -674,6 +674,11 @@ label { font-weight: 600; display: block; }
   tab-size: 2;
 }
 .code-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Phones: a slightly smaller code font (about 85% of the base text size) so
+   more of each line fits; long lines still scroll sideways. */
+@media (max-width: 699px) {
+  .code-block code { font-size: 0.85em; }
+}
 .rich-p { display: block; }
 .rich-p + .rich-p { margin-top: 8px; }
 .option-text { min-width: 0; }
