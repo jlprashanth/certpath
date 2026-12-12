@@ -121,3 +121,25 @@ Also in M5: `scripts/check-content.mjs` now fails on a lesson without
 wording Domain 1 used (it flags all 9 rewritten questions in the old file
 and none now). `docs/CONTENT-FORMAT.md` and the smoke test are updated.
 `APP_VERSION` 0.3.0 → 0.3.1.
+
+## M6 touch-ups
+
+On 2026-12-12 (milestone M6), after the owner's master review of Domain 1
+against the official guide and the Help Center:
+
+- New rule (CLAUDE.md, `docs/CONTENT-FORMAT.md`): each lesson has exactly one
+  QA / software-testing example and two business-role examples. Questions stay
+  in business roles.
+- l-1.1-01: "Marketing: a launch post" → "QA: a bug report developers can act
+  on" (names the readers, sticks to the tester's steps and error, asks for the
+  team's format).
+- l-1.2-01: "Education: a new three-week unit" → "QA: a test plan for a new
+  feature" (test areas → checkpoint → cases area by area → checkpoint →
+  regression checklist from approved cases).
+- l-1.3-01: "Marketing: the wrong product sheet" → "QA: test cases from last
+  sprint's story" (still the edit-an-earlier-message move).
+- q-1.1-07: takeaway now says to give the reviewer's role **and** what they
+  check for; option a's `why` says the same.
+- Flags: every Domain 1 question and mission `reviewed: true` (owner's master
+  review). The three lessons are `reviewed: false` until the owner checks the
+  new QA examples.

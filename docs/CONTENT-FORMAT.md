@@ -134,6 +134,12 @@ Sections appear on screen in this order:
 | `ruleOfThumb` | Rule of thumb | One line to remember. |
 | `commonTrap` | Common trap | The mistake beginners make. |
 
+- **Example roles.** New lessons have 3 examples: exactly one from QA /
+  software testing (manual or automation, done in claude.ai, readable without
+  coding knowledge — test cases, bug reports, test plans, test summaries),
+  titled e.g. "QA: a bug report developers can act on", and two from business
+  roles (HR, marketing, operations, education, communications, project
+  management). Questions stay in business roles, like the exam.
 - Required: `inShort`, `plainWords`, `examples` (2–3, each with `title`,
   `body` and `why`), `ruleOfThumb`, `commonTrap`. The check fails without them.
 - **Old format.** The app still displays a lesson with a single `example`
