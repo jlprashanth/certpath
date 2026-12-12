@@ -480,7 +480,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The test showed the lighter setting is just as accurate here, so the extra capability buys nothing.",
+          "text": "The test showed the lighter setting does this task just as well, so the extra capability buys nothing.",
           "correct": true,
           "why": "Correct. The choice rests on evidence from this task. If the lighter setting does the job as well, the more capable one adds cost without adding quality."
         },
