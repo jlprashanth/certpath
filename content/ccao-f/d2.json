@@ -61,6 +61,36 @@
         "ruleOfThumb": "The more specific and important a claim is, the more it needs a source you've opened yourself.",
         "commonTrap": "Trusting a claim because it has a citation, a precise number or a confident tone. Those are exactly where invented details hide. The opposite trap is deleting every specific to be safe: check them, keep what's confirmed, and remove or flag the rest."
       }
+    },
+    {
+      "id": "l-2.3-01",
+      "skillId": "2.3",
+      "title": "Check harder when more is at stake",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Reviewing AI output is like proofreading: a sticky note to yourself gets a glance, a signed contract gets every line read. Match your checking to what happens if it's wrong, and remember your name is on it.",
+        "plainWords": "Not every output needs the same review. An hour spent checking a brainstorm is wasted; a quick skim of a customer contract invites trouble. To decide how deeply to review, ask three questions:\n• What happens if it's wrong? A typo in a team note is harmless. A wrong figure in a price quote, a safety step or a formal letter can cost money, trust or worse.\n• Who will see it? An internal draft your colleagues will discuss can be rough. Anything going outside the team, to customers, the public, regulators or senior leaders, needs the full standard.\n• Who is accountable? Whoever sends it owns it. \"Claude wrote it\" doesn't move the responsibility.\n\nThen decide what each part needs:\n• Verify independently: facts, figures, quotes, names, dates and anything legal, medical or financial, checked against a source outside the answer.\n• Correct: tone, gaps and errors you can fix yourself or with a follow-up.\n• Escalate: anything that needs expertise or authority you don't have, such as a legal view, a policy exception or a promise made on the organization's behalf. Get the right person to review it before it goes out.\n\nA light review is a fair choice for work that is low-stakes, internal and easy to fix. The stakes rise when the output leaves the team, affects people's money, health, jobs or rights, or is hard to take back once it's sent.",
+        "examples": [
+          {
+            "title": "Marketing: workshop ideas and an ad claim",
+            "body": "Situation: a marketing lead uses Claude for (1) twenty tagline ideas for an internal workshop and (2) a print ad saying a heater \"cuts energy bills by 30%\".\n\nGood move: skim the taglines and bring them to the workshop. For the ad, check the 30% against the company's own test results, and send the claim to whoever signs off advertising claims before it goes to print.",
+            "why": "The taglines will be debated anyway, so a rough list is fine. A public performance claim can lead to complaints or legal trouble, so it needs evidence and the right sign-off."
+          },
+          {
+            "title": "QA: test cases for a button and for refunds",
+            "body": "Situation: a tester uses Claude to draft test cases for (1) the color of a button on the settings page and (2) how refunds are calculated at checkout.\n\nGood move: skim the button cases and run them. For the refund cases, work out each expected amount by hand from the business rules. The user story is unclear on partial refunds, so ask the product owner to confirm that rule instead of using Claude's guess.",
+            "why": "A wrong expected amount in a refund test could let a real money bug reach customers, so those cases get full checks. An unclear rule goes to the person who owns it."
+          },
+          {
+            "title": "HR: talking points and an employee letter",
+            "body": "Situation: an HR advisor uses Claude to draft (1) talking points for a team discussion about flexible hours and (2) a letter telling an employee their fixed-term contract won't be renewed.\n\nGood move: lightly edit the talking points. For the letter, check every date and clause against the contract and the policy, then have the HR manager review it, with legal advice if the policy calls for it, before it's sent.",
+            "why": "The talking points are internal and will be discussed, so rough is fine. The letter affects someone's job and could be challenged, so it gets full checks and a second pair of eyes. The advisor still answers for what's sent."
+          }
+        ],
+        "ruleOfThumb": "Review in proportion to the cost of being wrong, and escalate what you can't vouch for yourself.",
+        "commonTrap": "Giving everything the same quick look because Claude's drafts usually look fine. Polished output is exactly what makes errors easy to miss in high-stakes work. The opposite trap is reviewing a throwaway brainstorm as if it were a contract."
+      }
     }
   ],
   "questions": [
@@ -519,6 +549,234 @@
       "difficulty": 3,
       "source": "Hallucination detection and verification",
       "reviewed": false
+    },
+    {
+      "id": "q-2.3-01",
+      "skillId": "2.3",
+      "stem": "A marketing coordinator uses Claude to brainstorm 15 possible themes for a team-building day. The list will be discussed at Friday's team meeting, where the team will vote on a theme. How much review does the list need before the meeting?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A quick read to remove anything off-topic or inappropriate, since the team will discuss and choose anyway.",
+          "correct": true,
+          "why": "Correct. It's internal, low-stakes and will be debated by the team, so a light review fits. A glance still catches anything that shouldn't be shared."
+        },
+        {
+          "id": "b",
+          "text": "Check each theme against what other companies have run, so the team doesn't pick something unoriginal.",
+          "correct": false,
+          "why": "Far more effort than a brainstorm for an internal vote needs. The team can judge originality in the meeting."
+        },
+        {
+          "id": "c",
+          "text": "Have their manager approve the list first, since anything shared with the team reflects on the coordinator.",
+          "correct": false,
+          "why": "Escalation is for work that needs someone else's authority or expertise. An ideas list for a team vote needs neither."
+        },
+        {
+          "id": "d",
+          "text": "Share it without reading it, since the team will be voting on the themes anyway.",
+          "correct": false,
+          "why": "Light review isn't no review. The person who shares it is still responsible for what's in it, even in a brainstorm."
+        }
+      ],
+      "takeaway": "Low-stakes internal drafts that others will discuss need a light review, but still a look.",
+      "difficulty": 1,
+      "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.3-02",
+      "skillId": "2.3",
+      "stem": "An operations manager uses Claude to draft an email telling 4,000 customers that the warehouse will close for two days and orders will ship late. The email goes out tomorrow and includes new delivery dates. Which review fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the dates and promises against the real schedule, then get the sign-off customer emails normally need.",
+          "correct": true,
+          "why": "Correct. It goes to thousands of customers and makes promises about delivery, so the facts need verifying and the usual approval applies."
+        },
+        {
+          "id": "b",
+          "text": "A quick read for tone, since the dates came from the manager's own notes and Claude only wrote them up.",
+          "correct": false,
+          "why": "Claude can change details while rewriting, so dates in the draft still need checking against the schedule. And it's an external message."
+        },
+        {
+          "id": "c",
+          "text": "Send it to a small group of customers first, so any mistakes reach only a few people.",
+          "correct": false,
+          "why": "This still sends unchecked dates to real customers. Mistakes should be caught before anything goes out, not by the first readers."
+        },
+        {
+          "id": "d",
+          "text": "Ask a colleague to proofread it for spelling and grammar, so the email looks professional.",
+          "correct": false,
+          "why": "A proofread catches surface errors, not a wrong delivery date. The facts and promises are where the risk is."
+        }
+      ],
+      "takeaway": "External messages that make promises need their facts verified and the usual sign-off, not just a proofread.",
+      "difficulty": 1,
+      "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.3-03",
+      "skillId": "2.3",
+      "stem": "An HR advisor uses Claude to draft an email to all 600 staff explaining changes to the company's pension contributions, based on the policy summary the board approved. Staff may change their own savings based on it. Which TWO steps matter most before it's sent? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check every percentage, date and eligibility rule in the email against the approved policy summary.",
+          "correct": true,
+          "why": "Correct. Staff will act on these details with their own money, so each one must match the approved source."
+        },
+        {
+          "id": "b",
+          "text": "Ask the benefits or pensions lead to review it, since it explains financial terms staff will act on.",
+          "correct": true,
+          "why": "Correct. Explaining pension rules accurately needs the expertise and authority of the person who owns them. Escalating is part of a proper review here."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to simplify the wording so nobody can misread it, since confusion is the main risk with pension news.",
+          "correct": false,
+          "why": "Clear wording matters, but simplifying a financial rule can change what it means. The figures and rules must be checked first."
+        },
+        {
+          "id": "d",
+          "text": "Add a line saying the email was drafted with AI, so staff know to check the details for themselves.",
+          "correct": false,
+          "why": "Being open about AI use doesn't move the responsibility. HR is accountable for the email being right, not the readers."
+        },
+        {
+          "id": "e",
+          "text": "Read it through once for tone, since the content came from a summary the board has already approved.",
+          "correct": false,
+          "why": "An approved source doesn't mean the draft matches it. Claude can drop or alter details, so the email itself needs checking."
+        }
+      ],
+      "takeaway": "When people will act on an output with their money, health or jobs, verify every detail against the source and get the owner's review.",
+      "difficulty": 2,
+      "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.3-04",
+      "skillId": "2.3",
+      "stem": "A school's admissions officer uses Claude to draft two things: internal notes summarizing feedback from last week's open evening, for the admissions team, and the official letters offering places, which state fees and deadlines. The officer has one hour for review. How should they spend it?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Spend most of it checking the offer letters' fees, deadlines and conditions against records; skim the notes.",
+          "correct": true,
+          "why": "Correct. The letters go to families, state binding terms and are hard to take back. The internal notes will be discussed by the team."
+        },
+        {
+          "id": "b",
+          "text": "Split the hour evenly between the two, so both outputs get the same standard of review.",
+          "correct": false,
+          "why": "Equal time sounds fair, but the risks aren't equal. Review time should follow the cost of an error."
+        },
+        {
+          "id": "c",
+          "text": "Focus on the internal notes, since the team will plan next year from them and the letters follow a set template.",
+          "correct": false,
+          "why": "A template sets the layout, not the facts inside it. A wrong fee or deadline in an offer letter costs far more than a rough note."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to check the letters while the officer reviews the notes, since matching fees to a template is routine.",
+          "correct": false,
+          "why": "That leaves the riskiest output checked only by the tool that drafted it. The officer is accountable for what families receive."
+        }
+      ],
+      "takeaway": "Put your review time where an error would cost most: external, binding and hard to undo.",
+      "difficulty": 2,
+      "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.3-05",
+      "skillId": "2.3",
+      "stem": "A communications manager uses Claude to draft a public statement about a data breach at their company. The draft says \"no customer payment data was affected,\" which matches IT's incident report. It also says \"we have fully fixed the issue,\" but the report says the fix is still in progress. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Correct the \"fully fixed\" line, then send the statement to legal and the incident lead for approval.",
+          "correct": true,
+          "why": "Correct. Fix what you know is wrong, then escalate: a public statement about a breach needs sign-off from the people with authority and the full picture."
+        },
+        {
+          "id": "b",
+          "text": "Correct the \"fully fixed\" line to match the report and publish it, since every other claim now matches IT's report.",
+          "correct": false,
+          "why": "Tempting, because the facts now check out. But a public breach statement carries legal and reputational risk, so it needs approval before release."
+        },
+        {
+          "id": "c",
+          "text": "Send the draft to legal and the incident lead as it is, since they will catch anything that's wrong.",
+          "correct": false,
+          "why": "The manager already knows one line is false. Passing on a known error relies on someone else to catch it; correct it first, then escalate."
+        },
+        {
+          "id": "d",
+          "text": "Hold the statement until IT confirms the fix is complete, so the \"fully fixed\" line will be true by then.",
+          "correct": false,
+          "why": "This makes the timing depend on the draft instead of fixing the draft. The statement should say what is true now and go through approval."
+        }
+      ],
+      "takeaway": "Fix what you know is wrong, and escalate high-stakes public statements to the people with authority before release.",
+      "difficulty": 3,
+      "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.3-06",
+      "skillId": "2.3",
+      "stem": "A project manager uses Claude to draft a change request to a client. It extends the deadline by three weeks and adds an $8,000 fee for extra work, and it cites clauses from the original contract. Claude worked from the manager's notes and the contract. The manager is short on time. Which TWO steps are essential before it goes to the client? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the new dates, the fee and every clause it cites against the original contract and the notes.",
+          "correct": true,
+          "why": "Correct. The request commits the company to new terms, so every figure and reference must be verified against the sources."
+        },
+        {
+          "id": "b",
+          "text": "Route it to whoever in the company has authority to approve contract changes and new fees.",
+          "correct": true,
+          "why": "Correct. Changing a contract and adding a fee commits the company. The person with that authority should approve it before it goes out."
+        },
+        {
+          "id": "c",
+          "text": "Have Claude compare the request with the contract and list any conflicts, so the check takes less time.",
+          "correct": false,
+          "why": "This can help as a first pass, but it isn't an independent check: Claude is reviewing its own work. The manager still needs to verify the terms."
+        },
+        {
+          "id": "d",
+          "text": "Send it marked \"draft, subject to approval\", so the client can respond while internal sign-off happens.",
+          "correct": false,
+          "why": "A label doesn't stop the client relying on unchecked terms. Anything that commits the company should be verified and approved first."
+        },
+        {
+          "id": "e",
+          "text": "Ask a team member to proofread it for tone and clarity, since a client-facing document should read well.",
+          "correct": false,
+          "why": "Good writing matters, but a proofread won't catch a wrong fee or a misquoted clause, which is where the risk is."
+        }
+      ],
+      "takeaway": "Before anything that commits your organization goes out, verify its terms yourself and get approval from whoever holds that authority.",
+      "difficulty": 3,
+      "source": "Review depth and escalation",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -566,6 +824,28 @@
         "I can explain why asking Claude to confirm isn't verification"
       ],
       "safetyNote": "Choose a public topic and don't share personal information. Only open links you're comfortable visiting, and don't sign in to anything from a cited link.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2.3-01",
+      "skillId": "2.3",
+      "title": "Sort four outputs by risk",
+      "goal": "Decide how deeply to review different outputs, and what to verify, correct or escalate.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Ask Claude for four short, made-up outputs for an imaginary shop called Brightside Bikes, one at a time: (a) five themes for a staff lunch; (b) an internal note summarizing this week's sales, using figures you make up; (c) a customer email confirming a $120 repair quote and a pickup date; (d) a website notice about a safety recall on one bike model.",
+        "For each output, write down who will see it, what would happen if it were wrong, and who would be accountable.",
+        "Rank the four from lowest to highest risk.",
+        "For each, choose a review level: a quick read, a check against the source, or a check plus escalation. Name what you would verify (for example, every price and date) and who you would escalate to (for example, the shop's safety manager).",
+        "Take the highest-risk output and list each fact it states, with where you would confirm it."
+      ],
+      "checklist": [
+        "I noted the audience, the cost of an error and who is accountable for each output",
+        "I ranked the four outputs by risk",
+        "I chose a review level for each",
+        "For the riskiest one, I listed what to verify and who to escalate to"
+      ],
+      "safetyNote": "Brightside Bikes is imaginary. Use made-up details only, and don't send or publish any of these drafts.",
       "reviewed": false
     }
   ]
