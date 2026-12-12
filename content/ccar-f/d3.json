@@ -61,6 +61,36 @@
         "ruleOfThumb": "Share it by committing it (`.claude/commands/`, `.claude/skills/`); keep it personal in `~/.claude/`. In CI: `-p`, JSON with a schema, and a fresh reviewer.",
         "commonTrap": "Reviewing code in the same session that wrote it. The session already believes its own reasoning, so it tends to approve its own mistakes. Run the review as a separate, independent Claude Code call."
       }
+    },
+    {
+      "id": "l-3C-01",
+      "skillId": "3C",
+      "title": "Plan first or just do it, and how to steer the result",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Plan first when a change is big, uncertain or has more than one good design; just do it when it is small and clear. When the result misses, show examples, share failing tests or let Claude interview you, rather than explaining again in more words.",
+        "plainWords": "In plan mode, Claude explores the code and proposes a plan, and its file edits wait until you approve. Use it for:\n• large changes across many files, such as a library migration that touches 45 or more files\n• architectural decisions, or several valid approaches with different costs, such as two integration options with different infrastructure needs\n• code you don't know yet, where a dependency found late means redoing work.\nEnter it with Shift+Tab, by starting a prompt with `/plan`, or with `claude --permission-mode plan`.\n\nDirect execution fits small, well-scoped changes where the cause and the fix are clear: one validation check in one function, or a single-file fix with a clear stack trace. Planning those only adds steps.\n\nYou can combine them: plan the migration, approve the plan, then let Claude carry it out.\n\nDuring a long discovery phase, the built-in Explore subagent can do the searching in its own context and return a summary, so file listings don't fill your main context. Explore is read-only, and it starts without your CLAUDE.md.\n\nSteering the result:\n• Examples beat adjectives. When a description is read inconsistently, give 2–3 concrete input and output pairs.\n• Tests first. Write tests for expected behavior, edge cases and performance, then iterate by sharing the failures.\n• Exact edge cases. \"Handle nulls\" is vague; one input row with a null and the output you expect is not.\n• Interview pattern. In an unfamiliar area, ask Claude to question you first (failure modes, cache invalidation) before it builds anything.\n• Several problems at once. If their fixes interact, describe them together in one detailed message; if they are independent, fix them one at a time.",
+        "examples": [
+          {
+            "title": "QA: two examples instead of a longer description",
+            "body": "Situation: a QA engineer asks Claude Code to turn manual test steps into Given/When/Then scenarios. The description \"one Given, then When steps, then Then checks\" gives a different layout every run.\n\nGood move: show two pairs.\nInput: \"1. Log in as admin 2. Open Users 3. Disable a user 4. Check the status shows Disabled\"\nOutput: \"Given I am logged in as an admin / When I open Users / And I disable a user / Then the user's status is Disabled\"\nThe second pair covers a failed login.",
+            "why": "Concrete pairs show the exact shape that the prose left open. Two or three pairs cover the variations without making Claude copy one case."
+          },
+          {
+            "title": "Developer: one day, two modes",
+            "body": "Situation: two tasks land on the same day.\n1. Reject usernames longer than 30 characters in `validate_signup()`.\n2. Replace the in-house job queue with one of two managed queues. Each needs different infrastructure, and about 50 files call the old queue.\n\nGood move: direct execution for the first. For the second, enter plan mode, let Claude find the callers and compare the two options, approve a plan, then let it execute.",
+            "why": "The first is one clear change in one function. The second hides callers and needs a design choice; finding them after editing 20 files would mean redoing work."
+          },
+          {
+            "title": "Architect: let Claude ask the questions",
+            "body": "Situation: an architect has never designed offline sync for a mobile app.\n\nGood move:\n```text\nBefore writing any code, interview me about offline sync:\nconflicts, retries, storage limits and what happens on failure.\nKeep asking until you could write the spec, then write it to SPEC.md.\n```",
+            "why": "Claude raises questions the architect hadn't thought to ask, such as which edit wins in a conflict, before any answer is built into the code."
+          }
+        ],
+        "ruleOfThumb": "Big, uncertain or many files: plan first. Small and clear: just do it. Misread: show examples or tests, not more adjectives.",
+        "commonTrap": "Starting a large change in direct execution and hoping the design will sort itself out. The dependencies nobody explored turn up halfway through, and finished work has to be redone."
+      }
     }
   ],
   "questions": [
@@ -568,6 +598,264 @@
       "difficulty": 3,
       "source": "Create and configure custom slash commands and skills (3.2)",
       "reviewed": false
+    },
+    {
+      "id": "q-3C-01",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Code Generation with Claude Code. A crash report includes a stack trace that points to `format_invoice()` in `billing/invoices.py`: the function fails when an invoice has no line items. The fix belongs in that one function. How should you work with Claude Code?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use direct execution: describe the crash and the expected behavior, and let Claude make and test the fix.",
+          "correct": true,
+          "why": "Correct. The scope is one function and the cause is clear. Planning would add steps without reducing any risk."
+        },
+        {
+          "id": "b",
+          "text": "Enter plan mode and have Claude explore the billing package before it proposes any change.",
+          "correct": false,
+          "why": "Plan mode pays off for large or uncertain changes. Here the stack trace has already done the exploring."
+        },
+        {
+          "id": "c",
+          "text": "Have the Explore subagent map the whole codebase first, so no related caller is missed.",
+          "correct": false,
+          "why": "A full map costs time and tokens for a one-function fix whose callers aren't in question."
+        },
+        {
+          "id": "d",
+          "text": "Write a design note on empty-invoice handling and review it with the team before touching the code.",
+          "correct": false,
+          "why": "That suits a decision with real trade-offs. Handling an empty list in one function isn't one."
+        }
+      ],
+      "takeaway": "Well-scoped changes with a clear cause, such as a single-file fix with a stack trace, suit direct execution.",
+      "difficulty": 1,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-02",
+      "skillId": "3C",
+      "scenario": 4,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer who has never worked on payments must add automatic retries to the legacy job that captures card payments, and isn't sure what could go wrong. What is the best way to start with Claude Code?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to interview the engineer about the job (duplicate charges, timeouts, what happens on failure) before it writes any code.",
+          "correct": true,
+          "why": "Correct. The interview pattern surfaces design questions the engineer hasn't thought of, such as how to avoid charging a card twice, before they are built into the code."
+        },
+        {
+          "id": "b",
+          "text": "Ask for a full implementation now and catch any gaps in code review.",
+          "correct": false,
+          "why": "Gaps in an unfamiliar domain often don't show in a diff, and fixing a design mistake after it is built costs far more."
+        },
+        {
+          "id": "c",
+          "text": "Give Claude three examples of payment records before and after a retry, so it sees the target format.",
+          "correct": false,
+          "why": "Input and output examples clarify a transformation. The open questions here are about failure handling, which sample records don't answer."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude it is a world-class payments engineer, so it brings the domain's pitfalls to mind.",
+          "correct": false,
+          "why": "A role can set the tone, but it doesn't tell Claude this job's constraints. Questions to the engineer do."
+        }
+      ],
+      "takeaway": "In an unfamiliar domain, have Claude interview you to surface design considerations before it implements anything.",
+      "difficulty": 1,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-03",
+      "skillId": "3C",
+      "scenario": 4,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer wants to change how a legacy reporting system schedules its jobs. In an earlier attempt, Claude Code started editing right away, read about 200 files during discovery, ran short of context before the design was settled, and had to undo several edits. Which TWO changes fit this task best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start in plan mode, so Claude explores and proposes a design before it changes any file.",
+          "correct": true,
+          "why": "Correct. Plan mode suits multi-file work on unfamiliar code: exploring before editing avoids the undo-and-redo of the first attempt."
+        },
+        {
+          "id": "b",
+          "text": "Let the built-in Explore subagent handle the file-by-file discovery and report back a summary.",
+          "correct": true,
+          "why": "Correct. Explore reads in its own context and sends back a summary, so the main conversation keeps room for the design."
+        },
+        {
+          "id": "c",
+          "text": "Paste all 200 files into the first prompt so nothing is missed.",
+          "correct": false,
+          "why": "That fills the context before any thinking starts, which is the failure you are trying to avoid."
+        },
+        {
+          "id": "d",
+          "text": "Switch to a model with a larger context window and run the task the same way.",
+          "correct": false,
+          "why": "More room delays the problem but keeps its cause: editing before the design is clear, with discovery in the main context."
+        },
+        {
+          "id": "e",
+          "text": "Stay in direct execution, but ask Claude to commit after every file it edits.",
+          "correct": false,
+          "why": "Commits make undoing easier, but the edits still come before the design, so the rework is still likely."
+        }
+      ],
+      "takeaway": "For multi-file changes to unfamiliar code, plan before editing, and push verbose discovery into the Explore subagent.",
+      "difficulty": 2,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-04",
+      "skillId": "3C",
+      "scenario": 6,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Structured Data Extraction. You use Claude Code to write the function that normalizes extracted dates before they go downstream. You described the target format in a paragraph, and each attempt handles inputs like \"Q3 2025\" or \"03/04/25\" differently. Records with an empty date field crash the function. Which TWO steps help most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give 2–3 concrete examples of raw inputs, each with the exact output you expect.",
+          "correct": true,
+          "why": "Correct. Concrete input and output pairs pin down a transformation that the paragraph left open to interpretation."
+        },
+        {
+          "id": "b",
+          "text": "Add a test with an empty-date record and its expected output, and share the failing result so Claude can check its fix.",
+          "correct": true,
+          "why": "Correct. A specific test case turns \"handle missing dates\" into a target Claude can run its fix against."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the paragraph so it is longer and spells out every date style you can think of.",
+          "correct": false,
+          "why": "More prose is still prose, and each reading can still differ. Examples remove the guesswork."
+        },
+        {
+          "id": "d",
+          "text": "Send the same request again a few times and keep the version that looks best.",
+          "correct": false,
+          "why": "You get several inconsistent versions and still no rule for the next odd date. Nothing in the request changed."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude to interview you about date formats before it writes the next version.",
+          "correct": false,
+          "why": "The interview pattern surfaces design questions in unfamiliar areas. You already know the outputs you want; the problem is showing them clearly."
+        }
+      ],
+      "takeaway": "When a description is read inconsistently, show 2–3 input/output examples; for edge cases, give a specific test with the expected output.",
+      "difficulty": 2,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-05",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Code Generation with Claude Code. Claude Code has added a rate limiter to an API. Testing shows three problems: (1) retried requests count as new requests; (2) the retry backoff resets the limit window, and you can't fix (1) without changing (2); (3) one log message misspells a header name. How should you give feedback? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Describe problems 1 and 2 together in one detailed message, since a fix for one changes the other.",
+          "correct": true,
+          "why": "Correct. Their fixes interact, so Claude needs both in view to design one consistent change."
+        },
+        {
+          "id": "b",
+          "text": "Raise problem 3 in its own short message, before or after the other fix.",
+          "correct": true,
+          "why": "Correct. It is independent of the others, so it can be fixed on its own without risk."
+        },
+        {
+          "id": "c",
+          "text": "Ask for a fix to problem 1, run the tests, then raise problem 2 in a later message.",
+          "correct": false,
+          "why": "Fixed one after the other, the first fix is made without the second in mind and then has to change again."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to rewrite the rate limiter from scratch, with all three problems listed as requirements.",
+          "correct": false,
+          "why": "It throws away the parts that work and invites new bugs, when two targeted messages would do."
+        },
+        {
+          "id": "e",
+          "text": "Start a fresh session and describe the whole feature again, with the three problems added.",
+          "correct": false,
+          "why": "The new session loses the context of the existing code and decisions, and the interacting problems are still the hard part."
+        }
+      ],
+      "takeaway": "Send interacting problems together in one detailed message; fix independent ones separately.",
+      "difficulty": 3,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-06",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Code Generation with Claude Code. The product needs search, and there are two valid designs: the database's built-in full-text search, or a separate search service that needs new infrastructure. Either way, about 30 files will change. Which approach fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use plan mode to explore the code and compare both designs, approve a plan, then let Claude carry it out.",
+          "correct": true,
+          "why": "Correct. A design choice with infrastructure trade-offs and 30 files calls for planning; once the plan is approved, executing it directly is efficient."
+        },
+        {
+          "id": "b",
+          "text": "Pick the database option up front and give Claude detailed step-by-step instructions in direct execution, to save planning time.",
+          "correct": false,
+          "why": "This decides before anyone has looked at how the code uses the data. If the choice is wrong, the detailed steps are wrong too."
+        },
+        {
+          "id": "c",
+          "text": "Have the Explore subagent make the changes, which keeps the main context clean.",
+          "correct": false,
+          "why": "Explore is read-only: it can't edit files. It helps with discovery, not with implementation."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude build both designs on separate branches in direct execution, then keep whichever passes the tests.",
+          "correct": false,
+          "why": "That is twice the work on 30 files, and tests alone won't capture the infrastructure trade-off you need to decide."
+        }
+      ],
+      "takeaway": "Use plan mode to choose between valid approaches with different costs, then execute the approved plan.",
+      "difficulty": 3,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -613,6 +901,28 @@
         "I can say why a team command or skill goes in the repository and a personal one in `~/.claude/`"
       ],
       "safetyNote": "Use a new, empty practice folder and only the made-up meeting notes. Don't point Claude Code or the `-p` command at a real repository or a real CI system, and don't put real names or work data in the notes. Delete the folder when you are done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3C-01",
+      "skillId": "3C",
+      "title": "Plan, then steer",
+      "goal": "Use direct execution on a tiny fix and plan mode on a change with two valid designs, then practice three ways to steer: examples, a test and the interview pattern.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: on code.claude.com, read \"Analyze before you edit with plan mode\" on the \"Choose a permission mode\" page, and \"Brainstorm with Claude first\" on the \"Best practices\" page. Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `plan-lab`, create `shelf.py` with this made-up code:\n```python\nBOOKS = {\"B-1\": \"sample book\", \"B-2\": \"THE OTHER SAMPLE\"}\n\ndef title(book_id):\n    return BOOKS[book_id]\n```\nStart `claude` there and ask, without plan mode: \"Make title() return 'unknown' for an id that isn't in BOOKS.\" It is one small change in one function, so no plan is needed.",
+        "Claude Code path: press Shift+Tab until the status bar shows plan mode (or start your prompt with `/plan`) and ask: \"We want BOOKS saved between runs. Compare a JSON file with SQLite for this, then propose a plan.\" Read the plan and notice that no file has changed. Choose \"No, keep planning\" and ask one question about the plan, then approve it and let Claude carry it out.",
+        "Claude Code path: steer three ways. (a) Examples: \"Make title() format titles like this: 'sample book' → 'Sample Book', 'THE OTHER SAMPLE' → 'The Other Sample'.\" (b) A test: ask Claude to write and run a test that `'  sample book '` becomes `'Sample Book'`, and paste any failure back to it. (c) Interview: \"Before we add book loans, interview me about due dates and failure cases until you could write the spec.\" No-key path: from the docs, write down three ways to enter plan mode, and what the interview prompt on the Best practices page asks Claude to do.",
+        "Paper (everyone): mark each task \"plan\" or \"direct\": (1) fix a typo in an error message; (2) move 60 files from one logging library to another; (3) add the missing null check named in a stack trace; (4) choose between two payment providers with different setups. Then sort these follow-ups into \"one message together\" or \"separately\": a cache-key bug and a cache-expiry bug whose fixes interact; a typo in a docstring.",
+        "Check your answers: (1) direct; (2) plan, then execute the plan; (3) direct; (4) plan. The two cache bugs go together in one detailed message; the docstring typo goes on its own."
+      ],
+      "checklist": [
+        "I used direct execution for a one-function change and plan mode for a design choice",
+        "I saw (or read) that plan mode holds file edits until I approve the plan",
+        "I steered once with examples, once with a test and once with the interview pattern",
+        "I sorted the paper tasks and checked them against the key"
+      ],
+      "safetyNote": "Work only in a new, empty practice folder with the made-up `shelf.py`. Don't try this on a real codebase, and approve only plans that touch the practice folder. Delete the folder when you are done.",
       "reviewed": false
     }
   ]

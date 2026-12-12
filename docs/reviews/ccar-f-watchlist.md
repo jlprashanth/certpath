@@ -147,3 +147,18 @@ Added on 2026-12-12 (M14, Domain 3).
   unless something allows them. — l-3B-01
 - **Med.** `--max-turns`: "Limit the number of agentic turns (print mode
   only)". — l-3B-01, q-3A-04, q-3B-05
+
+## Plan mode and Explore — [Permission modes](https://code.claude.com/docs/en/permission-modes), [Subagents](https://code.claude.com/docs/en/sub-agents), [Best practices](https://code.claude.com/docs/en/best-practices)
+
+- **Med — docs add to the guide.** Plan mode is a permission mode: entered
+  with `Shift+Tab`, a `/plan` prefix or `claude --permission-mode plan`;
+  file-tool edits wait for approval, but in some setups a shell command run
+  during planning can still change files. Approval options include "No, keep
+  planning". — l-3C-01, m-3C-01
+- **Med.** Built-in Explore subagent: read-only (no Edit or Write), keeps
+  exploration out of the main context, starts without CLAUDE.md and git
+  status. — l-3C-01, q-3C-03, q-3C-06
+- **Low.** Interview pattern wording ("Interview me until you could write the
+  spec, then write it to SPEC.md"). — l-3C-01, m-3C-01
+- **Low.** `Ctrl+O` opens the transcript viewer with detailed tool use. —
+  m-1B-01 (D1 Step 0 fix)

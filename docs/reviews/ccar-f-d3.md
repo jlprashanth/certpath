@@ -67,3 +67,49 @@ domain. No item uses their situations or wording:
 | q-3B-05 | 3.6 | 5 | Guide 3.6 (session context isolation; CLAUDE.md as CI context). `--max-turns`: CLI reference. |
 | q-3B-06 | 3.2 | 2 | Guide 3.2 (personal variants under different names). Same-name clash: Skills ("Enterprise over personal, and personal over project"). |
 | m-3B-01 | 3.2, 3.6 | — | SKILL.md keys and `$ARGUMENTS`: Skills. `argument-hint` "shown during autocomplete": Skills table. Forked skills run in the background in interactive sessions: Skills ("Run skills in a subagent"). `structured_output`, and its absence when a run ends without valid output: Headless. Schema checked as valid JSON. Not run end to end in this session (no Claude Code login here). |
+
+### Skill 3C — Plan mode and iterative refinement (3.4, 3.5)
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-3C-01 | 3.4, 3.5 | — | When to plan vs execute directly, combining them, Explore for verbose discovery: Guide 3.4. Plan mode holds file-tool edits until approval; entered with `Shift+Tab`, `/plan`, `claude --permission-mode plan`: Permission modes, Commands. Explore is read-only ("excludes Edit, Write") and starts without CLAUDE.md: Subagents. Refinement techniques: Guide 3.5 ("2-3 concrete input/output examples" is the guide's range). Interview prompt in example 3 is modeled on Best practices ("Brainstorm with Claude first"). |
+| q-3C-01 | 3.4 | 2 | Guide 3.4 (single-file fix with a clear stack trace → direct execution). |
+| q-3C-02 | 3.5 | 4 | Guide 3.5 (interview pattern for unfamiliar domains); Best practices. |
+| q-3C-03 | 3.4 | 4 | Guide 3.4 (plan mode for multi-file and unfamiliar work; Explore subagent to prevent context exhaustion); Subagents (Explore keeps results "out of your main conversation context"). |
+| q-3C-04 | 3.5 | 6 | Guide 3.5 (input/output examples; specific test cases with example input and expected output for edge cases). |
+| q-3C-05 | 3.5 | 2 | Guide 3.5 (one detailed message for interacting issues; sequential for independent ones). |
+| q-3C-06 | 3.4 | 2 | Guide 3.4 (plan mode for choosing between integration approaches with different infrastructure; plan then execute). Explore can't edit: Subagents. |
+| m-3C-01 | 3.4, 3.5 | — | Plan-mode entry, the "No, keep planning" option and blocked edits: Permission modes ("Analyze before you edit with plan mode", "Review and approve a plan"). Interview prompt: Best practices. Not run end to end in this session (no Claude Code login here). |
+
+## Coverage
+
+Task statement → questions: 3.1 → 4 (q-3A-01, 03, 04, 05) · 3.2 → 3
+(q-3B-01, 03, 06) · 3.3 → 3 (q-3A-02, 04, 06) · 3.4 → 3 (q-3C-01, 03, 06) ·
+3.5 → 3 (q-3C-02, 04, 05) · 3.6 → 3 (q-3B-02, 04, 05).
+
+Scenario → questions: 2 Code Generation with Claude Code × 8 · 4 Developer
+Productivity with Claude × 5 · 5 Claude Code for Continuous Integration × 4 ·
+6 Structured Data Extraction × 1. (Scenarios 1 and 3 are Agent SDK systems
+without a Claude Code angle, so none are set there.)
+
+Per skill: 2 easy, 2 medium, 2 hard; at least 2 "Select TWO" items with 5
+options (3C has 3); single-answer items have 4 options.
+
+## Doubts for the reviewer
+
+1. **q-3B-03 option b (`allowed-tools`).** Correct by the guide, but current
+   Claude Code treats `allowed-tools` as pre-approval, not a restriction. A
+   learner who knows today's product may pick against it. The why explains
+   both; if the exam changes, swap in `disallowed-tools`.
+2. **q-3A-03 (`/memory`).** The guide says `/memory` verifies which files are
+   loaded; today `/memory` lists locations (even missing files) and
+   `/context all` shows what loaded. The why carries both.
+3. **q-3A-05.** Relies on docs behavior (concatenation; subfolder files load on
+   demand) that the guide states only as "directory-level" files. Marked hard.
+4. **q-3B-06 option b.** Its why uses the docs' precedence (personal over
+   project) to explain why a same-named personal copy is a bad idea; the guide
+   only says "with different names to avoid affecting teammates".
+5. **q-3C-04 option e.** The interview pattern is wrong here because the
+   outputs are known; a reviewer may feel it is too close to a right answer.
+6. Missions m-3A-01, m-3B-01 and m-3C-01 were not run end to end here; files
+   and commands follow the docs exactly.
