@@ -185,3 +185,42 @@ Choices worth a reviewer's look:
 - The lesson's QA example says the lead puts the format "into a Skill the
   team uses". Sharing Skills depends on the plan and an owner setting; the
   lesson's last paragraph says so.
+
+## Skill 4.4 — Capability communication
+
+Lesson l-4.4-01, questions q-4.4-01 to q-4.4-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-4.4-01.
+
+| Guide topic | Items |
+|---|---|
+| What Claude can and can't reliably do for a use case | q-4.4-01; lesson QA example |
+| The human oversight kept | q-4.4-01 a, q-4.4-03 b, q-4.4-06 a and c |
+| Realistic expected outcomes | q-4.4-02, q-4.4-03, q-4.4-06 b; lesson project-management example |
+| Setting expectations before a rollout | q-4.4-02; lesson project-management example; mission |
+| Answering someone who trusts Claude too much | q-4.4-04; lesson QA example; mission step 5 |
+| Answering someone who dismisses it | q-4.4-05; lesson HR example; mission step 5 |
+| No overstating (hype) | q-4.4-01 b and d, q-4.4-02 b, q-4.4-03 c and e, q-4.4-05 c, q-4.4-06 b |
+| No understating | q-4.4-01 c, q-4.4-02 c, q-4.4-03 d, q-4.4-04 b, q-4.4-05 d, q-4.4-06 d |
+
+The "where it's unreliable" list in the lesson paraphrases the Help Center
+page on incorrect or misleading responses: confident errors, quotes that look
+authoritative but aren't grounded, possibly out-of-date knowledge, and not
+treating Claude as a single source of truth. "Lacks your organization's
+context unless you give it" is the D1 point about context Claude doesn't have
+by default.
+
+Choices worth a reviewer's look:
+
+- In every question the right answer is the balanced one, which tends to be
+  the longest. Wrong options were lengthened so that the right answer is the
+  longest option in only q-4.4-04 and q-4.4-06.
+- q-4.4-06 b ("three times faster overall") is the close distractor: true
+  for drafting only. q-4.4-06 d (hiding Claude's part) also touches Domain 6
+  transparency; here it is wrong as understating.
+- q-4.4-01 d and q-4.4-05 c are model-based overstatements ("the most
+  capable model", "newer models no longer make things up"). They don't match
+  the check's stock-trap patterns, but a reviewer may count them as traps.
+- The lesson's HR example and q-4.4-05 both answer a skeptic. The scenarios
+  differ (an HR manager on policy work; a principal after a bad experience),
+  and the question asks for two moves, one of which (a small trial) the
+  example only implies.

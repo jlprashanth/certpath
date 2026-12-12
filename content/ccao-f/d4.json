@@ -91,6 +91,36 @@
         "ruleOfThumb": "Fixed parts in the shared setup, changing parts in the request, steps written down, and a test run by someone else before you call it repeatable.",
         "commonTrap": "Calling a workflow repeatable because it works well for you. If it relies on your own prompt wording, your old chats, what Claude remembers about you or your own access, it breaks when someone else runs it."
       }
+    },
+    {
+      "id": "l-4.4-01",
+      "skillId": "4.4",
+      "title": "Tell people what Claude can really do",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Describe Claude like a very fast new assistant who is sometimes confidently wrong: great at first drafts and sorting, needs a check on facts and figures, and never the one who signs off.",
+        "plainWords": "Managers, colleagues and clients who rarely use AI will make decisions based on what you tell them. Give them an honest picture, in their terms, for the task they care about:\n• What Claude does well here: drafting, summarizing, reorganizing, comparing documents, spotting patterns, calculating with code, turning notes into plans.\n• Where it's unreliable: it can state wrong facts or quote sources incorrectly while sounding sure, miss things in long documents, and lack your organization's context unless you give it. Its knowledge may also be out of date unless it searches.\n• What a person still does: which checks stay, who reviews, who decides.\n• What to expect: realistic gains (\"first drafts in minutes, then a review\"), not promises (\"no mistakes\", \"no checking needed\").\n\nAvoid both extremes. Hype (\"it knows everything\", \"we can drop the review\") leads people to skip checks, and the first mistake destroys trust. Underselling (\"it's just autocomplete\", \"it's useless for real work\") throws away real time savings.\n\nBefore a rollout, set expectations in writing: what Claude will be used for, what it will do, what people will check, what success looks like, and how long the trial runs. Use results from a short trial on your own work rather than general claims.\n\nWhen someone trusts it too much, agree on what it's good at, then show a specific kind of mistake it can make and the check that catches it. When someone dismisses it, take the concern seriously, then show one concrete task it did well and the check you kept.",
+        "examples": [
+          {
+            "title": "QA: can we skip test design now?",
+            "body": "Situation: a delivery manager asks whether Claude can \"write all our test cases now, so we can skip test design\".\n\nGood answer: \"It drafts test cases from a user story quickly and often suggests edge cases we'd miss. But it can miss business rules that aren't written down, or expect behavior the story never describes. So a tester still reviews each set against the requirements and decides what's covered. In our two-week trial, drafting got much faster, and the reviews still caught some wrong expected results.\"",
+            "why": "It gives the real benefit and the real limit, says who keeps checking, and rests on the team's own trial rather than a general claim."
+          },
+          {
+            "title": "Project management: setting expectations before a rollout",
+            "body": "Situation: a project manager is rolling out Claude for meeting summaries across a 30-person department.\n\nGood move: send a one-page note before the rollout. It says what Claude is for (summaries of internal meetings from notes), what to watch for (names, decisions, numbers and action owners can be wrong), who checks (the meeting owner, before sending), what success looks like after a month (time saved, fewer missed actions), and how to report problems.",
+            "why": "People know what to expect and what's still their job, so a mistake doesn't come as a shock and nobody sends a summary unchecked."
+          },
+          {
+            "title": "HR: a manager who thinks it's useless",
+            "body": "Situation: in a meeting, an HR manager says, \"AI just makes things up. It's no use for policy work.\"\n\nGood answer: \"You're right that it can make things up, so we wouldn't use it unchecked. Where it helped in our trial was drafting FAQ answers from our own handbook: HR checked each one against the policy, and the drafts saved about half the writing time.\"",
+            "why": "It agrees with the real limit instead of arguing, and answers with one specific task, the check that was kept, and a result from the team's own work."
+          }
+        ],
+        "ruleOfThumb": "For the task in question, say what Claude does well, where it slips, who checks, and what to expect, in plain words, with no promises.",
+        "commonTrap": "Overselling Claude to win support, or waving it off to sound careful. Hype leads people to skip checks; underselling stops them from using real gains. Either way, trust drops the first time reality doesn't match what they were told."
+      }
     }
   ],
   "questions": [
@@ -777,6 +807,234 @@
       "difficulty": 3,
       "source": "Repeatable workflow design",
       "reviewed": false
+    },
+    {
+      "id": "q-4.4-01",
+      "skillId": "4.4",
+      "stem": "An operations director with little experience of AI asks the operations manager: \"Can Claude take over our supplier contract reviews?\" The manager has used Claude to summarize contracts for a few months. Which answer gives the most accurate picture?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It summarizes contracts and flags unusual clauses quickly, but it can misread details, so a contracts expert still checks and decides.",
+          "correct": true,
+          "why": "Correct. It names what Claude does well for this task, where it can slip, and who keeps the decision, without overstating or understating."
+        },
+        {
+          "id": "b",
+          "text": "Yes. It reads contracts faster and more accurately than people, so we could stop the manual reviews.",
+          "correct": false,
+          "why": "This overstates it. Claude is fast, but it can misread or miss clauses, and someone still has to answer for what the company signs."
+        },
+        {
+          "id": "c",
+          "text": "No. AI can't be trusted with anything legal, so contracts should stay entirely manual.",
+          "correct": false,
+          "why": "This understates it. Summaries and flagged clauses save real time, as long as a person checks them and makes the call."
+        },
+        {
+          "id": "d",
+          "text": "Mostly. On the most capable model, its reviews are reliable enough that routine contracts could safely go ahead without a separate check.",
+          "correct": false,
+          "why": "A stronger model may make fewer mistakes, but it still makes some. Routine contracts still bind the company, so someone checks."
+        }
+      ],
+      "takeaway": "Describe what Claude does well for the task, where it can slip, and who keeps the decision.",
+      "difficulty": 1,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-02",
+      "skillId": "4.4",
+      "stem": "A customer support team lead is rolling out Claude to draft replies to customer emails. Their manager says: \"Great, so next quarter the team can handle 50% more emails, and we can drop the reply checks.\" Nothing has been measured yet. What is the best response?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Propose a four-week trial measuring time per reply with the check included, so targets are based on real results.",
+          "correct": true,
+          "why": "Correct. It sets expectations from the team's own evidence and keeps the check in the plan, instead of promising a number nobody has measured."
+        },
+        {
+          "id": "b",
+          "text": "Agree to the 50% target, since a stretch goal will push the team to make the most of the tool.",
+          "correct": false,
+          "why": "Agreeing to an unmeasured target is overpromising. If the gain is smaller, the team either misses it or cuts corners on checks."
+        },
+        {
+          "id": "c",
+          "text": "Tell the manager that AI drafts are too unreliable to save real time, so the team's targets should stay exactly as they are.",
+          "correct": false,
+          "why": "This undersells it. Drafting usually does save time; the point is to measure how much, with the check included."
+        },
+        {
+          "id": "d",
+          "text": "Accept the target and keep doing the checks without mentioning them to the manager.",
+          "correct": false,
+          "why": "Hiding the check sets the team up to miss the target and leaves the manager with a wrong picture of what Claude does."
+        }
+      ],
+      "takeaway": "Set expectations from measured results on your own work, with the human check included, not from hopes.",
+      "difficulty": 1,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-03",
+      "skillId": "4.4",
+      "stem": "A training manager ran a four-week pilot using Claude to write quiz questions from course materials. First drafts took far less time, but reviewers found that about one in ten questions had the wrong answer marked as correct. Leadership asks for a recommendation. Which TWO statements belong in an honest update? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude sharply cut the time it took to write a first draft of each quiz in the pilot.",
+          "correct": true,
+          "why": "Correct. The time saving was real and measured. Leaving it out would undersell what the pilot showed."
+        },
+        {
+          "id": "b",
+          "text": "About one in ten answer keys were wrong, so a subject expert should keep checking every quiz before use.",
+          "correct": true,
+          "why": "Correct. It states the measured weakness and the check that handles it. Leadership needs both to decide."
+        },
+        {
+          "id": "c",
+          "text": "The errors were minor and should fade over the coming months as people get used to working with the tool.",
+          "correct": false,
+          "why": "Nothing in the pilot shows the errors will fade. A wrong answer key teaches learners the wrong thing, which isn't minor."
+        },
+        {
+          "id": "d",
+          "text": "The wrong answer keys show that Claude isn't suitable for writing training materials, even with reviewers in place.",
+          "correct": false,
+          "why": "This undersells it. Reviewers caught the errors, and the time saved was real. The pilot supports using Claude with a check."
+        },
+        {
+          "id": "e",
+          "text": "With a better prompt, every answer key should come out right, so review can be lighter after launch.",
+          "correct": false,
+          "why": "A better prompt may reduce errors, but nothing shows it removes them. Lightening review before measuring again is overpromising."
+        }
+      ],
+      "takeaway": "An honest update reports both the measured gain and the measured weakness, with the check that handles it.",
+      "difficulty": 2,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-04",
+      "skillId": "4.4",
+      "stem": "A project coordinator tells the team: \"Claude quoted the clause number in its summary of the vendor contract, so the delivery dates must be right. We don't need to open the contract.\" The project manager wants to correct this without putting the team off using Claude. What should they say?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Summaries save real time, but a quoted clause doesn't prove the detail is right, so dates for the plan get checked in the contract.",
+          "correct": true,
+          "why": "Correct. It keeps what works, explains the specific weakness (a citation isn't proof), and names the check. That corrects the belief without dismissing the tool."
+        },
+        {
+          "id": "b",
+          "text": "Claude can't be relied on with contracts, so the team should go back to reading them in full.",
+          "correct": false,
+          "why": "This swings to underselling. The summaries are useful; the fix is a targeted check on the details that matter."
+        },
+        {
+          "id": "c",
+          "text": "Nothing to the team; the project manager checks the dates in the contract before the plan goes out.",
+          "correct": false,
+          "why": "A quiet check fixes this plan but leaves the team believing a citation proves accuracy, and the mistake comes back next time."
+        },
+        {
+          "id": "d",
+          "text": "Claude is right most of the time, so checking a date now and then is enough.",
+          "correct": false,
+          "why": "\"Most of the time\" isn't good enough for dates a plan depends on, and \"now and then\" leaves it to chance which ones get checked."
+        }
+      ],
+      "takeaway": "Answer over-trust by keeping what works, naming the specific weakness, and saying which check stays.",
+      "difficulty": 2,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-05",
+      "skillId": "4.4",
+      "stem": "A school principal says: \"I tried AI once and it invented a quote from a famous author. I don't want staff wasting time on it.\" The deputy principal thinks Claude could help teachers draft the weekly parent newsletter and adapt reading passages for different levels. Which TWO responses would be most effective? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree that invented quotes do happen, and describe the check: names, facts and quotes confirmed before anything goes out.",
+          "correct": true,
+          "why": "Correct. It takes the concern seriously and shows how the risk is handled, instead of arguing it away."
+        },
+        {
+          "id": "b",
+          "text": "Suggest a short trial on the parent newsletter, and report back on the time it saved and what reviewers had to fix.",
+          "correct": true,
+          "why": "Correct. A small trial on one task replaces opinions on both sides with evidence from the school's own work."
+        },
+        {
+          "id": "c",
+          "text": "Explain that newer AI models no longer make things up the way older ones did, so that one bad experience is now out of date.",
+          "correct": false,
+          "why": "This overstates it. Newer models can still produce confident errors, and the principal would be right to distrust the claim."
+        },
+        {
+          "id": "d",
+          "text": "Agree to drop the idea for now, since staff support matters more than any time saved.",
+          "correct": false,
+          "why": "This gives up on a concern that has a practical answer. A check and evidence from a trial can meet the principal's worry."
+        },
+        {
+          "id": "e",
+          "text": "Share a detailed article on everything AI can do for schools, to show the principal the full potential of the tool.",
+          "correct": false,
+          "why": "A general list of possibilities doesn't answer the principal's concern or show what Claude does for these tasks, with which checks."
+        }
+      ],
+      "takeaway": "Answer a skeptic by agreeing with the real limit, showing the check, and offering evidence from a small trial.",
+      "difficulty": 3,
+      "source": "Capability communication",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.4-06",
+      "skillId": "4.4",
+      "stem": "A marketing consultant proposes using Claude to write first drafts of a client's monthly blog posts. The client asks: \"So will the posts be written by AI? And how much faster will this be?\" In the consultant's two-month trial, drafts took about a third of the usual time, the editor still revised every post for the brand's voice, and editing caught two factual errors. Which answer is best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Claude writes first drafts; our editor revises every post for your voice and checks the facts. Drafting took a third of the time; editing took as long as before.",
+          "correct": true,
+          "why": "Correct. It says who does what, where the human check stays, and what changed and what didn't, matching the trial."
+        },
+        {
+          "id": "b",
+          "text": "Claude drafts and our editor reviews, so the posts will be ready about three times faster overall.",
+          "correct": false,
+          "why": "Close, but it stretches the result. Only drafting got three times faster; editing took as long as before, so the overall gain is smaller."
+        },
+        {
+          "id": "c",
+          "text": "Claude drafts and our editor reviews; errors were rare, so the editor can focus on your brand voice rather than facts.",
+          "correct": false,
+          "why": "The trial found factual errors. Dropping the fact check understates the risk; the editor needs to check both."
+        },
+        {
+          "id": "d",
+          "text": "We use Claude lightly, mostly for ideas; the posts are essentially written by our team.",
+          "correct": false,
+          "why": "This understates Claude's part and misleads the client. Being open about how the work is made is part of setting honest expectations."
+        }
+      ],
+      "takeaway": "Tell stakeholders exactly what Claude does, what people still do, and what the trial showed, without stretching or hiding either.",
+      "difficulty": 3,
+      "source": "Capability communication",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -845,6 +1103,27 @@
         "I wrote a five-line handoff note"
       ],
       "safetyNote": "Use only the made-up notes in the steps. Don't paste real work updates, names or anything confidential. You can delete the practice Project afterward.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4.4-01",
+      "skillId": "4.4",
+      "title": "Write an honest \"what to expect\" note",
+      "goal": "Explain a made-up use of Claude to people new to AI, without hype or underselling, and practice answering a skeptic and an over-enthusiast.",
+      "steps": [
+        "Pick a made-up use case, for example: a community library wants to use Claude to draft replies to common questions from members, such as opening hours and how to renew a book.",
+        "Without Claude, write five short lines for the library's volunteers: what Claude will do; what it does well here; where it can go wrong; who checks what before a reply is sent; and what to expect in the first month.",
+        "In claude.ai on your personal account, start a new chat, paste your note and ask: \"Point out any line that promises too much or too little, and say why in one sentence each.\"",
+        "Decide which suggestions you agree with and edit your note. Keep the check in it.",
+        "Ask: \"Reply in one sentence as a volunteer who thinks AI is useless, then as one who wants it to answer members with no check.\" Write your own one- or two-sentence answer to each."
+      ],
+      "checklist": [
+        "I wrote what Claude does well and where it can go wrong for this use",
+        "I named who checks what",
+        "I set a realistic expectation without promises",
+        "I answered both a skeptic and an over-enthusiast"
+      ],
+      "safetyNote": "Use a made-up use case and made-up details. Don't paste real member, customer or staff information, or your organization's internal documents.",
       "reviewed": false
     }
   ]
