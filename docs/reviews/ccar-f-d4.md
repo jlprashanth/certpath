@@ -55,3 +55,25 @@ patterns, varied document layouts. No question reuses these situations.
 | q-4A-05 | 4.1, 4.2 | 5 | Guide 4.1 (explicit criteria); Guide 4.2 (examples distinguishing acceptable patterns from genuine issues, with reasoning). |
 | q-4A-06 | 4.2 | 3 | Guide 4.2 (examples showing reasoning let the model generalize to novel patterns rather than match pre-specified cases). |
 | m-4A-01 | 4.1, 4.2 | — | `<example>` / `<examples>` tags: Prompting. Request body uses `model`, `max_tokens`, `system`, `messages` (Messages API). Not run end to end in this session (no API key here). |
+
+### Skill 4B — Structured output and validation loops (4.3, 4.4)
+
+Lesson examples: QA test cases into automation steps (one retry that works,
+one that can't); an invoice schema with nullable fields, "unclear"/"other",
+two totals and `conflict_detected`; forcing `extract_metadata` before
+enrichment. Named in plainWords: an `extract_invoice` reply, `any` for an
+unknown document type, line items that don't add up, a value in the wrong
+field, a figure in a file that wasn't sent, date and duration normalization,
+`detected_pattern`. Questions use a CRM case summary, leases, insurance
+uploads, purchase agreements, hotel contracts and review findings instead.
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-4B-01 | 4.3, 4.4 | — | Tool definition fields `name`, `description`, `input_schema`: Define tools. Reply shape (`stop_reason` `"tool_use"`, `tool_use` block with `id`, `name`, `input`): How tool use works, Define tools. `tool_choice` `auto` / `any` / `tool` / `none` and their meaning: Define tools ("there are four possible options"). The guide's uses of `any` and the forced `extract_metadata` call: Guide 4.3. Current rejection of `any` and `tool` by Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1, Mythos 5.1, and the suggested replacements (`auto` with strict tools, or structured outputs): Define tools ("Forcing tool use" table). `strict: true` guarantees types and required fields: Strict tool use. `output_config.format`: Structured outputs. Nullable via a type array: Structured outputs ("Parameters with union types … `\"type\": [\"string\", \"null\"]`"). Semantic vs syntax errors, nullable fields, "unclear" and "other" + detail, normalization rules in the prompt, retry with document + failed extraction + error, limits of retry, `detected_pattern`, `calculated_total` / `stated_total`, `conflict_detected`: Guide 4.3, 4.4. Example 2's tool definition is valid JSON (checked by the content check). |
+| q-4B-01 | 4.3 | 1 | Guide 4.3 (tool use with JSON schemas eliminates JSON syntax errors). Why of the right option names the current alternatives: Strict tool use, Structured outputs. |
+| q-4B-02 | 4.3 | 6 | Guide 4.3 (nullable fields prevent fabrication; "unclear" for ambiguous cases). |
+| q-4B-03 | 4.3 | 6 | Guide 4.3 (`any` when several extraction schemas exist and the type is unknown); Define tools (`auto` lets Claude answer without a tool; `none` prevents tool use). |
+| q-4B-04 | 4.4 | 6 | Guide 4.4 (retries work for format mismatches and structural errors; fail when information is absent or only in a document not provided). Option e (a self-contradicting source): Guide 4.4 (`conflict_detected` for inconsistent source data). |
+| q-4B-05 | 4.3, 4.4 | 6 | Guide 4.3 (schemas don't prevent semantic errors); Guide 4.4 (semantic validation, retry with specific errors, `conflict_detected`). Strict mode covers types and required fields only: Strict tool use. `format: "date"` is a supported string format: Structured outputs. |
+| q-4B-06 | 4.4 | 5 | Guide 4.4 (`detected_pattern` to analyze dismissal patterns). |
+| m-4B-01 | 4.3, 4.4 | — | With `any` or `tool`, no text before the `tool_use` block: Define tools. Models that reject forced tool use: Define tools. `--output-format json`, `--json-schema`, `structured_output`: Claude Code headless and CLI reference pages (see the D3 log). Not run end to end in this session (no API key or Claude Code login here). |

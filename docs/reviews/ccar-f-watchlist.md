@@ -175,3 +175,30 @@ Added on 2026-12-12 (M15, Domain 4).
   each attributed; no question depends on a number. — l-4A-01
 - **Low.** Wrap examples in `<example>` tags (several in `<examples>`). —
   m-4A-01
+
+## Structured output and tool_choice — [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+- **High — guide and docs differ.** Forced tool use: the guide teaches
+  `tool_choice` `{"type": "any"}` and `{"type": "tool", "name": …}` to
+  guarantee a call. The docs say Claude Fable 5.2, Mythos 5.2, Opus 5.5,
+  Sonnet 5.5, Fable 5.1 and Mythos 5.1 return a 400 error for both (and that
+  manual extended thinking rejects them on any model); they suggest `auto` with
+  `strict: true` tools, or structured outputs. Items teach the guide's options
+  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01
+  (and D2 skill 2A when it is built)
+- **Med — docs add to the guide.** `tool_choice` has a fourth value,
+  `{"type": "none"}`, which turns tools off; the guide names three. —
+  l-4B-01, q-4B-03
+- **High — guide and docs differ.** Structured output: the guide calls tool
+  use with a JSON schema "the most reliable approach for guaranteed
+  schema-compliant structured output". The docs now have JSON outputs
+  (`output_config.format` with `type: "json_schema"`) for the reply itself,
+  and `strict: true` for tool inputs; without strict mode, tool inputs can
+  have wrong types or miss required fields. Items teach tool use for the exam
+  and name both current features. — l-4B-01, q-4B-01, q-4B-05
+- **Med.** Schema features under strict mode and JSON outputs: type arrays
+  with `"null"` and string `format` values such as `date` are supported;
+  `minimum`, `maximum`, `minLength` and similar constraints are not;
+  `additionalProperties` must be `false`. — l-4B-01, q-4B-05
+- **Low.** With `any` or a forced tool, the reply starts with the
+  `tool_use` block, with no text before it. — m-4B-01
