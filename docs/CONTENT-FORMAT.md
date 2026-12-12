@@ -153,6 +153,10 @@ that has shipped — progress is stored by id.
 | `reviewed` | `true` only after a human has checked accuracy and wording. `false` shows a "draft" note. |
 | `shuffleOptions` | Optional, default `true`. |
 
+A skill sitting shows up to 5 of the skill's questions: ones due for review
+first, then unseen ones, then the rest. Writing more than 5 per skill is fine;
+later sittings rotate through them.
+
 ### Mission
 
 ```json

@@ -121,7 +121,7 @@ export default {
 
   // Review
   reviewTitle: 'Review mistakes',
-  reviewIntro: 'Questions you missed come back the next day, then after 3 days, then after 7 days. Two right answers in a row clears one.',
+  reviewIntro: 'Questions you missed come back the next day, then after 3 days, then after 7 days. Three right answers in a row clears one.',
   reviewDueNow: (p) => `${p.n} due now`,
   reviewLater: (p) => `${p.n} coming up later`,
   reviewStart: 'Start review',
