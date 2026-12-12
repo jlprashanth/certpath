@@ -97,3 +97,41 @@ Choices worth a reviewer's look:
   it is partly helpful; the `why` says why it can't catch this error.
 - l-4.1-01 hedges the new one-request experience (see "Conflicts and
   hedges").
+
+## Skill 4.2 — Delegation and workflow redesign
+
+Lesson l-4.2-01, questions q-4.2-01 to q-4.2-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-4.2-01.
+
+| Guide criterion or topic | Items |
+|---|---|
+| Reversibility | q-4.2-01 (payments), q-4.2-03 c (public replies) |
+| Stakes | q-4.2-01, q-4.2-03 e, q-4.2-05 a |
+| Human judgment or empathy | q-4.2-02, q-4.2-06; lesson HR example |
+| Accountability | q-4.2-05 b, q-4.2-02 c; lesson QA example (release call) |
+| Over-delegation | q-4.2-05 (the item asks for it directly), q-4.2-01 b and d, q-4.2-03 c, q-4.2-04 c |
+| Handing over too little | q-4.2-01 c, q-4.2-03 d |
+| Redesign vs. bolt-on | q-4.2-04; lesson project-management example; mission step 5 |
+
+The three groups follow the guide's words: AI-executed, human-reviewed and
+human-retained, written as "Claude does it", "Claude does it, then a person
+checks" and "a person keeps it". The Help Center's line "for work with real
+consequences, like sending messages or changing important files, stay close
+and review what Claude does" supports the checked group.
+
+Overlap check against D1–D3: D2 skill 2.3 asks how deeply to review one
+output. D4 skill 4.2 asks who does each step of a process, so no item here
+asks "how much review"; each asks for an assignment.
+
+Choices worth a reviewer's look:
+
+- q-4.2-05 asks which TWO proposals hand over *too much*, so the right
+  options describe bad moves. The stem says so plainly. Options c to e are
+  sound proposals, and their `why` says so.
+- q-4.2-01 b (Claude approves payments under $1,000) is a common real-world
+  rule. It is wrong here because the match behind the payment was never
+  checked; a reviewer may want the stem to say there are no approval rules.
+- The lesson's HR example (Claude summarizes applications, a panel decides)
+  touches Domain 6 (use-case appropriateness and bias). It stays on who does
+  each step and doesn't judge whether AI screening is allowed. The mission's
+  redesign step asks what check to add if Claude sorts applications.
