@@ -67,6 +67,20 @@ async function run() {
     step('home renders and the service worker controls the page');
     assert.equal(await page.locator('.course-card.is-disabled').count(), 2, 'two coming-soon courses');
 
+    // ---- Safari tip: only when navigator.standalone is false; dismissal is remembered ----
+    assert.equal(await page.locator('.tip').count(), 0, 'no tip outside iPhone Safari');
+    const tipPage = await context.newPage();
+    await tipPage.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: false }));
+    await tipPage.goto(BASE);
+    await tipPage.getByText('Open CertPath from your Home Screen').waitFor();
+    await tipPage.getByRole('button', { name: 'Got it' }).click();
+    assert.equal(await tipPage.locator('.tip').count(), 0, 'tip goes away when dismissed');
+    await tipPage.reload();
+    await tipPage.getByRole('heading', { name: 'Your courses' }).waitFor();
+    assert.equal(await tipPage.locator('.tip').count(), 0, 'dismissal is remembered');
+    await tipPage.close();
+    step('Safari tip shows in browser mode, and dismissal is remembered');
+
     // ---- Course page ----
     await page.getByRole('link', { name: /CCAO-F/ }).click();
     await page.getByRole('heading', { name: /Associate – Foundations/ }).waitFor();
@@ -74,13 +88,15 @@ async function run() {
     step('course page shows facts, 4Ds and domains');
 
     // ---- Skill flow: lesson → questions → summary ----
+    // A first sitting shows max(5, unseen) of the first skill's questions, at most 8
+    // (all unseen, so in course order).
+    const skillQs = d1.questions.filter((q) => q.skillId === d1.lessons[0].skillId);
+    const sitting = skillQs.slice(0, Math.min(8, Math.max(5, skillQs.length)));
     await page.getByRole('link', { name: /Start/ }).click();
     await page.getByRole('heading', { name: d1.lessons[0].title }).waitFor();
-    await page.getByRole('button', { name: /Start questions/ }).click();
-    step('lesson screen');
+    await page.getByRole('button', { name: new RegExp(`Start questions \\(${sitting.length}\\)`) }).click();
+    step(`lesson screen; first sitting has ${sitting.length} questions`);
 
-    // One sitting shows up to 5 of the first skill's questions (all unseen, so in course order).
-    const sitting = d1.questions.filter((q) => q.skillId === d1.lessons[0].skillId).slice(0, 5);
     for (const [i, q] of sitting.entries()) {
       await page.locator('.stem', { hasText: q.stem.slice(0, 40) }).waitFor();
       const submit = page.getByRole('button', { name: 'Submit' });
@@ -141,10 +157,12 @@ async function run() {
     await page.goto(BASE);
     await page.getByRole('heading', { name: 'Your courses' }).waitFor();
     await page.getByRole('link', { name: /CCAO-F/ }).click();
+    // The first sitting covered every question in skill 1.1, so Continue opens skill 1.2.
+    const nextLesson = d1.lessons.find((l) => l.skillId !== d1.lessons[0].skillId);
     await page.getByRole('link', { name: /Continue|Start/ }).first().click();
-    await page.getByRole('heading', { name: d1.lessons[0].title }).waitFor();
+    await page.getByRole('heading', { name: nextLesson.title }).waitFor();
     await page.reload();
-    await page.getByRole('heading', { name: d1.lessons[0].title }).waitFor();
+    await page.getByRole('heading', { name: nextLesson.title }).waitFor();
     step('works offline after the first load (navigate + reload)');
     await context.setOffline(false);
 
