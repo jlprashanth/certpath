@@ -1,7 +1,925 @@
 {
   "schemaVersion": 1,
   "domainId": "d5",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-5A-01",
+      "skillId": "5A",
+      "title": "Keep the facts, drop the noise",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A summary keeps the story and loses the numbers, like a friend retelling a phone call. Keep exact facts in a block that is never summarized, and keep bulky output out of the main conversation.",
+        "plainWords": "By default, the Messages API keeps no memory between requests: each request sends the whole conversation so far. Everything you keep costs tokens and attention on every turn, so choose what stays.\n\nLong conversations (5.1):\n• Summaries blur facts. When old turns are condensed, \"a $1,240 credit on invoice 5512 by June 3\" can become \"the customer is owed a credit\". Pull amounts, dates, order numbers, statuses and promises into a case-facts block, and send it with every request, outside the summarized history. When a session has several issues, keep one entry per issue.\n• Tool results pile up. A tool that returns dozens of fields when a handful matter fills the context with noise. Trim each result to the fields the task needs before it goes into the conversation.\n• Lost in the middle. Models use the start and end of a long input reliably and can miss things in the middle. When you combine many results, put a short summary of key findings first and give the details clear section headers.\n• If the next agent has a small context budget, ask the agent before it for structured data (key facts, citations, relevance scores, dates, where each fact came from), not long prose and reasoning.\n\nLarge codebases (5.4):\n• Context degradation: answers start to contradict earlier ones and talk about \"typical patterns\" instead of the specific classes found an hour ago.\n• Send specific questions (\"find all test files\", \"trace what calls the refund service\") to subagents. Their verbose output stays in their context; the main agent gets the answers and keeps the big picture.\n• Keep a scratchpad file of key findings (paths, class names, decisions) and read it for later questions.\n• Between phases, summarize what one phase found and put that summary in the next phase's subagent prompts.\n• Crash recovery: each agent saves its state to a known place, and the coordinator keeps a manifest that it loads on resume to give each agent its saved state.\n• In Claude Code, `/compact` summarizes the conversation to free space when discovery output fills it.\n\nToday's Claude Code also compacts on its own as the context fills. `/compact focus on …` steers what the summary keeps, and the project-root CLAUDE.md is reloaded afterward, but instructions given only in the chat can be lost.",
+        "examples": [
+          {
+            "title": "QA: a facts table for a long triage session",
+            "body": "Situation: a test-automation engineer works through 48 failing end-to-end tests with an agent in one long session. By test 30, older turns have been summarized, and the agent's notes say \"several payment tests fail now and then\". It no longer knows which build each failure came from or which ticket was filed.\n\nGood move: keep a triage table outside the conversation, update it after each verdict, and send it with every request:\n```json\n{\"triage\": [\n  {\"test\": \"checkout_saved_card\", \"build\": \"2026.12.3-41\", \"verdict\": \"product bug\", \"ticket\": \"PAY-118\"},\n  {\"test\": \"login_sso_redirect\", \"build\": \"2026.12.3-41\", \"verdict\": \"flaky: timeout\", \"ticket\": null}\n]}\n```",
+            "why": "A summary keeps the story and drops the IDs. The table is never summarized, so every test name, build number and ticket stays exact however long the session runs."
+          },
+          {
+            "title": "Developer: trim a tool result before it piles up",
+            "body": "Situation: a developer's release agent calls `get_deployment` several times per conversation. Each call returns about 60 fields (container IDs, environment variables, every health-check event), and the agent needs five of them to answer \"Is version 4.2 live everywhere?\"\n\nGood move: trim the result in the tool code, before it reaches the conversation:\n```python\nKEEP = (\"service\", \"version\", \"region\", \"status\", \"error\")\n\ndef trim_deployment(raw: dict) -> dict:\n    return {key: raw.get(key) for key in KEEP}\n```",
+            "why": "Every field you pass along rides in the context for the rest of the conversation. Five relevant fields per call leave room for the conversation itself and give the agent less noise to read past."
+          },
+          {
+            "title": "Architect: an audit that survives a crash",
+            "body": "Situation: an architect's coordinator checks 120 repositories for code that breaks under a new logging library, one subagent per repository, over several hours. A crash at repository 70 used to mean starting over.\n\nGood move: each subagent writes its result to `state/<repo>.json`, and the coordinator keeps a manifest:\n```json\n{\"task\": \"logging-upgrade-audit\", \"repos\": [\n  {\"name\": \"billing-api\", \"status\": \"done\", \"output\": \"state/billing-api.json\"},\n  {\"name\": \"search-indexer\", \"status\": \"in_progress\", \"output\": \"state/search-indexer.json\"}\n]}\n```\nOn restart, the coordinator loads the manifest, skips finished repositories, and starts each unfinished one with its saved partial findings in the subagent's prompt.",
+            "why": "A new subagent remembers nothing, so whatever it needs has to come from saved state. The manifest tells the coordinator what is done and where each result lives."
+          }
+        ],
+        "ruleOfThumb": "Facts in a block that is never summarized, findings in a notes file, bulky searches in a subagent, and only trimmed tool results in the conversation.",
+        "commonTrap": "Trusting a summary because it reads well. It sounds complete, so nobody notices that an exact date or amount is gone until the agent states it wrong. Keep those facts where the summary can't touch them."
+      }
+    },
+    {
+      "id": "l-5B-01",
+      "skillId": "5B",
+      "title": "Hand off for clear reasons, report failures in full",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Pass a case to a person for clear reasons: they asked for one, the policy doesn't cover it, or the agent is stuck. Not because the customer sounds upset or the model feels unsure. And when part of a job fails, say what failed, what was tried and what you still have.",
+        "plainWords": "Escalation (5.2). Good triggers:\n• The customer asks for a person. Hand off right away, without investigating first.\n• The policy has a gap or needs an exception. The guide's example: a customer asks you to match a competitor's price, and the policy only covers price adjustments on your own site. Silence in the policy is a reason to ask a person, not a yes or a no.\n• No meaningful progress: the agent has tried what it can and is going in circles.\n\nPoor triggers:\n• Sentiment. An angry customer can have a simple problem, and a calm one can need a policy exception. If the fix is within the agent's reach, acknowledge the frustration and offer it; if the customer still wants a person, escalate.\n• Self-rated confidence. A model's own confidence score is poorly calibrated: it can be sure and wrong on the hard cases.\n• Complexity alone. A long case that the policy covers is still the agent's to solve.\nPut the criteria in the system prompt, with a few short examples of cases to escalate and cases to resolve.\n\nSeveral matches: when a lookup returns more than one customer or order that could fit, ask for another identifier (an email, an order number). Don't pick the likeliest one.\n\nErrors in multi-agent systems (5.3). A subagent that can't finish passes up structured context:\n```json\n{\"status\": \"partial\", \"failure_type\": \"permission_denied\", \"attempted\": \"query sales_2025 for EU totals\", \"partial_results\": {\"US\": 412000, \"APAC\": 198500}, \"missing\": [\"EU\"], \"alternatives\": [\"request read access to sales_2025\", \"use the quarterly summary table\"]}\n```\n• An access failure (timeout, refused login) is not the same as a valid empty result (the query ran and matched nothing). Report them differently.\n• A generic status such as \"unavailable\" hides what the coordinator needs to decide.\n• Two anti-patterns: hiding a failure as an empty success, and stopping the whole workflow over one failed subtask.\n• Subagents retry short-lived failures themselves and pass up only what they can't fix, with what they tried and any partial results.\n• The final output says which findings are well supported and which areas have gaps because a source wasn't available.",
+        "examples": [
+          {
+            "title": "QA: a test run that hid a dead environment",
+            "body": "Situation: a coordinator runs four regression suites through subagents before each release. One night the payments test environment was down. The payments subagent caught the connection errors and reported \"0 failures\", and the release went ahead.\n\nGood move: the subagent reports what really happened, and the release summary shows it:\n```json\n{\"suite\": \"payments\", \"status\": \"not_run\", \"failure_type\": \"environment_unreachable\", \"attempted\": \"3 connection attempts over 10 minutes\", \"partial_results\": {\"passed\": 12, \"not_run\": 88}}\n```",
+            "why": "\"0 failures\" read as \"tested and clean\". \"Not run: environment unreachable, 12 of 100 passed\" lets the coordinator hold the release or run the suite again later."
+          },
+          {
+            "title": "Developer: two patients with one name",
+            "body": "Situation: a developer builds a booking agent for a dental clinic. `find_patient` searches by name, and when two records matched it used to return the one with the latest visit. A reminder went to the wrong Sam Ortiz.\n\nGood move: the tool returns every match, and the agent asks:\n```json\n{\"matches\": 2, \"patients\": [\n  {\"patient_id\": \"P-3307\", \"name\": \"Sam Ortiz\", \"birth_year\": 1988},\n  {\"patient_id\": \"P-5120\", \"name\": \"Sam Ortiz\", \"birth_year\": 2011}\n]}\n```\nThe system prompt adds: \"If more than one patient matches, ask for the date of birth before you book or change anything.\"",
+            "why": "\"Latest visit\" is a guess, and sometimes a wrong one. Asking for one more detail costs a single message and finds the right record every time."
+          },
+          {
+            "title": "Architect: retry here, report there",
+            "body": "Situation: an architect reviews a pricing subagent that calls a supplier's catalog API. Every error went straight to the coordinator, which restarted the whole subagent, even for brief rate limits that clear in seconds.\n\nGood move: the subagent handles short-lived errors itself and passes up only what it can't fix:\n```python\nfor attempt in range(3):\n    result = call_catalog(sku)\n    if result.status != 429:  # 429 = rate limited, usually brief\n        break\n    time.sleep(2 ** attempt)\n```\nA rate limit that clears is never reported. A refused API key, or a rate limit that outlasts three tries, goes up with the SKUs tried and the prices already found.",
+            "why": "The coordinator hears only about problems it has to decide on, and when it does, it gets what it needs: what failed, what was tried and what is already done."
+          }
+        ],
+        "ruleOfThumb": "Escalate on a request, a policy gap or a dead end; ask when several records match; report every failure with what failed, what was tried and what you have.",
+        "commonTrap": "Escalating on mood or on the model's own confidence score. Both feel like sensible signals, but an angry customer can have a two-minute fix, and a model can be confidently wrong on exactly the cases that need a person."
+      }
+    },
+    {
+      "id": "l-5C-01",
+      "skillId": "5C",
+      "title": "Trust by segment, keep every claim's source",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A great average can hide a weak spot, the way a hotel with glowing reviews can still have one room with a broken heater. Check accuracy for each document type and field before you cut human review, and keep every claim tied to its source and date.",
+        "plainWords": "Human review and confidence (5.5):\n• An overall accuracy figure, such as 97%, can hide a document type or a field that is often wrong. Before you reduce human review, measure accuracy by document type and by field, and automate only the segments that hold up.\n• Field-level confidence: have the model give a confidence score for each extracted field. The raw scores aren't trustworthy on their own, so calibrate them: compare the scores with a labeled validation set (documents whose right answers are known) and set review thresholds from what you find.\n• Routing: send low-confidence fields, and documents that are ambiguous or contradict themselves, to people first. Reviewer time is limited, so spend it where errors are likely.\n• Keep measuring: have people check a stratified random sample of high-confidence extractions (some from each document type and field) to track error rates and spot new kinds of errors. A plain random sample may barely touch the rare types.\n\nProvenance (5.6):\n• Summaries lose attribution. Have subagents output claim-source mappings (the claim, the source URL or document name, the relevant excerpt, the publication or collection date), and require the synthesis agent to keep and merge them.\n• Conflicting figures from credible sources: keep both values, each with its source, and mark the conflict. Let the coordinator decide how to reconcile them; don't pick one at random.\n• Dates: a figure from 2019 and one from 2025 can both be right. Without dates, a change over time looks like a contradiction.\n• Report layout: separate well-established findings from contested ones, keep each source's own wording and method notes, and match the format to the content: financial data as tables, news as prose, technical findings as lists.\n\nToday's API can also attach citations to answers about documents you send (`\"citations\": {\"enabled\": true}` on a document block), each with the cited text and where it is. Citations can't be combined with structured outputs in the same request.",
+        "examples": [
+          {
+            "title": "QA: a failure classifier that was weak on one browser",
+            "body": "Situation: a QA lead uses Claude to label each failed UI test as a product bug, a flaky test or an environment problem. On 2,000 failures that engineers had already labeled, it agrees with them 95% of the time, so the plan is to let it close \"flaky\" failures on its own.\n\nGood move: break the figure down first. By browser: Chrome 97%, Firefox 96%, Safari 71%. By label: \"flaky\" is right 88% of the time. Keep people reviewing Safari failures and every \"flaky\" label, and keep sampling the rest.",
+            "why": "Safari runs were a small share, so their errors barely moved the average. Checking each segment shows where closing failures automatically is safe and where it isn't."
+          },
+          {
+            "title": "Developer: field-level confidence, checked against known answers",
+            "body": "Situation: a developer extracts purchase orders, and the model returns a confidence with each field:\n```json\n{\"po_number\": {\"value\": \"PO-88213\", \"confidence\": 0.98},\n \"delivery_date\": {\"value\": \"2026-03-14\", \"confidence\": 0.62},\n \"total\": {\"value\": 18450.00, \"confidence\": 0.91}}\n```\nGood move: before trusting the scores, run 500 purchase orders whose right answers are known. Fields scored above 0.9 are right 99% of the time; dates scored 0.6–0.8 only 81%. Set each field's review threshold from those results and send the fields below it to reviewers.",
+            "why": "A confidence score means something only after it has been checked against known answers. Per-field thresholds put reviewers on the fields that actually go wrong."
+          },
+          {
+            "title": "Architect: a report that shows what's settled",
+            "body": "Situation: an architect redesigns the output of a research pipeline on battery recycling. Every report came out as even paragraphs: market sizes, news and lab results blended together, and disputed numbers stated as fact.\n\nGood move: a fixed structure with three sections. \"Well established\" (agreed by several sources), \"Contested\" (each value with its source, date and method) and \"Gaps\". Market figures go in a table, recent news in short prose, lab findings in a list.",
+            "why": "Readers see at once what they can rely on and what is still argued over, and each kind of content is in the format that's easiest to check."
+          }
+        ],
+        "ruleOfThumb": "Trust a system segment by segment, never by its average; and never let a claim lose its source or its date on the way to the report.",
+        "commonTrap": "Cutting human review because the overall accuracy looks excellent. The average is mostly made of the easy, common documents, so the rare type that fails a third of the time barely moves it."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-5A-01",
+      "skillId": "5A",
+      "scenario": 1,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Customer Support Resolution Agent. To stay within its context window, your agent summarizes older turns once a conversation passes 30 turns. In long chats it now gets details wrong after the summary: it told one customer a replacement would ship \"soon\" after promising Thursday, and quoted $40 for a partial refund agreed earlier at $46.80. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep amounts, dates, order numbers and promises in a case-facts block sent with every request, so summaries never touch them.",
+          "correct": true,
+          "why": "Correct. Facts kept outside the summarized history survive every summary, so the agent still has Thursday and $46.80 word for word."
+        },
+        {
+          "id": "b",
+          "text": "Tell the summarizer to keep each summary short and to focus on the customer's overall goal, their mood and the main problem they raised.",
+          "correct": false,
+          "why": "A shorter, goal-level summary drops even more of the exact values. The trouble is what summaries leave out, not how long they are."
+        },
+        {
+          "id": "c",
+          "text": "Keep only the last 20 turns word for word and drop the older turns entirely, instead of summarizing them into a paragraph.",
+          "correct": false,
+          "why": "The Thursday promise and the agreed amount came early in the chat, so a sliding window loses them completely."
+        },
+        {
+          "id": "d",
+          "text": "Call `lookup_order` again before every reply, so the agent always works from current order data.",
+          "correct": false,
+          "why": "The order system doesn't hold what was promised or agreed in the chat, and extra lookups add more bulky results to the context."
+        }
+      ],
+      "takeaway": "Keep transactional facts (amounts, dates, IDs, statuses, promises) in a persistent block outside the summarized history.",
+      "difficulty": 1,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-02",
+      "skillId": "5A",
+      "scenario": 4,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer has spent two hours asking the agent about a legacy inventory system. Early on, the agent found that every stock change goes through `StockLedger.apply()`. Now its answers contradict earlier ones and talk about \"the usual repository pattern\" instead of the classes it found. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the agent keep key findings (class names, file paths, what each does) in a notes file and check it before later answers.",
+          "correct": true,
+          "why": "Correct. A scratchpad file keeps findings outside the context window, so later answers rest on what the agent actually found."
+        },
+        {
+          "id": "b",
+          "text": "Add to the system prompt: \"Always name the specific classes and files you found earlier; never describe generic or typical patterns.\"",
+          "correct": false,
+          "why": "The details have faded from the agent's context, and an instruction can't bring them back. It may just invent specific-sounding names."
+        },
+        {
+          "id": "c",
+          "text": "Have the agent re-read every file it opened earlier before it answers each new question.",
+          "correct": false,
+          "why": "That refills the context with the same verbose file contents that crowded it in the first place, at a much higher cost."
+        },
+        {
+          "id": "d",
+          "text": "Start a fresh session for each new question, so old output can't confuse the agent.",
+          "correct": false,
+          "why": "A fresh session also loses what the agent learned, so it has to explore again. A notes file carries findings across that boundary."
+        }
+      ],
+      "takeaway": "In long explorations, keep key findings in a scratchpad file and consult it, so answers stay tied to what was actually found.",
+      "difficulty": 1,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-03",
+      "skillId": "5A",
+      "scenario": 3,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Multi-Agent Research System. The synthesis subagent works from one long input: the outputs of 12 document analyses, pasted one after another. Two problems show up. Findings from the middle documents are often missing from its reports, and the web search subagent's long write-ups, full of step-by-step reasoning, crowd its limited context. Which TWO changes help? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start the combined input with a short summary of key findings, and put each document's details under its own section header.",
+          "correct": true,
+          "why": "Correct. Models attend best to the start and end of a long input. A summary up front and clear headers make the middle findings easy to find."
+        },
+        {
+          "id": "b",
+          "text": "Have the upstream subagents return structured findings (key fact, citation, relevance score, date) instead of prose.",
+          "correct": true,
+          "why": "Correct. Structured findings carry what synthesis needs in a fraction of the tokens, and keep the source and date with each fact."
+        },
+        {
+          "id": "c",
+          "text": "Order the 12 analyses from shortest to longest, so the short ones are read in full first.",
+          "correct": false,
+          "why": "Length order doesn't stop the middle being missed; it only changes which documents sit in the middle."
+        },
+        {
+          "id": "d",
+          "text": "Ask the synthesis subagent to read its whole input twice before it writes the report.",
+          "correct": false,
+          "why": "The position effect comes from how the input is laid out. A second read adds no structure and nothing that points to the middle findings."
+        },
+        {
+          "id": "e",
+          "text": "Have each subagent attach its full step-by-step reasoning to every finding, so the synthesis subagent can judge how each one was reached.",
+          "correct": false,
+          "why": "Full reasoning is the verbose content that crowds a small context budget. Pass key facts with their sources and method notes instead."
+        }
+      ],
+      "takeaway": "Put key findings first with clear section headers, and have upstream agents return structured facts, not long prose, when the next agent's context is tight.",
+      "difficulty": 2,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-04",
+      "skillId": "5A",
+      "scenario": 1,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Customer Support Resolution Agent. Each `lookup_order` call returns about 45 fields, such as warehouse codes, carrier scan events, tax lines and marketing flags. A return conversation often makes four to six lookups. Logs show order data filling most of the context by the end, when the agent starts missing details the customer gave. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Trim each lookup result to the few fields a return needs (items, dates, amount paid, eligibility) before it reaches the conversation.",
+          "correct": true,
+          "why": "Correct. Only relevant fields reach the context, so tool data stops crowding out what the customer said."
+        },
+        {
+          "id": "b",
+          "text": "Add to the system prompt: \"When you read an order, ignore the fields that don't matter for returns, such as warehouse codes and tax lines.\"",
+          "correct": false,
+          "why": "The ignored fields still sit in the context on every turn. The tokens and the noise stay; only the instruction is new."
+        },
+        {
+          "id": "c",
+          "text": "Summarize the whole conversation after every lookup so the context stays small and the newest order data always comes last.",
+          "correct": false,
+          "why": "Repeated summaries blur the exact values a return depends on, such as dates and amounts, and the next lookup refills the context anyway."
+        },
+        {
+          "id": "d",
+          "text": "Limit the agent to two `lookup_order` calls per conversation.",
+          "correct": false,
+          "why": "Customers with several orders need more lookups. The size of each result is the problem, not the number of calls."
+        }
+      ],
+      "takeaway": "Trim verbose tool results to the fields the task needs before they accumulate in context.",
+      "difficulty": 2,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-05",
+      "skillId": "5A",
+      "scenario": 2,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Code Generation with Claude Code. A developer is tracking down why some API responses are slow in a large service. After an hour of searches, test runs and log output, the context is mostly discovery output, and Claude Code has started repeating searches it already ran. The developer wants to keep going in this session. Which TWO moves fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `/compact`, so the conversation is summarized and the verbose discovery output stops taking up space.",
+          "correct": true,
+          "why": "Correct. `/compact` frees space and keeps the thread of the investigation. Current Claude Code also takes a focus, such as `/compact focus on the slow endpoints`, and compacts on its own as the context fills."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to hand narrow questions, such as \"find every caller of the cache layer\", to subagents that report back only what they find.",
+          "correct": true,
+          "why": "Correct. The subagent's searches and file reads stay in its own context; the main conversation gets the answer and keeps the overview."
+        },
+        {
+          "id": "c",
+          "text": "Run `/clear` and continue with a fresh prompt, since the old output is what's crowding the context.",
+          "correct": false,
+          "why": "`/clear` empties the conversation, including what the hour of work found. The developer wants to keep going, so compacting fits better."
+        },
+        {
+          "id": "d",
+          "text": "Paste the full application and database log files into the conversation, so Claude has all the evidence from the last hour in one place.",
+          "correct": false,
+          "why": "That adds the most verbose output of all to a context that is already full."
+        },
+        {
+          "id": "e",
+          "text": "Use plan mode for the rest of the investigation; in plan mode, tool output is kept out of the context.",
+          "correct": false,
+          "why": "Plan mode holds back changes until you approve a plan. Its searches and file reads still land in the conversation."
+        }
+      ],
+      "takeaway": "In long explorations, `/compact` frees space taken by discovery output, and subagents keep verbose searches out of the main conversation.",
+      "difficulty": 3,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-06",
+      "skillId": "5A",
+      "scenario": 4,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Developer Productivity with Claude. A coordinator maps an unfamiliar monolith in two phases. In phase 1, subagents list the modules and their entry points. In phase 2, new subagents trace each module's dependencies. Each phase 2 subagent gets only \"Trace the dependencies of the billing module\", and several spend most of their turns finding entry points that phase 1 already found. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "After phase 1, have the coordinator summarize the key findings and put the relevant part in each phase 2 prompt, so no subagent starts from zero.",
+          "correct": true,
+          "why": "Correct. Phase 2 starts from what phase 1 learned, without the verbose exploration behind it."
+        },
+        {
+          "id": "b",
+          "text": "Pass every phase 2 subagent the complete transcripts of all the phase 1 subagents, including their file listings and search results.",
+          "correct": false,
+          "why": "The facts get there, buried in hundreds of lines of exploration that crowd each subagent's context. A summary carries the findings without the noise."
+        },
+        {
+          "id": "c",
+          "text": "Tell the phase 2 subagents to look in the coordinator's conversation for what phase 1 found.",
+          "correct": false,
+          "why": "A subagent starts fresh and can't see the coordinator's conversation. Only its prompt reaches it."
+        },
+        {
+          "id": "d",
+          "text": "Let each phase 2 subagent message the phase 1 subagent that covered its module, since that one already knows the entry points.",
+          "correct": false,
+          "why": "Subagents don't talk to each other, and a finished subagent keeps no memory to ask. Findings flow through the coordinator."
+        }
+      ],
+      "takeaway": "Summarize one phase's key findings and inject them into the next phase's subagent prompts.",
+      "difficulty": 3,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-01",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer's first message reads: \"My package is three days late. I want to talk to a real person, not a bot.\" One `lookup_order` call would show the delivery status. What should the agent do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Call `escalate_to_human` right away, passing along what the customer has said so far.",
+          "correct": true,
+          "why": "Correct. An explicit request for a person is honored at once, without investigating first. Passing on what the customer said saves them repeating it."
+        },
+        {
+          "id": "b",
+          "text": "Look up the order first, so the human agent receives the delivery status along with the case.",
+          "correct": false,
+          "why": "It sounds helpful, but the customer asked for a person. The guide says to honor that request immediately, without investigating first."
+        },
+        {
+          "id": "c",
+          "text": "Explain that the delay is easy to check and offer to solve it, since the issue is straightforward.",
+          "correct": false,
+          "why": "Offering to resolve fits a frustrated customer who hasn't asked for a person. This customer asked, so the agent hands off."
+        },
+        {
+          "id": "d",
+          "text": "Escalate only if a sentiment check rates the message as strongly negative.",
+          "correct": false,
+          "why": "Sentiment doesn't decide escalation. The explicit request does, whatever the tone."
+        }
+      ],
+      "takeaway": "When a customer explicitly asks for a person, escalate immediately; don't investigate or try to resolve first.",
+      "difficulty": 1,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-02",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer gives the name Maria Lopez and asks why the account was charged twice. `get_customer` returns three accounts with that name. The agent chose the one with the most recent order and opened a billing dispute on it, but it was the wrong account. How should the agent handle several matches?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the customer for another identifier, such as the account email or an order number, before choosing an account.",
+          "correct": true,
+          "why": "Correct. Only the customer can say which account is theirs, and one more identifier settles it without guessing."
+        },
+        {
+          "id": "b",
+          "text": "Choose the account whose billing address matches the city the customer mentions, then confirm the charges with them.",
+          "correct": false,
+          "why": "Still a guess: two of the three could share a city, and confirming charges with the wrong person exposes someone else's account."
+        },
+        {
+          "id": "c",
+          "text": "Hand every multiple-match case to `escalate_to_human`, since a person can tell the accounts apart.",
+          "correct": false,
+          "why": "A person would ask the same question. Escalating a case the customer can settle with one more detail wastes reviewer time."
+        },
+        {
+          "id": "d",
+          "text": "Open the dispute on all three accounts and close the ones that turn out to be wrong.",
+          "correct": false,
+          "why": "This acts on two other customers' accounts on purpose. Ask first, then act on one account."
+        }
+      ],
+      "takeaway": "When a lookup returns several possible matches, ask for an additional identifier instead of choosing by a heuristic.",
+      "difficulty": 1,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-03",
+      "skillId": "5B",
+      "scenario": 3,
+      "covers": [
+        "5.3"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent is asked to analyze 15 industry reports. Four are scanned images with no text layer, which it can't read. Today it returns findings from the other 11 with no mention of the four, and the final report presents its coverage as complete. Which TWO changes fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Return the 11 sets of findings along with a structured note naming the four unread reports, why they failed and what was tried.",
+          "correct": true,
+          "why": "Correct. The coordinator keeps the good work and learns exactly what is missing, so it can find another source or mark the gap."
+        },
+        {
+          "id": "b",
+          "text": "Have the final report mark which topics are well supported and which have gaps because sources couldn't be read.",
+          "correct": true,
+          "why": "Correct. Coverage notes tell readers where the report is solid and where it rests on fewer sources than it should."
+        },
+        {
+          "id": "c",
+          "text": "Fail the whole analysis and return nothing until all 15 reports can be read, so the report is never incomplete.",
+          "correct": false,
+          "why": "One problem with four files shouldn't stop the work. The 11 analyses are useful, and the coordinator can decide what to do about the rest."
+        },
+        {
+          "id": "d",
+          "text": "Retry reading the four scanned reports with backoff until they succeed.",
+          "correct": false,
+          "why": "A scanned image won't gain a text layer on a second try. Retrying fits short-lived failures, not this one."
+        },
+        {
+          "id": "e",
+          "text": "Add one line to the end of the subagent's output saying \"Some documents were unavailable\", so readers know the coverage isn't full.",
+          "correct": false,
+          "why": "Better than silence, but too vague: the coordinator can't tell which reports or topics are affected, or whether another source covers them."
+        }
+      ],
+      "takeaway": "Pass up partial results with structured details of what failed, and annotate the final output with its coverage gaps.",
+      "difficulty": 2,
+      "source": "Implement error propagation strategies across multi-agent systems (5.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-04",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer asks the agent to move their $60 store credit to their spouse's account. The credit policy explains how credits are issued and when they expire, but says nothing about transfers. What should the agent do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Escalate to a person with a summary of the request, because the policy doesn't cover it.",
+          "correct": true,
+          "why": "Correct. The policy is silent on this request, so the decision belongs to a person, not the agent."
+        },
+        {
+          "id": "b",
+          "text": "Make the transfer, since nothing in the policy forbids it and the amount is small.",
+          "correct": false,
+          "why": "Silence isn't permission. The agent would be setting policy on its own, which is a person's call."
+        },
+        {
+          "id": "c",
+          "text": "Decline the request, because transfers aren't among the uses the policy lists.",
+          "correct": false,
+          "why": "Silence isn't a refusal either. The policy doesn't answer the question, so a person decides."
+        },
+        {
+          "id": "d",
+          "text": "Check with `get_customer` that the spouse's account is in good standing, and transfer the credit if it is.",
+          "correct": false,
+          "why": "The agent has invented a rule. A sensible-sounding check doesn't fill a gap in the policy."
+        }
+      ],
+      "takeaway": "Escalate when the policy is silent or ambiguous on the specific request; don't treat silence as a yes or a no.",
+      "difficulty": 2,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-05",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. You are checking a day of the agent's decisions against your escalation criteria. Which TWO cases should have gone to a person? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A frustrated customer turned down the agent's offer to reship a missing item: \"No thanks, I'd still rather speak to a person.\"",
+          "correct": true,
+          "why": "Correct. Offering a fix to a frustrated customer was right; once the customer says they still want a person, the agent hands off."
+        },
+        {
+          "id": "b",
+          "text": "A customer was charged twice; after checking both payments, the order and the account, the agent still can't find the second charge.",
+          "correct": true,
+          "why": "Correct. The agent has tried everything available to it without making progress, which is a trigger for escalation."
+        },
+        {
+          "id": "c",
+          "text": "A customer writes several angry lines in all capital letters about a package that `lookup_order` shows will arrive early tomorrow morning.",
+          "correct": false,
+          "why": "Anger alone isn't a trigger. The answer is within the agent's reach: acknowledge the frustration and give the delivery date."
+        },
+        {
+          "id": "d",
+          "text": "The agent rated its own confidence 4 out of 10 on a return that is inside the return window and has a receipt.",
+          "correct": false,
+          "why": "Self-rated confidence isn't a reliable signal. A return inside the window with a receipt is routine work."
+        },
+        {
+          "id": "e",
+          "text": "A customer has five orders, each with a different problem, and the return or billing policy covers every one.",
+          "correct": false,
+          "why": "Complex isn't the same as needing a person. Each issue is covered by policy, so the agent works through them."
+        }
+      ],
+      "takeaway": "Escalate on explicit triggers (a request for a person, a policy gap, no way to make progress), not on anger, self-rated confidence or complexity.",
+      "difficulty": 3,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-06",
+      "skillId": "5B",
+      "scenario": 3,
+      "covers": [
+        "5.3"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent searches an internal database of clinical studies. In two recent runs it returned `{\"status\": \"success\", \"results\": []}`: once because no study matched, and once because the database rejected the subagent's expired credentials. Both times the coordinator wrote \"no relevant studies were found\". What should change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report the no-match as a success with an empty list, and the rejected login as an access failure with its type and the query tried.",
+          "correct": true,
+          "why": "Correct. The coordinator can trust a true empty result, and for the failure it can renew access, try another source or mark a gap."
+        },
+        {
+          "id": "b",
+          "text": "Mark every empty result as an error, so the coordinator double-checks each one before reporting that nothing was found.",
+          "correct": false,
+          "why": "A search that ran and found nothing is a valid answer. Treating it as an error sends the coordinator after problems that don't exist."
+        },
+        {
+          "id": "c",
+          "text": "Have the subagent retry any search that comes back empty up to three times before it reports.",
+          "correct": false,
+          "why": "Retries can't fix expired credentials, and a true no-match returns the same empty list every time."
+        },
+        {
+          "id": "d",
+          "text": "Return a single \"lookup problem\" status for both cases, so the coordinator knows to treat them with caution.",
+          "correct": false,
+          "why": "One vague status for two different outcomes hides what the coordinator needs to know: whether there were no studies or no access."
+        }
+      ],
+      "takeaway": "Report access failures as errors with context and valid empty results as successes, so the coordinator can tell them apart.",
+      "difficulty": 3,
+      "source": "Implement error propagation strategies across multi-agent systems (5.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-01",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. Your system extracts data from five kinds of insurance documents. Across 6,000 documents that people checked last quarter, field accuracy is 96%, and the team proposes to stop human review of all extractions. What should you check first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Accuracy for each document type and each field, since a good average can hide a weak segment.",
+          "correct": true,
+          "why": "Correct. A 96% average can hide a document type or field that is often wrong. Review can be cut only where every segment holds up."
+        },
+        {
+          "id": "b",
+          "text": "Accuracy on a fresh random sample of 6,000 more documents from the same mix, to confirm that the 96% figure holds up.",
+          "correct": false,
+          "why": "A bigger sample of the same overall figure still hides weak segments. The question is where the 4% of errors sit."
+        },
+        {
+          "id": "c",
+          "text": "The model's average self-reported confidence across all the documents, which should be high if the extractions are reliable.",
+          "correct": false,
+          "why": "Confidence isn't accuracy. Until it is calibrated against known answers, scores can be high on wrong values."
+        },
+        {
+          "id": "d",
+          "text": "That every extraction passes JSON schema validation, so downstream systems won't reject any of them.",
+          "correct": false,
+          "why": "Schema checks catch format problems, not wrong values. A well-formed record can still hold the wrong amount."
+        }
+      ],
+      "takeaway": "Before reducing human review, check accuracy by document type and field; an aggregate figure can mask weak segments.",
+      "difficulty": 1,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-02",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. For a report on farm technology, one subagent finds a government survey saying 31% of small farms use drones; another finds an industry association report from the same year saying 44%. The synthesis agent currently keeps whichever figure it reads last. What should it do instead?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report both figures with their sources and methods, and mark the conflict so readers can weigh it.",
+          "correct": true,
+          "why": "Correct. Two credible sources disagree, so the report shows both, attributed, and lets readers or the coordinator weigh them."
+        },
+        {
+          "id": "b",
+          "text": "Use the government survey's figure, since official statistics usually come from larger samples and are the more reliable source.",
+          "correct": false,
+          "why": "It may even be the better number, but choosing silently hides a real disagreement that readers should see. Attribute both."
+        },
+        {
+          "id": "c",
+          "text": "Report the average of the two figures, about 38%, as a middle estimate.",
+          "correct": false,
+          "why": "No source says 38%. Averaging invents a number and hides both sources."
+        },
+        {
+          "id": "d",
+          "text": "Leave the statistic out of the report, because the two sources disagree.",
+          "correct": false,
+          "why": "Dropping it loses useful information. The conflict is itself a finding, with both values attributed."
+        }
+      ],
+      "takeaway": "When credible sources conflict, keep both values with their sources and mark the conflict instead of picking one.",
+      "difficulty": 1,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-03",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. Your pipeline extracts shipping manifests, and the model outputs a confidence score for each field. Reviewers can check about 300 of the 2,000 manifests that arrive each day. Which TWO make the best use of their time? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Set each field's review threshold by comparing its confidence scores with accuracy on manifests whose correct values are known.",
+          "correct": true,
+          "why": "Correct. Calibrating against a labeled validation set shows what each score really means, field by field."
+        },
+        {
+          "id": "b",
+          "text": "Send reviewers the low-confidence fields first, along with manifests whose pages disagree, such as two weights for one container.",
+          "correct": true,
+          "why": "Correct. Low confidence and contradictory sources are where errors are likely, so limited reviewer time goes there first."
+        },
+        {
+          "id": "c",
+          "text": "Use 0.8 as the cutoff for every field, since that is the level the model itself describes as reliable.",
+          "correct": false,
+          "why": "The model's scores aren't calibrated until they are checked against known answers, and one cutoff ignores that fields differ."
+        },
+        {
+          "id": "d",
+          "text": "Ask the model to look again at each of its low-confidence fields, and send reviewers only the fields it still rates low the second time.",
+          "correct": false,
+          "why": "The model's second opinion of itself isn't calibrated either; it can confirm its own mistakes."
+        },
+        {
+          "id": "e",
+          "text": "Send reviewers the longest manifests first, because longer documents tend to hold more errors.",
+          "correct": false,
+          "why": "Length is a guess about where errors are. Calibrated confidence and contradictions in the source point to them directly."
+        }
+      ],
+      "takeaway": "Calibrate field-level confidence thresholds on labeled data, then send low-confidence fields and contradictory documents to reviewers first.",
+      "difficulty": 2,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-04",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. The synthesis agent flags a contradiction: one source puts a city's population at 1.21 million and another at 1.34 million. Checking by hand, you find the first is from a 2015 census and the second is a 2024 estimate, so both are right for their year. The subagents' outputs don't include dates. Which change prevents this?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Require subagents to include each source's publication or data collection date in their structured output.",
+          "correct": true,
+          "why": "Correct. With a date on each figure, synthesis can see that the values describe different years, not a disagreement."
+        },
+        {
+          "id": "b",
+          "text": "Tell the synthesis agent to prefer the larger figure, since city populations usually grow over time.",
+          "correct": false,
+          "why": "A rule of thumb can be wrong (some cities shrink), and it still hides which year each number describes."
+        },
+        {
+          "id": "c",
+          "text": "Let the synthesis agent work out each figure's date from the wording around it in the source.",
+          "correct": false,
+          "why": "The wording often doesn't say, and the synthesis agent sees only what the subagents pass on. Ask for the date as a field."
+        },
+        {
+          "id": "d",
+          "text": "Filter out figures that conflict with each other before they reach the synthesis agent.",
+          "correct": false,
+          "why": "Both figures are right for their year, and the change between them may be the finding. Dates resolve it; removing data doesn't."
+        }
+      ],
+      "takeaway": "Require publication or collection dates in subagent outputs, so differences over time aren't mistaken for contradictions.",
+      "difficulty": 2,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-05",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. After checking accuracy by document type, your team now approves high-confidence extractions automatically, with no human review. Which TWO practices keep this safe over time? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have people check a random sample of high-confidence extractions from each document type and field, so error rates and new mistakes show up.",
+          "correct": true,
+          "why": "Correct. Stratified sampling keeps measuring every segment, rare ones included, and catches error patterns that didn't exist when accuracy was first checked."
+        },
+        {
+          "id": "b",
+          "text": "Send an extraction to review despite high confidence when its source contradicts itself, such as a total that doesn't match its line items.",
+          "correct": true,
+          "why": "Correct. A contradictory source is ambiguous however confident the model is, so a person decides."
+        },
+        {
+          "id": "c",
+          "text": "Have people check a simple random sample of 1% of all high-confidence extractions every week, drawn from the full pool so every extraction has the same chance.",
+          "correct": false,
+          "why": "Sampling is right, but a plain random sample rarely draws from small document types, where new errors can hide. Sample each type and field."
+        },
+        {
+          "id": "d",
+          "text": "Review only low-confidence extractions from now on, since the high-confidence ones were already validated.",
+          "correct": false,
+          "why": "That validation was a snapshot. Without ongoing sampling of high-confidence output, new error patterns go unnoticed."
+        },
+        {
+          "id": "e",
+          "text": "Recalibrate the thresholds whenever overall accuracy drops below 95%.",
+          "correct": false,
+          "why": "The overall figure is the one that hides weak segments: a collapse in one rare type may never pull it below 95%."
+        }
+      ],
+      "takeaway": "Keep sampling high-confidence output, stratified by document type and field, and send contradictory sources to people even when confidence is high.",
+      "difficulty": 3,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-06",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. Subagents find sources with URLs, but before synthesis the coordinator condenses their findings into a few paragraphs (\"Several studies suggest mobile clinics cut travel time…\"). Final reports now contain claims with no source, and some citations point to a source that doesn't say what the report claims. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have subagents return each finding as a claim with its source, excerpt and date, and pass these to synthesis, which must keep them when merging.",
+          "correct": true,
+          "why": "Correct. The claim-source mapping travels intact from the subagent to the report, so every claim can be traced to what its source actually says."
+        },
+        {
+          "id": "b",
+          "text": "Have the report-writing agent find a supporting source for each claim after the report is written.",
+          "correct": false,
+          "why": "A source found afterward may not be where the claim came from, or may not say quite the same thing. Keep the original mapping instead."
+        },
+        {
+          "id": "c",
+          "text": "Have the coordinator add a list of every URL the subagents visited at the end of its summary.",
+          "correct": false,
+          "why": "A list of sources without the claim-to-source mapping can't show which source supports which claim."
+        },
+        {
+          "id": "d",
+          "text": "Tell the synthesis agent to cite a source for every claim and to drop any claim it can't attribute.",
+          "correct": false,
+          "why": "Synthesis sees only the condensed paragraphs, so it can't know which source backs which claim: it would guess or drop sound findings."
+        }
+      ],
+      "takeaway": "Pass structured claim-source mappings through every step, and require synthesis to preserve and merge them.",
+      "difficulty": 3,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-5A-01",
+      "skillId": "5A",
+      "title": "Keep the facts through a summary",
+      "goal": "Write a case-facts block for a long made-up chat, trim a bulky tool result, see what a summary loses, and try a notes file and `/compact` in a long Claude Code session.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Multiple conversational turns\" in \"Using the Messages API\", and on code.claude.com read \"What survives compaction\" in \"Explore the context window\". Claude Code path (Pro plan): steps 5 and 6. Paper: steps 2–4 and 7 in a notebook.",
+        "Made-up chat with a bike-rental shop: a customer rents bike B-204 on May 2 for 3 days at $28 a day and is told a $15 late fee will be waived. Later they report a flat tire on May 3 and are promised a $10 credit by May 10. Write a case-facts block in JSON with one entry per issue (rental, late fee, flat-tire credit): IDs, amounts, dates, statuses and promises.",
+        "Write the one-sentence summary a summarizer might produce for that chat, then circle every fact from your block that it lost. Path A: send Claude a request with only your summary and the question \"How much credit did we promise, and by when?\", then the same request with your case-facts block added. Compare the two answers. Path B: from the docs page, write down what the API remembers between requests.",
+        "This made-up `lookup_rental` result has 12 fields:\n```json\n{\"rental_id\": \"R-7731\", \"bike_id\": \"B-204\", \"customer_id\": \"C-0192\", \"start\": \"2026-05-02\", \"due\": \"2026-05-05\", \"returned\": \"2026-05-06\", \"daily_rate\": 28, \"late_fee\": 15, \"late_fee_status\": \"waived\", \"helmet_size\": \"M\", \"store_code\": \"DT-03\", \"marketing_opt_in\": false}\n```\nWrite the trimmed result for a question about the late fee.",
+        "Claude Code path: in a new, empty practice folder, ask Claude to create a made-up project of about 15 small files for a library's book lending (books, members, loans, fines). Then ask several questions about it, such as where fines are calculated and what happens when a book is lost. Ask Claude to keep `NOTES.md` with key findings (file, function, what it does) as it goes.",
+        "Run `/context` and note how full the context is. Run `/compact focus on how fines are calculated`, then `/context` again. Ask a detail question from early in the session and check whether Claude answers from `NOTES.md`. Path B instead: list three things the docs say are reloaded after compaction and one thing that can be lost.",
+        "Check: your block keeps R-7731 or B-204, May 2, $28 a day, the waived $15 fee, the $10 credit and May 10; a summary such as \"The customer rented a bike and had a few issues, which were sorted out\" keeps none of them. For the late fee, keep `rental_id`, `due`, `returned`, `late_fee` and `late_fee_status`; the other 7 fields are noise. After compaction, the project-root CLAUDE.md is reloaded from disk; instructions given only in the chat may be lost."
+      ],
+      "checklist": [
+        "My case-facts block keeps every amount, date, ID and promise, one entry per issue",
+        "I marked what a one-sentence summary lost",
+        "I trimmed the tool result to the fields the question needs",
+        "I kept a notes file and tried `/compact` with a focus (or listed what survives compaction)"
+      ],
+      "safetyNote": "Use only the made-up chat, rental data and practice project. Don't paste real customer conversations or company code. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5B-01",
+      "skillId": "5B",
+      "title": "Escalate, resolve or ask, and report what failed",
+      "goal": "Sort made-up support messages into escalate, resolve or ask, write escalation criteria with short examples, and design the failure report a subagent should send its coordinator.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: re-read task statements 5.2 and 5.3 in the official exam guide, and on platform.claude.com read \"Handling errors with is_error\" in \"Handle tool calls\". Claude Code path (Pro plan): steps 5 and 6. Paper: steps 2–4 and 7 in a notebook.",
+        "A made-up bike-rental shop. Label each message escalate, resolve or ask: (1) \"Your app charged me twice!!! Fix it NOW\" (both charges show in the payment tool, and the policy refunds duplicate charges); (2) \"Can I talk to a human, please?\"; (3) \"I'm Alex Kim, where's my refund?\" (`find_customer` returns two Alex Kims); (4) \"Can I hitch my dog's trailer to a rental bike?\" (the rental policy doesn't mention trailers); (5) two remote unlock attempts have failed and the customer is still stuck at the dock; (6) \"I want a person\", sent after the agent has offered once to fix a billing typo.",
+        "Write the escalation part of a system prompt: the triggers, what isn't a trigger, and two short examples (one escalate, one resolve). Path A: send messages 1–4 as separate requests with your system prompt and compare Claude's choices with your labels.",
+        "A made-up failure: a `ride_history` subagent must fetch 30 days of rides for a monthly report. Days 1–24 come back; then the ride database refuses the subagent's account. Write the JSON it should return to the coordinator (status, failure type, what was attempted, partial results, alternatives), then the one line the final report should carry about the gap.",
+        "Claude Code path: in a new, empty folder, create `rides-01.txt`, `rides-02.txt` and `rides-03.txt` with a few made-up rides each, and `.claude/agents/ride-reader.md`:\n```markdown\n---\nname: ride-reader\ndescription: Reads ride files and totals the rides. Use for ride counts.\ntools: Read, Glob\n---\nRead each file you are asked for. Reply in JSON: status, the total for each file, and for any file you could not read, the file name, the failure type and what you tried. Never report a missing file as zero rides.\n```",
+        "Start `claude` in the folder and ask: \"Use the ride-reader subagent to total the rides in rides-01.txt to rides-04.txt.\" (There is no `rides-04.txt`.) Does the reply keep the three totals and name the missing file as a failure, instead of counting it as 0 rides or giving up?",
+        "Check: (1) resolve: the duplicate charge is covered, whatever the tone; (2) escalate at once; (3) ask for another identifier, such as the account email; (4) escalate: the policy is silent; (5) escalate: no progress; (6) escalate: after one offer, the customer asked for a person. Your failure JSON keeps days 1–24, names days 25–30 as not fetched because of an access failure, and offers alternatives (request access, use a daily totals table). The report line says the last 6 days are missing, not that there were no rides."
+      ],
+      "checklist": [
+        "I labeled all six messages and checked them against the triggers",
+        "My escalation criteria say what is and isn't a trigger, with one example of each",
+        "My failure report keeps the partial results and says what was tried",
+        "I wrote how the final report marks the gap"
+      ],
+      "safetyNote": "Use only the made-up shop, messages and ride files. Don't paste real customer messages or account details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder and keep the subagent's tools read-only as shown.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5C-01",
+      "skillId": "5C",
+      "title": "Check by segment, keep the sources",
+      "goal": "Find a weak segment hidden by a good average, set a review threshold from labeled results, plan a stratified sample, and write a report paragraph that keeps sources, dates and conflicts.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Citations\" (the request with `\"citations\": {\"enabled\": true}` and \"Response structure\") and \"Reduce hallucinations\". Claude Code path (Pro plan): step 6. Paper: steps 2–5 and 7 in a notebook.",
+        "Made-up results from checking 1,000 extracted receipts against known answers: grocery receipts 600 (588 right), restaurant receipts 300 (291 right), handwritten receipts 100 (71 right). Work out the overall accuracy and the accuracy for each type. Which type should stay under human review?",
+        "Made-up confidence check for the `total` field on 200 receipts with known answers: scores of 0.9 and up, 120 fields (118 right); 0.7 to 0.9, 60 fields (51 right); under 0.7, 20 fields (11 right). If fields must be at least 97% right to skip review, where do you set the threshold? Which fields do reviewers see first?",
+        "Plan a weekly check of 60 high-confidence receipts. How many would you take from each type, and why not a plain random 60?",
+        "Made-up sources for a short report on bike commuting in one city: (1) a city transport survey, published 2023 with 2022 data: 4% of commuters bike; (2) a 2025 news article quoting a cycling group's 2024 count: 7%; (3) a university study, published 2025 with 2024 data: 5%. Write each as JSON with `claim`, `source`, `excerpt` and `date`, then write a report paragraph in which every number keeps its source and date. Which difference is a change over time, and which is a conflict?",
+        "Path A: send the three sources as `document` blocks with `\"citations\": {\"enabled\": true}` and ask for the share of commuters who bike; read the `cited_text` of each citation. Claude Code path: in a new, empty folder, save the three sources as text files, ask Claude to write `report.md` with a sources table, and check that every number points to the right file and date.",
+        "Check: overall 95% (950 of 1,000); grocery 98%, restaurant 97%, handwritten 71%, so handwritten receipts stay under review. Threshold 0.9 (118 of 120, about 98%); the 0.7–0.9 band is 85% and under 0.7 is 55%, so reviewers see the under-0.7 fields first. A random 60 would hold only about 6 handwritten receipts; a stratified sample takes enough from each type. 4% (2022) to 5% (2024) is a change over time; 5% and 7% for 2024 is a conflict to show with both sources and their methods."
+      ],
+      "checklist": [
+        "I found the weak document type hidden by the 95% average",
+        "I set the threshold from labeled results, not from the scores alone",
+        "My weekly sample draws from every document type",
+        "Every number in my paragraph keeps its source and date, and I named the real conflict"
+      ],
+      "safetyNote": "Use only the made-up receipts, scores and sources. Don't upload real receipts, invoices or documents with personal details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
+      "reviewed": false
+    }
+  ]
 }

@@ -7,7 +7,7 @@
       "skillId": "2A",
       "title": "Tool descriptions, tool sets and tool_choice",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Claude picks a tool by reading its description, the way a new hire picks a form by its label: vague labels mean the wrong form. Say when to use each tool and when not to, and give each agent only the few tools its job needs.",
         "plainWords": "The description is the main thing Claude uses to choose a tool. With one-line descriptions, two similar tools look the same and Claude guesses. A useful description says:\n• what the tool does and what it returns\n• the input it expects, in what format, with an example query\n• edge cases and limits\n• when to use a similar tool instead\nThe docs suggest at least 3–4 sentences per tool.\n\nOverlap causes misrouting. The guide's example is `analyze_content` and `analyze_document` with near-identical descriptions. Rename and narrow one (`analyze_content` becomes `extract_web_results`, described as web-only), or split a do-everything tool into tools with clear inputs and outputs (`extract_data_points`, `summarize_content`, `verify_claim_against_source`). The docs also suggest grouping closely related actions on one thing (create, review, merge) into one tool with an `action` parameter. Both aim at the same thing: no two tools that look alike.\n\nRead the system prompt too. A keyword rule such as \"if the user says 'report', call generate_report\" creates links you didn't mean and can override a good description.\n\nTool sets: an agent with 18 tools chooses less reliably than one with 4–5, and an agent holding tools outside its role tends to use them (the guide's example: a synthesis agent running web searches). Give each agent the tools its role needs. If one cross-role need comes up often, add one narrow tool for it and send the harder cases through the coordinator. Swap generic tools for constrained ones: instead of `fetch_url`, a `load_document` that accepts only document URLs.\n\n`tool_choice`, as in 4B:\n• `{\"type\": \"auto\"}` (the default): Claude may call a tool or reply in text.\n• `{\"type\": \"any\"}`: Claude must call a tool, and picks which.\n• `{\"type\": \"tool\", \"name\": \"…\"}`: Claude must call that tool. Use it to make one step run first, then return to `auto` in later turns.\n`{\"type\": \"none\"}` turns tools off. The exam expects these options. Today, the docs say the newest models (such as Opus 5.5 and Sonnet 5.5) reject `any` and forced `tool` with an error; there, keep `auto`, say in the prompt when the tool applies, and check in code that the call happened.",
@@ -37,10 +37,10 @@
       "skillId": "2B",
       "title": "Tool errors the agent can act on, and MCP servers at the right scope",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A tool error should say what went wrong and whether trying again can help, like a good error message tells a person what to do next. Share team MCP servers in a committed `.mcp.json` with `${VARIABLES}` for secrets; keep personal ones in your own `~/.claude.json`.",
-        "plainWords": "An MCP tool marks a failed call with `isError: true` in its result. The flag alone, or a bare \"Operation failed\", leaves the agent guessing: it may repeat a call that can never work, or give up on one that would work a second later. Put the details in the error's text:\n```json\n{\n  \"errorCategory\": \"transient\",\n  \"isRetryable\": true,\n  \"message\": \"The order service timed out.\"\n}\n```\n`isRetryable` says whether the same call can succeed if tried again. The guide's four kinds of error:\n• transient (timeout, service unavailable): retry.\n• validation (bad input, such as a malformed date): fix the input, then call again.\n• business (a policy says no, such as a final-sale item): don't retry; explain it to the customer. (The guide also writes this as `retriable: false`.)\n• permission (the agent isn't allowed): don't retry; escalate or ask.\n\nA search that ran fine and found nothing is not an error: return a normal result with an empty list. As an error, it makes the agent retry or escalate for nothing.\n\nA subagent retries its own transient errors and passes up only what it can't fix, with what it tried and any partial results.\n\n(Spelling: MCP uses `isError`; the Claude API's `tool_result` block and the Python Agent SDK use `is_error`.)\n\nMCP servers in Claude Code:\n• Project scope: `.mcp.json` at the repository root, committed, so the whole team gets the same servers.\n• User scope: `~/.claude.json`, for personal or experimental servers.\n`claude mcp add --scope project` writes to `.mcp.json`; `--scope user` writes to `~/.claude.json`. Today's docs add a third scope, local (the default): also in `~/.claude.json`, but for one project only.\n\nNever put a secret in `.mcp.json`. Write `${GITHUB_TOKEN}` and let each person set the variable (`${VAR:-default}` adds a fallback).\n\nTools from all configured servers are discovered at connection time and available together. (Today, tool search loads tool names first and full definitions when needed.) If the agent picks a built-in tool over a more capable MCP tool, the MCP tool's description is too thin: say what it can do and what it returns. Use existing community servers for standard systems such as Jira; build your own for team-specific workflows.\n\nResources, unlike tools, expose content to read: issue summaries, a documentation tree, database schemas. A catalog shared as a resource shows what exists without exploratory tool calls.",
+        "plainWords": "An MCP tool marks a failed call with `isError: true` in its result. The flag alone, or a bare \"Operation failed\", leaves the agent guessing: it may repeat a call that can never work, or give up on one that would work a second later. Put the details in the error's text:\n```json\n{\n  \"errorCategory\": \"transient\",\n  \"isRetryable\": true,\n  \"message\": \"The order service timed out.\"\n}\n```\n`isRetryable` says whether the same call can succeed if tried again. The guide's four kinds of error:\n• transient (timeout, service unavailable): retry.\n• validation (bad input, such as a malformed date): fix the input, then call again.\n• business (a policy says no, such as a final-sale item): don't retry; explain it to the customer. (In one place the guide spells the flag `retriable`; it means the same as `isRetryable`.)\n• permission (the agent isn't allowed): don't retry; escalate or ask.\n\nA search that ran fine and found nothing is not an error: return a normal result with an empty list. As an error, it makes the agent retry or escalate for nothing.\n\nA subagent retries its own transient errors and passes up only what it can't fix, with what it tried and any partial results.\n\n(Spelling: MCP uses `isError`; the Claude API's `tool_result` block and the Python Agent SDK use `is_error`.)\n\nMCP servers in Claude Code:\n• Project scope: `.mcp.json` at the repository root, committed, so the whole team gets the same servers.\n• User scope: `~/.claude.json`, for personal or experimental servers.\n`claude mcp add --scope project` writes to `.mcp.json`; `--scope user` writes to `~/.claude.json`. Today's docs add a third scope, local (the default): also in `~/.claude.json`, but for one project only.\n\nNever put a secret in `.mcp.json`. Write `${GITHUB_TOKEN}` and let each person set the variable (`${VAR:-default}` adds a fallback).\n\nTools from all configured servers are discovered at connection time and available together. (Today, tool search loads tool names first and full definitions when needed.) If the agent picks a built-in tool over a more capable MCP tool, the MCP tool's description is too thin: say what it can do and what it returns. Use existing community servers for standard systems such as Jira; build your own for team-specific workflows.\n\nResources, unlike tools, expose content to read: issue summaries, a documentation tree, database schemas. A catalog shared as a resource shows what exists without exploratory tool calls.",
         "examples": [
           {
             "title": "QA: a test-data tool whose errors say what to do",
@@ -67,7 +67,7 @@
       "skillId": "2C",
       "title": "Pick the right built-in tool",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Grep looks inside files; Glob looks at file names. Read and Write work on whole files, and Edit changes one exact spot. When that spot isn't unique, read the file and write it back whole.",
         "plainWords": "Six built-in tools, six jobs:\n• Grep searches file contents for a pattern: a function name, an error message, an import. By default it returns the paths of matching files; it can also show the matching lines or a count, and narrow the search to files like `**/*.py`.\n• Glob finds files by name or path pattern, such as `**/*.test.tsx` or `src/**/*.sql`. It never looks inside files.\n• Read returns a file's contents with line numbers (a long file comes in pages).\n• Write creates a file, or replaces one with the full content you give it.\n• Edit replaces one exact piece of text (`old_string`) with new text (`new_string`). The old text must appear exactly once.\n• Bash runs commands: tests, builds, git.\n\nWhen Edit fails because its text appears more than once, the guide's fallback is Read + Write: load the whole file, make the change, and write the complete new version. Today's docs describe two lighter options first: a longer `old_string` with enough surrounding lines to be unique, or `replace_all: true` when every copy should change. Read + Write is the reliable route when neither fits.\n\nBuild understanding a step at a time. Reading every file up front fills the context with code you don't need. Start with Grep to find the entry points (a route, a command name, an error message), Read those files, then follow their imports one by one.\n\nWrapper modules hide names. If a module re-exports a function under another name, a Grep for the original name misses every caller that uses the new one. First list the names the wrapper exports, then Grep for each.\n\nToday in Claude Code: on macOS, Linux and WSL, the default tool set leaves out Glob and Grep, and Claude searches with `find` and `grep` through Bash instead. Naming Glob or Grep in `--tools` or `--allowedTools` (or the Agent SDK's options) brings them back. The exam treats them as standard built-in tools, so learn when each one fits.",
@@ -132,7 +132,7 @@
       "takeaway": "When similar tools get mixed up, first rewrite their descriptions to say what each one covers and when to use the other.",
       "difficulty": 1,
       "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2A-02",
@@ -172,7 +172,7 @@
       "takeaway": "Give each agent only the tools its role needs; tools outside its role get misused.",
       "difficulty": 1,
       "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2A-03",
@@ -212,7 +212,7 @@
       "takeaway": "To make one tool run first, force it with `{\"type\": \"tool\", \"name\": …}` on the first request, then let later turns use `auto`.",
       "difficulty": 2,
       "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2A-04",
@@ -258,7 +258,7 @@
       "takeaway": "Keyword rules in the system prompt can override good tool descriptions; describe when a tool applies, in the prompt and in the tool's description.",
       "difficulty": 2,
       "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2A-05",
@@ -305,7 +305,7 @@
       "takeaway": "Too many tools on one agent hurts tool choice: give each role a small, relevant set, and make look-alike tools distinct by description.",
       "difficulty": 3,
       "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2A-06",
@@ -346,7 +346,7 @@
       "takeaway": "Replace a generic, do-anything tool with narrow tools that match the agent's role and have defined inputs.",
       "difficulty": 3,
       "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-01",
@@ -392,7 +392,7 @@
       "takeaway": "Shared MCP servers go in a committed `.mcp.json`, with secrets written as `${VARIABLES}` that each person sets.",
       "difficulty": 1,
       "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-02",
@@ -432,7 +432,7 @@
       "takeaway": "A query that runs and finds nothing is a successful, empty result, not an error.",
       "difficulty": 1,
       "source": "Implement structured error responses for MCP tools (2.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-03",
@@ -478,7 +478,7 @@
       "takeaway": "Return an error category and a retry flag, so the agent retries transient failures and stops on permission errors.",
       "difficulty": 2,
       "source": "Implement structured error responses for MCP tools (2.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-04",
@@ -518,7 +518,7 @@
       "takeaway": "If the agent prefers a built-in tool over a more capable MCP tool, describe the MCP tool's capabilities and outputs in detail.",
       "difficulty": 2,
       "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-05",
@@ -564,7 +564,7 @@
       "takeaway": "Expose content catalogs, such as report lists and taxonomies, as MCP resources; keep actions, such as search or access requests, as tools.",
       "difficulty": 3,
       "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2B-06",
@@ -586,7 +586,7 @@
           "id": "b",
           "text": "`process_refund` for an order past the 30-day refund window: `isError: true`, `isRetryable: false` and an explanation to pass on to the customer.",
           "correct": true,
-          "why": "Correct. A business-rule error shouldn't be retried, and a customer-friendly explanation lets the agent tell the customer why (the guide writes this flag as `retriable: false`)."
+          "why": "Correct. A business-rule error shouldn't be retried, and a customer-friendly explanation lets the agent tell the customer why. (In one place the guide spells the flag `retriable`; it means the same as `isRetryable`.)"
         },
         {
           "id": "c",
@@ -610,7 +610,7 @@
       "takeaway": "A good tool error names its category and whether a retry can help; business-rule errors also carry an explanation for the customer.",
       "difficulty": 3,
       "source": "Implement structured error responses for MCP tools (2.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-01",
@@ -650,7 +650,7 @@
       "takeaway": "Finding files by name or path pattern is Glob's job; Grep searches what's inside files.",
       "difficulty": 1,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-02",
@@ -690,7 +690,7 @@
       "takeaway": "To find where text such as an error message appears in code, start with Grep.",
       "difficulty": 1,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-03",
@@ -730,7 +730,7 @@
       "takeaway": "When Edit's target text isn't unique, Read the file and Write the full new content.",
       "difficulty": 3,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-04",
@@ -776,7 +776,7 @@
       "takeaway": "Explore code incrementally: Grep for entry points, then Read and follow imports, instead of reading everything up front.",
       "difficulty": 3,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-05",
@@ -816,7 +816,7 @@
       "takeaway": "To trace a function through wrapper modules, list every name it's exported under, then Grep for each name.",
       "difficulty": 2,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2C-06",
@@ -862,7 +862,7 @@
       "takeaway": "Write creates files, Edit changes one unique spot, Grep searches contents and Glob matches file names.",
       "difficulty": 2,
       "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -887,7 +887,7 @@
         "I can say what `auto`, `any` and a forced `tool` each guarantee"
       ],
       "safetyNote": "Use only the made-up library data, in a new, empty practice folder. Don't connect a real MCP server or a real account. On Path A, keep your API key out of files and keep `max_tokens` small.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-2B-01",
@@ -901,7 +901,7 @@
         "Claude Code path: make a new, empty practice folder and open a terminal in it (you need Node.js for `npx`). Create `.mcp.json`:\n```json\n{\n  \"mcpServers\": {\n    \"practice-files\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \".\"],\n      \"env\": {\"PRACTICE_TOKEN\": \"${PRACTICE_TOKEN}\"}\n    }\n  }\n}\n```\nThis is the reference file-system server, limited to this folder. `PRACTICE_TOKEN` is a made-up variable it ignores; it's there to practice expansion.",
         "Run `claude mcp list` before setting the variable and read the missing-variable warning. Set it to a made-up value (`export PRACTICE_TOKEN=made-up-123`; in PowerShell, `$env:PRACTICE_TOKEN = \"made-up-123\"`) and list again. Start `claude` in the folder, approve the project server when asked, and run `/mcp` to see the server and its tools.",
         "Add a personal server at user scope, check it, then remove it: `claude mcp add --scope user practice-notes -- npx -y @modelcontextprotocol/server-filesystem <full path to your practice folder>`, then `claude mcp list` (both servers appear), then `claude mcp remove practice-notes --scope user`.",
-        "Check: (a) transient, retryable; (b) validation, not retryable as it is: fix the date and call again; (c) a business rule: not retryable, with a message the user can read (the guide also writes `retriable: false`); (d) permission, not retryable: escalate or tell the user. \"No rooms free\" is a normal result with an empty list, not an error. Your `.mcp.json` holds `${PRACTICE_TOKEN}`, never a value."
+        "Check: (a) transient, retryable; (b) validation, not retryable as it is: fix the date and call again; (c) a business rule: not retryable, with a message the user can read; (d) permission, not retryable: escalate or tell the user. (In one place the guide spells the flag `retriable`; it means the same as `isRetryable`.) \"No rooms free\" is a normal result with an empty list, not an error. Your `.mcp.json` holds `${PRACTICE_TOKEN}`, never a value."
       ],
       "checklist": [
         "Each error has a category, a retry flag and a message a person can read",
@@ -910,7 +910,7 @@
         "I know which scope writes to `.mcp.json` and which writes to `~/.claude.json`"
       ],
       "safetyNote": "Work in a new, empty practice folder with made-up data and a made-up token. The only server here is the reference file-system server limited to that folder; don't connect a real MCP server to a real account, and remove the user-scope server when you finish.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-2C-01",
@@ -932,7 +932,7 @@
         "I can say when to use Grep and when to use Glob"
       ],
       "safetyNote": "Use only the made-up files above, in a new, empty practice folder. Don't point Claude Code at real code or real data for this mission. On Path A, keep your API key out of files and cap the run with `max_turns`.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }
