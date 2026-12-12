@@ -329,7 +329,7 @@ Added on 2026-12-12 (M17, Domain 5).
   stateless"; the beta message threads (`message-threads-2026-08-12`) store a
   conversation for a short time (deleted at most an hour after last use) so a
   request sends only new messages. The guide (5.1) says to pass the complete
-  history. One line in l-5A-01; no question depends on it. — l-5A-01
+  history. l-5A-01 says "By default"; threads are not in items.
 - **Med — docs add to the guide.** The API has server-side compaction (beta,
   on demand with `compact-2026-09-04` or at a token threshold) and context
   editing (`clear_tool_uses_20250919`, beta `context-management-2025-06-27`)
@@ -345,3 +345,13 @@ Added on 2026-12-12 (M17, Domain 5).
 - **Low.** SDK sessions: "Don't rely on session resume. Capture the results you
   need … as application state and pass them into a fresh session's prompt"
   — the same idea as the guide's manifest for crash recovery. — l-5A-01
+
+## Provenance — [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+
+- **Med — docs add to the guide.** The guide (5.6) has subagents output
+  claim-source mappings themselves. The API can also return citations for
+  documents you send: `"citations": {"enabled": true}` on a `document` block,
+  with `cited_text` and a location in each citation. — l-5C-01, m-5C-01
+- **Med.** Citations can't be combined with structured outputs
+  (`output_config.format`): the request returns a 400 error. The docs suggest
+  one line per field and parsing in code. — l-5C-01

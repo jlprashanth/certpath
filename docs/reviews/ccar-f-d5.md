@@ -57,7 +57,7 @@ recovery.
 
 | Item | Covers | Scenario | Product statements and where they were checked |
 |---|---|---|---|
-| l-5A-01 | 5.1, 5.4 | — | Stateless API, full history each request: Messages API. Message threads (beta, short-lived): Message threads. Progressive summarization, case-facts block outside summarized history, one entry per issue, trimming tool output, lost in the middle with key findings first and section headers, structured upstream output with metadata: Guide 5.1. Context degradation ("typical patterns"), subagents for specific questions, scratchpad files, phase summaries injected into the next phase, manifests for crash recovery, `/compact`: Guide 5.4. Automatic compaction, `/compact focus on …`, project-root CLAUDE.md reloaded, chat-only instructions can be lost: CC context window, CC how it works, CC memory. Example 1 and 3 JSON valid (content check); example 2 is plain Python. |
+| l-5A-01 | 5.1, 5.4 | — | Stateless API, full history each request: Messages API. Progressive summarization, case-facts block outside summarized history, one entry per issue, trimming tool output, lost in the middle with key findings first and section headers, structured upstream output with metadata: Guide 5.1. Context degradation ("typical patterns"), subagents for specific questions, scratchpad files, phase summaries injected into the next phase, manifests for crash recovery, `/compact`: Guide 5.4. Automatic compaction, `/compact focus on …`, project-root CLAUDE.md reloaded, chat-only instructions can be lost: CC context window, CC how it works, CC memory. Example 1 and 3 JSON valid (content check); example 2 is plain Python. |
 | q-5A-01 | 5.1 | 1 | Guide 5.1 (progressive summarization loses amounts and dates and "customer-stated expectations"; persistent "case facts" block outside summarized history). |
 | q-5A-02 | 5.4 | 4 | Guide 5.4 (degradation: inconsistent answers, "typical patterns" instead of specific classes; scratchpad files referenced for later questions). |
 | q-5A-03 | 5.1 | 3 | Guide 5.1 (lost in the middle; key findings summary first with explicit section headers; upstream agents return structured data instead of verbose content and reasoning chains when downstream budgets are limited). |
@@ -99,3 +99,34 @@ option uses "search unavailable".
 | q-5B-05 | 5.2 | 1 | Guide 5.2 (triggers; offer resolution to a frustrated customer and escalate if they still want a person; sentiment, self-reported confidence and complexity alone are not triggers; "policy exceptions/gaps (not just complex cases)"). |
 | q-5B-06 | 5.3 | 3 | Guide 5.3 (distinguish access failures from valid empty results; generic statuses hide context). |
 | m-5B-01 | 5.2, 5.3 | — | Path B: Guide 5.2–5.3; "Handling errors with is_error" in Handle tool calls (checked for D2). `.claude/agents/*.md` with `name`, `description`, `tools`: the format checked for m-1B-01. Not run end to end in this session. |
+
+### Skill 5C — Human review, confidence and provenance (5.5, 5.6)
+
+Extra sources for this skill: [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+(`"citations": {"enabled": true}` on a `document` block; responses carry
+`cited_text` and a location; "Citations and structured outputs are
+incompatible": a 400 error when combined with `output_config.format`) and
+[Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+("Verify with citations").
+
+Lesson examples: QA failure classifier at 95% agreement overall but 71% on
+Safari; purchase-order extraction with per-field confidence checked on 500
+labeled orders; a battery-recycling research report restructured into "Well
+established", "Contested" and "Gaps", with tables, prose and lists by content
+type. Named in plainWords: a 97% overall figure (the guide's example), a 2019
+and a 2025 figure. Questions use five kinds of insurance documents at 96%, a
+31% vs 44% drone-use conflict from the same year, shipping manifests with 300
+reviews a day for 2,000 arrivals, a 2015 census vs a 2024 population estimate,
+ongoing checks after high-confidence auto-approval, and coordinator summaries
+that drop claim-source mappings. None reuses a lesson situation (see doubt 3).
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-5C-01 | 5.5, 5.6 | — | Aggregate accuracy masking document types and fields, validation by segment before automating, field-level confidence calibrated on labeled validation sets, routing low-confidence and ambiguous or contradictory documents, stratified random sampling of high-confidence extractions: Guide 5.5. Claim-source mappings preserved through synthesis, conflicting statistics annotated with attribution, coordinator reconciles, publication or collection dates, well-established vs contested sections, rendering by content type: Guide 5.6. Citations on document blocks and the structured-outputs conflict: Citations. Example 2 JSON valid (content check). |
+| q-5C-01 | 5.5 | 6 | Guide 5.5 (aggregate metrics such as 97% overall can mask poor performance on specific document types or fields; validate by segment before reducing review). |
+| q-5C-02 | 5.6 | 3 | Guide 5.6 (annotate conflicting statistics from credible sources with attribution rather than selecting one). |
+| q-5C-03 | 5.5 | 6 | Guide 5.5 (field-level confidence calibrated with labeled validation sets; route low confidence and ambiguous/contradictory sources; prioritize limited reviewer capacity). |
+| q-5C-04 | 5.6 | 3 | Guide 5.6 (require publication/collection dates so temporal differences aren't read as contradictions). |
+| q-5C-05 | 5.5 | 6 | Guide 5.5 (stratified random sampling of high-confidence extractions for ongoing error measurement and novel pattern detection; contradictory sources to human review). |
+| q-5C-06 | 5.6 | 3 | Guide 5.6 (attribution lost when findings are compressed without claim-source mappings; subagents output mappings that synthesis must preserve and merge). |
+| m-5C-01 | 5.5, 5.6 | — | Path B pages and sections: Citations ("Response structure"), Reduce hallucinations. Document-block request shape: Citations. Arithmetic in step 7 checked by hand (950/1,000; 588/600, 291/300, 71/100; 118/120, 51/60, 11/20). Not run end to end in this session. |

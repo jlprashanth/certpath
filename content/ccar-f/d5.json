@@ -10,7 +10,7 @@
       "reviewed": false,
       "sections": {
         "inShort": "A summary keeps the story and loses the numbers, like a friend retelling a phone call. Keep exact facts in a block that is never summarized, and keep bulky output out of the main conversation.",
-        "plainWords": "By default, the Messages API keeps no memory between requests: each request sends the whole conversation so far. Everything you keep costs tokens and attention on every turn, so choose what stays. (A newer beta, message threads, holds a conversation on the server for a short time so you send only the new messages.)\n\nLong conversations (5.1):\n• Summaries blur facts. When old turns are condensed, \"a $1,240 credit on invoice 5512 by June 3\" can become \"the customer is owed a credit\". Pull amounts, dates, order numbers, statuses and promises into a case-facts block, and send it with every request, outside the summarized history. When a session has several issues, keep one entry per issue.\n• Tool results pile up. A tool that returns dozens of fields when a handful matter fills the context with noise. Trim each result to the fields the task needs before it goes into the conversation.\n• Lost in the middle. Models use the start and end of a long input reliably and can miss things in the middle. When you combine many results, put a short summary of key findings first and give the details clear section headers.\n• If the next agent has a small context budget, ask the agent before it for structured data (key facts, citations, relevance scores, dates, where each fact came from), not long prose and reasoning.\n\nLarge codebases (5.4):\n• Context degradation: answers start to contradict earlier ones and talk about \"typical patterns\" instead of the specific classes found an hour ago.\n• Send specific questions (\"find all test files\", \"trace what calls the refund service\") to subagents. Their verbose output stays in their context; the main agent gets the answer and keeps the big picture.\n• Keep a scratchpad file of key findings (paths, class names, decisions) and read it for later questions.\n• Between phases, summarize what one phase found and put that summary in the next phase's subagent prompts.\n• For crash recovery, each agent saves its state to a known place and the coordinator keeps a manifest. On resume, it loads the manifest and passes each agent its saved state.\n• In Claude Code, `/compact` summarizes the conversation to free space when discovery output fills it.\n\nToday's Claude Code also compacts on its own as the context fills. `/compact focus on …` steers what the summary keeps, and the project-root CLAUDE.md is reloaded afterward, but instructions given only in the chat can be lost.",
+        "plainWords": "By default, the Messages API keeps no memory between requests: each request sends the whole conversation so far. Everything you keep costs tokens and attention on every turn, so choose what stays.\n\nLong conversations (5.1):\n• Summaries blur facts. When old turns are condensed, \"a $1,240 credit on invoice 5512 by June 3\" can become \"the customer is owed a credit\". Pull amounts, dates, order numbers, statuses and promises into a case-facts block, and send it with every request, outside the summarized history. When a session has several issues, keep one entry per issue.\n• Tool results pile up. A tool that returns dozens of fields when a handful matter fills the context with noise. Trim each result to the fields the task needs before it goes into the conversation.\n• Lost in the middle. Models use the start and end of a long input reliably and can miss things in the middle. When you combine many results, put a short summary of key findings first and give the details clear section headers.\n• If the next agent has a small context budget, ask the agent before it for structured data (key facts, citations, relevance scores, dates, where each fact came from), not long prose and reasoning.\n\nLarge codebases (5.4):\n• Context degradation: answers start to contradict earlier ones and talk about \"typical patterns\" instead of the specific classes found an hour ago.\n• Send specific questions (\"find all test files\", \"trace what calls the refund service\") to subagents. Their verbose output stays in their context; the main agent gets the answers and keeps the big picture.\n• Keep a scratchpad file of key findings (paths, class names, decisions) and read it for later questions.\n• Between phases, summarize what one phase found and put that summary in the next phase's subagent prompts.\n• Crash recovery: each agent saves its state to a known place, and the coordinator keeps a manifest that it loads on resume to give each agent its saved state.\n• In Claude Code, `/compact` summarizes the conversation to free space when discovery output fills it.\n\nToday's Claude Code also compacts on its own as the context fills. `/compact focus on …` steers what the summary keeps, and the project-root CLAUDE.md is reloaded afterward, but instructions given only in the chat can be lost.",
         "examples": [
           {
             "title": "QA: a facts table for a long triage session",
@@ -60,6 +60,36 @@
         ],
         "ruleOfThumb": "Escalate on a request, a policy gap or a dead end; ask when several records match; report every failure with what failed, what was tried and what you have.",
         "commonTrap": "Escalating on mood or on the model's own confidence score. Both feel like sensible signals, but an angry customer can have a two-minute fix, and a model can be confidently wrong on exactly the cases that need a person."
+      }
+    },
+    {
+      "id": "l-5C-01",
+      "skillId": "5C",
+      "title": "Trust by segment, keep every claim's source",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A great average can hide a weak spot, the way a hotel with glowing reviews can still have one room with a broken heater. Check accuracy for each document type and field before you cut human review, and keep every claim tied to its source and date.",
+        "plainWords": "Human review and confidence (5.5):\n• An overall accuracy figure, such as 97%, can hide a document type or a field that is often wrong. Before you reduce human review, measure accuracy by document type and by field, and automate only the segments that hold up.\n• Field-level confidence: have the model give a confidence score for each extracted field. The raw scores aren't trustworthy on their own, so calibrate them: compare the scores with a labeled validation set (documents whose right answers are known) and set review thresholds from what you find.\n• Routing: send low-confidence fields, and documents that are ambiguous or contradict themselves, to people first. Reviewer time is limited, so spend it where errors are likely.\n• Keep measuring: have people check a stratified random sample of high-confidence extractions (some from each document type and field) to track error rates and spot new kinds of errors. A plain random sample may barely touch the rare types.\n\nProvenance (5.6):\n• Summaries lose attribution. Have subagents output claim-source mappings (the claim, the source URL or document name, the relevant excerpt, the publication or collection date), and require the synthesis agent to keep and merge them.\n• Conflicting figures from credible sources: keep both values, each with its source, and mark the conflict. Let the coordinator decide how to reconcile them; don't pick one at random.\n• Dates: a figure from 2019 and one from 2025 can both be right. Without dates, a change over time looks like a contradiction.\n• Report layout: separate well-established findings from contested ones, keep each source's own wording and method notes, and match the format to the content: financial data as tables, news as prose, technical findings as lists.\n\nToday's API can also attach citations to answers about documents you send (`\"citations\": {\"enabled\": true}` on a document block), each with the cited text and where it is. Citations can't be combined with structured outputs in the same request.",
+        "examples": [
+          {
+            "title": "QA: a failure classifier that was weak on one browser",
+            "body": "Situation: a QA lead uses Claude to label each failed UI test as a product bug, a flaky test or an environment problem. On 2,000 failures that engineers had already labeled, it agrees with them 95% of the time, so the plan is to let it close \"flaky\" failures on its own.\n\nGood move: break the figure down first. By browser: Chrome 97%, Firefox 96%, Safari 71%. By label: \"flaky\" is right 88% of the time. Keep people reviewing Safari failures and every \"flaky\" label, and keep sampling the rest.",
+            "why": "Safari runs were a small share, so their errors barely moved the average. Checking each segment shows where closing failures automatically is safe and where it isn't."
+          },
+          {
+            "title": "Developer: field-level confidence, checked against known answers",
+            "body": "Situation: a developer extracts purchase orders, and the model returns a confidence with each field:\n```json\n{\"po_number\": {\"value\": \"PO-88213\", \"confidence\": 0.98},\n \"delivery_date\": {\"value\": \"2026-03-14\", \"confidence\": 0.62},\n \"total\": {\"value\": 18450.00, \"confidence\": 0.91}}\n```\nGood move: before trusting the scores, run 500 purchase orders whose right answers are known. Fields scored above 0.9 are right 99% of the time; dates scored 0.6–0.8 only 81%. Set each field's review threshold from those results and send the fields below it to reviewers.",
+            "why": "A confidence score means something only after it has been checked against known answers. Per-field thresholds put reviewers on the fields that actually go wrong."
+          },
+          {
+            "title": "Architect: a report that shows what's settled",
+            "body": "Situation: an architect redesigns the output of a research pipeline on battery recycling. Every report came out as even paragraphs: market sizes, news and lab results blended together, and disputed numbers stated as fact.\n\nGood move: a fixed structure with three sections. \"Well established\" (agreed by several sources), \"Contested\" (each value with its source, date and method) and \"Gaps\". Market figures go in a table, recent news in short prose, lab findings in a list.",
+            "why": "Readers see at once what they can rely on and what is still argued over, and each kind of content is in the format that's easiest to check."
+          }
+        ],
+        "ruleOfThumb": "Trust a system segment by segment, never by its average; and never let a claim lose its source or its date on the way to the report.",
+        "commonTrap": "Cutting human review because the overall accuracy looks excellent. The average is mostly made of the easy, common documents, so the rare type that fails a third of the time barely moves it."
       }
     }
   ],
@@ -567,6 +597,258 @@
       "difficulty": 3,
       "source": "Implement error propagation strategies across multi-agent systems (5.3)",
       "reviewed": false
+    },
+    {
+      "id": "q-5C-01",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. Your system extracts data from five kinds of insurance documents. Across 6,000 documents that people checked last quarter, field accuracy is 96%, and the team proposes to stop human review of all extractions. What should you check first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Accuracy for each document type and each field, since a good average can hide a weak segment.",
+          "correct": true,
+          "why": "Correct. A 96% average can hide a document type or field that is often wrong. Review can be cut only where every segment holds up."
+        },
+        {
+          "id": "b",
+          "text": "Accuracy on a fresh random sample of 6,000 more documents from the same mix, to confirm that the 96% figure holds up.",
+          "correct": false,
+          "why": "A bigger sample of the same overall figure still hides weak segments. The question is where the 4% of errors sit."
+        },
+        {
+          "id": "c",
+          "text": "The model's average self-reported confidence across all the documents, which should be high if the extractions are reliable.",
+          "correct": false,
+          "why": "Confidence isn't accuracy. Until it is calibrated against known answers, scores can be high on wrong values."
+        },
+        {
+          "id": "d",
+          "text": "That every extraction passes JSON schema validation, so downstream systems won't reject any of them.",
+          "correct": false,
+          "why": "Schema checks catch format problems, not wrong values. A well-formed record can still hold the wrong amount."
+        }
+      ],
+      "takeaway": "Before reducing human review, check accuracy by document type and field; an aggregate figure can mask weak segments.",
+      "difficulty": 1,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-02",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. For a report on farm technology, one subagent finds a government survey saying 31% of small farms use drones; another finds an industry association report from the same year saying 44%. The synthesis agent currently keeps whichever figure it reads last. What should it do instead?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report both figures with their sources and methods, and mark the conflict so readers can weigh it.",
+          "correct": true,
+          "why": "Correct. Two credible sources disagree, so the report shows both, attributed, and lets readers or the coordinator weigh them."
+        },
+        {
+          "id": "b",
+          "text": "Use the government survey's figure, since official statistics usually come from larger samples and are the more reliable source.",
+          "correct": false,
+          "why": "It may even be the better number, but choosing silently hides a real disagreement that readers should see. Attribute both."
+        },
+        {
+          "id": "c",
+          "text": "Report the average of the two figures, about 38%, as a middle estimate.",
+          "correct": false,
+          "why": "No source says 38%. Averaging invents a number and hides both sources."
+        },
+        {
+          "id": "d",
+          "text": "Leave the statistic out of the report, because the two sources disagree.",
+          "correct": false,
+          "why": "Dropping it loses useful information. The conflict is itself a finding, with both values attributed."
+        }
+      ],
+      "takeaway": "When credible sources conflict, keep both values with their sources and mark the conflict instead of picking one.",
+      "difficulty": 1,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-03",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. Your pipeline extracts shipping manifests, and the model outputs a confidence score for each field. Reviewers can check about 300 of the 2,000 manifests that arrive each day. Which TWO make the best use of their time? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Set each field's review threshold by comparing its confidence scores with accuracy on manifests whose correct values are known.",
+          "correct": true,
+          "why": "Correct. Calibrating against a labeled validation set shows what each score really means, field by field."
+        },
+        {
+          "id": "b",
+          "text": "Send reviewers the low-confidence fields first, along with manifests whose pages disagree, such as two weights for one container.",
+          "correct": true,
+          "why": "Correct. Low confidence and contradictory sources are where errors are likely, so limited reviewer time goes there first."
+        },
+        {
+          "id": "c",
+          "text": "Use 0.8 as the cutoff for every field, since that is the level the model itself describes as reliable.",
+          "correct": false,
+          "why": "The model's scores aren't calibrated until they are checked against known answers, and one cutoff ignores that fields differ."
+        },
+        {
+          "id": "d",
+          "text": "Ask the model to look again at each of its low-confidence fields, and send reviewers only the fields it still rates low the second time.",
+          "correct": false,
+          "why": "The model's second opinion of itself isn't calibrated either; it can confirm its own mistakes."
+        },
+        {
+          "id": "e",
+          "text": "Send reviewers the longest manifests first, because longer documents tend to hold more errors.",
+          "correct": false,
+          "why": "Length is a guess about where errors are. Calibrated confidence and contradictions in the source point to them directly."
+        }
+      ],
+      "takeaway": "Calibrate field-level confidence thresholds on labeled data, then send low-confidence fields and contradictory documents to reviewers first.",
+      "difficulty": 2,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-04",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. The synthesis agent flags a contradiction: one source puts a city's population at 1.21 million and another at 1.34 million. Checking by hand, you find the first is from a 2015 census and the second is a 2024 estimate, so both are right for their year. The subagents' outputs don't include dates. Which change prevents this?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Require subagents to include each source's publication or data collection date in their structured output.",
+          "correct": true,
+          "why": "Correct. With a date on each figure, synthesis can see that the values describe different years, not a disagreement."
+        },
+        {
+          "id": "b",
+          "text": "Tell the synthesis agent to prefer the larger figure, since city populations usually grow over time.",
+          "correct": false,
+          "why": "A rule of thumb can be wrong (some cities shrink), and it still hides which year each number describes."
+        },
+        {
+          "id": "c",
+          "text": "Let the synthesis agent work out each figure's date from the wording around it in the source.",
+          "correct": false,
+          "why": "The wording often doesn't say, and the synthesis agent sees only what the subagents pass on. Ask for the date as a field."
+        },
+        {
+          "id": "d",
+          "text": "Filter out figures that conflict with each other before they reach the synthesis agent.",
+          "correct": false,
+          "why": "Both figures are right for their year, and the change between them may be the finding. Dates resolve it; removing data doesn't."
+        }
+      ],
+      "takeaway": "Require publication or collection dates in subagent outputs, so differences over time aren't mistaken for contradictions.",
+      "difficulty": 2,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-05",
+      "skillId": "5C",
+      "scenario": 6,
+      "covers": [
+        "5.5"
+      ],
+      "stem": "Structured Data Extraction. After checking accuracy by document type, your team now approves high-confidence extractions automatically, with no human review. Which TWO practices keep this safe over time? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have people check a random sample of high-confidence extractions from each document type and field, so error rates and new mistakes show up.",
+          "correct": true,
+          "why": "Correct. Stratified sampling keeps measuring every segment, rare ones included, and catches error patterns that didn't exist when accuracy was first checked."
+        },
+        {
+          "id": "b",
+          "text": "Send an extraction to review despite high confidence when its source contradicts itself, such as a total that doesn't match its line items.",
+          "correct": true,
+          "why": "Correct. A contradictory source is ambiguous however confident the model is, so a person decides."
+        },
+        {
+          "id": "c",
+          "text": "Have people check a simple random sample of 1% of all high-confidence extractions every week, drawn from the full pool so every extraction has the same chance.",
+          "correct": false,
+          "why": "Sampling is right, but a plain random sample rarely draws from small document types, where new errors can hide. Sample each type and field."
+        },
+        {
+          "id": "d",
+          "text": "Review only low-confidence extractions from now on, since the high-confidence ones were already validated.",
+          "correct": false,
+          "why": "That validation was a snapshot. Without ongoing sampling of high-confidence output, new error patterns go unnoticed."
+        },
+        {
+          "id": "e",
+          "text": "Recalibrate the thresholds whenever overall accuracy drops below 95%.",
+          "correct": false,
+          "why": "The overall figure is the one that hides weak segments: a collapse in one rare type may never pull it below 95%."
+        }
+      ],
+      "takeaway": "Keep sampling high-confidence output, stratified by document type and field, and send contradictory sources to people even when confidence is high.",
+      "difficulty": 3,
+      "source": "Design human review workflows and confidence calibration (5.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5C-06",
+      "skillId": "5C",
+      "scenario": 3,
+      "covers": [
+        "5.6"
+      ],
+      "stem": "Multi-Agent Research System. Subagents find sources with URLs, but before synthesis the coordinator condenses their findings into a few paragraphs (\"Several studies suggest mobile clinics cut travel time…\"). Final reports now contain claims with no source, and some citations point to a source that doesn't say what the report claims. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have subagents return each finding as a claim with its source, excerpt and date, and pass these to synthesis, which must keep them when merging.",
+          "correct": true,
+          "why": "Correct. The claim-source mapping travels intact from the subagent to the report, so every claim can be traced to what its source actually says."
+        },
+        {
+          "id": "b",
+          "text": "Have the report-writing agent find a supporting source for each claim after the report is written.",
+          "correct": false,
+          "why": "A source found afterward may not be where the claim came from, or may not say quite the same thing. Keep the original mapping instead."
+        },
+        {
+          "id": "c",
+          "text": "Have the coordinator add a list of every URL the subagents visited at the end of its summary.",
+          "correct": false,
+          "why": "A list of sources without the claim-to-source mapping can't show which source supports which claim."
+        },
+        {
+          "id": "d",
+          "text": "Tell the synthesis agent to cite a source for every claim and to drop any claim it can't attribute.",
+          "correct": false,
+          "why": "Synthesis sees only the condensed paragraphs, so it can't know which source backs which claim: it would guess or drop sound findings."
+        }
+      ],
+      "takeaway": "Pass structured claim-source mappings through every step, and require synthesis to preserve and merge them.",
+      "difficulty": 3,
+      "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -614,6 +896,29 @@
         "I wrote how the final report marks the gap"
       ],
       "safetyNote": "Use only the made-up shop, messages and ride files. Don't paste real customer messages or account details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder and keep the subagent's tools read-only as shown.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5C-01",
+      "skillId": "5C",
+      "title": "Check by segment, keep the sources",
+      "goal": "Find a weak segment hidden by a good average, set a review threshold from labeled results, plan a stratified sample, and write a report paragraph that keeps sources, dates and conflicts.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Citations\" (the request with `\"citations\": {\"enabled\": true}` and \"Response structure\") and \"Reduce hallucinations\". Claude Code path (Pro plan): step 6. Paper: steps 2–5 and 7 in a notebook.",
+        "Made-up results from checking 1,000 extracted receipts against known answers: grocery receipts 600 (588 right), restaurant receipts 300 (291 right), handwritten receipts 100 (71 right). Work out the overall accuracy and the accuracy for each type. Which type should stay under human review?",
+        "Made-up confidence check for the `total` field on 200 receipts with known answers: scores of 0.9 and up, 120 fields (118 right); 0.7 to 0.9, 60 fields (51 right); under 0.7, 20 fields (11 right). If fields must be at least 97% right to skip review, where do you set the threshold? Which fields do reviewers see first?",
+        "Plan a weekly check of 60 high-confidence receipts. How many would you take from each type, and why not a plain random 60?",
+        "Made-up sources for a short report on bike commuting in one city: (1) a city transport survey, published 2023 with 2022 data: 4% of commuters bike; (2) a 2025 news article quoting a cycling group's 2024 count: 7%; (3) a university study, published 2025 with 2024 data: 5%. Write each as JSON with `claim`, `source`, `excerpt` and `date`, then write a report paragraph in which every number keeps its source and date. Which difference is a change over time, and which is a conflict?",
+        "Path A: send the three sources as `document` blocks with `\"citations\": {\"enabled\": true}` and ask for the share of commuters who bike; read the `cited_text` of each citation. Claude Code path: in a new, empty folder, save the three sources as text files, ask Claude to write `report.md` with a sources table, and check that every number points to the right file and date.",
+        "Check: overall 95% (950 of 1,000); grocery 98%, restaurant 97%, handwritten 71%, so handwritten receipts stay under review. Threshold 0.9 (118 of 120, about 98%); the 0.7–0.9 band is 85% and under 0.7 is 55%, so reviewers see the under-0.7 fields first. A random 60 would hold only about 6 handwritten receipts; a stratified sample takes enough from each type. 4% (2022) to 5% (2024) is a change over time; 5% and 7% for 2024 is a conflict to show with both sources and their methods."
+      ],
+      "checklist": [
+        "I found the weak document type hidden by the 95% average",
+        "I set the threshold from labeled results, not from the scores alone",
+        "My weekly sample draws from every document type",
+        "Every number in my paragraph keeps its source and date, and I named the real conflict"
+      ],
+      "safetyNote": "Use only the made-up receipts, scores and sources. Don't upload real receipts, invoices or documents with personal details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
       "reviewed": false
     }
   ]
