@@ -91,6 +91,36 @@
         "ruleOfThumb": "Review in proportion to the cost of being wrong, and escalate what you can't vouch for yourself.",
         "commonTrap": "Giving everything the same quick look because Claude's drafts usually look fine. Polished output is exactly what makes errors easy to miss in high-stakes work. The opposite trap is reviewing a throwaway brainstorm as if it were a contract."
       }
+    },
+    {
+      "id": "l-2.4-01",
+      "skillId": "2.4",
+      "title": "The right shape for the reader and the channel",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Good content in the wrong shape still fails, like a recipe read out over the phone when you needed a shopping list. Shape the output for who will use it and where, and use code when numbers must be exact.",
+        "plainWords": "Claude's first answer is raw material. Before you use it, ask who will read it, where, and what they'll do next. The same finding might be three bullet points in a team chat, a one-page brief for the board, or rows in a spreadsheet.\n\nAdapting is more than shortening. It can mean changing the reading level, cutting jargon, putting the action first, or fitting your organization's template.\n\nThen pick the form:\n• Inline answer: a reply in the chat. Good for quick answers and short text you'll paste somewhere else.\n• Artifact: a document, table, diagram or small tool that opens beside the chat. You can edit it, come back to it and share it.\n• Structured data: a table or list with fixed columns, ready for a spreadsheet or tracker.\n• Code-run calculation: when numbers must be exact, such as totals, averages or percentages from a data file, ask Claude to calculate them with code instead of in its written reply. Code works through every row the same way, so it doesn't slip the way mental arithmetic can.\n• A document made with a Skill: when you need a real file, like a Word document, slide deck or spreadsheet, or it must follow your organization's template every time, a Skill gives Claude the rules to build it the same way each time.\n\nFeature names and menus may differ in your version of claude.ai, but the idea stays the same.",
+        "examples": [
+          {
+            "title": "Project management: one update, three destinations",
+            "body": "Situation: a project manager has Claude's detailed analysis of where the project stands.\n\nGood move: ask for three versions: (1) a three-line message for the team's chat channel, (2) a one-page summary as an artifact for the sponsor, and (3) a table of tasks, owners and due dates to paste into the tracker.",
+            "why": "The facts are the same, but each reader uses them differently. Matching the shape to the channel saves everyone from rewriting it."
+          },
+          {
+            "title": "QA: exact pass rates for a test summary",
+            "body": "Before: \"What's the pass rate for each feature in this file?\"\n\nAfter: \"Use code to calculate the pass rate for each feature from this spreadsheet of 640 test results. Show the passed and total counts behind each rate, and give me the results as a table.\"\n\nThen the tester filters the spreadsheet for one feature and checks that its counts match.",
+            "why": "Pass rates feed a release decision, so they must be exact. Code counts every row, and showing the counts lets the tester check one figure in seconds."
+          },
+          {
+            "title": "Operations: a procedure in the company template",
+            "body": "Situation: an operations manager has a new returns procedure that Claude drafted in the chat. It has to be published as a Word document in the company's procedure template, with its standard headings and version box.\n\nGood move: ask Claude to create the document using the team's procedure-template Skill, then review the content before publishing. If there's no Skill yet, ask Claude to create a Word file and describe the template, and suggest a Skill if this comes up often.",
+            "why": "A Skill holds the template's rules, so every procedure comes out with the same layout without explaining it each time. The manager still checks what the procedure says."
+          }
+        ],
+        "ruleOfThumb": "Ask who will use it, where, and what they'll do next; then pick the form. If a number must be exact, have it calculated with code.",
+        "commonTrap": "Pasting Claude's first answer straight into an email, slide or report because the content is right. The other trap: trusting totals Claude worked out in its written reply. For numbers that must be exact, ask for a code-run calculation and spot-check it."
+      }
     }
   ],
   "questions": [
@@ -138,7 +168,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Treat it as ready to use: give it a final read against the email, then send it to staff.",
+          "text": "Treat it as ready to use: give it a final read against the facilities email, then send it to staff.",
           "correct": true,
           "why": "Correct. It meets the brief and matches its source, and it's a low-risk internal note. More rounds would add time, not quality."
         },
@@ -192,7 +222,7 @@
         },
         {
           "id": "d",
-          "text": "Check that it uses the school's fonts and logo, so it matches the other volunteer materials.",
+          "text": "Check that it uses the school's fonts and logo, so it matches the rest of the volunteer materials.",
           "correct": false,
           "why": "Presentation is a final polish. It doesn't tell you whether the checklist is right or complete."
         },
@@ -252,13 +282,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Needs a person: HR must decide how the rule applies during a leave of absence before anything is sent.",
+          "text": "Needs a person: someone in HR must decide how the rule applies during a leave of absence before anything is sent.",
           "correct": true,
           "why": "Correct. The general rule is right, but the employee's real question has no answer in any source. That takes a decision someone in HR has the authority to make."
         },
         {
           "id": "b",
-          "text": "Needs revision: ask Claude to add a paragraph on carry-over during a leave of absence, so the reply answers the whole question.",
+          "text": "Needs revision: ask Claude to add a paragraph on carry-over during a leave, so the reply answers the whole question.",
           "correct": false,
           "why": "Tempting, because the reply does need to cover the leave. But the handbook is silent, so Claude would be inventing a rule and presenting it as company policy."
         },
@@ -270,7 +300,7 @@
         },
         {
           "id": "d",
-          "text": "Needs revision: ask Claude to search the web for typical carry-over rules during a leave, so the reply follows common practice.",
+          "text": "Needs revision: ask Claude to search the web for typical rules on carry-over during leave, to follow common practice.",
           "correct": false,
           "why": "Other employers' practice isn't this company's policy. Using it would answer an HR question with someone else's rule."
         }
@@ -288,7 +318,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Send it back for revision, pointing Claude to the escalated tab so both red-flagged risks are included.",
+          "text": "Send it back for revision, pointing Claude to the escalated tab so both red-flagged risks are in the report.",
           "correct": true,
           "why": "Correct. The report is incomplete in a way the manager can name, so a specific follow-up fixes it."
         },
@@ -306,7 +336,7 @@
         },
         {
           "id": "d",
-          "text": "Ask Claude to add a note that the report was drafted with AI, so the committee can weigh it with that in mind.",
+          "text": "Ask Claude to add a note that the report was AI-drafted, so the committee can weigh it accordingly.",
           "correct": false,
           "why": "Being open about AI use can be good practice, but a note doesn't fix missing risks or a weak recommendation."
         },
@@ -384,7 +414,7 @@
         },
         {
           "id": "d",
-          "text": "Ask Claude for a second summary in a new chat and see whether the two agree on the delivery time.",
+          "text": "Ask Claude for a second summary in a new chat and see whether the two agree.",
           "correct": false,
           "why": "Two answers from Claude agreeing isn't independent confirmation; both come from the same kind of reading. The contract is the only real check."
         }
@@ -414,7 +444,7 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude to add two more sources for each claim, so the application looks well supported.",
+          "text": "Ask Claude to add two more sources for each claim, so the case looks well supported.",
           "correct": false,
           "why": "More citations aren't more proof. Each new one would need checking too, and none of this confirms the original claims."
         },
@@ -444,7 +474,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the three status emails to see which statement is right, then correct the summary to match.",
+          "text": "Check the three status emails to see which statement is right, then correct the summary so it matches them.",
           "correct": true,
           "why": "Correct. A contradiction means at least one claim is wrong. The emails are the source, so they settle it."
         },
@@ -480,7 +510,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Drop the fourth quote, or replace it with the director's actual words on staffing from the transcript.",
+          "text": "Drop the fourth quote, or replace it with what the director actually said about staffing, word for word from the transcript.",
           "correct": true,
           "why": "Correct. A quote must match the source. The director never made this promise, and the transcript has their real words to use instead."
         },
@@ -516,7 +546,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Open the government agency page and confirm the rule and its start date there.",
+          "text": "Open the government agency's own page on the rule and confirm both the rule and its start date there.",
           "correct": true,
           "why": "Correct. The agency that sets the rule is the authoritative source. Checking it directly confirms both the rule and the date."
         },
@@ -630,7 +660,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Check every percentage, date and eligibility rule in the email against the approved policy summary.",
+          "text": "Check every percentage, date and eligibility rule in the email against the policy summary the board approved.",
           "correct": true,
           "why": "Correct. Staff will act on these details with their own money, so each one must match the approved source."
         },
@@ -648,7 +678,7 @@
         },
         {
           "id": "d",
-          "text": "Add a line saying the email was drafted with AI, so staff know to check the details for themselves.",
+          "text": "Add a line saying the email was drafted with AI, so staff know to check the details.",
           "correct": false,
           "why": "Being open about AI use doesn't move the responsibility. HR is accountable for the email being right, not the readers."
         },
@@ -720,7 +750,7 @@
         },
         {
           "id": "c",
-          "text": "Send the draft to legal and the incident lead as it is, since they will catch anything that's wrong.",
+          "text": "Send the draft to legal and the incident lead as it is, since they'll catch any errors.",
           "correct": false,
           "why": "The manager already knows one line is false. Passing on a known error relies on someone else to catch it; correct it first, then escalate."
         },
@@ -744,13 +774,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the new dates, the fee and every clause it cites against the original contract and the notes.",
+          "text": "Check the new dates, the fee and every clause it cites against the original contract and the manager's notes.",
           "correct": true,
           "why": "Correct. The request commits the company to new terms, so every figure and reference must be verified against the sources."
         },
         {
           "id": "b",
-          "text": "Route it to whoever in the company has authority to approve contract changes and new fees.",
+          "text": "Route it to whoever in the company has authority to approve contract changes and new fees before it's sent.",
           "correct": true,
           "why": "Correct. Changing a contract and adding a fee commits the company. The person with that authority should approve it before it goes out."
         },
@@ -776,6 +806,234 @@
       "takeaway": "Before anything that commits your organization goes out, verify its terms yourself and get approval from whoever holds that authority.",
       "difficulty": 3,
       "source": "Review depth and escalation",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-01",
+      "skillId": "2.4",
+      "stem": "An HR coordinator has a detailed, accurate Claude summary of a new parental-leave policy. They want to share the key change in the company's staff chat channel, where most people read on their phones. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to turn it into a short chat message: the main change, when it starts and where to read more.",
+          "correct": true,
+          "why": "Correct. The content is right, but the channel needs a short message people can take in on a phone, with a pointer to the details."
+        },
+        {
+          "id": "b",
+          "text": "Post the full summary in the channel, since it's accurate and staff can scroll to the parts they need.",
+          "correct": false,
+          "why": "Accuracy isn't the issue; fit is. A long summary in a chat channel is easy to skip, so the key change may never be read."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude for the summary as a table of policy sections, so staff can scan it quickly.",
+          "correct": false,
+          "why": "Tables are hard to read on a phone and still hold the whole policy. The channel needs the one key change, briefly."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to make a formal document of the summary and post only its link, so the policy looks official.",
+          "correct": false,
+          "why": "A document can be useful for the details, but a bare link doesn't tell anyone what changed. The channel needs the key point itself."
+        }
+      ],
+      "takeaway": "Adapt output to its channel: a chat channel needs a short message with the key point, not the full summary.",
+      "difficulty": 1,
+      "source": "Output adaptation and format selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-02",
+      "skillId": "2.4",
+      "stem": "An operations analyst uploads a spreadsheet of 1,200 delivery records and needs the average delivery time for each region for a report to the director. The figures must be exact. Which request fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to calculate the averages with code from the file and give the results as a table.",
+          "correct": true,
+          "why": "Correct. Exact figures from a large data file should come from code, which works through every row the same way."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to work out the averages in its written reply and then double-check its own arithmetic.",
+          "correct": false,
+          "why": "Working through 1,200 rows in a written reply is where slips happen, and checking its own sums doesn't make them reliable. Code does the counting."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to read the records and estimate the averages, since the director mainly needs the overall picture.",
+          "correct": false,
+          "why": "The figures must be exact, and an estimate doesn't meet that, however reasonable it looks."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to put the averages straight into a polished report document, so it's ready to send.",
+          "correct": false,
+          "why": "The format comes after the numbers are right. A polished document with unreliable figures is still unreliable."
+        }
+      ],
+      "takeaway": "When numbers must be exact, ask Claude to calculate them with code from the data.",
+      "difficulty": 1,
+      "source": "Output adaptation and format selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-03",
+      "skillId": "2.4",
+      "stem": "A marketing manager has Claude's analysis of a customer survey. They need a version for the sales team's weekly chat thread, and the same results added to the team's campaign-tracking spreadsheet. Which TWO requests fit best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "For the chat thread, three short bullets with the main findings and one suggested action.",
+          "correct": true,
+          "why": "Correct. A chat thread suits a short, scannable message that tells the sales team what matters and what to do."
+        },
+        {
+          "id": "b",
+          "text": "For the spreadsheet, a table with fixed columns (segment, finding, score), ready to paste in.",
+          "correct": true,
+          "why": "Correct. Structured data with set columns drops straight into a spreadsheet without retyping."
+        },
+        {
+          "id": "c",
+          "text": "For the chat thread, a link to the full analysis as an artifact, so sales have every detail.",
+          "correct": false,
+          "why": "The full analysis is more than a weekly thread needs, and a bare link doesn't say what matters. Sales need the key points."
+        },
+        {
+          "id": "d",
+          "text": "For the spreadsheet, a short paragraph for each segment, so the context stays with each number.",
+          "correct": false,
+          "why": "Paragraphs don't fit spreadsheet cells and would need retyping. The tracker needs structured data."
+        },
+        {
+          "id": "e",
+          "text": "For both, one version written for the sales team, so the findings read the same.",
+          "correct": false,
+          "why": "Consistent facts matter, but one shape can't suit both a chat thread and a spreadsheet. Keep the facts, change the form."
+        }
+      ],
+      "takeaway": "Shape the same content for each destination: short text for a chat thread, structured data for a spreadsheet.",
+      "difficulty": 2,
+      "source": "Output adaptation and format selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-04",
+      "skillId": "2.4",
+      "stem": "A teacher builds a 10-week reading schedule with Claude in a chat. They plan to keep adjusting it with Claude each week, come back to it next term, and share it with a teaching assistant. Which form fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An artifact, so the schedule can be updated with Claude each week, kept and shared outside the chat.",
+          "correct": true,
+          "why": "Correct. Artifacts are made for content you'll keep editing, return to and share, which is exactly this schedule."
+        },
+        {
+          "id": "b",
+          "text": "An inline answer, since it's already in the chat and the teacher can copy it out whenever it's needed.",
+          "correct": false,
+          "why": "That works once, but each week's changes would mean finding and copying the latest reply. It's hard to keep and share a reply buried in a chat."
+        },
+        {
+          "id": "c",
+          "text": "A table pasted into a spreadsheet, so the teacher can sort the readings by week and edit them by hand.",
+          "correct": false,
+          "why": "A spreadsheet holds the data, but the teacher wants to keep adjusting it with Claude and share it. The copy would drift from the chat each week."
+        },
+        {
+          "id": "d",
+          "text": "A short message for the class chat with this week's reading, so students always see the current plan.",
+          "correct": false,
+          "why": "That's a different audience and job. Students may need weekly messages, but the teacher's working schedule needs a form they can edit and share."
+        }
+      ],
+      "takeaway": "Use an artifact for content you'll keep editing, come back to and share.",
+      "difficulty": 2,
+      "source": "Output adaptation and format selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-05",
+      "skillId": "2.4",
+      "stem": "A project manager uploads a budget spreadsheet and asks Claude for the total cost of each work stream and the overall variance against plan, for a steering-committee pack. Claude's written reply gives totals that look plausible, but a quick hand check shows one work stream's total is $400 off. What should the manager do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude calculate every total with code from the spreadsheet, showing its workings, then spot-check them.",
+          "correct": true,
+          "why": "Correct. One wrong total means the method can't be trusted, so every figure needs computing from the data, then a spot-check."
+        },
+        {
+          "id": "b",
+          "text": "Fix that one work stream by hand and use the other totals, since they all look plausible.",
+          "correct": false,
+          "why": "The other totals came from the same unreliable method. Looking plausible is how the wrong one looked too, until it was checked."
+        },
+        {
+          "id": "c",
+          "text": "Tell Claude the correct figure for that work stream, so it can update the variance to match.",
+          "correct": false,
+          "why": "This fixes the one error the manager happened to find. The rest were worked out the same way and could be wrong too."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to put the totals into a formatted slide, since the committee will question anything that looks off.",
+          "correct": false,
+          "why": "The committee isn't a checking step, and a slide makes wrong numbers look more official. Get the figures right first."
+        }
+      ],
+      "takeaway": "If one calculated figure is wrong, change the method: have all the numbers computed with code, then spot-check.",
+      "difficulty": 3,
+      "source": "Output adaptation and format selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.4-06",
+      "skillId": "2.4",
+      "stem": "A communications team sends a monthly staff newsletter as a Word document in the company's branded template. Each month a coordinator pastes Claude's draft into the template by hand and fixes the headings and fonts, which takes about an hour, and the layout still varies from month to month. Which TWO steps would best get consistent, ready-to-send newsletters? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Set up a Skill with the template's layout and style rules, so the Word document comes out the same each month.",
+          "correct": true,
+          "why": "Correct. A Skill holds the steps and rules for a repeated task, so the document comes out in the same layout every time without retyping instructions."
+        },
+        {
+          "id": "b",
+          "text": "Keep checking each issue's content before it goes out, since a consistent layout doesn't make the facts right.",
+          "correct": true,
+          "why": "Correct. Automating the format saves time, but the team is still accountable for what the newsletter says."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude for the draft as an inline answer with the headings in bold, so pasting into the template goes faster.",
+          "correct": false,
+          "why": "Bold headings help a little, but the coordinator still rebuilds the layout by hand each month, so it will keep varying."
+        },
+        {
+          "id": "d",
+          "text": "Paste a description of the template's fonts and headings into each month's prompt, so the draft follows the layout.",
+          "correct": false,
+          "why": "Better than nothing, but repeating instructions by hand is what drifts. A Skill keeps the same rules in one place for every issue."
+        },
+        {
+          "id": "e",
+          "text": "Send the newsletter as an artifact link instead of a Word file, so there's no template to fill in.",
+          "correct": false,
+          "why": "This changes how staff receive the newsletter and drops the branded template, instead of solving the layout problem."
+        }
+      ],
+      "takeaway": "For documents that must follow a set template every time, use a Skill to build them, and still review what they say.",
+      "difficulty": 3,
+      "source": "Output adaptation and format selection",
       "reviewed": false
     }
   ],
@@ -846,6 +1104,29 @@
         "For the riskiest one, I listed what to verify and who to escalate to"
       ],
       "safetyNote": "Brightside Bikes is imaginary. Use made-up details only, and don't send or publish any of these drafts.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2.4-01",
+      "skillId": "2.4",
+      "title": "One set of facts, three shapes",
+      "goal": "Turn the same made-up content into an inline answer, an artifact or table, and a code-calculated total, and decide which fits which channel.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Paste this made-up data about a school bake sale: \"Cookies: 48 sold at $1.50. Brownies: 35 sold at $2.25. Cupcakes: 27 sold at $2.75. Lemonade: 60 cups at $1.00.\"",
+        "Inline: ask for a two-sentence message to parents thanking them and saying roughly how the sale went.",
+        "Artifact or table: ask Claude to make a table of items, numbers sold, prices and money raised for each item. If you can, ask for it as an artifact so it opens beside the chat.",
+        "Code: ask \"Use code to calculate the money raised for each item and the exact total.\" Then check one item yourself with a calculator.",
+        "Compare the three. Which would you send to parents, which would you give the treasurer, and which numbers would you trust in a report? Write one line for each.",
+        "If code or artifacts don't seem to be available in your account, check your settings, or do the steps you can and note what you would have used."
+      ],
+      "checklist": [
+        "I made an inline message, a table and a code-calculated total from the same data",
+        "I checked one figure myself",
+        "I matched each version to a reader or channel",
+        "I can say when I'd ask for a code-run calculation"
+      ],
+      "safetyNote": "Use only the made-up bake-sale figures. Don't upload real financial records, spreadsheets from work or anything with names in it.",
       "reviewed": false
     }
   ]
