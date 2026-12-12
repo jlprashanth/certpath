@@ -193,3 +193,53 @@ Choices worth a reviewer's look:
 - The mission needs a personal Google account. Its steps keep every request
   pointed at the practice doc, and the safety note says to approve only
   reads and disconnect afterward.
+
+## Skill 5.3 — Persistent-instruction design
+
+Lesson l-5.3-01, questions q-5.3-01 to q-5.3-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-5.3-01.
+
+| Guide topic | Items |
+|---|---|
+| What belongs in standing instructions: audience, format | q-5.3-03 a; lesson; mission step 4 |
+| … definitions | q-5.3-03 b; lesson QA example; mission step 4 |
+| … constraints | q-5.3-04 (the Project's style rules); lesson |
+| … what to do when information is missing | q-5.3-02, q-5.3-05 b; lesson QA example; mission steps 4–6 |
+| What belongs in each request (this time's data and ask) | q-5.3-01, q-5.3-03 c–e; mission step 4 |
+| Anticipating edge cases so outputs stay uniform | q-5.3-05; lesson HR example; mission step 5 |
+| Instructions that conflict or grow too long | q-5.3-06; lesson project-management example; mission steps 2–3 |
+| Other persistent instructions and when each applies | q-5.3-04 (personal instructions in Settings); lesson's last paragraph; mission step 7 |
+
+Help Center facts the items rest on:
+
+- Project instructions "apply to all the chats within the project"
+  ("How can I create and manage projects?"); "Can view" members chat in the
+  Project but can't edit it ("Manage project visibility and sharing").
+  Basis for q-5.3-01 b and q-5.3-04 b and d.
+- Account instructions in Settings "will be applied to all of your
+  conversations" ("Understanding Claude's personalization features"). The
+  setting is "Instructions" under Settings > Your Claude, or "Instructions
+  for Claude" in the older layout; earlier versions called it personal
+  preferences, which is why the lesson and mission name both.
+- A Skill isn't the place for "instructions for every conversation"
+  ("Create custom skills"). Basis for q-5.3-06 d's `why` in part.
+
+Overlap check against D1–D4: q-1.1-04 adds a layout to one month's prompt,
+and q-4.3-01 moves a template into a Project so each request only gives the
+event's details. D5 doesn't repeat "move the repeated prompt into the
+instructions". Instead it tests the reverse mistake (a one-off in the
+instructions, q-5.3-01), the missing-information rule, edge cases before
+rollout, conflicting instructions, and personal instructions in a shared
+Project, none of which D1–D4 cover.
+
+Choices worth a reviewer's look:
+
+- q-5.3-02 c (have staff check forms for blanks first) is good practice.
+  It's wrong as the fix because blanks will still get through; the `why`
+  says so.
+- q-5.3-04 rests on personal instructions applying inside Projects, which
+  the Help Center supports ("all of your conversations"), but it doesn't
+  say how a clash is resolved. The question asks only for the likely cause.
+- q-5.3-05 e is the one stock trap ("as thorough and careful as possible").
+- q-5.3-06 b: Claude can't tell from the instructions when each line was
+  added; this is reasoning, not a Help Center statement.

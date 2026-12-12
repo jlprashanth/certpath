@@ -61,6 +61,36 @@
         "ruleOfThumb": "Need the approved version? Upload it. Need the latest? Connect it. Either way: one current version, clear names, nothing stale, and nothing Claude shouldn't quote.",
         "commonTrap": "Assuming a connector is always better because it's live. Live also means drafts, half-finished edits and everything else in the folder or inbox, and it depends on each person's access. The opposite trap is uploading a fast-changing file once and forgetting it's a snapshot."
       }
+    },
+    {
+      "id": "l-5.3-01",
+      "skillId": "5.3",
+      "title": "House rules once, today's order each time",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Standing instructions are the house rules; each request is today's order. Write the house rules once, including what to do when something is missing, and keep each request to what's new this time.",
+        "plainWords": "Project instructions apply to every chat in the Project. Put in them what stays the same every time:\n• Audience: who reads the result.\n• Format: sections, length, layout.\n• Definitions: what your terms mean, such as \"on time means delivered by the promised date\".\n• Constraints: what Claude must or must not do, such as \"use only the policy in the knowledge\" or \"no prices\".\n• Missing information: what to do when something isn't there, such as \"write [TO CONFIRM] instead of guessing\".\n\nPut in each request only what changes: this time's data and this time's ask. A one-off detail in the standing instructions, like this week's offer, keeps applying long after it's over.\n\nThink ahead about the odd cases. Before others rely on a setup, list the unusual inputs it will meet: an empty section, two facts that disagree, a question outside the Project's purpose, a missing number. Decide each one and write it down in a line. That's what keeps results uniform when the input isn't typical.\n\nKeep instructions short and consistent. When something goes wrong, it's tempting to add one more line. Over time, lines start to contradict each other (\"one page at most\" and \"include the full background\"), and Claude has to guess which wins. Reread them now and then: settle conflicts, remove repeats, and move long reference text into knowledge and a repeated procedure into a Skill.\n\nOther persistent instructions apply too:\n• Your own instructions in Settings (called personal preferences in some versions) apply to all your chats, Projects included. Use them for how you like to work in general, not for one workflow's rules. Colleagues in a shared Project don't have yours.\n• Memory adds background from past chats.\n• A Skill applies when a task matches it.",
+        "examples": [
+          {
+            "title": "QA: bug reports when the steps are missing",
+            "body": "Situation: testers paste rough notes into a Project to get bug reports. When the notes don't say how to reproduce the bug, Claude fills in steps that sound right.\n\nGood move: add to the standing instructions: \"If the notes don't give steps to reproduce, write 'Steps: not provided – ask the tester'. Never invent steps. Severity uses our four levels: Blocker, Major, Minor, Cosmetic.\" Each request is just the notes.",
+            "why": "The missing-information rule and the severity definitions are the same every time, so they belong in the instructions. Developers stop chasing steps nobody took."
+          },
+          {
+            "title": "HR: an edge case decided in advance",
+            "body": "Situation: an HR team's Project answers managers' policy questions from the handbook. Some questions are about contractors, whom the handbook doesn't cover, and Claude answers as if they were employees.\n\nGood move: add one line: \"If a question is about contractors, interns or anyone else the handbook doesn't cover, say so and refer the manager to HR. Don't apply employee rules.\"",
+            "why": "Deciding the odd case once means every manager gets the same, safe answer, instead of a confident one that the policy doesn't support."
+          },
+          {
+            "title": "Project management: instructions that grew",
+            "body": "Situation: a project office's status-report Project has 40 lines of instructions, added one fix at a time. They include \"one page at most\" and \"describe every risk in full\". Reports swing between one page and four.\n\nGood move: rewrite them as a short set: audience, format, definitions and the missing-information rule. Settle the clash (\"one page; list every risk, with detail only for red ones\") and move the six-page risk method into knowledge.",
+            "why": "One clear rule per point leaves Claude nothing to guess, so reports come out the same length and shape each week."
+          }
+        ],
+        "ruleOfThumb": "Same every time: standing instructions. New this time: the request. Odd cases: decide them in advance. Conflicts: settle them, don't stack them.",
+        "commonTrap": "Fixing each odd result by adding another line to the instructions. They grow, start to contradict each other, and results get less predictable. The other trap is putting this week's data or a one-off ask into the standing instructions, where it keeps applying to every later chat."
+      }
     }
   ],
   "questions": [
@@ -519,6 +549,234 @@
       "difficulty": 3,
       "source": "Connector and knowledge management",
       "reviewed": false
+    },
+    {
+      "id": "q-5.3-01",
+      "skillId": "5.3",
+      "stem": "A marketing manager added \"This week, mention the 20% spring discount\" to the instructions of the Project the team uses for social media posts. Three weeks later, new posts still mention the discount, which has ended. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the line from the instructions, and give time-limited offers in that week's requests.",
+          "correct": true,
+          "why": "Correct. Standing instructions apply to every chat until someone changes them. An offer that's true for one week belongs in that week's requests."
+        },
+        {
+          "id": "b",
+          "text": "Start a new chat for each week's posts so the old discount doesn't carry over.",
+          "correct": false,
+          "why": "Project instructions apply to every chat in the Project, new ones included, so the line would keep applying."
+        },
+        {
+          "id": "c",
+          "text": "Add \"ignore the discount\" to each request until someone updates the instructions.",
+          "correct": false,
+          "why": "Now the request and the instructions contradict each other, and anyone who forgets the extra line gets the old offer."
+        },
+        {
+          "id": "d",
+          "text": "Turn off memory for the Project, since Claude seems to have remembered the discount.",
+          "correct": false,
+          "why": "The discount comes from the instructions, not memory. Turning memory off leaves the line in place."
+        }
+      ],
+      "takeaway": "Standing instructions hold what's true every time; time-limited details go in the request.",
+      "difficulty": 1,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-02",
+      "skillId": "5.3",
+      "stem": "A school office uses a Project to turn trip forms into letters for parents. When a form leaves the cost blank, Claude writes that the trip is free. Which change to the setup would fix this best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add to the instructions: if the cost, date or time is missing, write [TO CONFIRM] there and flag it at the top.",
+          "correct": true,
+          "why": "Correct. A standing rule for missing information tells Claude exactly what to do every time, and the flag makes the gap easy to spot before the letter goes out."
+        },
+        {
+          "id": "b",
+          "text": "Upload a sample letter to the knowledge that shows how the cost of a trip should be written.",
+          "correct": false,
+          "why": "A sample shows how to write a cost that's there. It doesn't say what to do when the cost is missing."
+        },
+        {
+          "id": "c",
+          "text": "Ask staff to check that each trip form has no blank fields before they paste it in.",
+          "correct": false,
+          "why": "Worth doing, but blanks will still slip through, and nothing tells Claude what to do when they do. The rule belongs in the setup."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude in each request to read the form closely and not to make anything up.",
+          "correct": false,
+          "why": "That's a reminder, not a rule about what to write in a gap, and it depends on everyone adding it every time."
+        }
+      ],
+      "takeaway": "Standing instructions should say what to do when information is missing, so Claude flags gaps instead of filling them.",
+      "difficulty": 1,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-03",
+      "skillId": "5.3",
+      "stem": "A training team uses a Project to write announcements for new courses. Which TWO of these belong in the Project's standing instructions rather than in each request? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Readers are frontline staff reading on their phones, so keep it under 120 words.",
+          "correct": true,
+          "why": "Correct. The audience and the length limit are the same for every announcement."
+        },
+        {
+          "id": "b",
+          "text": "\"Mandatory\" means required by law or company policy; use the word only for those courses.",
+          "correct": true,
+          "why": "Correct. A definition that applies every time keeps announcements consistent and stops \"mandatory\" from being used loosely."
+        },
+        {
+          "id": "c",
+          "text": "This course runs on May 14 and 21 in Room 3B, and Dana Ortiz leads it.",
+          "correct": false,
+          "why": "These details are different for every course, so they come with each request."
+        },
+        {
+          "id": "d",
+          "text": "Make the tone a little more upbeat this time; last month's felt flat.",
+          "correct": false,
+          "why": "A one-off adjustment belongs in this request. It moves to the instructions only if the team decides every announcement should sound that way."
+        },
+        {
+          "id": "e",
+          "text": "The list of courses running this quarter, with their dates and the trainer for each one.",
+          "correct": false,
+          "why": "It changes every quarter. Facts like this go in the knowledge or the request; in standing instructions they quietly go out of date."
+        }
+      ],
+      "takeaway": "Audience, format and definitions are standing; dates, sources and one-off tweaks come with the request.",
+      "difficulty": 2,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-04",
+      "skillId": "5.3",
+      "stem": "A customer service team on a Team plan shares a Project for drafting FAQ answers. Its instructions say: full sentences, no bullet points, American spelling. One team member's answers keep coming out as bullet lists in British spelling, while colleagues sending similar requests in the same Project get the right style. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The member's own instructions in Settings ask for bullet points and British spelling.",
+          "correct": true,
+          "why": "Correct. Your own instructions in Settings apply across your chats, Projects included. When only one person's results differ in a shared setup, check what's personal to them, such as their own instructions or memory."
+        },
+        {
+          "id": "b",
+          "text": "The member has \"Can view\" access, so the Project's instructions don't apply in their chats.",
+          "correct": false,
+          "why": "Members with view access chat in the Project with the same instructions. Access level controls editing, not which instructions apply."
+        },
+        {
+          "id": "c",
+          "text": "The member's chats use a different model, which follows Project instructions less closely.",
+          "correct": false,
+          "why": "Nothing points to the model. A pattern that affects one person in a shared setup points to a setting of theirs."
+        },
+        {
+          "id": "d",
+          "text": "The member joined after the instructions were written, so the instructions don't cover their chats.",
+          "correct": false,
+          "why": "Project instructions apply to every chat in the Project, whoever starts it and whenever they joined."
+        }
+      ],
+      "takeaway": "Personal instructions in Settings apply to all of a person's chats; when one person's results differ in a shared Project, check them.",
+      "difficulty": 2,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-05",
+      "skillId": "5.3",
+      "stem": "An operations manager is about to roll out a Project that turns supplier delivery notes into a standard receiving report for 12 warehouse staff. In testing on ten typical notes, every report came out right. Which TWO additions to the instructions would best keep reports uniform once staff use it on real notes? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "If a note lists items that weren't on the purchase order, put them in a separate \"Not ordered\" section.",
+          "correct": true,
+          "why": "Correct. Extra items are a case that will come up. Deciding where they go means every report handles them the same way."
+        },
+        {
+          "id": "b",
+          "text": "If the quantity, date or order number is missing, write MISSING and flag the report, so nothing is estimated.",
+          "correct": true,
+          "why": "Correct. A rule for missing fields stops Claude from filling gaps with guesses and makes the gaps easy to find."
+        },
+        {
+          "id": "c",
+          "text": "Match the format of the ten test reports, which are saved in the Project's knowledge as worked examples.",
+          "correct": false,
+          "why": "Examples fix the format for typical notes, which was already working. They don't tell Claude what to do with an unusual one."
+        },
+        {
+          "id": "d",
+          "text": "End every report with \"Contact the operations manager if anything looks wrong.\"",
+          "correct": false,
+          "why": "This hands the problem to staff instead of deciding it. Unusual notes would still come out in different shapes."
+        },
+        {
+          "id": "e",
+          "text": "Be as thorough and careful as possible with every single report.",
+          "correct": false,
+          "why": "Asking for care doesn't say what to do in any particular case. Specific rules for the odd cases do."
+        }
+      ],
+      "takeaway": "Before rollout, list the unusual cases (extra items, missing fields) and write one rule for each.",
+      "difficulty": 3,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-06",
+      "skillId": "5.3",
+      "stem": "A communications team's press-release Project has 50 lines of instructions, added one fix at a time over two years. They include \"Keep every release to one page\", \"Always include both quotes in full\" and \"Include the full company background\". Releases now swing between one and three pages, and quotes are sometimes cut. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite them as a short set: one length rule, no repeats, and the company background moved to knowledge.",
+          "correct": true,
+          "why": "Correct. The rules can't all be met at once, so Claude picks differently each time. One rule per point, with reference text in knowledge, removes the guesswork."
+        },
+        {
+          "id": "b",
+          "text": "Add a line at the top: \"If instructions conflict, follow whichever one was added to the list most recently.\"",
+          "correct": false,
+          "why": "Claude can't see when each line was added, and the conflicts stay in place. Settling them is clearer than a tie-break rule."
+        },
+        {
+          "id": "c",
+          "text": "Put the length and quote rules in capital letters so that Claude gives them priority.",
+          "correct": false,
+          "why": "Emphasis doesn't settle a real conflict. One page, two full quotes and the full background can't always fit, however the rules are written."
+        },
+        {
+          "id": "d",
+          "text": "Move all 50 lines into a Skill, so the Project's instructions stay short.",
+          "correct": false,
+          "why": "That moves the contradictions without removing them. The problem is rules that clash, not where they're kept."
+        }
+      ],
+      "takeaway": "When instructions grow by patches, rewrite them: one rule per point, conflicts settled, reference text moved to knowledge.",
+      "difficulty": 3,
+      "source": "Persistent-instruction design",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -567,6 +825,30 @@
         "I wrote when I would use each, and I cleaned up"
       ],
       "safetyNote": "A connector can reach your real Drive files and email. Keep every request pointed at the practice doc or the practice subject line, don't ask Claude to search broadly, and don't let it change or send anything: approve only reads. Use made-up content only, keep prompts short, and disconnect afterward if you don't need the connector.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.3-01",
+      "skillId": "5.3",
+      "title": "Tidy a set of standing instructions",
+      "goal": "Start from messy, contradictory instructions, rewrite them into a short standing set, and test them on a normal input and an unusual one.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: meeting notes\".",
+        "Set deliberately messy instructions: \"Write meeting notes. Keep them short. Include everything that was said. Use bullet points. Write in paragraphs. Today's meeting was about the picnic.\"",
+        "Start a chat in the Project and paste these made-up notes: \"Picnic planning. Sam booked the park shelter for June 20. Lee will order food by June 10. We still need someone to bring games. Budget is $300.\" Note which rules Claude followed and which it couldn't.",
+        "Rewrite the instructions as a short standing set: who reads the notes, the format (Decisions, Actions, Open questions), a definition (\"an action is a task with an owner and a date\"), and a missing-information rule (\"if an action has no owner or date, write Owner: ? or Date: ?\"). Remove the line about today's meeting: that belongs in a request.",
+        "Start a new chat and paste the same notes. Then, in another new chat, paste a second made-up set where one task has no owner: \"Book club social. Venue booked for May 3. Someone should send invites. Snacks: Priya.\"",
+        "Compare the results. Did both follow the same format? Did the second mark the missing owner instead of inventing one?",
+        "Open Settings and look at your own instructions (they may be called personal preferences). Is there anything there that would clash with this Project's instructions? Write it down; you don't have to change it."
+      ],
+      "checklist": [
+        "I saw how contradictory instructions made the result unpredictable",
+        "I rewrote them with audience, format, a definition and a missing-information rule",
+        "I moved the one-off detail out of the standing instructions",
+        "I tested a normal input and one with a missing owner",
+        "I checked my own Settings instructions for clashes"
+      ],
+      "safetyNote": "Use only the made-up notes in the steps. Don't paste real meeting notes or colleagues' names. Keep prompts short, and delete the practice Project when you're done.",
       "reviewed": false
     }
   ]
