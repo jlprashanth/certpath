@@ -75,3 +75,49 @@ then to 0 of 18, which is a tell in the other direction. The final count is
    Claude set the flags on the project owner's instruction, after checking
    each item against the guide. A quick human read of the changed stems is
    still worth doing.
+
+## M5 rewrite
+
+Rewrite of Domain 1 on 2026-12-12 (milestone M5): the new lesson format, and
+believable wrong options. Every item below is set to `reviewed: false` until
+it has been reviewed again. Unchanged items keep their flags.
+
+Sources read: the official exam guide v1.1 (in full); Prompting best
+practices and the Prompt engineering overview (platform.claude.com; docs.claude.com
+redirects there); Help Center "What are projects?", "What are artifacts and
+how do I use them?" and "Claude Cowork and chat are one Claude".
+
+**Editing an earlier message.** The Help Center now says that in the merged
+chat experience "branching a conversation from an earlier point isn't
+available", and that editing an earlier message "can replace it and
+everything after it". Older material describes switchable versions. So the
+lesson, mission and q-1.3-04 say the later messages are no longer part of the
+chat, and that, depending on the version of claude.ai, you may be able to
+switch back to them or they may be gone.
+
+| Item | What changed |
+|---|---|
+| l-1.1-01 | Added `inShort`. `example` replaced by 3 `examples`: HR welcome email (the old example, tidied), marketing launch post, operations procedure review with a role. `plainWords` now says why guesses come out generic and lists "role or perspective" with a reviewing-lens example. Common trap reworded. `estimatedMinutes` 2 → 3. |
+| l-1.2-01 | Added `inShort` (cooking a dinner one dish at a time). 3 `examples` with stages and checkpoints: project management offsite (the old example), education unit, operations delivery analysis. Light edits to `plainWords`, rule of thumb and trap. `estimatedMinutes` 2 → 3. |
+| l-1.3-01 | Added `inShort` (GPS and the typed address). 3 `examples` as Weak result / Gap / Fix: HR training reminder (the old example; iterate), marketing wrong product sheet (edit an earlier message), project management launch plan (restart). Added the fourth move, "Edit an earlier message", worded for both current behaviors (see above). Trap adds "correcting a chat again and again". `estimatedMinutes` 2 → 3. |
+| q-1.1-01 | Option d ("be clear, accurate and professional") → add a glossary of technical terms. Option a reworded for length. Stock trap kept: c (bigger model). |
+| q-1.1-02 | Option c ("as creative as it can") → paste in rival FAQ pages; e ("as thorough and detailed") → name the web team as the audience. Both reuse stem details. Stock trap kept: d (world's best copywriter). |
+| q-1.1-03 | Option b → no sample receptionist ad to copy; d ("double-check carefully") → name the job site. Wrong options now reuse the stem. Option a reworded for length. Stock trap kept: c (expert recruiter). |
+| q-1.1-04 | Stem echo: wrong options now reuse the layout details (b: read on phones; c: policy points in three bullets; d: ask for the headline and bullets in a follow-up). Option a shortened. |
+| q-1.1-05 | Option d ("very important, must be perfect") → ask for three versions in different tones. Stock trap kept: c (veteran principal). |
+| q-1.1-06 | Option c ("think carefully") → note the plan is for the eight-person team; d → exact headings for the team's tracker. Both reuse stem details. Takeaway updated. Stock trap kept: b (grander role). |
+| q-1.1-07 | **New.** HR policy review where a reviewing role ("as the HR compliance lead would") is the right improvement. Single answer, 4 options, difficulty 3. |
+| q-1.3-01 | Option b (keep regenerating) → ask Claude why it chose a formal style; c (same prompt in a new chat) → add a casual tone to Claude settings. Option a reworded for length. Stock trap kept: d (different model). |
+| q-1.3-02 | Option c ("read every comment carefully") → ask for quotes from the comments. Stock trap kept: e (HR data analyst role). |
+| q-1.3-04 | Option d's `why` now says the later decisions are no longer part of the chat and may be gone, instead of "starts a new branch". Was already `reviewed: false`. |
+| q-1.3-05 | Option e ("be fully accurate") → posts in a table with the discount in its own column. Stock trap kept: d (more advanced model). |
+| q-1.3-06 | Option c (send the original prompt again) → move the work into a Project. Stock trap kept: d (award-winning trainer). |
+| m-1.3-01 | Added an Edit step (copy the last reply, edit the first message, see what happened to later messages, use the arrows if shown) and a checklist line. Goal, compare step and safety note updated. |
+
+Correct answer is the longest option: 5 of 19 (26%), was 4 of 18.
+
+Also in M5: `scripts/check-content.mjs` now fails on a lesson without
+`inShort` or without 2–3 complete `examples`, and `STOCK_TRAPS` catches the
+wording Domain 1 used (it flags all 9 rewritten questions in the old file
+and none now). `docs/CONTENT-FORMAT.md` and the smoke test are updated.
+`APP_VERSION` 0.3.0 → 0.3.1.

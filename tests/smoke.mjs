@@ -90,10 +90,25 @@ async function run() {
     // ---- Skill flow: lesson → questions → summary ----
     // A first sitting shows max(5, unseen) of the first skill's questions, at most 8
     // (all unseen, so in course order).
-    const skillQs = d1.questions.filter((q) => q.skillId === d1.lessons[0].skillId);
+    const lesson = d1.lessons[0];
+    const skillQs = d1.questions.filter((q) => q.skillId === lesson.skillId);
+    assert.equal(skillQs.length, 7, 'skill 1.1 has 7 questions');
     const sitting = skillQs.slice(0, Math.min(8, Math.max(5, skillQs.length)));
+    assert.equal(sitting.length, 7, 'a first sitting shows all 7 questions of skill 1.1');
     await page.getByRole('link', { name: /Start/ }).click();
-    await page.getByRole('heading', { name: d1.lessons[0].title }).waitFor();
+    await page.getByRole('heading', { name: lesson.title }).waitFor();
+    // New lesson layout: the big idea first, then 2–3 examples with only the first one open.
+    await page.locator('.big-idea').getByText(lesson.sections.inShort).waitFor();
+    await page.getByRole('heading', { name: 'The big idea' }).waitFor();
+    const examples = page.locator('details.example-item');
+    assert.equal(await examples.count(), lesson.sections.examples.length, 'one item per example');
+    const openStates = await examples.evaluateAll((els) => els.map((el) => el.open));
+    assert.deepEqual(openStates, lesson.sections.examples.map((_, i) => i === 0), 'only the first example starts open');
+    await page.getByText(lesson.sections.examples[0].why).waitFor();
+    assert.equal(await page.getByText(lesson.sections.examples[1].why).isVisible(), false, 'closed examples hide their body');
+    await page.locator('details.example-item summary', { hasText: lesson.sections.examples[1].title }).click();
+    await page.getByText(lesson.sections.examples[1].why).waitFor();
+    step('lesson: big idea first, examples collapsible with the first open');
     await page.getByRole('button', { name: new RegExp(`Start questions \\(${sitting.length}\\)`) }).click();
     step(`lesson screen; first sitting has ${sitting.length} questions`);
 
@@ -119,7 +134,9 @@ async function run() {
     }
     step('questions: Select N enforced, every option explained, takeaway shown');
     await page.getByText(`You got ${sitting.length - 1} of ${sitting.length} right.`).waitFor();
-    step('skill summary');
+    await page.getByRole('heading', { name: 'Remember' }).waitFor();
+    await page.locator('.remember').getByText(lesson.sections.inShort).waitFor();
+    step('skill summary, with the big idea under Remember');
 
     // ---- Mission ----
     await page.getByRole('link', { name: 'Try the mission' }).click();

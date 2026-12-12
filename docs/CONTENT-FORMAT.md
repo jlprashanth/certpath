@@ -134,12 +134,12 @@ Sections appear on screen in this order:
 | `ruleOfThumb` | Rule of thumb | One line to remember. |
 | `commonTrap` | Common trap | The mistake beginners make. |
 
-- **Old format still works.** A lesson with a single `example` string and no
-  `examples` shows that string under "Example" (after the rule of thumb, as
-  before). If a lesson has both, `examples` wins. `inShort` is optional in the
-  app.
-- Required: `plainWords`, `ruleOfThumb`, `commonTrap`, and either `examples`
-  or the old `example`.
+- Required: `inShort`, `plainWords`, `examples` (2–3, each with `title`,
+  `body` and `why`), `ruleOfThumb`, `commonTrap`. The check fails without them.
+- **Old format.** The app still displays a lesson with a single `example`
+  string and no `examples` (under "Example", after the rule of thumb), and it
+  treats `inShort` as optional, but the content check no longer accepts that
+  format. If a lesson has both, `examples` wins.
 - Text is plain (no HTML/Markdown). A blank line (`\n\n`) starts a new
   paragraph; a single `\n` is a line break.
 - Aim for about 3 minutes with the examples closed. Over 4 minutes warns.
@@ -211,13 +211,13 @@ duplicate ids (courses, domains, skills, items, option ids) · unknown
 options ≠ `selectCount` · option without a `why` · stem's "Select N" ≠
 `selectCount`, or missing when `selectCount` > 1 · fewer options than
 `selectCount + 1` · "…of the above" options · domain weights ≠ 100 ·
-`difficulty` outside 1–3 · a file in `js/`, `css/` or `icons/` that's missing
+`difficulty` outside 1–3 · a lesson with no `inShort`, with fewer than 2
+or more than 3 `examples`, or with an example missing `title`, `body` or
+`why` · a file in `js/`, `css/` or `icons/` that's missing
 from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
 
 **Warnings (pass):** a skill with no lesson · a domain with no skills · a
-lesson over 4 minutes · a lesson with no `inShort`, with fewer than 2 or more
-than 3 `examples`, or with an example missing `title`, `body` or `why` (these
-will become errors) · a question with more than one stock-trap option (see
+lesson over 4 minutes · a question with more than one stock-trap option (see
 below) · a JSON file in a course folder not listed in `domainFiles` · a domain
 where the correct answer is the longest option in more than 40% of questions.
 
@@ -226,10 +226,20 @@ often that learners spot them without reading. A question should have at most
 one option matching any of these (a stock trap can still be the *right*
 answer when the official guide supports it). The check looks for:
 
-- an expert / world-class / award-winning role ("Tell Claude it is a world-class editor")
+- an expert / world-class / "world's best" / award-winning / veteran /
+  experienced role ("Tell Claude it is the world's best copywriter", "write as
+  a veteran principal", "a role, such as an experienced HR data analyst")
 - switching to a more capable / advanced / different model
-- telling Claude to be accurate / careful / thorough / creative
-- regenerating, or sending the same prompt again
+- telling Claude to be accurate / careful / thorough / creative / perfect
+  ("be clear, accurate and professional", "as creative as it can", "as
+  thorough and detailed as", "double-check … carefully", "think carefully")
+- regenerating, or sending the same prompt again ("send the same request
+  again", "run exactly the same … prompt", "ask again", "send the original
+  prompt again")
+
+A good wrong answer is a move a capable professional might really make, with
+a reason attached ("so that…", "since…"), and wrong for a specific reason the
+`why` explains.
 
 The patterns live in `STOCK_TRAPS` in `scripts/check-content.mjs`. They are
 word matches, so a warning means "take a look", not "this is wrong".

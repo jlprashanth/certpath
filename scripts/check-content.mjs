@@ -29,19 +29,33 @@ const LONGEST_CORRECT_WARN = 0.4;
 // option matching any of these patterns (more than one gives a warning). A stock
 // trap can still be the right answer when the guide supports it. Keep the list
 // small; each entry is a name plus a function over the option text.
-const has = (re) => (text) => re.test(text);
+const anyOf = (...res) => (text) => res.some((re) => re.test(text));
 const STOCK_TRAPS = [
-  // Give Claude an expert / world-class / award-winning role.
-  { name: 'expert role', test: (x) => /\b(expert|world-class|award-winning)\b/i.test(x) && /\b(role|persona|act(?:s|ing)? as|you are|pose|play(?:s|ing)?|assign\w*|tell(?:s|ing)? claude)\b/i.test(x) },
+  // Give Claude an expert / world-class / veteran / "world's best" role
+  // ("Tell Claude it is the world's best copywriter", "write as a veteran principal",
+  // "a role, such as an experienced HR data analyst").
+  { name: 'expert role', test: (x) => /\b(expert|world-class|world['’]s best|award-winning|veteran|seasoned|experienced)\b/i.test(x) && /\b(role|persona|act(?:s|ing)? as|you are|it is|write as|writ(?:es|ing) as|pose|play(?:s|ing)?|assign\w*|tell(?:s|ing)? claude)\b/i.test(x) },
   // Switch to a more capable / advanced / different model.
   { name: 'bigger model', test: (x) => /\b(more capable|more powerful|more advanced|advanced|larger|bigger|different|newer|top[- ]tier)\s+(claude\s+)?model\b/i.test(x) || /\bswitch\w*\s+(?:to\s+)?(?:a\s+|another\s+)?(?:\w+\s+){0,3}model\b/i.test(x) },
-  // Tell Claude to be accurate / careful / thorough / creative.
-  { name: '"be accurate"', test: has(/\b(be|being|more|extra)\s+(very\s+)?(accurate|careful|thorough|creative)\b/i) },
-  // Regenerate, or send the same prompt again.
-  { name: 'regenerate / resend', test: has(/\b(regenerat\w*|re-?send\w*|re-?submit\w*|re-?run\w*|re-?ask\w*|try again|same prompt)\b/i) },
+  // Tell Claude to be accurate / careful / thorough / creative / perfect
+  // ("be clear, accurate and professional", "as creative as it can", "as thorough and
+  // detailed as", "double-check … carefully", "think carefully", "be fully accurate").
+  { name: '"be accurate"', test: anyOf(
+    /\b(be|being|more|extra)\s+(?:(?:very|fully|clear,?|much|more|as)\s+){0,3}(accurate|careful|thorough|creative|perfect)\b/i,
+    /\bas\s+(accurate|careful|thorough|creative)\b/i,
+    /\b(think|check|read|review)\w*\b[^.;]{0,40}\bcarefully\b/i,
+  ) },
+  // Regenerate, or send the same prompt again ("send the same request again",
+  // "run exactly the same … prompt", "ask again", "send the original prompt again").
+  { name: 'regenerate / resend', test: anyOf(
+    /\b(regenerat\w*|re-?send\w*|re-?submit\w*|re-?run\w*|re-?ask\w*|try again|same prompt)\b/i,
+    /\b(send|run|paste|submit)\w*\b[^.;]{0,40}\bagain\b/i,
+    /\bask\w*\s+(?:\w+\s+)?again\b/i,
+    /\bsame\s+(?:\w+\s+){0,2}(prompt|request)\b[^.;]{0,30}\b(again|over)\b/i,
+  ) },
 ];
 
-// Lesson format (M4). New fields only WARN for now; they become errors later.
+// Lesson format (M4, required since M5): inShort + 2–3 examples with title, body and why.
 const EXAMPLES_MIN = 2;
 const EXAMPLES_MAX = 3;
 
@@ -202,22 +216,20 @@ function checkCourse(entry, coursePath) {
   coverageTables.push({ course, skills, lengthStats });
 }
 
-// Warnings for the new lesson format (inShort + 2–3 examples with title, body, why).
+// Lesson format: inShort + 2–3 examples with title, body and why (errors since M5).
 function checkLessonFormat(file, where, sections) {
-  if (sections.inShort === undefined) warn(file, `${where}: no "inShort" (the big idea) yet`);
-  else if (!isStr(sections.inShort)) warn(file, `${where}: "inShort" should be a non-empty string`);
+  if (!isStr(sections.inShort)) err(file, `${where}: "inShort" (the big idea) is missing or empty`);
   const ex = sections.examples;
-  if (ex === undefined) {
-    warn(file, `${where}: no "examples" yet (expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}, each with title, body and why)`);
+  if (!Array.isArray(ex)) {
+    err(file, `${where}: "examples" is missing or not an array (expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}, each with title, body and why)`);
     return;
   }
-  if (!Array.isArray(ex)) return err(file, `${where}: "examples" must be an array`);
   if (ex.length < EXAMPLES_MIN || ex.length > EXAMPLES_MAX) {
-    warn(file, `${where}: ${ex.length} example(s); expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}`);
+    err(file, `${where}: ${ex.length} example(s); expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}`);
   }
   ex.forEach((e, i) => {
     for (const key of ['title', 'body', 'why']) {
-      if (!isObj(e) || !isStr(e[key])) warn(file, `${where}: examples[${i}] is missing "${key}"`);
+      if (!isObj(e) || !isStr(e[key])) err(file, `${where}: examples[${i}] is missing "${key}"`);
     }
   });
 }
@@ -249,14 +261,11 @@ function checkDomainFile(path, ctx) {
     claimId(l.id, where);
     const s = checkSkill(l.skillId, where);
     if (s) s.lessons++;
-    // New format: inShort + examples[]. Old format: a single "example" string (still works).
-    const hasExamplesArray = isObj(l.sections) && l.sections.examples !== undefined;
-    requireFields(file, `${where}.sections`, l.sections, {
-      plainWords: 'string', ruleOfThumb: 'string', commonTrap: 'string',
-      ...(hasExamplesArray ? {} : { example: 'string' }),
-    });
+    // inShort + examples[] are required (checkLessonFormat). The app still shows an old
+    // single "example" string, but new content must not use it.
+    requireFields(file, `${where}.sections`, l.sections, { plainWords: 'string', ruleOfThumb: 'string', commonTrap: 'string' });
     if (isObj(l.sections)) checkLessonFormat(file, where, l.sections);
-    if (l.estimatedMinutes > 4) warn(file, `${where}: estimatedMinutes is ${l.estimatedMinutes}; lessons should take about 2 minutes`);
+    if (l.estimatedMinutes > 4) warn(file, `${where}: estimatedMinutes is ${l.estimatedMinutes}; lessons should take about 3 minutes`);
     if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
   });
 
