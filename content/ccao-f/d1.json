@@ -6,13 +6,30 @@
       "id": "l-1.1-01",
       "skillId": "1.1",
       "title": "Brief Claude like a new colleague",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "Claude is capable, but unless you tell it, it doesn't know your job, your organization or your readers. Anything you leave out, it has to guess, and guesses give you generic results.\n\nBefore you send a request, check that it covers the parts that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role: the expertise Claude should bring, when that helps.\n\nThe aim is a first response that is fit for purpose. Then your time goes into improving a good draft, not explaining what you meant.",
+        "inShort": "Claude is like a brilliant helper on their first day: great at the work, but it only knows what you tell it. So tell it who it's for, what you need, and what to use.",
+        "plainWords": "Claude is good at the work itself, but it doesn't know your job, your organization or your readers unless you tell it. Anything you leave out, it has to guess, and guesses come out generic: polished, but not quite right for you.\n\nSo before you send a request, check that it covers the things that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role or perspective: whose eyes Claude should use, when that changes the answer, such as \"review this as our compliance lead would.\"\n\nYou won't need every item every time. Ask yourself what a new colleague would need to know. When the answers are in your first message, your time goes into improving a good draft, not explaining what you meant.",
+        "examples": [
+          {
+            "title": "HR: a welcome email for new starters",
+            "body": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the three people who start next Monday. The goal is that they arrive on time, relaxed and ready. Use only the details in the attached first-day sheet. Keep it warm and plain, under 200 words, and end with a short 'What to bring' list.\"",
+            "why": "The new version answers what a new colleague would ask: who it's for, what it's for, which facts to use and what shape it takes. Claude no longer has to guess any of them."
+          },
+          {
+            "title": "Marketing: a launch post",
+            "body": "Before: \"Write a LinkedIn post about our new feature.\"\n\nAfter: \"Write a LinkedIn post announcing our new shared-calendar feature. Readers are office managers at small accounting firms, not tech experts. Use only the facts in the release note below. Keep it under 120 words and friendly, with one clear call to start a free trial.\"",
+            "why": "Naming the readers and the one action you want gives the post a focus. Limiting it to the release note stops Claude from inventing features to fill the space."
+          },
+          {
+            "title": "Operations: a second opinion on a procedure",
+            "body": "Before: \"Check this new returns procedure.\"\n\nAfter: \"Review this returns procedure as our warehouse shift supervisor would: someone who has to run it at 6 a.m. with two staff. List any step that would be hard to follow on a busy shift, and suggest simpler wording for each.\"",
+            "why": "\"Check this\" usually gets grammar fixes. The role tells Claude whose eyes to use, so it looks for the problems that matter to the people who will actually run the procedure."
+          }
+        ],
         "ruleOfThumb": "If a new colleague would need to ask you something before starting, put the answer in the prompt.",
-        "example": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the people who start next Monday (audience). The goal is that they arrive on time, relaxed and with what they need (goal). Use only the details in the attached first-day sheet (source). Keep it warm and plain, under 200 words, with no jargon (constraints). End with a short 'What to bring' list (format).\"",
-        "commonTrap": "Making the prompt longer or adding \"be accurate\" feels like progress but rarely is. A role can help with tone and focus, but calling Claude a \"world-class expert\" can't give it facts it doesn't have. What changes the result most is information Claude can't guess: the audience, the goal, your facts and your limits."
+        "commonTrap": "Making the prompt longer or adding \"be accurate\" feels like progress, but it gives Claude nothing new to work with. A role helps when it brings a real point of view, like a reviewer's lens, but calling Claude a \"world-class expert\" can't give it facts it doesn't have. What changes the result most is what Claude can't guess: your audience, your goal, your facts and your limits."
       }
     },
     {
@@ -69,15 +86,15 @@
         },
         {
           "id": "d",
-          "text": "Add \"Be clear, accurate and professional throughout\" to the end of the original prompt.",
+          "text": "Ask Claude to add a glossary of the technical terms, so board members can look them up.",
           "correct": false,
-          "why": "Too vague. It doesn't say who the readers are or what they need, so the result is unlikely to change much."
+          "why": "A reasonable instinct, but it keeps the technical summary and adds more to read. Board members reading just before a short meeting need a summary written for them and for the decision, which means naming them as the audience."
         }
       ],
       "takeaway": "When an output is correct but misses the mark, check whether the prompt named the audience and the goal.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-02",
@@ -99,9 +116,9 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude to be as creative as it can so the FAQ stands out from rivals' pages.",
+          "text": "Paste in two rival FAQ pages with the product sheet, so Claude covers what customers usually ask.",
           "correct": false,
-          "why": "Tempting for marketing, but it works against the rule of using only the product sheet and makes invented claims more likely."
+          "why": "Tempting, since rivals' pages show common questions. But it brings other companies' claims into a draft that must use only the product sheet, which makes mixed-up or invented facts more likely."
         },
         {
           "id": "d",
@@ -111,15 +128,15 @@
         },
         {
           "id": "e",
-          "text": "Ask Claude to make every answer as thorough and detailed as it possibly can.",
+          "text": "Name the web team as the audience, so Claude writes in terms its developers will understand.",
           "correct": false,
-          "why": "This works against the short answers the web team needs, and it invites padding beyond what the sheet says."
+          "why": "The web team pastes the FAQ in, but customers read it. Writing for the developers aims the answers at the wrong readers. What the web team needs is the right format, not to be the audience."
         }
       ],
       "takeaway": "When facts must come from one place and the result must fit a specific slot, put both in the prompt: the source and the format.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-03",
@@ -135,9 +152,9 @@
         },
         {
           "id": "b",
-          "text": "It is too short; Claude needs several paragraphs of instructions to write a useful ad.",
+          "text": "It offers no sample receptionist ad from another company for Claude to model the wording on.",
           "correct": false,
-          "why": "Length alone doesn't help. A long prompt without the company's real details would still produce a generic ad."
+          "why": "Examples help with style and layout, but this ad was already polished. A sample from another company still wouldn't hold this company's hours, pay or setting, and Claude might borrow its details instead."
         },
         {
           "id": "c",
@@ -147,15 +164,15 @@
         },
         {
           "id": "d",
-          "text": "It doesn't ask Claude to double-check the ad carefully for accuracy before it replies.",
+          "text": "It doesn't name the job site the ad will run on, so Claude can't match that site's style.",
           "correct": false,
-          "why": "There was nothing to check it against. The ad wasn't wrong, it was generic, because the prompt gave no specifics."
+          "why": "The channel can shape length and layout, but the ad's problem is that it could be for any company. Naming the site doesn't tell Claude anything about this company or this job."
         }
       ],
       "takeaway": "Generic output usually means the prompt was missing context that only you have.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-04",
@@ -165,33 +182,33 @@
       "options": [
         {
           "id": "a",
-          "text": "The exact layout: a headline under ten words, a two-sentence intro, three short bullets.",
+          "text": "The exact layout to follow: a headline under ten words, a two-sentence intro, three short bullets.",
           "correct": true,
           "why": "Correct. The writing was fine; the format was the gap. Stating the exact structure gets a draft that fits the first time."
         },
         {
           "id": "b",
-          "text": "A request to keep the draft short and easy to read, because it will appear in a newsletter.",
+          "text": "A note that staff read the newsletter on their phones, so the draft should be short and easy to scan.",
           "correct": false,
-          "why": "Tempting, but 'short and easy' still leaves Claude to guess the layout. The officer knows the exact structure, so they should say it."
+          "why": "Useful background, but \"short and easy to scan\" still leaves Claude to guess the layout. The officer knows the exact structure, so they should say it."
         },
         {
           "id": "c",
-          "text": "A note that the item is for the staff newsletter, so that Claude can choose a suitable layout.",
+          "text": "A list of the policy's key points in three bullets, so Claude knows which facts the item must cover.",
           "correct": false,
-          "why": "Claude doesn't know this newsletter's layout. Naming the channel without describing the format still leaves it guessing."
+          "why": "Last month's writing was fine, so the content wasn't the gap; the layout was. Listing the facts as bullets doesn't tell Claude the headline length or the two-sentence intro."
         },
         {
           "id": "d",
-          "text": "A plan to ask Claude to fix the formatting in a follow-up message once the draft comes back.",
+          "text": "A plan to ask for a headline under ten words and three bullets in a follow-up once the draft is back.",
           "correct": false,
-          "why": "This builds in an extra round every month. Putting the known format in the first prompt avoids the rework."
+          "why": "The officer already knows the layout, so saving it for a follow-up builds in an extra round every month. Putting it in the first prompt avoids the rework."
         }
       ],
       "takeaway": "If you already know the format you need, put it in the prompt instead of fixing it afterward.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-05",
@@ -219,9 +236,9 @@
         },
         {
           "id": "d",
-          "text": "Tell Claude that this letter is very important and that it needs to be perfect the first time.",
+          "text": "Ask for three versions of the letter in different tones, so the principal can choose the safest.",
           "correct": false,
-          "why": "Saying it matters doesn't tell Claude anything it can act on. It still lacks the policy and the background."
+          "why": "Comparing tones can help, but none of the three versions would know what the policy says or why parents were upset, so all three would guess at the content. It also triples the reading without filling either gap."
         },
         {
           "id": "e",
@@ -233,7 +250,7 @@
       "takeaway": "The biggest gains come from what only you know: the source facts and the situation behind the request.",
       "difficulty": 3,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-06",
@@ -255,21 +272,57 @@
         },
         {
           "id": "c",
-          "text": "An instruction to think carefully and make sure every action is realistic for the team.",
+          "text": "A note that the plan is for the eight-person warehouse team, so Claude writes the actions in plain words.",
           "correct": false,
-          "why": "Tempting, but Claude can't judge what is realistic without knowing the team size and budget. The facts do that job; the instruction doesn't."
+          "why": "Naming the readers helps the wording, but Claude still doesn't know the errors are mostly wrong labels or that there's no software budget. It may still suggest new systems the team can't use."
         },
         {
           "id": "d",
-          "text": "A fuller table description, with exact column headings, a date format and a row count.",
+          "text": "Exact headings for the actions, owners and dates, so the table drops straight into the team's tracker.",
           "correct": false,
-          "why": "The format is already clear enough. Polishing it further doesn't fill the real gap: the problem's cause and the team's limits."
+          "why": "The format is already clear enough. More detail about the table doesn't fill the real gap: what causes the errors and what the team can't do."
         }
       ],
-      "takeaway": "Once role, task and format are set, the missing piece is usually your context and constraints, not a better role or a request to 'be realistic'.",
+      "takeaway": "Once role, task and format are set, the missing piece is usually your context and constraints, not a grander role or more format detail.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
+    },
+    {
+      "id": "q-1.1-07",
+      "skillId": "1.1",
+      "stem": "An HR manager has drafted a new remote-work policy for 300 staff and asks Claude, \"Review this draft and suggest improvements.\" The prompt includes the draft and the employee handbook. Claude's reply suggests friendlier wording and a cleaner layout. Before the policy goes out, the manager needs to catch anything that conflicts with the handbook or could lead to a dispute, such as unclear rules on equipment. Which change to the prompt would best get that review?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to review it as the HR compliance lead would, flagging handbook conflicts and rules open to dispute.",
+          "correct": true,
+          "why": "Correct. Claude already had the draft and the handbook; what it lacked was the point of view. A reviewing role tells Claude whose standards to apply, so it looks for conflicts and loose rules instead of style."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to rewrite the policy in plainer words, so staff are less likely to misread the equipment rules.",
+          "correct": false,
+          "why": "Plain wording helps readers, but a rewrite answers a different request. It may smooth over a conflict with the handbook instead of pointing it out, and the manager needs to know what to fix."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the feedback as a table of section, issue and suggested fix, so the manager can work through it in order.",
+          "correct": false,
+          "why": "A table makes feedback easier to act on, but it doesn't change what Claude looks for. Without a different lens, the table would list the same style comments."
+        },
+        {
+          "id": "d",
+          "text": "Attach two other companies' remote-work policies, so Claude can compare the draft with common practice.",
+          "correct": false,
+          "why": "Common practice elsewhere isn't the standard here: the company's own handbook is. Outside policies add noise and may pull the review toward rules that don't apply."
+        }
+      ],
+      "takeaway": "When you need a particular kind of review, tell Claude whose eyes to read with; a role sets what it looks for.",
+      "difficulty": 3,
+      "source": "Prompt construction",
+      "reviewed": false
     },
     {
       "id": "q-1.2-01",
