@@ -7,7 +7,7 @@
       "skillId": "2.1",
       "title": "Ready, revise, or hand to a person",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Judging a draft is like a teacher marking against the rubric, not against neat handwriting. Check it against what you asked for, then sort it: ready to use, needs another pass, or needs a person.",
         "plainWords": "Claude writes smoothly even when it has missed a fact, skipped a requirement or misjudged the reader. So \"it reads well\" tells you very little. Judge the output against three things:\n• The brief: does it do what you asked, for the right reader, at the right length and in the right format?\n• The sources: does it match the material you gave it, without adding or dropping facts?\n• Professional standards: would it pass the normal rules of your field, such as your style guide, your policies or required legal wording?\n\nAs you check, look for four qualities: accurate (the facts are right), complete (nothing required is missing), relevant (no padding or off-topic parts) and fit for purpose (it will do its job for this reader).\n\nThen sort it into one of three piles:\n• Ready to use: it meets the brief and checks out against the sources. Light edits at most.\n• Needs revision: the problems are ones Claude can fix once you name them, such as the tone, the length, a missing section or a wrong fact you can point to.\n• Needs a person: the fix needs a decision, knowledge or authority Claude doesn't have, such as a policy call, a fact that isn't in any source you gave, or wording someone must sign off.\n\nNaming the pile tells you the next step: use it, send specific feedback, or take that part over yourself (or pass it to the person who owns it).",
@@ -37,7 +37,7 @@
       "skillId": "2.2",
       "title": "Check the claim, not the confidence",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Claude can sound just as sure about something it made up, like a friend giving confident directions to a place they've never been. Before you rely on a specific claim, check it against a real source.",
         "plainWords": "Claude uses the same confident voice whether a detail is solid or invented. Made-up content tends to turn up in a few familiar places:\n• Citations: a study, article or report that sounds real but doesn't exist, or exists but doesn't say what Claude claims.\n• Confident specifics: exact figures, dates, names, quotes and percentages, especially ones your sources don't contain.\n• Inconsistencies: a number that changes between paragraphs, or a summary that contradicts its own table.\n• Bias: one side of an issue presented as the whole picture, or unfair assumptions about a group of people.\n\nThree ways to check:\n• Source check: open the document you gave Claude and find the passage behind each key claim.\n• Citation review: open each cited link or reference. Does it exist, and does it say what Claude says it does?\n• Independent confirmation: for claims that aren't in your sources, check an authoritative source yourself, such as the official website or the original report.\n\nAsking Claude \"Is this accurate?\" is not verification. It may simply agree with itself, or fix one detail and add another. Checking means looking at something outside the answer.\n\nYou don't have to check every word. Focus on what someone will act on or repeat: numbers, names, quotes, dates and anything surprising. If you can't confirm a claim, remove it or mark it as unconfirmed.",
@@ -67,7 +67,7 @@
       "skillId": "2.3",
       "title": "Check harder when more is at stake",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Reviewing AI output is like proofreading: a sticky note to yourself gets a glance, a signed contract gets every line read. Match your checking to what happens if it's wrong, and remember your name is on it.",
         "plainWords": "Not every output needs the same review. An hour spent checking a brainstorm is wasted; a quick skim of a customer contract invites trouble. To decide how deeply to review, ask three questions:\n• What happens if it's wrong? A typo in a team note is harmless. A wrong figure in a price quote, a safety step or a formal letter can cost money, trust or worse.\n• Who will see it? An internal draft your colleagues will discuss can be rough. Anything going outside the team, to customers, the public, regulators or senior leaders, needs the full standard.\n• Who is accountable? Whoever sends it owns it. \"Claude wrote it\" doesn't move the responsibility.\n\nThen decide what each part needs:\n• Verify independently: facts, figures, quotes, names, dates and anything legal, medical or financial, checked against a source outside the answer.\n• Correct: tone, gaps and errors you can fix yourself or with a follow-up.\n• Escalate: anything that needs expertise or authority you don't have, such as a legal view, a policy exception or a promise made on the organization's behalf. Get the right person to review it before it goes out.\n\nA light review is a fair choice for work that is low-stakes, internal and easy to fix. The stakes rise when the output leaves the team, affects people's money, health, jobs or rights, or is hard to take back once it's sent.",
@@ -97,7 +97,7 @@
       "skillId": "2.4",
       "title": "The right shape for the reader and the channel",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Good content in the wrong shape still fails, like a recipe read out over the phone when you needed a shopping list. Shape the output for who will use it and where, and use code when numbers must be exact.",
         "plainWords": "Claude's first answer is raw material. Before you use it, ask who will read it, where, and what they'll do next. The same finding might be three bullet points in a team chat, a one-page brief for the board, or rows in a spreadsheet.\n\nAdapting is more than shortening. It can mean changing the reading level, cutting jargon, putting the action first, or fitting your organization's template.\n\nThen pick the form:\n• Inline answer: a reply in the chat. Good for quick answers and short text you'll paste somewhere else.\n• Artifact: a document, table, diagram or small tool that opens beside the chat. You can edit it, come back to it and share it.\n• Structured data: a table or list with fixed columns, ready for a spreadsheet or tracker.\n• Code-run calculation: when numbers must be exact, such as totals, averages or percentages from a data file, ask Claude to calculate them with code instead of in its written reply. Code works through every row the same way, so it doesn't slip the way mental arithmetic can.\n• A document made with a Skill: when you need a real file, like a Word document, slide deck or spreadsheet, or it must follow your organization's template every time, a Skill gives Claude the rules to build it the same way each time.\n\nFeature names and menus may differ in your version of claude.ai, but the idea stays the same.",
@@ -132,7 +132,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Needs revision: restate the 150-word limit and point Claude to the 6:30 p.m. start time on the fact sheet.",
+          "text": "Needs revision, since both faults can be named: restate the 150-word limit and the fact sheet's 6:30 p.m. start.",
           "correct": true,
           "why": "Correct. Both problems are gaps against the brief and the source that the officer can name, so a specific follow-up fixes them."
         },
@@ -150,7 +150,7 @@
         },
         {
           "id": "d",
-          "text": "Ready after trimming: the officer cuts it to 150 words, since length is the only part that misses the brief.",
+          "text": "Ready after trimming: the officer cuts it to 150 words and sends it.",
           "correct": false,
           "why": "Trimming fixes the length but leaves the wrong time in. Checking the draft against the fact sheet, not just the brief, is what catches it."
         }
@@ -158,7 +158,7 @@
       "takeaway": "Judge a draft against the brief and the source; if you can name the fixes, it needs revision, not a rewrite.",
       "difficulty": 1,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-02",
@@ -168,25 +168,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Treat it as ready to use: give it a final read against the facilities email, then send it to staff.",
+          "text": "Ready to use: it meets the brief and matches its source, so a final read before sending is enough.",
           "correct": true,
           "why": "Correct. It meets the brief and matches its source, and it's a low-risk internal note. More rounds would add time, not quality."
         },
         {
           "id": "b",
-          "text": "Ask Claude for two alternative versions, so they can pick the strongest wording before sending.",
+          "text": "Ask Claude for two alternative versions and pick the strongest wording before sending.",
           "correct": false,
           "why": "Comparing versions can help when a draft misses the mark. This one already does its job, so extra versions only add reading."
         },
         {
           "id": "c",
-          "text": "Ask Claude to review the note for mistakes, since a second pass usually catches something.",
+          "text": "Ask Claude to review the note for mistakes before it goes out.",
           "correct": false,
           "why": "The coordinator has already checked it against the facilities email, which is the real test. Claude reviewing its own note adds nothing independent."
         },
         {
           "id": "d",
-          "text": "Send it to facilities to approve first, since the parking details came from their email.",
+          "text": "Send it to facilities to approve first, since the parking details all came from their own email.",
           "correct": false,
           "why": "The note already matches their email, and a short internal reminder doesn't need sign-off. Approval steps belong to higher-stakes outputs."
         }
@@ -194,7 +194,7 @@
       "takeaway": "When a draft meets the brief and matches its source, it's ready to use; extra rounds add time, not quality.",
       "difficulty": 1,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-03",
@@ -204,13 +204,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Compare each checklist item with the policy to confirm nothing was added, softened or changed.",
+          "text": "Compare each item with the policy, so nothing added, softened or changed slips through.",
           "correct": true,
           "why": "Correct. Accuracy against the source comes first: a safeguarding checklist that changes a rule is worse than none."
         },
         {
           "id": "b",
-          "text": "Check that every step the policy requires, such as who to report a concern to, appears on the page.",
+          "text": "Make sure every step the policy requires, such as who to report a concern to, appears on the page.",
           "correct": true,
           "why": "Correct. Shrinking 12 pages to one makes gaps likely. Completeness matters as much as accuracy here."
         },
@@ -222,7 +222,7 @@
         },
         {
           "id": "d",
-          "text": "Check that it uses the school's fonts and logo, so it matches the rest of the volunteer materials.",
+          "text": "Check that it uses the school's fonts and logo, like the rest of the volunteer materials.",
           "correct": false,
           "why": "Presentation is a final polish. It doesn't tell you whether the checklist is right or complete."
         },
@@ -236,7 +236,7 @@
       "takeaway": "For a summary of a policy, check accuracy and completeness against the source before readability or polish.",
       "difficulty": 2,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-04",
@@ -246,7 +246,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Needs revision: point Claude to the style guide's rules on banned phrases and punctuation, and ask it to fix those six.",
+          "text": "Needs revision, since the breaches are easy to name: point Claude to the style guide's rules for those six.",
           "correct": true,
           "why": "Correct. The style guide is a professional standard the output must meet, and the breaches are specific enough for Claude to fix once named."
         },
@@ -264,7 +264,7 @@
         },
         {
           "id": "d",
-          "text": "Needs revision: run the same prompt in a new chat for all 20, so the tone comes out even across the set.",
+          "text": "Needs revision: run the same prompt for all 20 again in a new chat.",
           "correct": false,
           "why": "Sending the same request again doesn't tell Claude what went wrong, so the same breaches may come back. Name the rule that was broken."
         }
@@ -272,7 +272,7 @@
       "takeaway": "Your field's standards, like a house style guide, are part of the check; breaches you can point to mean revision.",
       "difficulty": 2,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-05",
@@ -282,7 +282,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Needs a person: someone in HR must decide how the rule applies during a leave of absence before anything is sent.",
+          "text": "Needs a person: HR must decide how the rule applies during a leave before anything is sent.",
           "correct": true,
           "why": "Correct. The general rule is right, but the employee's real question has no answer in any source. That takes a decision someone in HR has the authority to make."
         },
@@ -308,7 +308,7 @@
       "takeaway": "When the answer needs a decision or a fact no source contains, the draft needs a person, however accurate the rest is.",
       "difficulty": 3,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-06",
@@ -336,7 +336,7 @@
         },
         {
           "id": "d",
-          "text": "Ask Claude to add a note that the report was AI-drafted, so the committee can weigh it accordingly.",
+          "text": "Ask Claude to add a note that the report was AI-drafted.",
           "correct": false,
           "why": "Being open about AI use can be good practice, but a note doesn't fix missing risks or a weak recommendation."
         },
@@ -350,7 +350,7 @@
       "takeaway": "Fix the gaps you can name through revision, and keep the judgment calls you are accountable for.",
       "difficulty": 3,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-01",
@@ -366,7 +366,7 @@
         },
         {
           "id": "b",
-          "text": "Ask Claude whether the study is real and to add a link, so readers can look it up for themselves.",
+          "text": "Ask Claude whether the study is real and to add a link readers can follow.",
           "correct": false,
           "why": "Claude confirming its own claim isn't independent, and a link it adds could be wrong too. The coordinator needs to find the study."
         },
@@ -386,7 +386,7 @@
       "takeaway": "A specific citation you didn't supply must be found and checked before you rely on it.",
       "difficulty": 1,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-02",
@@ -396,7 +396,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Find the delivery clause in the contract itself and confirm the figure there before using it.",
+          "text": "Look up the delivery clause in the contract itself and confirm the figure, since the source is in hand.",
           "correct": true,
           "why": "Correct. The contract is the source, and it's in hand. Checking the clause itself is quick and settles it."
         },
@@ -422,7 +422,7 @@
       "takeaway": "When a claim comes from a document you have, verify it in that document, not in Claude's answer.",
       "difficulty": 1,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-03",
@@ -438,19 +438,19 @@
         },
         {
           "id": "b",
-          "text": "Check the state education department's own website for the recommendation the draft describes.",
+          "text": "Check the education department's own website, since it is the authority on its own advice.",
           "correct": true,
           "why": "Correct. The department is the authority for its own recommendations, so its website is the independent source to check."
         },
         {
           "id": "c",
-          "text": "Ask Claude to add two more sources for each claim, so the case looks well supported.",
+          "text": "Ask Claude to add two more sources for each claim.",
           "correct": false,
           "why": "More citations aren't more proof. Each new one would need checking too, and none of this confirms the original claims."
         },
         {
           "id": "d",
-          "text": "Click each link to make sure it opens a real page, since a working link shows the source is genuine.",
+          "text": "Open each link and make sure it loads a real page, since a working link shows the source is genuine.",
           "correct": false,
           "why": "A link can work and still not support the claim, or say something different. You have to read what the page says."
         },
@@ -464,7 +464,7 @@
       "takeaway": "Verify a cited claim by reading the source itself; a working link, more citations or Claude's own check don't confirm it.",
       "difficulty": 2,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-04",
@@ -474,13 +474,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the three status emails to see which statement is right, then correct the summary so it matches them.",
+          "text": "Go back to the emails, find which statement is right, and correct the summary so it matches them.",
           "correct": true,
           "why": "Correct. A contradiction means at least one claim is wrong. The emails are the source, so they settle it."
         },
         {
           "id": "b",
-          "text": "Ask Claude to make the summary consistent, so both statements agree before it goes to the sponsor.",
+          "text": "Ask Claude to make the two statements agree before the summary goes to the sponsor.",
           "correct": false,
           "why": "Claude may make it consistent by picking the wrong version. The project manager needs to know which one is true, and only the emails show that."
         },
@@ -500,7 +500,7 @@
       "takeaway": "When an output contradicts itself, settle it from the source, not by asking Claude to choose.",
       "difficulty": 2,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-05",
@@ -510,7 +510,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Drop the fourth quote, or replace it with what the director actually said about staffing, word for word from the transcript.",
+          "text": "Drop the fourth quote or replace it with the director's actual words on staffing from the transcript.",
           "correct": true,
           "why": "Correct. A quote must match the source. The director never made this promise, and the transcript has their real words to use instead."
         },
@@ -528,7 +528,7 @@
         },
         {
           "id": "d",
-          "text": "Ask Claude to check all four quotes against the transcript and fix any that don't match, so nothing slips through.",
+          "text": "Ask Claude to check all four quotes against the transcript and fix any that don't match.",
           "correct": false,
           "why": "The manager has already found the problem, and Claude produced it in the first place. Its re-check isn't independent; the transcript is."
         }
@@ -536,7 +536,7 @@
       "takeaway": "A quote must match the source word for word; a claim the speaker never made can't be rescued by rewording it.",
       "difficulty": 3,
       "source": "Hallucination detection and verification",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.2-06",
@@ -546,37 +546,73 @@
       "options": [
         {
           "id": "a",
-          "text": "Open the government agency's own page on the rule and confirm both the rule and its start date there.",
+          "text": "Confirm the rule and its start date on the agency's own page.",
           "correct": true,
           "why": "Correct. The agency that sets the rule is the authoritative source. Checking it directly confirms both the rule and the date."
         },
         {
           "id": "b",
-          "text": "Treat claims made only by the blog or the law firm as unconfirmed until an official source backs them up.",
+          "text": "Treat claims only the blog or law firm make as unconfirmed, since secondary sources can lag behind the rule.",
           "correct": true,
           "why": "Correct. Secondary sources can be out of date or simplified. Claims only they make need official backing before they go into policy."
         },
         {
           "id": "c",
-          "text": "Count how many of the three sources give March 1, since agreement between sources confirms the date.",
+          "text": "Check how many of the three sources give March 1, since agreement between sources confirms the date.",
           "correct": false,
           "why": "Sources often copy each other, so three saying the same thing can all trace back to one error. Authority matters more than agreement."
         },
         {
           "id": "d",
-          "text": "Rely on the law firm's article, since lawyers summarize regulations for a living and explain them in plain terms.",
+          "text": "Confirm the rule from the law firm's article, since lawyers summarize regulations for a living and explain them in plain terms.",
           "correct": false,
           "why": "A law firm's article can be helpful background, but it's still someone else's summary. The rule itself is on the agency's page."
         },
         {
           "id": "e",
-          "text": "Ask Claude which of the three sources is most reliable, so the manager knows which one to base the policy on.",
+          "text": "Ask Claude which of the three sources is most reliable and base the policy on that one.",
           "correct": false,
           "why": "This leaves the judgment, and the check, to the tool that wrote the answer. The manager can see which source is official and open it."
         }
       ],
       "takeaway": "For facts that must be right, confirm them in the authoritative original source; agreement between other sources isn't proof.",
       "difficulty": 3,
+      "source": "Hallucination detection and verification",
+      "reviewed": true
+    },
+    {
+      "id": "q-2.2-07",
+      "skillId": "2.2",
+      "stem": "An HR business partner gives Claude anonymized notes from 14 exit interviews and asks for a one-page summary of why people left, for a leadership meeting. The draft says staff left \"mainly over pay\" and adds that \"younger employees tend to be less loyal.\" The partner remembers several interviews mentioning heavy workloads and a lack of flexible hours. What should they do before the summary goes to leadership?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reread the interview notes, count the reasons people gave, and cut claims about groups the notes don't back up.",
+          "correct": true,
+          "why": "Correct. The notes are the source. Counting the reasons shows whether pay really came first or whether workload and flexibility were left out, and a claim about younger staff stays only if the notes back it up."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to review its own summary for bias and say whether it gives a balanced picture, then fix what it finds.",
+          "correct": false,
+          "why": "Tempting, but Claude would be judging its own work. It can't tell what the summary leaves out without going back to the notes, and its answer could sound balanced while the summary still isn't."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to rewrite the summary in neutral, inclusive language, so no group is described unfairly.",
+          "correct": false,
+          "why": "Softer wording hides the problem instead of fixing it. A politely worded summary can still leave out workload and flexibility, and still rest on an assumption about younger staff that the notes may not support."
+        },
+        {
+          "id": "d",
+          "text": "Add a note that the summary was drafted with AI and may reflect bias, so leadership can weigh it with that in mind.",
+          "correct": false,
+          "why": "Being open about AI use is fine, but the note passes the problem to leadership. The partner can find and fix the one-sided picture now by checking the notes."
+        }
+      ],
+      "takeaway": "Check an output for bias against the source itself: what does it leave out, and does it claim things about a group that the source doesn't support?",
+      "difficulty": 2,
       "source": "Hallucination detection and verification",
       "reviewed": false
     },
@@ -594,7 +630,7 @@
         },
         {
           "id": "b",
-          "text": "Check each theme against what other companies have run, so the team doesn't pick something unoriginal.",
+          "text": "Check each theme against what other companies have run.",
           "correct": false,
           "why": "Far more effort than a brainstorm for an internal vote needs. The team can judge originality in the meeting."
         },
@@ -614,7 +650,7 @@
       "takeaway": "Low-stakes internal drafts that others will discuss need a light review, but still a look.",
       "difficulty": 1,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-02",
@@ -624,7 +660,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the dates and promises against the real schedule, then get the sign-off customer emails normally need.",
+          "text": "Verify the dates and promises against the schedule, then get the usual sign-off for customer emails.",
           "correct": true,
           "why": "Correct. It goes to thousands of customers and makes promises about delivery, so the facts need verifying and the usual approval applies."
         },
@@ -636,13 +672,13 @@
         },
         {
           "id": "c",
-          "text": "Send it to a small group of customers first, so any mistakes reach only a few people.",
+          "text": "Send it to a small group of customers first and watch for problems.",
           "correct": false,
           "why": "This still sends unchecked dates to real customers. Mistakes should be caught before anything goes out, not by the first readers."
         },
         {
           "id": "d",
-          "text": "Ask a colleague to proofread it for spelling and grammar, so the email looks professional.",
+          "text": "Check the spelling and grammar with a colleague's help so the email looks professional.",
           "correct": false,
           "why": "A proofread catches surface errors, not a wrong delivery date. The facts and promises are where the risk is."
         }
@@ -650,7 +686,7 @@
       "takeaway": "External messages that make promises need their facts verified and the usual sign-off, not just a proofread.",
       "difficulty": 1,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-03",
@@ -660,7 +696,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Check every percentage, date and eligibility rule in the email against the policy summary the board approved.",
+          "text": "Compare every percentage, date and eligibility rule in the email with the board-approved summary.",
           "correct": true,
           "why": "Correct. Staff will act on these details with their own money, so each one must match the approved source."
         },
@@ -672,7 +708,7 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude to simplify the wording so nobody can misread it, since confusion is the main risk with pension news.",
+          "text": "Ask Claude to simplify the wording until no one could misread the pension changes.",
           "correct": false,
           "why": "Clear wording matters, but simplifying a financial rule can change what it means. The figures and rules must be checked first."
         },
@@ -692,7 +728,7 @@
       "takeaway": "When people will act on an output with their money, health or jobs, verify every detail against the source and get the owner's review.",
       "difficulty": 2,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-04",
@@ -702,19 +738,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Spend most of it checking the offer letters' fees, deadlines and conditions against records; skim the notes.",
+          "text": "Spend most of it on the offer letters' fees, deadlines and conditions, since they bind the school; skim the notes.",
           "correct": true,
           "why": "Correct. The letters go to families, state binding terms and are hard to take back. The internal notes will be discussed by the team."
         },
         {
           "id": "b",
-          "text": "Split the hour evenly between the two, so both outputs get the same standard of review.",
+          "text": "Split the hour evenly between the two outputs.",
           "correct": false,
           "why": "Equal time sounds fair, but the risks aren't equal. Review time should follow the cost of an error."
         },
         {
           "id": "c",
-          "text": "Focus on the internal notes, since the team will plan next year from them and the letters follow a set template.",
+          "text": "Check the internal notes most closely, since the team will plan next year from them and the letters follow a set template.",
           "correct": false,
           "why": "A template sets the layout, not the facts inside it. A wrong fee or deadline in an offer letter costs far more than a rough note."
         },
@@ -728,7 +764,7 @@
       "takeaway": "Put your review time where an error would cost most: external, binding and hard to undo.",
       "difficulty": 2,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-05",
@@ -744,13 +780,13 @@
         },
         {
           "id": "b",
-          "text": "Correct the \"fully fixed\" line to match the report and publish it, since every other claim now matches IT's report.",
+          "text": "Correct the \"fully fixed\" line to match the report, then publish it, since every other claim now matches IT's report.",
           "correct": false,
           "why": "Tempting, because the facts now check out. But a public breach statement carries legal and reputational risk, so it needs approval before release."
         },
         {
           "id": "c",
-          "text": "Send the draft to legal and the incident lead as it is, since they'll catch any errors.",
+          "text": "Send the draft to legal and the incident lead unchanged.",
           "correct": false,
           "why": "The manager already knows one line is false. Passing on a known error relies on someone else to catch it; correct it first, then escalate."
         },
@@ -764,7 +800,7 @@
       "takeaway": "Fix what you know is wrong, and escalate high-stakes public statements to the people with authority before release.",
       "difficulty": 3,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-06",
@@ -774,13 +810,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the new dates, the fee and every clause it cites against the original contract and the manager's notes.",
+          "text": "Hold it until the dates, fee and cited clauses match the contract and the manager's notes.",
           "correct": true,
           "why": "Correct. The request commits the company to new terms, so every figure and reference must be verified against the sources."
         },
         {
           "id": "b",
-          "text": "Route it to whoever in the company has authority to approve contract changes and new fees before it's sent.",
+          "text": "Route it to whoever can approve contract changes and new fees, since it commits the company.",
           "correct": true,
           "why": "Correct. Changing a contract and adding a fee commits the company. The person with that authority should approve it before it goes out."
         },
@@ -798,7 +834,7 @@
         },
         {
           "id": "e",
-          "text": "Ask a team member to proofread it for tone and clarity, since a client-facing document should read well.",
+          "text": "Ask a team member to proofread it for tone and clarity.",
           "correct": false,
           "why": "Good writing matters, but a proofread won't catch a wrong fee or a misquoted clause, which is where the risk is."
         }
@@ -806,7 +842,7 @@
       "takeaway": "Before anything that commits your organization goes out, verify its terms yourself and get approval from whoever holds that authority.",
       "difficulty": 3,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-01",
@@ -828,7 +864,7 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude for the summary as a table of policy sections, so staff can scan it quickly.",
+          "text": "Ask Claude for the summary as a table of policy sections.",
           "correct": false,
           "why": "Tables are hard to read on a phone and still hold the whole policy. The channel needs the one key change, briefly."
         },
@@ -842,7 +878,7 @@
       "takeaway": "Adapt output to its channel: a chat channel needs a short message with the key point, not the full summary.",
       "difficulty": 1,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-02",
@@ -852,7 +888,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ask Claude to calculate the averages with code from the file and give the results as a table.",
+          "text": "Ask Claude to compute the averages with code from the file, as a table.",
           "correct": true,
           "why": "Correct. Exact figures from a large data file should come from code, which works through every row the same way."
         },
@@ -878,7 +914,7 @@
       "takeaway": "When numbers must be exact, ask Claude to calculate them with code from the data.",
       "difficulty": 1,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-03",
@@ -894,7 +930,7 @@
         },
         {
           "id": "b",
-          "text": "For the spreadsheet, a table with fixed columns (segment, finding, score), ready to paste in.",
+          "text": "For the spreadsheet, fixed columns (segment, finding, score), so the results paste straight in.",
           "correct": true,
           "why": "Correct. Structured data with set columns drops straight into a spreadsheet without retyping."
         },
@@ -912,7 +948,7 @@
         },
         {
           "id": "e",
-          "text": "For both, one version written for the sales team, so the findings read the same.",
+          "text": "For both, one version written for the sales team.",
           "correct": false,
           "why": "Consistent facts matter, but one shape can't suit both a chat thread and a spreadsheet. Keep the facts, change the form."
         }
@@ -920,7 +956,7 @@
       "takeaway": "Shape the same content for each destination: short text for a chat thread, structured data for a spreadsheet.",
       "difficulty": 2,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-04",
@@ -944,11 +980,11 @@
           "id": "c",
           "text": "A table pasted into a spreadsheet, so the teacher can sort the readings by week and edit them by hand.",
           "correct": false,
-          "why": "A spreadsheet holds the data, but the teacher wants to keep adjusting it with Claude and share it. The copy would drift from the chat each week."
+          "why": "A spreadsheet holds the data, but the teacher wants to keep adjusting the schedule with Claude. A pasted copy goes stale as soon as the schedule changes in the chat, leaving two versions to keep in sync."
         },
         {
           "id": "d",
-          "text": "A short message for the class chat with this week's reading, so students always see the current plan.",
+          "text": "A short message for the class chat with this week's reading.",
           "correct": false,
           "why": "That's a different audience and job. Students may need weekly messages, but the teacher's working schedule needs a form they can edit and share."
         }
@@ -956,7 +992,7 @@
       "takeaway": "Use an artifact for content you'll keep editing, come back to and share.",
       "difficulty": 2,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-05",
@@ -966,7 +1002,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Have Claude calculate every total with code from the spreadsheet, showing its workings, then spot-check them.",
+          "text": "Have Claude calculate every total with code from the spreadsheet, showing its workings, and spot-check them.",
           "correct": true,
           "why": "Correct. One wrong total means the method can't be trusted, so every figure needs computing from the data, then a spot-check."
         },
@@ -978,7 +1014,7 @@
         },
         {
           "id": "c",
-          "text": "Tell Claude the correct figure for that work stream, so it can update the variance to match.",
+          "text": "Tell Claude the correct figure for that work stream and ask it to update the variance.",
           "correct": false,
           "why": "This fixes the one error the manager happened to find. The rest were worked out the same way and could be wrong too."
         },
@@ -992,7 +1028,7 @@
       "takeaway": "If one calculated figure is wrong, change the method: have all the numbers computed with code, then spot-check.",
       "difficulty": 3,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-06",
@@ -1014,7 +1050,7 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude for the draft as an inline answer with the headings in bold, so pasting into the template goes faster.",
+          "text": "Ask Claude for the draft as an inline answer with the headings in bold.",
           "correct": false,
           "why": "Bold headings help a little, but the coordinator still rebuilds the layout by hand each month, so it will keep varying."
         },
@@ -1026,7 +1062,7 @@
         },
         {
           "id": "e",
-          "text": "Send the newsletter as an artifact link instead of a Word file, so there's no template to fill in.",
+          "text": "Send the newsletter as an artifact link instead of a Word file.",
           "correct": false,
           "why": "This changes how staff receive the newsletter and drops the branded template, instead of solving the layout problem."
         }
@@ -1034,7 +1070,7 @@
       "takeaway": "For documents that must follow a set template every time, use a Skill to build them, and still review what they say.",
       "difficulty": 3,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -1059,7 +1095,7 @@
         "I named at least one thing only a person could decide"
       ],
       "safetyNote": "Use only the made-up fact sheet. Don't paste real work documents, real names or contact details.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-2.2-01",
@@ -1082,7 +1118,7 @@
         "I can explain why asking Claude to confirm isn't verification"
       ],
       "safetyNote": "Choose a public topic and don't share personal information. Only open links you're comfortable visiting, and don't sign in to anything from a cited link.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-2.3-01",
@@ -1104,7 +1140,7 @@
         "For the riskiest one, I listed what to verify and who to escalate to"
       ],
       "safetyNote": "Brightside Bikes is imaginary. Use made-up details only, and don't send or publish any of these drafts.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-2.4-01",
@@ -1118,7 +1154,7 @@
         "Artifact or table: ask Claude to make a table of items, numbers sold, prices and money raised for each item. If you can, ask for it as an artifact so it opens beside the chat.",
         "Code: ask \"Use code to calculate the money raised for each item and the exact total.\" Then check one item yourself with a calculator.",
         "Compare the three. Which would you send to parents, which would you give the treasurer, and which numbers would you trust in a report? Write one line for each.",
-        "If code or artifacts don't seem to be available in your account, check your settings, or do the steps you can and note what you would have used."
+        "If Claude can't run code or make files, turn on Settings → Capabilities → \"Create and edit files\" (called \"Code execution and file creation\" in older layouts). Skills need this setting turned on too. If something still isn't available, do the steps you can and note what you would have used."
       ],
       "checklist": [
         "I made an inline message, a table and a code-calculated total from the same data",
@@ -1127,7 +1163,7 @@
         "I can say when I'd ask for a code-run calculation"
       ],
       "safetyNote": "Use only the made-up bake-sale figures. Don't upload real financial records, spreadsheets from work or anything with names in it.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

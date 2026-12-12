@@ -7,7 +7,7 @@
       "skillId": "1.1",
       "title": "Brief Claude like a new colleague",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Claude is like a brilliant helper on their first day: great at the work, but it only knows what you tell it. So tell it who it's for, what you need, and what to use.",
         "plainWords": "Claude is good at the work itself, but it doesn't know your job, your organization or your readers unless you tell it. Anything you leave out, it has to guess, and guesses come out generic: polished, but not quite right for you.\n\nSo before you send a request, check that it covers the things that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role or perspective: whose eyes Claude should use, when that changes the answer, such as \"review this as our compliance lead would.\"\n\nYou won't need every item every time. Ask yourself what a new colleague would need to know. When the answers are in your first message, your time goes into improving a good draft, not explaining what you meant.",
@@ -37,7 +37,7 @@
       "skillId": "1.2",
       "title": "Big jobs: one stage at a time",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A big job is like cooking a whole dinner: you don't throw everything into one pot. Make one dish at a time, and taste it before you start the next.",
         "plainWords": "Some work is too big, or too mixed, for one request. \"Research our options, compare them, write a recommendation and draft the email\" asks for four kinds of work at once. Each part gets less attention, and a mistake early on quietly flows into everything after it.\n\nSo split the work into stages and check each one before you move on. A common order is: plan or outline, then build each part, then polish. Each check is your chance to change direction while it's still cheap, before a whole draft rests on it.\n\nDifferent kinds of task need different prompts:\n• Research: say what to find out, and ask where each fact comes from.\n• Analysis: give the data and the criteria, and ask Claude to show its work.\n• Drafting: give the audience, tone and length.\n• Brainstorming: ask for many varied ideas, then narrow them down in a follow-up.\n\nFor work that runs over several sittings or involves several people, use a Project, so your files and standing instructions are there every time.",
@@ -67,7 +67,7 @@
       "skillId": "1.3",
       "title": "When the answer misses: find the gap",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A weak answer is like a GPS taking you to the wrong street: usually the address you typed was off, not the GPS. Find what your request was missing, and fix that.",
         "plainWords": "A weak answer is usually a clue about the request, not a sign that Claude is broken. So before you change anything, work out what was missing. Most problems trace back to one of four gaps:\n• Missing context: Claude didn't know a fact, so it guessed.\n• Ambiguous instruction: your words could be read more than one way.\n• Missing constraint: you didn't say what to avoid or what must stay.\n• Wrong strategy: the task needed a different approach, such as stages or an example.\n\nThen choose your next move:\n• Iterate: reply in the same chat when the answer is mostly right. Say exactly what to change and why.\n• Edit an earlier message: when the problem sits in one early message and little after it is worth keeping, fix that message. The chat carries on from that point, and the replies that came after it are no longer part of it. Depending on your version of claude.ai, you may be able to switch back to them, or they may be gone.\n• Restart: when the chat keeps building on an early mistake but a lot of later work must be kept, open a new chat with a better prompt that carries that work over.\n• Change approach: when repeated tweaks don't help, the task itself may need splitting up or different material.",
@@ -120,7 +120,7 @@
         },
         {
           "id": "d",
-          "text": "Ask Claude to add a glossary of the technical terms, so board members can look them up.",
+          "text": "Ask Claude to add a glossary of the technical terms for board members to look up.",
           "correct": false,
           "why": "A reasonable instinct, but it keeps the technical summary and adds more to read. Board members reading just before a short meeting need a summary written for them and for the decision, which means naming them as the audience."
         }
@@ -144,7 +144,7 @@
         },
         {
           "id": "b",
-          "text": "Ask for short question-and-answer pairs, ready to paste straight into the site.",
+          "text": "Ask for short question-and-answer pairs, so the web team can paste them straight into the site.",
           "correct": true,
           "why": "Correct. The web team needs a specific format, so the prompt should spell it out."
         },
@@ -156,7 +156,7 @@
         },
         {
           "id": "d",
-          "text": "Tell Claude it is the world's best copywriter so that it writes to a higher standard.",
+          "text": "Tell Claude it is the world's best copywriter.",
           "correct": false,
           "why": "Flattery like this adds little. A role can shape tone, but this one doesn't address either real need: where the facts come from and what format the team needs."
         },
@@ -228,7 +228,7 @@
         },
         {
           "id": "c",
-          "text": "A list of the policy's key points in three bullets, so Claude knows which facts the item must cover.",
+          "text": "A list of the policy's key points, in three bullets, that the item must cover.",
           "correct": false,
           "why": "Last month's writing was fine, so the content wasn't the gap; the layout was. Listing the facts as bullets doesn't tell Claude the headline length or the two-sentence intro."
         },
@@ -276,7 +276,7 @@
         },
         {
           "id": "e",
-          "text": "Ask Claude to answer every question a parent could possibly ask, so the school gets fewer emails.",
+          "text": "Ask Claude to answer every question a parent could possibly ask.",
           "correct": false,
           "why": "This clashes with the one-page limit already in the prompt, and Claude would be guessing at answers without the policy."
         }
@@ -294,7 +294,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The facts and limits they know: mostly wrong labels, a team of eight, no software budget.",
+          "text": "Their facts and limits: mostly wrong labels, a team of eight, no software budget.",
           "correct": true,
           "why": "Correct. These are context and constraints Claude can't guess. Without them, it may suggest new systems or bigger teams the manager can't use."
         },
@@ -348,7 +348,7 @@
         },
         {
           "id": "d",
-          "text": "Attach two other companies' remote-work policies, so Claude can compare the draft with common practice.",
+          "text": "Attach two other companies' remote-work policies for Claude to compare the draft against.",
           "correct": false,
           "why": "Common practice elsewhere isn't the standard here: the company's own handbook is. Outside policies add noise and may pull the review toward rules that don't apply."
         }
@@ -366,7 +366,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Split it into stages (research, compare, recommend, email) and check each one before the next.",
+          "text": "Split it into four stages so each gets proper attention, and check each one before the next.",
           "correct": true,
           "why": "Correct. These are four different kinds of work. Doing them in stages, with a check after each one, gives every part proper attention."
         },
@@ -408,7 +408,7 @@
         },
         {
           "id": "b",
-          "text": "Agree on an outline of the whole pack, then draft and review one part at a time.",
+          "text": "Agree on an outline first so the parts fit together, then draft and check one part at a time.",
           "correct": true,
           "why": "Correct. An agreed outline keeps the parts consistent, and checking each part stops early mistakes spreading."
         },
@@ -420,7 +420,7 @@
         },
         {
           "id": "d",
-          "text": "Have each person paste the five policy files into a new chat whenever they start a part.",
+          "text": "Have each person paste the five policy files into a fresh chat whenever they start work on a part.",
           "correct": false,
           "why": "This can work for a single sitting. Over several weeks and three people it is slow and easy to get wrong: one missed or outdated file and the parts drift apart. A shared Project holds one set of material for everyone."
         },
@@ -444,7 +444,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ask for an outline first, correct it, then have Claude write the article from that outline.",
+          "text": "Ask for an outline first so you can correct it, then have Claude write the article from it.",
           "correct": true,
           "why": "Correct. The outline is a cheap checkpoint. Fixing the direction there is far easier than rewriting a finished article."
         },
@@ -456,7 +456,7 @@
         },
         {
           "id": "c",
-          "text": "Ask for the full article twice in separate chats, then choose the better of the two versions.",
+          "text": "Ask for the full article twice in separate chats, so the lead can choose the better version.",
           "correct": false,
           "why": "Both versions could share the same wrong direction. There is still no checkpoint where the lead shapes the plan."
         },
@@ -480,7 +480,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ask for twenty varied names, then shortlist them against the team's criteria in a follow-up.",
+          "text": "Ask for twenty varied names so there's a real choice, then shortlist against the team's criteria.",
           "correct": true,
           "why": "Correct. Naming is a brainstorming task: generate many varied options first, then narrow them down in a separate step."
         },
@@ -498,7 +498,7 @@
         },
         {
           "id": "d",
-          "text": "Ask for one name together with a detailed explanation of why it is the best possible choice.",
+          "text": "Ask for one name with a detailed explanation of why it is the best choice, so the team can judge it.",
           "correct": false,
           "why": "A justification doesn't make the name better. With only one option, the team still has nothing to choose from."
         }
@@ -540,7 +540,7 @@
         },
         {
           "id": "e",
-          "text": "Use the same short prompt for both stages, so that the two outputs stay consistent with each other.",
+          "text": "Reuse one short prompt, worded the same way, for the analysis stage and the report stage.",
           "correct": false,
           "why": "The stages are different kinds of work. A prompt written for one won't give the other what it needs."
         }
@@ -558,7 +558,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Use one clear prompt with the notes, audience and length, then review the result.",
+          "text": "Use one clear prompt with the notes, audience and length, and review it.",
           "correct": true,
           "why": "Correct. This is a small, single task with all the material at hand. One well-built prompt is enough; extra stages add work without adding quality."
         },
@@ -594,7 +594,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Reply in the same chat saying the readers are close teammates who would like a warm, casual tone.",
+          "text": "Reply in the same chat saying the readers are close teammates, so the tone should be warm and casual.",
           "correct": true,
           "why": "Correct. The gap was missing context about the readers and tone. Saying it directly fixes the cause."
         },
@@ -612,7 +612,7 @@
         },
         {
           "id": "d",
-          "text": "Switch to a different model, since the current one seems stuck on a formal writing style.",
+          "text": "Switch to a different model, which may handle informal writing better.",
           "correct": false,
           "why": "The model isn't stuck; it was never told the tone. The fix is in the request, not the model."
         }
@@ -690,7 +690,7 @@
         },
         {
           "id": "d",
-          "text": "It was sent in an existing chat when a new chat would have kept the quotes.",
+          "text": "It was sent in an existing chat, and a new chat would have kept the quotes since it starts clean.",
           "correct": false,
           "why": "Nothing suggests the chat history caused this. A new chat with the same request would have the same gap."
         }
@@ -726,7 +726,7 @@
         },
         {
           "id": "d",
-          "text": "Edit the early message that gave the wrong budget and carry on from that edited point.",
+          "text": "Edit the early message that gave the wrong budget so the figure is gone, then carry on from there.",
           "correct": false,
           "why": "Tempting, because editing that message does remove the wrong figure. But the chat then carries on from that point, so every decision made later is no longer part of it (and depending on the version of claude.ai, may be gone). A fresh prompt can keep those decisions and drop the mistake."
         }
@@ -750,7 +750,7 @@
         },
         {
           "id": "b",
-          "text": "List the brand rules for posts, including the hashtags that must never be used.",
+          "text": "List the brand's post rules, including banned hashtags, since Claude can't guess them.",
           "correct": true,
           "why": "Correct. A missing constraint. Claude can't follow brand rules it hasn't been told."
         },

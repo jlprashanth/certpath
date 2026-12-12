@@ -33,7 +33,8 @@ Users are beginners: plain English, short screens, fast.
   `js/store.js` localStorage, `SCHEMA_VERSION`, migrations, export/import
 - `content/courses.json`, `content/<course>/course.json`, `content/<course>/dN.json`
 - `scripts/check-content.mjs`, `scripts/serve.mjs`, `scripts/make-icons.mjs`
-- `tests/learning.test.mjs` (node:test), `tests/smoke.mjs` (Playwright)
+- `scripts/answer-cues.mjs` (answer-giveaway checks used by the content check)
+- `tests/learning.test.mjs`, `tests/answer-cues.test.mjs` (node:test), `tests/smoke.mjs` (Playwright)
 - Full format reference: `docs/CONTENT-FORMAT.md`
 
 **New JS/CSS/icon file?** Add it to `SHELL` in `sw.js` — the content check
@@ -80,9 +81,11 @@ fails otherwise. Content files are discovered automatically.
   matches `selectCount`. No "all/none/both of the above" and no references to
   option letters (options are shuffled).
 - **Wrong options must be believable:** in every question, at least two wrong
-  options are reasonable moves a capable professional might make, with a
-  reason attached ("so that…", "since…"), wrong for a specific reason the
-  `why` explains. At most one stock trap per question (expert role, bigger
+  options are reasonable moves a capable professional might make, wrong for a
+  specific reason the `why` explains. Write right and wrong options the same
+  way: about half of each carry a short reason. Nothing on the surface (a
+  reason clause, length, an opening word, a 'then' two-step) may point to the
+  answer; the check script warns on these. At most one stock trap per question (expert role, bigger
   model, "be accurate/careful", regenerate). A stock trap can be the right
   answer when the guide supports it (e.g. choosing a model in Domain 3, or a
   role that sets a reviewing lens). Don't make the correct option the only one
@@ -96,7 +99,7 @@ fails otherwise. Content files are discovered automatically.
 ## Release checklist
 
 1. `node scripts/check-content.mjs` passes.
-2. `node --test tests/learning.test.mjs` passes; run `node tests/smoke.mjs` if Playwright is available.
+2. `node --test tests/learning.test.mjs tests/answer-cues.test.mjs` passes; run `node tests/smoke.mjs` if Playwright is available.
 3. **Bump `APP_VERSION` in `sw.js`** — otherwise installed apps keep the old code.
 4. Changed the stored progress shape? Bump `SCHEMA_VERSION` in `js/store.js`
    and add a migration (never edit old migrations).
