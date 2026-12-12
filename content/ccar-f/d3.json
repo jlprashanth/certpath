@@ -1,7 +1,315 @@
 {
   "schemaVersion": 1,
   "domainId": "d3",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-3A-01",
+      "skillId": "3A",
+      "title": "CLAUDE.md levels, imports and path-scoped rules",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Where you save an instruction decides who gets it: `~/.claude/CLAUDE.md` is just for you, the repository's CLAUDE.md is for the whole team. Rules that matter only for some files go in `.claude/rules/` with a `paths:` pattern, so they load only when Claude works on those files.",
+        "plainWords": "CLAUDE.md is a standing brief that Claude Code reads into every session. The exam expects three levels:\n\n• User: `~/.claude/CLAUDE.md`. Your own preferences, in all your projects. It lives in your home folder, not in the repository, so teammates never get it.\n• Project: `CLAUDE.md` or `.claude/CLAUDE.md` in the repository. It is committed, so everyone who clones or pulls gets it.\n• Directory: a `CLAUDE.md` inside a subfolder, for that part of the code.\nThe docs add two more: an organization-wide managed file, and `CLAUDE.local.md` next to the project file for your private notes on one project (add it to `.gitignore`).\n\nThe files don't replace each other; they are all added to context. Files in the folders above where you start load at launch, broadest first, so the one nearest your working folder is read last. A subfolder's CLAUDE.md loads later, the first time Claude reads or edits a file in that folder. If two files disagree, Claude may follow either one, so remove the conflict.\n\nTo check which memory files are in play, the exam names `/memory`. (Today `/memory` lists the files and opens them for editing; `/context all` shows the ones actually loaded.)\n\nKeep it modular:\n• `@path/to/file` inside a CLAUDE.md imports that file. The path is relative to the CLAUDE.md that holds it, so each package can import just the standards that apply to it. Imports organize; they don't save context, because imported files load too.\n• `.claude/rules/` holds one file per topic, such as `security.md` or `api-conventions.md`. A rule without frontmatter loads every session. A rule whose YAML frontmatter has a `paths:` list of glob patterns loads only when Claude works on a matching file (see the third example).\n\nA glob matches files by name wherever they sit. A subfolder CLAUDE.md can't do that: it covers only its own folder.",
+        "examples": [
+          {
+            "title": "QA: a fixture rule only one tester had",
+            "body": "Situation: a QA automation lead wrote \"Build test users with the `make_user()` fixture; never hard-code emails or passwords\" into `~/.claude/CLAUDE.md`. The lead's generated tests follow it. A contractor's tests, written with Claude Code in the same repository, are full of hard-coded logins.\n\nGood move: move the rule into the repository's `CLAUDE.md` (or a `.claude/rules/testing.md`) and commit it.",
+            "why": "A user-level file stays on one machine. Only files in the repository reach everyone who clones it, including the contractor and the CI runner."
+          },
+          {
+            "title": "Developer: each package imports only its own standards",
+            "body": "Situation: a monorepo keeps shared standards in `docs/standards/`. The billing package's maintainers say only money handling and API errors apply to them. Their `packages/billing/CLAUDE.md`:\n```markdown\nBilling service. Amounts are integer cents.\n- Money rules: @../../docs/standards/money.md\n- Error format: @../../docs/standards/api-errors.md\n```\nThe web package's CLAUDE.md imports `accessibility.md` instead.",
+            "why": "The maintainers, who know the package, choose what applies, so each package gets the right standards and nothing else. The paths are relative to the CLAUDE.md that holds them."
+          },
+          {
+            "title": "Architect: one rule for Dockerfiles in 14 services",
+            "body": "Situation: every service folder has its own `Dockerfile`, and the platform team has two rules for them. A CLAUDE.md in each of the 14 service folders would mean 14 copies to keep in step, and a 15th service would start with none.\n\nGood move: one file, `.claude/rules/dockerfiles.md`:\n```markdown\n---\npaths:\n  - \"**/Dockerfile\"\n---\n- Pin base images to a version tag, never latest.\n- Run the app as a non-root user.\n```",
+            "why": "The glob matches by file name in any folder, so new services are covered automatically, and the rule loads only when Claude works on a Dockerfile."
+          }
+        ],
+        "ruleOfThumb": "Team rules go in the repository, personal ones in your home folder, and a rule for one kind of file gets a `paths:` glob.",
+        "commonTrap": "Putting team conventions in `~/.claude/CLAUDE.md`. They work on your machine, so you never notice that nobody else has them. A close second: copying the same rules into many subfolder CLAUDE.md files when one glob rule would cover them all."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-3A-01",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Code Generation with Claude Code. For months, Claude Code has written logs in the team's structured format whenever Priya uses it on the orders service. A new hire's sessions on the same repository keep using plain `print()` calls. The repository has no CLAUDE.md; Priya wrote the logging rule into `~/.claude/CLAUDE.md` early on. What should the team do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the logging rule into a `CLAUDE.md` at the repository root and commit it.",
+          "correct": true,
+          "why": "Correct. The user-level file never leaves Priya's machine. A committed project CLAUDE.md reaches everyone who clones or pulls, including future hires and the CI runner."
+        },
+        {
+          "id": "b",
+          "text": "Send the new hire a copy of Priya's `~/.claude/CLAUDE.md` so both machines have the same rule.",
+          "correct": false,
+          "why": "It fixes one laptop for now. The next hire, the CI runner and any later change to the rule are all missed, because nothing is under version control."
+        },
+        {
+          "id": "c",
+          "text": "Put the rule in a `CLAUDE.local.md` at the repository root.",
+          "correct": false,
+          "why": "`CLAUDE.local.md` is for personal notes on one project and belongs in `.gitignore`, so it isn't shared either."
+        },
+        {
+          "id": "d",
+          "text": "Ask the new hire to paste the logging rule into the first prompt of each session, as the session will then follow it.",
+          "correct": false,
+          "why": "It works only while someone remembers to paste it, and only for that one person."
+        }
+      ],
+      "takeaway": "Instructions the whole team needs belong in the project CLAUDE.md under version control; `~/.claude/CLAUDE.md` is personal.",
+      "difficulty": 1,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-02",
+      "skillId": "3A",
+      "scenario": 4,
+      "covers": [
+        "3.3"
+      ],
+      "stem": "Developer Productivity with Claude. Your team builds the productivity agent in a monorepo and works on it with Claude Code. GraphQL schema files (`*.graphql`) sit in a dozen packages, and you have five conventions for them. You want those conventions in context only when Claude works on a schema file. Which setup does that?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "`.claude/rules/graphql.md` with frontmatter `paths: [\"**/*.graphql\"]`, so the conventions load only for schema files.",
+          "correct": true,
+          "why": "Correct. `paths` is the frontmatter key Claude Code reads in a rule file. The rule loads when Claude reads or edits a matching file, in any package."
+        },
+        {
+          "id": "b",
+          "text": "`.claude/rules/graphql.md` with YAML frontmatter `globs: [\"**/*.graphql\"]` above the conventions.",
+          "correct": false,
+          "why": "A rule file reads only the `paths` key and ignores other keys without an error. This rule would load in every session, like a rule with no frontmatter."
+        },
+        {
+          "id": "c",
+          "text": "A `CLAUDE.md` in each of the twelve packages that has schema files, holding the same five conventions so each package has them.",
+          "correct": false,
+          "why": "It works, but there are twelve copies to keep in step, and a new package starts without them. A glob covers the files wherever they are."
+        },
+        {
+          "id": "d",
+          "text": "A section in the root `CLAUDE.md` headed \"Only for .graphql files\".",
+          "correct": false,
+          "why": "The root CLAUDE.md loads in every session. The heading asks Claude to judge relevance; it doesn't keep the text out of context."
+        }
+      ],
+      "takeaway": "For conventions tied to a file type, use a `.claude/rules/` file with `paths:` globs; it loads only when Claude works on matching files.",
+      "difficulty": 1,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-03",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Code Generation with Claude Code. Two developers on the same branch get different results: Claude adds type hints to every new function for Sam, but never for Lee. Both say the type-hint rule \"is in CLAUDE.md\", and neither has changed anything this week. What is the best first step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In a session on each machine, run `/memory`, then open and compare the memory files each one lists.",
+          "correct": true,
+          "why": "Correct. `/memory` shows which memory files are in play, so you can see whether the rule sits in a shared file or in one person's user-level or local file. (In current Claude Code, `/context all` also lists the files actually loaded.)"
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude in each session to list all the instructions it is currently following, then compare the two answers.",
+          "correct": false,
+          "why": "That is Claude's own account, which can leave things out or reword them. The list of loaded files is the evidence."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the rule in capitals at the top of the root CLAUDE.md so it can't be missed.",
+          "correct": false,
+          "why": "It may change the symptom, but you still don't know why the two setups differ, and you may now have two copies of the rule in different files."
+        },
+        {
+          "id": "d",
+          "text": "Have both developers delete their `~/.claude` folders and start from the same state.",
+          "correct": false,
+          "why": "Destructive: it wipes personal settings, skills and memory, and still doesn't show where the rule lived."
+        }
+      ],
+      "takeaway": "When behavior differs between people or sessions, check which memory files are loaded (`/memory`) before rewriting instructions.",
+      "difficulty": 2,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-04",
+      "skillId": "3A",
+      "scenario": 5,
+      "covers": [
+        "3.3",
+        "3.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job runs Claude Code on every pull request. The root CLAUDE.md has grown to 600 lines: database migration rules, Terraform rules, frontend rules, and an 80-line release checklist used only when someone cuts a release. Even a pull request that fixes a typo in the docs loads all of it. Which TWO changes cut what a typical review loads, without losing any conventions? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move each area's conventions into its own `.claude/rules/` file with a `paths:` glob for that area's files.",
+          "correct": true,
+          "why": "Correct. Path-scoped rules load only when Claude works on matching files, so a docs-only review never pulls in the Terraform or migration rules."
+        },
+        {
+          "id": "b",
+          "text": "Turn the release checklist into a skill, so it loads only when someone invokes it.",
+          "correct": true,
+          "why": "Correct. A procedure used now and then belongs in a skill: its body loads when used, while CLAUDE.md loads every time."
+        },
+        {
+          "id": "c",
+          "text": "Split CLAUDE.md into one file per area and `@import` all of them from the root CLAUDE.md.",
+          "correct": false,
+          "why": "Tidier, but imported files load together with the CLAUDE.md that imports them, so every review still loads all 600 lines."
+        },
+        {
+          "id": "d",
+          "text": "Add a line at the top of CLAUDE.md telling Claude to skip any section that doesn't apply to the files in the diff.",
+          "correct": false,
+          "why": "The text still loads on every run; the line only asks Claude to look past it."
+        },
+        {
+          "id": "e",
+          "text": "Pass `--max-turns 2` to the review command to keep each run small.",
+          "correct": false,
+          "why": "`--max-turns` caps how many agentic turns a `-p` run takes. It doesn't change what loads, and it can cut a real review short."
+        }
+      ],
+      "takeaway": "Imports organize CLAUDE.md but don't shrink it; path-scoped rules and on-demand skills keep irrelevant instructions out of context.",
+      "difficulty": 2,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-05",
+      "skillId": "3A",
+      "scenario": 4,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Developer Productivity with Claude. Engineers start Claude Code in `services/search/` of your monorepo. The root `CLAUDE.md` says \"log with structlog\". `services/search/CLAUDE.md` says \"log with the standard logging module\". `services/search/indexer/CLAUDE.md` explains the indexer's job queue. The logging style flips between sessions, and answers about the queue stay vague until Claude opens an indexer file. Which TWO statements explain this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Both logging rules are in context together: the files are combined, not overridden, so Claude may follow either one.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md files from the working folder and the folders above it are all loaded and added together. Conflicting instructions make the choice arbitrary; remove one of them."
+        },
+        {
+          "id": "b",
+          "text": "The indexer's CLAUDE.md loads only once Claude reads or edits a file in `indexer/`.",
+          "correct": true,
+          "why": "Correct. A CLAUDE.md in a subfolder below the working folder loads on demand, not at launch."
+        },
+        {
+          "id": "c",
+          "text": "Only `services/search/CLAUDE.md` is loaded, as the file nearest the working folder replaces the ones above it entirely.",
+          "correct": false,
+          "why": "Nothing is replaced. The nearer file is read later, but the root file stays in context too, which is why the conflict shows up."
+        },
+        {
+          "id": "d",
+          "text": "The root CLAUDE.md is skipped: Claude Code reads only the CLAUDE.md in the folder where it starts.",
+          "correct": false,
+          "why": "Files in the folders above the working folder load at launch as well. If the root file were skipped, the logging style wouldn't flip."
+        },
+        {
+          "id": "e",
+          "text": "Every CLAUDE.md under the working folder loads at launch, so the vague answers point to a weak indexer file.",
+          "correct": false,
+          "why": "Subfolder files don't load at launch. The indexer file may be fine; it just isn't in context until Claude works in that folder."
+        }
+      ],
+      "takeaway": "CLAUDE.md files add up rather than override; files above the working folder load at launch, and subfolder files load when Claude works there.",
+      "difficulty": 3,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-06",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.3"
+      ],
+      "stem": "Code Generation with Claude Code. A team adds `.claude/rules/handlers.md`:\n```markdown\n---\npaths:\n  - \"src/api/*.py\"\n---\nEvery handler validates input with the shared schema helpers.\n```\nThe rule shows up when Claude edits `src/api/auth.py`, but not when it edits `src/api/v2/orders/create.py`. What is the cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In `src/api/*.py`, the `*` matches files directly in `src/api/` only; reaching subfolders needs `src/api/**/*.py`.",
+          "correct": true,
+          "why": "Correct. `**` matches any depth of folders, while a single `*` stays inside one folder, like the docs' `src/components/*.tsx` example."
+        },
+        {
+          "id": "b",
+          "text": "Path-scoped rules are read only at launch, so the session has to restart before the rule covers more files.",
+          "correct": false,
+          "why": "Path-scoped rules load during the session, when Claude reads or edits a matching file. A restart wouldn't change what the pattern matches."
+        },
+        {
+          "id": "c",
+          "text": "Rule files reach only files in the folder that holds `.claude`, so `src/api/v2/` needs its own CLAUDE.md.",
+          "correct": false,
+          "why": "Patterns are relative to the folder that holds `.claude`, and can reach any depth below it. A subfolder CLAUDE.md is the workaround the rule was meant to replace."
+        },
+        {
+          "id": "d",
+          "text": "Patterns with folders in them need the frontmatter key `globs:`; `paths:` is for single files.",
+          "correct": false,
+          "why": "`paths` is the only key Claude Code reads in a rule file, for any glob. A `globs` key would be ignored."
+        }
+      ],
+      "takeaway": "In `paths:` globs, `*` stays in one folder and `**` reaches every folder below; test a rule on a file deep in the tree.",
+      "difficulty": 3,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-3A-01",
+      "skillId": "3A",
+      "title": "Watch CLAUDE.md files and rules load",
+      "goal": "Build a tiny practice project with a project CLAUDE.md, an import, a subfolder CLAUDE.md and a path-scoped rule, see when each one reaches Claude, then decide where five instructions belong.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: open \"How Claude remembers your project\" (the memory page) on code.claude.com and read \"Choose where to put CLAUDE.md files\", \"How CLAUDE.md files load\" and \"Path-specific rules\". Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `memory-lab`, create these made-up files with any text editor.\n`CLAUDE.md`:\n```markdown\n# Practice project\n- Write every date as YYYY-MM-DD.\n- Style notes: @docs/style.md\n```\n`docs/style.md`:\n```markdown\nEnd every summary with the line: (practice bot)\n```\n`.claude/rules/csv.md`:\n```markdown\n---\npaths:\n  - \"**/*.csv\"\n---\nWhen you read a CSV file, state its row count first.\n```\n`reports/CLAUDE.md`:\n```markdown\nIn this folder, amounts are in cents.\n```\n`reports/sales.csv`:\n```text\nday,amount\n2026-01-05,1250\n2026-01-06,980\n```",
+        "Claude Code path: start `claude` inside `memory-lab`. Run `/memory` and note the files it lists. Then run `/context all` and look under Memory files. Write down which of your files are loaded before you ask anything.",
+        "Claude Code path: ask \"Summarize reports/sales.csv.\" Watch for a line saying a file was loaded, then run `/context all` again. Does the answer give the row count first, treat amounts as cents, write dates as YYYY-MM-DD and end with (practice bot)? No-key path: from the docs, write down when a subfolder CLAUDE.md loads and when a rule with `paths:` loads.",
+        "Paper (everyone): decide where each instruction belongs: user (`~/.claude/CLAUDE.md`), project (`CLAUDE.md`), local (`CLAUDE.local.md`), a rule with `paths:`, or a subfolder CLAUDE.md.\n(1) \"I like short answers.\"\n(2) \"Run the tests with `make test`.\"\n(3) \"My local test database is on port 5433.\"\n(4) \"Every `.sql` file, in any service, uses snake_case table names.\"\n(5) \"The `legacy/` folder is frozen; don't refactor it.\"",
+        "Check your answers: (1) user; (2) project; (3) local, with `CLAUDE.local.md` in `.gitignore`; (4) a rule in `.claude/rules/` with `paths: [\"**/*.sql\"]`; (5) a CLAUDE.md inside `legacy/`, since it is one folder (a rule with `paths: [\"legacy/**/*\"]` also works). In step 3, the root CLAUDE.md and its import were loaded at launch; the subfolder CLAUDE.md and the CSV rule arrived only when Claude read the CSV file."
+      ],
+      "checklist": [
+        "I created (or read about) a project CLAUDE.md with an @import, a subfolder CLAUDE.md and a rule with `paths:`",
+        "I saw that the subfolder file and the path-scoped rule load only when Claude works on a matching file",
+        "I placed all five instructions and compared them with the key",
+        "I can say why `~/.claude/CLAUDE.md` never reaches teammates"
+      ],
+      "safetyNote": "Use a new, empty practice folder with only the made-up files above. Don't run this inside a real repository, and don't put real names, keys or customer data in any CLAUDE.md. Delete the folder when you are done.",
+      "reviewed": false
+    }
+  ]
 }

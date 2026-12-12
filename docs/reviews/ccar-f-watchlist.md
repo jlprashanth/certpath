@@ -74,3 +74,33 @@ stable API behavior.
 
 None used in Domain 1. (Batch figures — 50% savings, up to 24 hours — arrive
 with D4 and must be cited from the Batch docs and listed here.)
+
+## CLAUDE.md and rules — [Memory](https://code.claude.com/docs/en/memory), [Commands](https://code.claude.com/docs/en/commands)
+
+Added on 2026-12-12 (M14, Domain 3).
+
+- **High — guide and docs differ.** `/memory`: the guide says it verifies
+  which memory files are loaded. The docs say `/memory` lists memory file
+  locations (including files that don't exist yet) and opens them; `/context
+  all` lists the files actually loaded under **Memory files**, and subfolder
+  files don't appear there until they load. Lesson teaches `/memory` for the
+  exam plus one line on `/context all`. — l-3A-01, q-3A-03, m-3A-01
+- **Med — docs add to the guide.** Levels: the guide names user, project
+  (`.claude/CLAUDE.md` or root `CLAUDE.md`) and directory. The docs add a
+  managed policy file and `CLAUDE.local.md` (personal, gitignored, appended
+  after `CLAUDE.md` in the same folder). — l-3A-01, q-3A-01, m-3A-01
+- **Med.** Load order: folders above the working folder load at launch,
+  highest first, concatenated (no overriding); subfolder CLAUDE.md files load
+  when Claude reads, writes or edits a file there. — l-3A-01, q-3A-05, m-3A-01
+- **Med.** `@path` imports: relative to the importing file, up to four hops;
+  they load with the importing file (no context saving); paths outside the
+  working folder need a one-time approval. — l-3A-01, q-3A-04
+- **Med — wording differs slightly.** Path-scoped rules: the guide says they
+  load "when editing matching files"; the docs say when Claude uses Read,
+  Write or Edit on a matching file (or a Bash read such as `cat`). Lesson says
+  "works on". — l-3A-01, q-3A-06
+- **Med.** `paths` is the only frontmatter field read from a rule; other keys
+  are ignored silently, and bad YAML makes the rule load as if it had no
+  `paths`. — q-3A-02
+- **Low.** Glob semantics: `*` stays in one folder, `**` any depth; brace
+  expansion allowed. — q-3A-06, l-3A-01
