@@ -7,7 +7,7 @@
       "skillId": "3.1",
       "title": "The right tool for the job",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Picking a Claude capability is like packing a bag: take what the trip needs, not everything you own. First name what the task needs that a plain chat can't give, then add the one tool that gives it.",
         "plainWords": "Most tasks need only a plain chat. Reach for something more when the task needs something a chat can't give it:\n• Plain chat: a one-off question or draft where you can paste in everything Claude needs.\n• Project: work you come back to, with the same files (its knowledge) and standing instructions every time.\n• Artifact: something you'll keep editing, come back to or share, like a document, a table or a small tool. It opens beside the chat.\n• Research: a question that needs many sources gathered, compared and cited. For one quick fact, an ordinary chat that searches the web is enough.\n• Code-run analysis: exact numbers or charts from a data file, or a real Excel, Word, PowerPoint or PDF file.\n• Skill: a procedure or template you want followed the same way every time, in any chat.\n• Connector: live information from an app such as Google Drive, Gmail or a calendar, instead of a pasted copy that goes out of date.\n• Memory: context about you and your work that carries from one chat to the next, so you don't repeat it.\n\nTools combine. A weekly report might use a Project for the standing instructions, a connector for this week's data and code for the totals. But each extra tool adds setup and uses more of your plan's usage, so pick the smallest set that does the job.\n\nMost of these are on every plan. Research needs a paid plan, and at work your admin decides what's turned on. Names and menus differ between versions of claude.ai, but the idea stays the same.",
@@ -37,7 +37,7 @@
       "skillId": "3.2",
       "title": "Match the model and effort to the task",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Choosing a model is like choosing a vehicle: a bike for a quick errand, a truck for moving house. Match the model and effort to how hard and how important the task is, and remember that no engine helps if you gave it the wrong address.",
         "plainWords": "The model menu next to the send button holds three settings:\n• Model: more capable models handle harder reasoning and long, detailed material better. Faster, lighter models answer sooner and use less of your plan's usage. At the time of writing, the menu lists models such as Haiku, Sonnet and Opus, with others on some plans. What you see depends on your plan and, at work, on your admin.\n• Effort: how much work Claude puts into each reply. Higher effort is more thorough, but slower, and it uses up your plan faster. Low or medium suits routine tasks.\n• Thinking: on some models, a switch that lets Claude reason before it answers. On the newest models it's always on, so you pick a lower effort to make it think less.\n\nYou can change these at any point in a chat; the change applies from the next reply.\n\nHow to choose:\n• Go bigger (a more capable model, more effort) when the task needs several steps of reasoning, careful reading of long or conflicting material, or when a mistake would be costly.\n• Go lighter when the task is routine, repeated or low stakes, or when you need many quick answers. If the lighter setting does the job, it's the right choice, not a compromise.\n• Diagnose first. If the output is wrong because Claude didn't have the facts, the instructions or the right file, a bigger model or more effort won't fix it. Fix the context.\n\nBe ready to defend your choice: what would the alternative cost in quality, speed or usage?",
@@ -67,7 +67,7 @@
       "skillId": "3.3",
       "title": "Keep Claude's context clean",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Context is like a desk: the more piles you leave on it, the harder it is to find what matters. Clear it with a fresh start and a summary, file what lasts in a Project, keep memory tidy, and use an incognito chat when nothing should be kept.",
         "plainWords": "Everything in a chat stays in play. In a long chat, early mistakes, dropped ideas and old figures can creep back into new answers. Long chats also use more of your plan's usage, and claude.ai may condense older parts to make room, so details can blur.\n\nYour moves:\n• Restart: when a chat drifts, keeps repeating an old mistake, or you move on to a different task, start a new chat.\n• Summarize: before you restart, ask Claude for a short summary of the decisions and open questions, check it, and paste it into the new chat.\n• Persist to a Project: put what you'll need again and again (key files, standing instructions, a running list of decisions) into a Project. Chats in a Project don't see each other, so anything that must carry over goes into its knowledge or instructions.\n• Rely on memory: Claude can remember context about you and your work, such as your role, your team and ongoing work, and bring it into new chats. Each Project keeps its own memory, apart from other Projects. Memory is useful background, not a record of exact facts.\n\nKeep memory tidy. Every so often, look at what Claude remembers in Settings, fix what's wrong and delete what's out of date. You can also tell Claude in a chat to remember or forget something.\n\nWhen nothing should be kept, use an incognito chat. It isn't saved to your chat history or to memory, and it doesn't use your memory. It works only outside Projects, and it doesn't make it fine to share data your rules say to keep out. To skip memory but keep the chat, turn memory off for that one chat before your first message.",
@@ -83,9 +83,9 @@
             "why": "Memory keeps what came up in past chats, and it doesn't know when things change. A quick review removes stale details before they end up in a staff email."
           },
           {
-            "title": "Communications: a chat nobody needs to keep",
-            "body": "Situation: a communications officer wants help wording a personal note to a neighbor about a noisy renovation. It has nothing to do with work, and they don't want it shaping Claude's suggestions in their work chats.\n\nGood move: start an incognito chat, write the note, copy what they need, and close the chat.",
-            "why": "An incognito chat isn't saved to the chat history or to memory, so this one-off personal task stays out of their work context."
+            "title": "Operations: rehearsing a difficult customer call",
+            "body": "Situation: a customer support lead wants to practice a hard call before coaching new staff. They ask Claude to play an angry customer, using an invented name, order and complaint.\n\nGood move: start an incognito chat, run the role-play, copy the phrases that worked into the team notes, and close the chat.",
+            "why": "An incognito chat isn't saved to the chat history or to memory, so the made-up customer and complaint don't turn up later in Claude's suggestions as if they were facts about real work."
           }
         ],
         "ruleOfThumb": "Long and drifting: summarize and restart. Needed again: put it in a Project. About you: let memory hold it, and review it. Not to be kept: go incognito.",
@@ -128,7 +128,7 @@
       "takeaway": "When a question needs many current sources gathered, compared and cited, use Research.",
       "difficulty": 1,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-02",
@@ -164,7 +164,7 @@
       "takeaway": "For exact numbers or charts from a data file, ask Claude to use code.",
       "difficulty": 1,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-03",
@@ -206,7 +206,7 @@
       "takeaway": "Put what stays the same in a Project, and use a connector for data that keeps changing.",
       "difficulty": 2,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-04",
@@ -242,7 +242,7 @@
       "takeaway": "For context about you and your work that should follow you into new chats, use memory, and review what it saves.",
       "difficulty": 2,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-05",
@@ -258,9 +258,9 @@
         },
         {
           "id": "b",
-          "text": "An artifact for the volunteer sign-up sheet the team keeps updating and sharing.",
+          "text": "An artifact for the volunteer schedule the coordinator keeps updating and shares with the team.",
           "correct": true,
-          "why": "Correct. An artifact opens beside the chat and can be edited, revisited and shared, which suits a sheet the team keeps updating."
+          "why": "Correct. An artifact opens beside the chat, and the coordinator can keep editing it, come back to it and share it, which suits a schedule one person keeps up to date for others to read."
         },
         {
           "id": "c",
@@ -284,7 +284,7 @@
       "takeaway": "Match each task to what it needs: a chat for one-offs, an artifact for something you keep editing and share, and bigger tools only when the task calls for them.",
       "difficulty": 3,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-06",
@@ -320,7 +320,7 @@
       "takeaway": "For a procedure people must follow the same way wherever they work, use a shared Skill rather than Project instructions or personal settings.",
       "difficulty": 3,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-01",
@@ -356,7 +356,7 @@
       "takeaway": "For simple, repeated, low-stakes tasks, a faster, lighter setting is the right choice, not a compromise.",
       "difficulty": 1,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-02",
@@ -392,7 +392,7 @@
       "takeaway": "When the inputs are complete but the answer is shallow on a complex, high-stakes task, move to a more capable model and a higher effort.",
       "difficulty": 1,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-03",
@@ -428,7 +428,7 @@
       "takeaway": "When output is generic or gets your own facts wrong, add the missing context before changing the model or effort.",
       "difficulty": 2,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-04",
@@ -470,7 +470,7 @@
       "takeaway": "Choose the setting per task: lighter for routine work, more capable and more effort for complex, high-stakes work.",
       "difficulty": 2,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-05",
@@ -512,7 +512,7 @@
       "takeaway": "Defend a model choice with evidence about this task's quality, speed and cost; a lighter setting that does the job as well is the better choice.",
       "difficulty": 3,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-06",
@@ -548,7 +548,7 @@
       "takeaway": "When the prompt and sources are complete but the task needs careful reasoning across long material with high stakes, choose more capability and effort, and still review.",
       "difficulty": 3,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-01",
@@ -584,7 +584,7 @@
       "takeaway": "When a long chat keeps pulling in outdated details, summarize what's true, check it, and start fresh.",
       "difficulty": 1,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-02",
@@ -620,7 +620,7 @@
       "takeaway": "When a chat shouldn't be saved or remembered, use an incognito chat.",
       "difficulty": 1,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-03",
@@ -662,7 +662,7 @@
       "takeaway": "When memory holds outdated details, fix those entries, in Settings or by telling Claude, instead of working around them.",
       "difficulty": 2,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-04",
@@ -698,7 +698,7 @@
       "takeaway": "For work that spans many sessions, put the files, the standing instructions and a running list of decisions in a Project.",
       "difficulty": 2,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-05",
@@ -740,7 +740,7 @@
       "takeaway": "Keep separate work in separate Projects, clear stray details from account memory, and stop a Project from using account memory when it must stay fully separate.",
       "difficulty": 3,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-06",
@@ -776,7 +776,7 @@
       "takeaway": "Keep facts that must be exact in a Project's knowledge, not in memory, and remove stale memories when the facts change.",
       "difficulty": 3,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -800,7 +800,7 @@
         "I matched three more tasks to a capability and said why"
       ],
       "safetyNote": "Use only the made-up data in the steps. Don't upload work files, customer data or anything with real names in it.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-3.2-01",
@@ -823,7 +823,7 @@
         "I named a task that would need the more capable setting"
       ],
       "safetyNote": "Use only the made-up notes in the steps. Keep the prompts short so the test uses little of your plan's usage, and don't paste real work information.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-3.3-01",
@@ -845,7 +845,7 @@
         "I restarted a chat from a summary I had checked"
       ],
       "safetyNote": "Use only the made-up picnic details. Don't put personal, work or sensitive information into memory or any chat for this mission, and only delete memories you're sure you no longer need.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }
