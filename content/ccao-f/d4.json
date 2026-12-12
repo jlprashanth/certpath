@@ -1,7 +1,292 @@
 {
   "schemaVersion": 1,
   "domainId": "d4",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-4.1-01",
+      "skillId": "4.1",
+      "title": "From question to plan: check every handoff",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A deliverable workflow is a relay race: each step hands the baton to the next. Check the baton at every handoff, because a mistake passed on early gets carried all the way to the finish.",
+        "plainWords": "Research, analysis and planning work usually runs through the same four steps:\n• Requirements: what must the final piece answer, for whom, and for which decision? Ask Claude to restate the request as a list of questions and the data each one needs, and fix that list before anything else.\n• Research with sources: gather facts with sources you can open, using research (on paid plans), web search, or documents you provide.\n• Analysis with code: when numbers must be exact, have Claude run code on the data instead of working them out in its head.\n• Synthesis: turn the checked findings into a plan people can act on: actions, owners, dates, and how you'll know it worked.\n\nEach step treats the one before it as true. A wrong figure in the research becomes a wrong chart, and then a confident recommendation built on it. Checking only at the end is harder: a polished plan hides where the mistake came in, and fixing it means redoing every step after it.\n\nSo check at each handoff, before the next step uses the output:\n• After requirements: does the list match what the person asking really needs?\n• After research: open the sources behind the facts you'll use.\n• After analysis: did it use all the data, and does one figure match when you work it out yourself?\n• After synthesis: does every action trace back to a checked finding?\n\nPass on only the checked result, such as a short list of findings, not the whole long chat. In newer versions of claude.ai, Claude can work through several steps on its own from one request. You can still ask it to stop after each step and show its sources and working, so you can check before it moves on.",
+        "examples": [
+          {
+            "title": "QA: a test plan that starts from the right requirements",
+            "body": "Situation: a QA analyst uses Claude to go from a user story to test cases, and later to a test summary for the release meeting.\n\nGood move: first, ask Claude to list every requirement it finds in the story. The analyst compares the list with the story and sees it left out \"orders over $500 need a manager's approval\". They add it, and only then ask for test cases from the corrected list.",
+            "why": "If that rule had been missed at the start, no test would have covered it, and the summary would have reported \"all tests passed\" for a release with an untested rule."
+          },
+          {
+            "title": "Operations: a staffing plan for the holiday rush",
+            "body": "Situation: an operations manager asks Claude to analyze last year's hourly sales with code, then suggest staffing levels for each store.\n\nGood move: before asking for the plan, they compare the analysis with a figure they already trust. Claude's December total is $40,000 lower than the finance report. The code had skipped rows with a blank store name. They fix the data and redo the analysis before moving on.",
+            "why": "One comparison with a trusted total caught the gap. Without it, the plan would have put too few staff in the busiest stores, and nothing in the finished plan would have shown why."
+          },
+          {
+            "title": "HR: a hybrid-work proposal built on research",
+            "body": "Situation: an HR advisor uses research to see how similar companies handle hybrid work, then asks Claude to turn the findings into a proposal for leadership.\n\nGood move: between the two steps, they open the sources behind the five findings they plan to use. One describes a law in another country that doesn't apply to them. They drop it and pass only the four checked findings to the next step.",
+            "why": "The proposal now rests only on findings that apply to the company. Had the foreign rule gone through, it would have shaped the proposal and looked just as well sourced as the rest."
+          }
+        ],
+        "ruleOfThumb": "Before a step's output feeds the next step, check it: the brief matches the need, the sources say what's claimed, the numbers add up, and every action traces back to a finding.",
+        "commonTrap": "Checking only the finished plan. By then a mistake from the first step has flowed into every step after it, and the polished result hides where it came in. The other trap is feeding the whole long chat into the next step instead of a short, checked list of findings."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-4.1-01",
+      "skillId": "4.1",
+      "stem": "An operations analyst is preparing a recommendation on whether to open a second warehouse. Claude's research step has gathered regional shipping rates and warehouse rents, each with a source. Next, Claude will use these figures in a code-run cost comparison and then draft the recommendation. What should the analyst do before the comparison step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the sources behind the rates and rents, so every figure is confirmed before the comparison uses it.",
+          "correct": true,
+          "why": "Correct. The cost comparison will treat these figures as true. Checking them now stops a wrong rent or rate from flowing into the numbers and then into the recommendation."
+        },
+        {
+          "id": "b",
+          "text": "Go ahead with the comparison and check every figure once the recommendation is drafted, so all the checking happens in one pass.",
+          "correct": false,
+          "why": "One pass at the end sounds efficient, but by then a wrong figure has shaped both the comparison and the recommendation, and fixing it means redoing both."
+        },
+        {
+          "id": "c",
+          "text": "Paste the whole research chat into the comparison step, so Claude has every detail it found.",
+          "correct": false,
+          "why": "The full chat carries unchecked claims and dead ends into the next step. Pass on only the figures you have checked."
+        },
+        {
+          "id": "d",
+          "text": "Leave out the research figures and have the code-run comparison work out shipping rates from the company's own order data.",
+          "correct": false,
+          "why": "Code calculates exactly from the data it's given, but the order data doesn't contain market rates or rents. The comparison needs the outside figures, checked."
+        }
+      ],
+      "takeaway": "Check a step's output before the next step uses it; a mistake that slips through early spreads into everything after it.",
+      "difficulty": 1,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-02",
+      "skillId": "4.1",
+      "stem": "Leadership asks an HR manager for a plan to reduce staff turnover in the first year of employment. The manager will use Claude for research, an analysis of exit-survey data and the final plan. What is the best first step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to turn the request into the questions the plan must answer, and confirm that list with leadership.",
+          "correct": true,
+          "why": "Correct. Requirements come first. A confirmed list of questions keeps the research and the analysis aimed at what leadership needs to decide."
+        },
+        {
+          "id": "b",
+          "text": "Start the research on turnover best practices, so the plan is grounded in sources from the beginning.",
+          "correct": false,
+          "why": "Sources matter, but without agreed questions the research may chase topics leadership doesn't care about, and every later step inherits that."
+        },
+        {
+          "id": "c",
+          "text": "Upload the exit-survey data and have Claude analyze it with code, then shape the plan around whatever the numbers show.",
+          "correct": false,
+          "why": "Analysis without a question tends to produce interesting numbers that don't answer the request. Decide what you need to know first."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude for a full draft plan now, then add sources and figures that back it up.",
+          "correct": false,
+          "why": "This works backward: the conclusions come first and the evidence is fitted to them afterward, so weak points stay hidden."
+        }
+      ],
+      "takeaway": "Start a deliverable workflow by agreeing on the questions it must answer; research and analysis follow from them.",
+      "difficulty": 1,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-03",
+      "skillId": "4.1",
+      "stem": "An education program manager is preparing a recommendation on after-school tutoring. The research step has been checked. In the analysis step, Claude used code on the district's attendance spreadsheet and reports a 94% attendance rate across all sessions, which seems high to the manager. Which TWO checks should come before Claude uses this result to draft the recommendation? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm the analysis used the whole spreadsheet, since a partial range of rows or dates can inflate a rate.",
+          "correct": true,
+          "why": "Correct. A high rate can come from analyzing only part of the data, such as one term or only the sessions with complete records. Checking coverage finds that quickly."
+        },
+        {
+          "id": "b",
+          "text": "Work out one school's attendance rate in the spreadsheet yourself to make sure it matches Claude's figure.",
+          "correct": true,
+          "why": "Correct. One figure you calculate on your own shows whether the code counted what you meant, for example how it treated canceled sessions."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to explain the result in plainer words, so the school board can follow it.",
+          "correct": false,
+          "why": "Plain words matter in the final recommendation, but they don't tell you whether 94% is right. Check the number before polishing how it's said."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude show the same analysis as a different kind of chart, to see whether the result still holds up from another angle.",
+          "correct": false,
+          "why": "A new chart shows the same numbers in a new way. If the calculation is wrong, the chart is wrong too."
+        },
+        {
+          "id": "e",
+          "text": "Move on to the recommendation, since results from code are calculated exactly.",
+          "correct": false,
+          "why": "Code does exactly what it was told, on the data it was given. A wrong filter or missing rows still give an exact-looking wrong number."
+        }
+      ],
+      "takeaway": "Before an analysis feeds a plan, check that it covered all the data and that one figure matches your own calculation.",
+      "difficulty": 2,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-04",
+      "skillId": "4.1",
+      "stem": "A marketing manager ran a three-step workflow to split next quarter's ad budget across regions: Claude summarized the campaign brief, ran a code-based analysis of sales by region, and drafted a budget plan. The plan recommends cutting the North region's budget because it ranks last. The manager then notices that the sales data lists \"North\" and \"north\" as separate regions, and the analysis treated them as two. What should the manager do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fix the region names in the data and redo the analysis, checking its figures so the new plan rests on correct numbers.",
+          "correct": true,
+          "why": "Correct. The error came in at the data, so everything built on it is suspect. Redo the steps from there, and check the corrected figures before they feed the plan."
+        },
+        {
+          "id": "b",
+          "text": "Edit the plan to drop the cut for North and keep the rest of its recommendations.",
+          "correct": false,
+          "why": "Splitting North in two also changed the ranking of the other regions, so the rest of the plan rests on the same wrong numbers."
+        },
+        {
+          "id": "c",
+          "text": "Tell Claude, in the chat where it drafted the plan, that the two names are the same region and ask it to revise the plan.",
+          "correct": false,
+          "why": "Claude may adjust the text without redoing the calculation, and there would be no checked figures behind the new plan. Fix the data and redo the analysis first."
+        },
+        {
+          "id": "d",
+          "text": "Send the plan with a note that the North figures may be understated, so readers can weigh the cut themselves.",
+          "correct": false,
+          "why": "A caveat warns readers but leaves a recommendation the manager already knows is built on a mistake."
+        }
+      ],
+      "takeaway": "When an early step was wrong, fix it there and redo every step built on it; patching the final plan leaves the error underneath.",
+      "difficulty": 2,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-05",
+      "skillId": "4.1",
+      "stem": "Each month, a project management office runs a three-step workflow: Claude summarizes 25 project status reports, code calculates each department's on-time rate, and Claude drafts recommendations for the steering committee. Last month it recommended a review of the Facilities department, whose on-time rate had dropped to 40%. In fact, two Facilities projects were finished: their reports said \"closed\", and the summary step had listed them as late. Which TWO changes would best stop this from happening again? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give Claude the status words the reports use and what each means, so it flags any word that isn't on the list.",
+          "correct": true,
+          "why": "Correct. The mistake started when Claude guessed what \"closed\" meant. Defined terms and a flag for unknown words stop the guess at the source."
+        },
+        {
+          "id": "b",
+          "text": "Check the summary step's status list against the reports, starting with projects marked late, before any calculation.",
+          "correct": true,
+          "why": "Correct. This is the handoff where the error slipped through. A check here catches it before the calculation and the recommendations build on it."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude, in the recommendations step, to point out any figure that looks surprising before it recommends anything.",
+          "correct": false,
+          "why": "It sounds like a safety net, but that step sees only the on-time rates, not the original reports. It can't tell a misread status from a real drop."
+        },
+        {
+          "id": "d",
+          "text": "Merge the three steps into one request so that Claude sees the reports and the figures together and can catch its own mistakes.",
+          "correct": false,
+          "why": "One request removes the handoffs where a person could check, and Claude would still be guessing what \"closed\" means."
+        },
+        {
+          "id": "e",
+          "text": "Have the steering committee compare each recommendation with the department figures before acting on it.",
+          "correct": false,
+          "why": "A final review helps, but the figures themselves were wrong. The committee would see a 40% rate that looks real."
+        }
+      ],
+      "takeaway": "Fix a workflow at the step where errors enter, and check that step's output before later steps build on it.",
+      "difficulty": 3,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.1-06",
+      "skillId": "4.1",
+      "stem": "An operations director asks for an actionable plan to reduce customer delivery complaints. Claude researched good practices, with sources, and a code-run analysis of the complaint log found three causes: late deliveries (48%), damaged goods (30%) and wrong items (22%). Claude's draft plan lists 12 well-sourced actions, but half target problems that rarely appear in the log, and none has an owner or a date. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude rebuild the plan around the three causes found, with a suggested owner, date and measure for each action.",
+          "correct": true,
+          "why": "Correct. Synthesis turns the findings into action. Tying each action to a measured cause, with an owner, a date and a measure for the director to confirm, makes the plan fit this company and usable."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to research more sources, so every action in the plan is backed by stronger evidence.",
+          "correct": false,
+          "why": "The actions are already sourced. The gap is that the plan ignores what the company's own data shows and can't be acted on."
+        },
+        {
+          "id": "c",
+          "text": "Keep the five actions with the strongest sources and send those to the director.",
+          "correct": false,
+          "why": "Strong sources show that an action works somewhere, not that it fixes this company's main causes. Some of the five may target the rare problems."
+        },
+        {
+          "id": "d",
+          "text": "Send the plan as drafted, since each action is backed by a cited source that the director can open and check for themselves.",
+          "correct": false,
+          "why": "Citations make the actions credible, but the plan still doesn't follow from the analysis or say who does what by when."
+        }
+      ],
+      "takeaway": "A good plan follows from the checked findings: each action tied to a measured cause, with an owner, a date and a measure.",
+      "difficulty": 3,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-4.1-01",
+      "skillId": "4.1",
+      "title": "A three-step mini workflow, checked at each step",
+      "goal": "Run a small extract, calculate and plan workflow with made-up data, check the output at each handoff, and see how an early mistake would have spread.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat. If Claude can't run code, turn on Settings → Capabilities → \"Create and edit files\" (called \"Code execution and file creation\" in older layouts).",
+        "Step 1, extract: paste these made-up notes and ask \"Turn these notes into a table of month, volunteers and hours per volunteer. Use the corrected figure where there is one.\" Notes: \"Volunteer days. January: 12 volunteers, 3 hours each. February: 9 volunteers, 4 hours each. March: 15 volunteers, 2 hours each. April: 11 volunteers, 3 hours each. Correction: March was 13 volunteers, not 15.\"",
+        "Check 1: compare the table with the notes. March should show 13 volunteers. If it doesn't, correct it before going on.",
+        "Step 2, calculate: ask \"Use code to calculate the total volunteer hours for each month and for all four months, and the monthly average.\"",
+        "Check 2: work out the total yourself: 36 + 36 + 26 + 33 = 131 hours, an average of 32.75 a month. If Claude's figures differ, find out why before going on.",
+        "Step 3, plan: ask \"Using only the checked table and totals above, suggest a three-step plan to raise volunteer hours by 10% next quarter. Give each step a role responsible and a date.\"",
+        "Check 3: does the plan start from 131 hours, so a target of about 144? Does every step follow from the numbers?",
+        "Think it through: if March had stayed at 15 volunteers, the total would have been 135 hours. Write one sentence on how that mistake would have changed the plan, and which check would have caught it."
+      ],
+      "checklist": [
+        "I checked the table against the notes before calculating",
+        "I checked the total myself before asking for the plan",
+        "I checked that the plan started from the checked figures",
+        "I wrote down how an early mistake would have spread"
+      ],
+      "safetyNote": "Use only the made-up figures in the steps. Don't paste real volunteer, staff or customer data. Keep prompts short: the whole mission needs only three requests.",
+      "reviewed": false
+    }
+  ]
 }

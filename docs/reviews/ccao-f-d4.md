@@ -1,0 +1,99 @@
+# Authoring notes — CCAO-F Domain 4 (Workflow Design and Integration)
+
+Written on 2026-12-12 (milestone M8). Every new item is `reviewed: false`
+until an independent review session or the owner's master review checks it.
+
+## Sources read
+
+**Official exam guide v1.1, effective 2026-12-07** (`officialGuideUrl`), read
+in full for Domain 4:
+
+- **End-to-End Deliverable Workflows:** Claude across the lifecycle of a
+  research, analysis or planning deliverable: requirements analysis, research
+  with cited sources, data analysis through code execution, and synthesis
+  into an actionable plan.
+- **Delegation and Workflow Redesign:** judging an existing workflow by
+  Delegation criteria (reversibility, stakes, need for human judgment or
+  empathy, accountability), assigning each step as AI-executed,
+  human-reviewed or human-retained, and recognizing over-delegation.
+- **Repeatable Workflow Design:** a recurring task done by hand or with
+  unstructured prompting, redesigned with Projects, Skills, connectors and
+  code-executed steps, for consistency across runs and users, and handed off
+  to a colleague who owns it afterward.
+- **Capability Communication:** for stakeholders with little AI
+  familiarity: what Claude can and can't reliably do for a proposed use case,
+  the human oversight kept, and realistic outcomes, without overstating or
+  understating.
+
+Also read: Section 1 ("design and maintain repeatable Claude-supported
+workflows for themselves and their teams"), Section 3 (candidates who support
+adoption, "use-case identification, and process reimagination", and who
+recognize "when human expertise, validation, or escalation is required"),
+Section 5's rule that items don't need published figures, and Section 6
+("deciding which steps of a workflow Claude may execute and which a person
+must retain"). The three sample items are for Domains 2, 5 and 6; none of
+their scenarios or wording was reused.
+
+**Help Center (support.claude.com)**, read on 2026-12-12:
+
+| Page | Used for |
+|---|---|
+| [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) | Projects on all plans; knowledge and instructions; classic Projects can be shared on Team and Enterprise only, with "Can view" or "Can edit"; the new version of Projects (beta) can't be shared. |
+| [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) | Instructions apply to every chat in a Project; "Context is not shared across chats within a project unless the information is added into the project knowledge base"; sharing permissions; each Project's own memory. |
+| [Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing) | Sharing a Project shares its knowledge and instructions, but "your chats will remain private unless you choose to share them"; "Can edit" lets a member change instructions and knowledge; admins can turn sharing off. |
+| [Share a chat with specific people](https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people) | A shared chat is a view-only snapshot; recipients generally can't continue it (some Team and Enterprise members may). Used to make "send them a link to your last chat" a weak handoff. |
+| [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills) | Skills teach Claude to do a task "in a repeatable way"; they improve consistency; "Skills vs. projects"; organization-provisioned Skills give everyone the same procedure; Skills need code execution. |
+| [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Custom Skills aren't visible to colleagues until shared; on Team and Enterprise a Skill can be shared (view-only for recipients, who get updates automatically) or published to the organization; test a Skill with a few different prompts. |
+| [Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) | Owners provision Skills to everyone; published items stay in the library if the author leaves. Background only; no item depends on admin steps. |
+| [Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) | Connectors read live data; "Claude inherits each person's permissions from the connected service"; on Team and Enterprise an owner enables a connector, but "each person still needs to authenticate individually". |
+| [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | In the new experience Claude can work through several steps from one request; a permission setting controls how often Claude checks with you; "for work with real consequences, like sending messages or changing important files, stay close and review what Claude does". |
+| [Use research on Claude](https://support.claude.com/en/articles/11088861-use-research-on-claude) | Research is on paid plans; it searches the web and connected tools and uses more of the plan's usage. |
+| [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) | Code execution on all plans; "perform advanced analyses on uploaded data"; the setting's names ("Create and edit files" / "Code execution and file creation"). |
+| [Claude is providing incorrect or misleading responses](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on) | Claude can be confidently wrong, may not have up-to-date information, and can produce authoritative-looking quotes that aren't grounded; don't treat it as a single source of truth; review cited sources. Main basis for 4.4. |
+
+## Conflicts and hedges
+
+- **No conflict found** between the guide and the Help Center on Domain 4.
+- **One request or many steps.** The guide describes a deliverable as a
+  lifecycle of steps with checks between them. The Help Center's new
+  unified experience says you can hand Claude a whole task and it works
+  through the steps on its own. These fit together: l-4.1-01 says newer
+  versions of claude.ai can run several steps from one request, and that you
+  can still ask Claude to stop after each step so you can check it.
+- **Classic vs. new Projects.** Handoff items rely on sharing a Project,
+  which only classic Projects on Team and Enterprise plans can do. Stems that
+  share a Project say the team is on a Team plan, and the lesson says sharing
+  is a Team and Enterprise feature that admins control.
+- **Left out on purpose:** prices, usage limits, context sizes, model
+  versions, the number of Projects on the free plan, scheduled tasks (new and
+  changing), and admin-only settings such as connector action restrictions.
+
+## Skill 4.1 — End-to-end deliverable workflows
+
+Lesson l-4.1-01, questions q-4.1-01 to q-4.1-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-4.1-01.
+
+| Lifecycle step (guide) | Items |
+|---|---|
+| Requirements analysis | q-4.1-02; lesson QA example |
+| Research with cited sources | q-4.1-01; lesson HR example |
+| Data analysis through code | q-4.1-03, q-4.1-04; lesson operations example; mission step 2 |
+| Synthesis into an actionable plan | q-4.1-06; mission step 3 |
+| Errors that spread from an early step | q-4.1-04, q-4.1-05; lesson common trap; mission step 8 |
+
+Overlap check against D1–D3: q-1.2-01 and q-1.2-05 are about splitting a
+big job into stages; D4 items assume the stages exist and test what is
+checked at each handoff and how a mistake travels. q-2.2-* verify claims in
+one output; q-4.1-01 is about *when* to check (before the next step uses the
+figures), with "check everything at the end" as the main wrong answer.
+
+Choices worth a reviewer's look:
+
+- q-4.1-04 c (tell Claude in the plan chat that the regions are the same and
+  ask it to revise) is the close distractor. Claude might recalculate, but
+  nothing guarantees it, and the manager would have no checked figures.
+- q-4.1-05 c (ask the recommendations step to flag surprising figures) is
+  wrong because that step only sees the on-time rates. A reviewer may feel
+  it is partly helpful; the `why` says why it can't catch this error.
+- l-4.1-01 hedges the new one-request experience (see "Conflicts and
+  hedges").
