@@ -147,3 +147,26 @@ test('migrate accepts current data, rejects junk and newer versions', () => {
   assert.throws(() => migrate({ hello: 1 }), (e) => e instanceof StoreError && e.code === 'invalid');
   assert.throws(() => migrate({ schemaVersion: SCHEMA_VERSION + 1 }), (e) => e instanceof StoreError && e.code === 'newer');
 });
+
+test('Start and Next skip skills in domains with no content yet', async () => {
+  const { nextSkill } = await import('../js/learning.js');
+  const skills = [
+    { id: '1A', domainId: 'd1' }, { id: '1B', domainId: 'd1' },
+    { id: '2A', domainId: 'd2' }, { id: '3A', domainId: 'd3' },
+  ];
+  const by = (pairs) => new Map(skills.map((s) => [s.id, pairs[s.id] ?? []]));
+  // d2 has nothing yet; d1 and d3 have one question per skill.
+  const c = {
+    skills,
+    questionsBySkill: by({ '1A': [{ id: 'q1' }], '1B': [{ id: 'q2' }], '3A': [{ id: 'q3' }] }),
+    lessonsBySkill: by({}),
+    missionsBySkill: by({}),
+  };
+  const cp = emptyCp();
+  assert.equal(nextSkill(c, cp, null).id, '1A', 'Start opens the first skill with content');
+  assert.equal(nextSkill(c, cp, '1B').id, '3A', 'Next after 1B skips the empty domain d2');
+  cp.answers.q1 = { attempts: 1, correct: 1, last: true, lastAt: null };
+  cp.answers.q2 = { attempts: 1, correct: 1, last: true, lastAt: null };
+  cp.answers.q3 = { attempts: 1, correct: 1, last: true, lastAt: null };
+  assert.equal(nextSkill(c, cp, null), null, 'nothing left: an empty skill is never "next"');
+});

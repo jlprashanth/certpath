@@ -3,7 +3,7 @@ import { h, focusEl } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress, updateCourse } from '../store.js';
 import { recordAnswer, answersLeftToClear, reviewQueue } from '../learning.js';
-import { withCourse, coursePath } from './common.js';
+import { withCourse, coursePath, scenarioName } from './common.js';
 import { questionView } from './question.js';
 
 const MAX_PER_SESSION = 10;
@@ -61,6 +61,7 @@ export default async function reviewView({ params }) {
       show(questionView({
         question: q,
         eyebrow: t('reviewEyebrow', { n: i + 1, total: qids.length }),
+        scenario: scenarioName(course, q),
         onSubmit: (isCorrect) => {
           results.push(isCorrect);
           let outcome = 'none';

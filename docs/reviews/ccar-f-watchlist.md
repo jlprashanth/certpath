@@ -1,0 +1,76 @@
+# CCAR-F watch list — facts that could change
+
+Started on 2026-12-12 (milestone M13, Domain 1). Every line is a fact about
+the Claude API, Agent SDK, Claude Code or MCP that a CCAR-F item relies on,
+with the items that depend on it. When a source page changes, check the
+listed items and set any changed item back to `reviewed: false`. Add lines as
+D2–D5 are built.
+
+**High** = renamed recently, version-dependent, or the docs and the guide
+differ; **Med** = an option, flag or field name that could change; **Low** =
+stable API behavior.
+
+## Exam guide — v1.1, "Effective November 2026"
+
+- **Med.** 60 items; multiple choice and multiple response; 4 of 6 scenarios;
+  120 minutes; 720 on 100–1,000; $125; 12 months; Pearson VUE. Recheck when a
+  new guide version appears. — `content/ccar-f/course.json`,
+  `docs/reviews/ccar-f-course.md`
+- **Med.** The guide gives the effective date as a month only; stored as
+  `2026-11`. — course.json
+
+## Subagents — [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
+
+- **High — guide and docs differ.** The spawning tool is "Task" in the guide;
+  the docs renamed it Agent in Claude Code 2.1.63, keep `"Task"` as an alias,
+  and show `"Agent"` in `tool_use` blocks and `"Task"` in the init tools list.
+  — l-1B-01, q-1B-02, q-1B-06, m-1B-01
+- **High.** Subagents spawned by the main agent run in the background by
+  default (`status: "async_launched"`), unless Claude waits or the definition
+  sets `background`. — q-1B-06 (doesn't depend on it), l-1B-01
+- **Med.** `AgentDefinition`: `description` and `prompt` required; `tools`
+  optional (inherits all subagent tools if omitted). — l-1B-01, q-1B-02
+- **Low.** A non-fork subagent gets its own system prompt, the prompt it was
+  passed, project CLAUDE.md and tool definitions; not the parent's history,
+  tool results or system prompt. — l-1B-01, q-1B-01, q-1B-05, m-1B-01
+- **Med.** `.claude/agents/*.md` frontmatter: `name`, `description`, `tools`
+  (comma list). — m-1B-01
+
+## Hooks — [SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks), [Hooks reference](https://code.claude.com/docs/en/hooks)
+
+- **High.** `PostToolUse` replaces output with `updatedToolOutput` (built-in
+  and MCP tools); the older `updatedMCPToolOutput` is MCP-only. — l-1C-01,
+  q-1C-06
+- **Med.** `PreToolUse` output: `hookSpecificOutput.permissionDecision`
+  (`allow`, `deny`, `ask`, `defer`) and `permissionDecisionReason`. — l-1C-01,
+  q-1C-01, q-1C-03, m-1C-01
+- **Med.** Python `HookMatcher(matcher=…, hooks=[…])`; callback
+  `(input_data, tool_use_id, context)`. — l-1C-01
+- **Med.** Settings shape for command hooks and JSON on stdin. — m-1C-01
+- **Low.** MCP tool names follow `mcp__<server>__<tool>`. — l-1C-01
+
+## Sessions — [Claude Code sessions](https://code.claude.com/docs/en/sessions), [CLI reference](https://code.claude.com/docs/en/cli-reference), [SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions)
+
+- **Med.** `claude -n <name>` / `/rename`; `claude --resume <name>`;
+  `--fork-session` with `--resume` or `--continue`. — l-1C-01, q-1C-04,
+  m-1C-01
+- **Med.** SDK options `resume=<session_id>` and `fork_session=True`. —
+  l-1C-01
+- **Low.** A fork branches conversation history, not files. — l-1C-01,
+  q-1C-05
+
+## Messages API tool use — [How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works), [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), [Stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
+
+- **Med.** `stop_reason` values beyond `tool_use`/`end_turn` (the lesson names
+  `max_tokens` and `refusal`; the docs also list `stop_sequence`,
+  `pause_turn`, `model_context_window_exceeded`). — l-1A-01
+- **Low.** Loop while `stop_reason` is `"tool_use"`; results go back as
+  `tool_result` blocks with `tool_use_id`, all in one user message, before any
+  text. — l-1A-01, q-1A-01, q-1A-03, q-1A-05, m-1A-01
+- **Low.** Agent SDK `max_turns` ends a run with `error_max_turns`. —
+  l-1A-01, q-1A-03
+
+## Published figures
+
+None used in Domain 1. (Batch figures — 50% savings, up to 24 hours — arrive
+with D4 and must be cited from the Batch docs and listed here.)

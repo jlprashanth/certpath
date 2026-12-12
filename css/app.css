@@ -628,3 +628,76 @@ label { font-weight: 600; display: block; }
 }
 
 .question-form > * + * { margin-top: 12px; }
+
+/* Code in content: `inline` and fenced blocks. Text nodes only (see js/dom.js). */
+.code-inline,
+.code-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+.code-inline {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.code-block {
+  display: block;
+  position: relative;
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  max-width: 100%;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.code-lang {
+  display: block;
+  padding: 4px 10px 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.code-scroll {
+  display: block;
+  margin: 0;
+  padding: 6px 10px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre;
+  line-height: 1.45;
+  color: var(--text);
+  tab-size: 2;
+}
+.code-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rich-p { display: block; }
+.rich-p + .rich-p { margin-top: 8px; }
+.option-text { min-width: 0; }
+.stem > * + *, .why > * + *, .takeaway > p + p { margin-top: 8px; }
+.stem .code-block { font-size: 0.95rem; }
+
+/* Scenario label above a question stem */
+.scenario-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Exam scenarios on the course page */
+.scenarios h2 { display: inline; }
+.scenarios > p { margin-top: 10px; }
+.scenario-list { margin-top: 10px; }
+.scenario-list li + li { margin-top: 12px; }
+.scenario-list h3 { font-size: 0.98rem; }
+.scenario-list p { margin-top: 4px; }
+
+/* Domains with no content yet */
+.domain-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; }

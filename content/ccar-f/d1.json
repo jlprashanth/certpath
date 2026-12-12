@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "domainId": "d1",
+  "lessons": [
+    {
+      "id": "l-1A-01",
+      "skillId": "1A",
+      "title": "The agent loop, and how to split a big job",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "An agent is a loop: Claude asks for a tool, your code runs it and hands back the result, and the loop ends when Claude says it is finished. For big jobs, use a fixed chain of steps when you know the steps in advance, and a plan that adapts when you will only find them along the way.",
+        "plainWords": "Every reply from the Messages API carries a `stop_reason`. It is the only reliable signal for what to do next:\n• `\"tool_use\"`: Claude wants one or more tools run. Your code runs each `tool_use` block, then sends the whole conversation back with a user message holding one `tool_result` per call, matched by `tool_use_id`. Then you call the API again.\n• `\"end_turn\"`: Claude has finished. Use the answer.\n• Anything else (`\"max_tokens\"`, `\"refusal\"` and others) isn't a normal finish. Handle it on purpose.\n\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"Let me check that order.\"},\n    {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"lookup_order\", \"input\": {\"order_id\": \"A-1001\"}}\n  ]\n}\n```\n\nNotice the text block: Claude often writes a sentence and asks for a tool in the same reply. So \"the reply has text\" doesn't mean \"done\", and neither does a phrase like \"I'm finished\". An iteration cap (`max_turns` in the Agent SDK) is a safety net that marks a run as unfinished, not the normal way to stop.\n\nBecause every result goes back into the history, Claude decides the next tool from what it has learned so far. That is model-driven: you give tools and a goal, not a hard-coded sequence.\n\nSplitting big jobs:\n• Prompt chaining, a fixed sequence, suits predictable work with known parts. Example: review each file on its own, then run one cross-file pass for how the files fit together. Each pass stays focused, so attention isn't spread thin.\n• Dynamic decomposition suits open-ended work. Example: \"add tests to a legacy codebase\": map the structure, find the high-impact areas, write a prioritized plan, and change the plan as new dependencies turn up.",
+        "examples": [
+          {
+            "title": "QA: a test-run agent that quit halfway",
+            "body": "Situation: a test-automation engineer builds an agent that runs the regression suite through a `run_tests` tool and files bug reports. The loop stops when the reply text contains \"done\". After the first batch, Claude replies \"Done with the login tests, now starting the payment tests\" together with a `tool_use` block. The loop stops, and the payment tests never run.\n\nGood move: stop only on `stop_reason`. Keep going while it is `\"tool_use\"`; finish on `\"end_turn\"`.",
+            "why": "The word \"done\" described one batch, not the whole job. `stop_reason` is set by the API for exactly this decision, so it can't be fooled by wording."
+          },
+          {
+            "title": "Developer: the loop in a few lines of Python",
+            "body": "Situation: a developer writes the loop for a small support agent.\n\n```python\nwhile True:\n    response = client.messages.create(\n        model=MODEL, max_tokens=1024, tools=TOOLS, messages=messages)\n    messages.append({\"role\": \"assistant\", \"content\": response.content})\n    if response.stop_reason != \"tool_use\":\n        break  # \"end_turn\": done; anything else: handle it below\n    results = [run_tool(block) for block in response.content\n               if block.type == \"tool_use\"]\n    messages.append({\"role\": \"user\", \"content\": results})\n```\n\n`run_tool` returns a `tool_result` block with the matching `tool_use_id`.",
+            "why": "Both the assistant turn and the results are appended, so the next call sees everything that happened. All results for one turn go back in a single user message."
+          },
+          {
+            "title": "Architect: a fixed chain or an adaptive plan?",
+            "body": "Situation: an architect designs two workflows.\n1. A nightly docs job: pull the docstrings from changed files, check them against the style guide, then publish. The steps are the same every night.\n2. Moving a service off a deprecated HTTP library. Nobody knows every call site yet, and each file opened reveals wrappers and helpers that use it.\n\nGood move: a prompt chain for the first, a dynamic plan for the second: map where the library is used, rank the riskiest call sites, and re-plan as new ones turn up.",
+            "why": "A chain is cheap and predictable when the steps are known. When the next step depends on what you just found, a fixed sequence either misses things or does needless work."
+          }
+        ],
+        "ruleOfThumb": "Loop while `stop_reason` is `\"tool_use\"`, stop on `\"end_turn\"`, and handle anything else on purpose. Chain steps you can list in advance; plan adaptively when each finding decides the next step.",
+        "commonTrap": "Deciding the agent is finished because the reply contains text, contains a word like \"done\", or hit an iteration cap. Claude often writes a sentence and calls a tool in the same reply; only `stop_reason` tells you which it is."
+      }
+    },
+    {
+      "id": "l-1B-01",
+      "skillId": "1B",
+      "title": "Coordinators, subagents, and what to tell them",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A subagent is a new colleague who missed the meeting: it knows only what you put in its prompt. The coordinator is the manager who splits the work, chooses who does what, passes every message, and checks the result.",
+        "plainWords": "Hub and spoke: the coordinator talks to every subagent, and subagents don't talk to each other. Every result and every error flows back through the coordinator, so there is one place to log what happened, handle failures the same way, and decide what each agent gets to see.\n\nThe coordinator's jobs:\n• Split the task, and pick only the subagents a query needs. A quick factual question may need just search, not the full pipeline.\n• Give each subagent a distinct slice (a subtopic or a source type) to avoid duplicate work. Split too narrowly and whole areas of the topic go missing.\n• Combine the results, check the synthesis for gaps, send targeted follow-up queries, and run synthesis again until coverage is good enough.\n\nHow it works in the Agent SDK:\n• Each subagent type is an `AgentDefinition`: a `description` (when to use it), a `prompt` (its system prompt) and `tools` (what it may use).\n• The coordinator spawns subagents through the Task tool, so its `allowedTools` must include `\"Task\"`. Current docs call it the Agent tool (renamed in Claude Code 2.1.63); `\"Task\"` still works as an alias.\n• A subagent starts fresh. It does not get the coordinator's conversation or tool results, and it shares no memory between calls. The prompt you pass is the only channel, so put complete findings in it.\n• Pass findings as structured data that keeps content apart from metadata (source URL, document name, page), so attribution survives the handoff.\n• Several Task calls in one coordinator response run in parallel; one per turn runs them one after another.\n• Tell subagents the goal and what counts as good enough, not a step-by-step script, so they can adapt to what they find.",
+        "examples": [
+          {
+            "title": "QA: a flaky-test triage team",
+            "body": "Situation: a test-automation lead builds a coordinator that hands a failing UI test to a \"log-reader\" subagent. The prompt says: \"Look into the failure we just discussed.\" The subagent searches the logs at random and reports nothing useful.\n\nGood move: write the context into the prompt. The test name (`checkout_applies_coupon`), the failing assertion, the CI run ID, and the last commit where it passed.",
+            "why": "The \"we just discussed\" part happened in the coordinator's conversation, which the subagent never sees. With the facts in its prompt, it can go straight to the right run."
+          },
+          {
+            "title": "Developer: defining a subagent",
+            "body": "Situation: a developer adds a document-analysis subagent to a research coordinator.\n\n```python\noptions = ClaudeAgentOptions(\n    allowed_tools=[\"Task\", \"Read\"],  # \"Task\" lets the coordinator spawn subagents\n    agents={\n        \"doc-analyst\": AgentDefinition(\n            description=\"Reads one PDF report and extracts claims with page numbers.\",\n            prompt=\"Return each claim as JSON: claim, document, page, published.\",\n            tools=[\"Read\"],\n        ),\n    },\n)\n```",
+            "why": "The `description` tells the coordinator when this subagent fits, the `prompt` fixes its output shape, and `tools` keeps it to reading. It still knows nothing about the research question until the coordinator writes it into the Task prompt."
+          },
+          {
+            "title": "Architect: goals, not scripts",
+            "body": "Situation: an architect reviews a coordinator whose subagent prompts read like recipes: \"Search for X. Open the first three results. Copy two statistics.\" When the first results are weak, subagents copy weak statistics.\n\nGood move: rewrite each prompt as a goal plus quality criteria. \"Find the three strongest recent sources on X. Prefer primary data from 2024 or later. Return each claim with its URL and date. Say so if you find fewer than three.\"",
+            "why": "A recipe can't react to what the subagent finds. A goal with clear criteria lets it decide how to search while still telling it what a good result looks like."
+          }
+        ],
+        "ruleOfThumb": "Route everything through the coordinator, write complete context into every subagent prompt (as structured data with sources), and spawn independent subagents in the same response.",
+        "commonTrap": "Assuming a subagent \"knows\" what the coordinator found or discussed. Unless it is a fork, it starts with only its own system prompt, the prompt it was given and project files like CLAUDE.md, never the coordinator's history."
+      }
+    },
+    {
+      "id": "l-1C-01",
+      "skillId": "1C",
+      "title": "Locks, handoffs, and picking up where you left off",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A prompt is a request; a hook is a lock. If a rule must hold every single time, enforce it in code. When work changes hands, to a person or to a later session, pass a clear summary instead of a pile of old context.",
+        "plainWords": "Instructions in a prompt are followed most of the time, not every time: their failure rate is never zero. That is fine for tone or style. It is not fine when a slip costs money or trust, such as moving money before identity is checked or refunding above a limit. Those rules belong in code.\n\nTwo kinds of code enforcement:\n• Prerequisite gates: a tool call is refused until an earlier step has succeeded. For example, a password reset is blocked until identity verification has returned \"verified\".\n• Agent SDK hooks. A `PreToolUse` hook runs before a tool call and can block it (`permissionDecision: \"deny\"`) with a reason that tells the agent what to do instead, such as escalate to a person. A `PostToolUse` hook runs after a tool returns and can reshape the result before Claude sees it (`updatedToolOutput`), for example turning Unix timestamps, ISO 8601 dates and numeric status codes into one format.\n\nWhen one message holds several problems, split it into separate items, look into each (in parallel where you can) with the context they share, then answer once.\n\nWhen the agent escalates to a person who can't see the transcript, send a structured handoff: customer ID, the issue, the root cause found, what was tried, any amount involved, and the recommended action.\n\nSessions in Claude Code and the Agent SDK:\n• Resume (`claude --resume <session-name>`) when the earlier context is still mostly true. If files changed since, name the changed files so the agent re-reads just those.\n• Fork (`--fork-session` in the CLI, `fork_session=True` in the SDK) to try two approaches from one shared analysis; each branch gets its own session.\n• Start fresh with a short structured summary when the old tool results are stale: a new session with good notes beats a resumed one full of outdated file contents.",
+        "examples": [
+          {
+            "title": "QA: keeping test runs off the production database",
+            "body": "Situation: a test-automation agent sets up test data through an MCP tool, `mcp__db__run_sql`. Its system prompt says \"staging only\", but once in a while it targets production.\n\nGood move: a `PreToolUse` hook that blocks the call.\n\n```python\nasync def staging_only(input_data, tool_use_id, context):\n    if input_data[\"tool_input\"].get(\"database\") != \"staging\":\n        return {\"hookSpecificOutput\": {\n            \"hookEventName\": \"PreToolUse\",\n            \"permissionDecision\": \"deny\",\n            \"permissionDecisionReason\": \"Test data goes to the staging database only.\"}}\n    return {}\n\nhooks = {\"PreToolUse\": [HookMatcher(matcher=\"mcp__db__run_sql\", hooks=[staging_only])]}\n```",
+            "why": "The prompt made mistakes rare; the hook makes them impossible for that tool. The reason text tells the agent how to correct course instead of just failing."
+          },
+          {
+            "title": "Developer: one date format for the agent",
+            "body": "Situation: two MCP tools describe orders differently. The CRM returns `{\"created\": 1767225600, \"status\": 3}`; the warehouse returns `{\"created\": \"2026-01-01T00:00:00Z\", \"status\": \"SHIPPED\"}`. The agent sometimes treats the number as an order count, and doesn't know that 3 means shipped.\n\nGood move: a `PostToolUse` hook on both tools converts every result to ISO 8601 dates and status names, and returns it as `updatedToolOutput`. The agent now sees:\n```json\n{\"created\": \"2026-01-01T00:00:00Z\", \"status\": \"shipped\"}\n```",
+            "why": "Normalizing in code happens every time, before the model reasons about the data. Explaining the formats in the prompt would rely on the model converting correctly on every call."
+          },
+          {
+            "title": "Architect: two refactoring options from one analysis",
+            "body": "Situation: an architect spends an afternoon with Claude Code mapping an inventory service, in a named session. Next day they want to compare two ways to split it: by warehouse, or by product line.\n\n```bash\nclaude -n inventory-map                          # name the session at the start\nclaude --resume inventory-map --fork-session     # branch 1: split by warehouse\nclaude --resume inventory-map --fork-session     # branch 2: split by product line\n```",
+            "why": "Each fork starts from the same analysis but gets its own session ID, so the two designs don't mix. Forking copies conversation history, not files, so any edits a branch makes are real for both."
+          }
+        ],
+        "ruleOfThumb": "If breaking a rule costs money, safety or trust, enforce it with a hook or a gate, not a sentence in the prompt. Resume when the old context still holds; start fresh with a summary when it doesn't.",
+        "commonTrap": "Making the system prompt stricter (\"NEVER refund without checking!\") and calling the rule enforced. Stronger wording lowers the failure rate but can't make it zero; only code that blocks the call can."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1A-01",
+      "skillId": "1A",
+      "scenario": 1,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Customer Support Resolution Agent. Your loop sends the conversation to the Messages API and gets back this reply:\n\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"I'll pull up your account.\"},\n    {\"type\": \"tool_use\", \"id\": \"toolu_7Q\", \"name\": \"get_customer\", \"input\": {\"email\": \"sam@example.com\"}}\n  ]\n}\n```\n\nWhat should your code do next?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `get_customer` and send back a `tool_result` with `tool_use_id` \"toolu_7Q\", so Claude can take the next step.",
+          "correct": true,
+          "why": "Correct. `\"tool_use\"` means Claude is waiting for a result. Returning it, matched by id, lets Claude reason about the next step."
+        },
+        {
+          "id": "b",
+          "text": "Show \"I'll pull up your account.\" to the customer and end the turn, since the reply already contains text for them.",
+          "correct": false,
+          "why": "The text is a progress note, not an answer. Ending here leaves the tool call unanswered and the customer with nothing."
+        },
+        {
+          "id": "c",
+          "text": "Run `get_customer` and send its raw result straight to the customer as the reply to their message.",
+          "correct": false,
+          "why": "Claude never sees the result, so it can't check it, explain it, or decide what to do next."
+        },
+        {
+          "id": "d",
+          "text": "Send the same messages again with a note asking Claude to give its final answer.",
+          "correct": false,
+          "why": "Asking again ignores the tool request. The loop should do what `stop_reason` asks: run the tool and return the result."
+        }
+      ],
+      "takeaway": "A `\"tool_use\"` stop means: run the requested tools and send the results back, matched by `tool_use_id`. Text in the same reply is not a finish signal.",
+      "difficulty": 1,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-02",
+      "skillId": "1A",
+      "scenario": 4,
+      "covers": [
+        "1.6"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks the agent: \"Add useful tests to our 12-year-old payroll service. It has almost none.\" Which way of breaking down the work fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Map the service and find its riskiest areas first, then write a prioritized test plan that adapts as dependencies turn up.",
+          "correct": true,
+          "why": "Correct. This is open-ended work on unknown code. An adaptive plan starts from what the mapping finds and adjusts as it learns more."
+        },
+        {
+          "id": "b",
+          "text": "A fixed chain: generate tests for each file in alphabetical order, then run the whole suite once at the end.",
+          "correct": false,
+          "why": "A fixed order spends as much effort on trivial files as on risky ones, and the plan never learns from what it finds."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the complete set of tests in a single request, with the whole codebase in context.",
+          "correct": false,
+          "why": "One huge request spreads attention thin and gives no chance to prioritize or adjust."
+        },
+        {
+          "id": "d",
+          "text": "Write the tool sequence into the system prompt (Glob, then Read every file, then Write tests) so every run follows the same path.",
+          "correct": false,
+          "why": "A hard-coded sequence removes the model's ability to choose the next step from what it found. Reading every file up front also wastes context."
+        }
+      ],
+      "takeaway": "Open-ended tasks on unfamiliar code call for dynamic decomposition: map, prioritize, then adapt the plan as you learn.",
+      "difficulty": 1,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-03",
+      "skillId": "1A",
+      "scenario": 3,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Multi-Agent Research System. The coordinator sometimes stops after its first round of searches, and sometimes keeps calling tools long after the report is written. Its loop ends when the reply text includes \"FINAL REPORT\", or after 10 iterations. Which TWO changes fix the stopping logic? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue while `stop_reason` is `\"tool_use\"` and finish when it is `\"end_turn\"`.",
+          "correct": true,
+          "why": "Correct. The API sets `stop_reason` for exactly this decision, whatever words the reply contains."
+        },
+        {
+          "id": "b",
+          "text": "Keep an iteration cap only as a safety net, and treat a run that hits it as unfinished.",
+          "correct": true,
+          "why": "Correct. A cap protects against runaway loops, but a run that hits it should be treated as incomplete, not as done."
+        },
+        {
+          "id": "c",
+          "text": "Raise the cap to 25 iterations so long research runs have room to finish.",
+          "correct": false,
+          "why": "The cap is still the main stopping rule. Some runs would still be cut off, and finished runs would still be judged by a phrase."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude to always write \"FINAL REPORT\" in capitals when it is done, to make the phrase easier to detect.",
+          "correct": false,
+          "why": "Parsing wording for loop control is the anti-pattern here. A heading or a quote can contain the phrase, and Claude can omit it."
+        },
+        {
+          "id": "e",
+          "text": "End the loop as soon as a reply contains any text block.",
+          "correct": false,
+          "why": "This assumes tool calls come without text. Replies often hold a text block and a `tool_use` block together, so this would stop in the middle of the work."
+        }
+      ],
+      "takeaway": "Stop on `stop_reason`, not on phrases or text; an iteration cap is a safety net that marks a run as unfinished.",
+      "difficulty": 2,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-04",
+      "skillId": "1A",
+      "scenario": 5,
+      "covers": [
+        "1.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your pipeline reviews every pull request in three steps: security, error handling, then test coverage. The steps never change, and each writes findings in the same format. A teammate proposes replacing them with an agent that plans its own review path for each pull request. What is the best response?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the fixed chain, since every pull request needs the same three checks in the same order.",
+          "correct": true,
+          "why": "Correct. Predictable, multi-aspect reviews are what prompt chaining is for. Each step stays focused, and results stay consistent from one pull request to the next."
+        },
+        {
+          "id": "b",
+          "text": "Switch to the planning agent, because a plan for each pull request will find more issues.",
+          "correct": false,
+          "why": "Adaptive plans earn their cost on open-ended investigation. Here the work is known in advance, so they add variation without adding coverage."
+        },
+        {
+          "id": "c",
+          "text": "Merge the three checks into one prompt so the reviewer sees everything together.",
+          "correct": false,
+          "why": "One prompt with three jobs dilutes attention. Separate, focused passes are the reason the chain works."
+        },
+        {
+          "id": "d",
+          "text": "Let the agent choose its steps for each pull request, with a cap of three tool calls.",
+          "correct": false,
+          "why": "The cap limits cost but not variation: different pull requests would get different checks, which is the opposite of what a review gate needs."
+        }
+      ],
+      "takeaway": "Use prompt chaining for predictable work with known parts; save dynamic decomposition for open-ended investigation.",
+      "difficulty": 2,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-05",
+      "skillId": "1A",
+      "scenario": 1,
+      "covers": [
+        "1.1"
+      ],
+      "stem": "Customer Support Resolution Agent. A reply arrives with `stop_reason` `\"tool_use\"` and two `tool_use` blocks: `lookup_order` for order 7731 and `get_customer` for the same customer. Which TWO steps are correct? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run both calls, then return both `tool_result` blocks together in one user message.",
+          "correct": true,
+          "why": "Correct. Results for every call in a turn go back together in a single user message."
+        },
+        {
+          "id": "b",
+          "text": "Give each `tool_result` the `tool_use_id` of the call it answers, so Claude can match them up.",
+          "correct": true,
+          "why": "Correct. The id is how Claude matches each result to its request."
+        },
+        {
+          "id": "c",
+          "text": "Send each result in its own user message, one per API call, in the same order the calls appeared in the reply.",
+          "correct": false,
+          "why": "Splitting results across messages breaks the expected shape. The docs call one message per result the wrong pattern for parallel calls."
+        },
+        {
+          "id": "d",
+          "text": "Run only the first call and let Claude request the second one again on the next turn.",
+          "correct": false,
+          "why": "Claude asked for both because it needs both. Dropping one adds a round trip and may make Claude repeat itself."
+        },
+        {
+          "id": "e",
+          "text": "Put a short text note before the `tool_result` blocks explaining what was looked up.",
+          "correct": false,
+          "why": "In a message that returns tool results, the `tool_result` blocks must come first; any text goes after them."
+        }
+      ],
+      "takeaway": "Answer every tool call from a turn in one user message, `tool_result` blocks first, each with its matching `tool_use_id`.",
+      "difficulty": 3,
+      "source": "Design and implement agentic loops for autonomous task execution (1.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1A-06",
+      "skillId": "1A",
+      "scenario": 4,
+      "covers": [
+        "1.6",
+        "1.1"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks the agent to find out why the nightly data export started failing last week. The agent follows a hard-coded sequence: Grep the logs for \"ERROR\", Read the three newest log files, then summarize. It summarizes old errors from an unrelated service and misses that a config file changed. Which redesign fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the agent the tools and the goal, and let it pick each next step from what the last result showed, since the cause is unknown.",
+          "correct": true,
+          "why": "Correct. This is an open-ended investigation. When Claude picks the next tool from what it just learned, it can follow a clue like a config change that no fixed script anticipated."
+        },
+        {
+          "id": "b",
+          "text": "Add more fixed steps (check the config files, then git history, then the deploy log) so the sequence also covers this kind of failure.",
+          "correct": false,
+          "why": "It patches this failure, but the next one will need different steps. A growing decision tree is still blind to what it finds."
+        },
+        {
+          "id": "c",
+          "text": "Keep the sequence but run it on a more capable model with a larger context window.",
+          "correct": false,
+          "why": "The model never got the chance to choose; it followed the script. A bigger model following the same script reads the same files."
+        },
+        {
+          "id": "d",
+          "text": "Split the job into a fixed chain of three prompts (logs, config, deploys), each summarized before a final merge.",
+          "correct": false,
+          "why": "Chaining suits work whose parts are known in advance. Here nobody knows yet which part matters, so the chain may still look in the wrong places."
+        }
+      ],
+      "takeaway": "For investigations, let the model choose each next step from what it found; fixed sequences and chains suit only work whose steps are known.",
+      "difficulty": 3,
+      "source": "Design task decomposition strategies for complex workflows (1.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-01",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Multi-Agent Research System. The web search and document analysis subagents return solid findings to the coordinator, but the synthesis subagent's reports keep saying \"no findings were provided\". The coordinator spawns it with the prompt \"Synthesize the findings so far into a summary.\" What is the fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the complete findings from both subagents, with sources, into its prompt.",
+          "correct": true,
+          "why": "Correct. Subagents don't inherit the coordinator's context. The prompt is the only way the findings reach synthesis."
+        },
+        {
+          "id": "b",
+          "text": "Give the synthesis subagent the web search tool so it can find the material itself.",
+          "correct": false,
+          "why": "It would redo the search work, outside its specialty, and still not see what the other subagents found."
+        },
+        {
+          "id": "c",
+          "text": "Add \"use the findings from earlier in this session\" to the synthesis subagent's system prompt.",
+          "correct": false,
+          "why": "There is nothing earlier in its session: it starts fresh. The instruction points at context it never received."
+        },
+        {
+          "id": "d",
+          "text": "Have the search and analysis subagents send their results directly to the synthesis subagent.",
+          "correct": false,
+          "why": "Subagents in this pattern don't talk to each other; results flow through the coordinator, which keeps routing, logging and error handling in one place."
+        }
+      ],
+      "takeaway": "A subagent knows only its own prompt: pass complete findings into it explicitly.",
+      "difficulty": 1,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-02",
+      "skillId": "1B",
+      "scenario": 4,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Developer Productivity with Claude. You define a \"dependency-mapper\" subagent with `AgentDefinition`, but the main agent never uses it. Logs show no attempt to spawn any subagent. The main agent's `allowedTools` is `[\"Read\", \"Grep\", \"Glob\"]`. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The main agent's `allowedTools` doesn't include `\"Task\"`, the tool it uses to spawn subagents.",
+          "correct": true,
+          "why": "Correct. The guide is explicit: a coordinator can invoke subagents only if `allowedTools` includes `\"Task\"`. (Current docs call it the Agent tool; `\"Task\"` still works as an alias.)"
+        },
+        {
+          "id": "b",
+          "text": "The subagent's `description` is too short for the main agent to know when to pick it.",
+          "correct": false,
+          "why": "A weak description can cause the wrong subagent to be picked, but here no subagent is ever attempted, which points to the missing spawning tool."
+        },
+        {
+          "id": "c",
+          "text": "Custom subagents run only when the user names them in the prompt, since automatic delegation needs a plugin.",
+          "correct": false,
+          "why": "Claude delegates automatically based on each subagent's description; naming one is optional."
+        },
+        {
+          "id": "d",
+          "text": "The subagent's own `tools` list includes `Read`, which the main agent already has.",
+          "correct": false,
+          "why": "Overlapping tools are normal. They don't stop a subagent from being spawned."
+        }
+      ],
+      "takeaway": "To spawn subagents, the coordinator's `allowedTools` must include the Task tool (`\"Task\"`; named Agent in current docs).",
+      "difficulty": 1,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-03",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. Users ask quick factual questions (\"When did this regulation take effect?\") and broad ones (\"How is AI changing hospital staffing?\"). Every query runs through all four subagents, so quick questions take minutes, and on broad topics two search subagents often return the same articles. Which TWO coordinator changes fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the coordinator judge what each query needs and call only those subagents.",
+          "correct": true,
+          "why": "Correct. Dynamic selection is a core coordinator job: a quick fact may need only search, not the full pipeline."
+        },
+        {
+          "id": "b",
+          "text": "On broad topics, give each search subagent its own subtopic or source type.",
+          "correct": true,
+          "why": "Correct. Partitioning the scope cuts duplicate results and covers more ground with the same effort."
+        },
+        {
+          "id": "c",
+          "text": "Let subagents call each other directly when they need help, without going through the coordinator.",
+          "correct": false,
+          "why": "This breaks hub and spoke: you lose one place to see, route and handle what happens."
+        },
+        {
+          "id": "d",
+          "text": "Add a fixed rule: queries under 15 words skip synthesis and report writing.",
+          "correct": false,
+          "why": "Word count is a poor proxy for complexity; a short question can be broad. The coordinator should judge each query's needs."
+        },
+        {
+          "id": "e",
+          "text": "Give every search subagent the same full topic to make sure nothing is missed.",
+          "correct": false,
+          "why": "Identical assignments are what cause the duplicate articles. Distinct slices give better coverage."
+        }
+      ],
+      "takeaway": "A coordinator picks only the subagents a query needs and splits broad work into distinct slices.",
+      "difficulty": 2,
+      "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-04",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. A user asks how remote work has affected rents and home prices in mid-sized cities. The synthesis draft has strong data on rents but almost nothing on home prices. What should the coordinator do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send search and analysis targeted queries on home prices, then have synthesis redo the report with the results.",
+          "correct": true,
+          "why": "Correct. This is the iterative refinement loop: find the gap, re-delegate narrowly, re-synthesize until coverage is sufficient."
+        },
+        {
+          "id": "b",
+          "text": "Ask the synthesis subagent to fill in the home-price section from what it already knows about housing markets in such cities.",
+          "correct": false,
+          "why": "That invites unsourced claims. Synthesis should combine findings, not invent them."
+        },
+        {
+          "id": "c",
+          "text": "Deliver the report as it is, since every subagent completed the task it was given.",
+          "correct": false,
+          "why": "Each subagent did its part, but the question isn't answered. Checking coverage against the request is the coordinator's job."
+        },
+        {
+          "id": "d",
+          "text": "Re-run the whole pipeline from the start with the same subtasks.",
+          "correct": false,
+          "why": "The same subtasks would likely produce the same gap, at full cost. Targeted follow-up queries fix what is missing."
+        }
+      ],
+      "takeaway": "The coordinator checks synthesis for gaps and re-delegates targeted queries until the question is covered.",
+      "difficulty": 2,
+      "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-05",
+      "skillId": "1B",
+      "scenario": 4,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Developer Productivity with Claude. An \"explorer\" subagent maps a legacy billing module and returns a long prose summary (\"the retry logic, which lives near the top of the payments file, calls…\"). A \"doc-writer\" subagent turns this into developer docs, but its file and line references are often wrong or missing. Which TWO changes fix the handoff? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the explorer return structured findings: each with the finding, the file path, the line range and the function name.",
+          "correct": true,
+          "why": "Correct. Structured data keeps the content apart from its location metadata, so the references survive the handoff."
+        },
+        {
+          "id": "b",
+          "text": "Pass those structured findings in full in the doc-writer's prompt, so nothing is lost in a retelling.",
+          "correct": true,
+          "why": "Correct. A retelling drops exactly the details the doc-writer needs. Complete findings in the prompt are its only source."
+        },
+        {
+          "id": "c",
+          "text": "Have the main agent merge the explorer's summary into one polished paragraph, to keep the doc-writer's prompt short.",
+          "correct": false,
+          "why": "Polishing compresses away the file paths and line numbers, which is the problem you are trying to fix."
+        },
+        {
+          "id": "d",
+          "text": "Tell the doc-writer to fill in any missing file and line references from its own sense of how billing modules are usually laid out.",
+          "correct": false,
+          "why": "Guessed references look right and are wrong. Docs need locations taken from the actual code."
+        },
+        {
+          "id": "e",
+          "text": "Let the doc-writer read the explorer's conversation history directly.",
+          "correct": false,
+          "why": "Subagents don't share history with each other. The doc-writer receives only what its prompt contains."
+        }
+      ],
+      "takeaway": "Pass findings between agents as structured data, content separate from metadata such as file, line or source, and pass them in full.",
+      "difficulty": 3,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-06",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.3",
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. For a report on electric-truck adoption, the coordinator needs three independent inputs: a patent search, an analysis of academic papers and a news scan, followed by synthesis. Logs show it spawns one subagent, waits for the result, then spawns the next, over three turns. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Emit the three Task calls together in one coordinator response, and spawn synthesis in a later turn once all three have returned.",
+          "correct": true,
+          "why": "Correct. Independent subagents spawned in the same response run in parallel. Synthesis depends on their results, so it comes after."
+        },
+        {
+          "id": "b",
+          "text": "Emit all four Task calls (the three inputs and synthesis) in one response, so everything runs at once.",
+          "correct": false,
+          "why": "Synthesis would start with none of the findings it is meant to combine. Only independent work belongs in the same parallel batch."
+        },
+        {
+          "id": "c",
+          "text": "Keep one subagent per turn, but shorten each subagent's prompt to speed up each run.",
+          "correct": false,
+          "why": "Shorter prompts barely change the timing, and they risk dropping context the subagents need. The waiting is the real cost."
+        },
+        {
+          "id": "d",
+          "text": "Replace the three subagents with one subagent that has all of their tools and does the three jobs in turn.",
+          "correct": false,
+          "why": "This is still sequential, and one agent juggling three specialties with many tools tends to choose tools less reliably."
+        }
+      ],
+      "takeaway": "Spawn independent subagents with several Task calls in one response; run dependent steps, like synthesis, after their inputs return.",
+      "difficulty": 3,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-01",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.5"
+      ],
+      "stem": "Customer Support Resolution Agent. Policy lets the agent refund up to $150 on its own; anything larger needs a person. The system prompt says so, yet each week a few refunds of $200–$400 go through `process_refund`. What is the most reliable fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A hook that blocks `process_refund` calls over $150 and tells the agent to use `escalate_to_human`.",
+          "correct": true,
+          "why": "Correct. A tool-call hook gives a deterministic guarantee and redirects the case to the right workflow."
+        },
+        {
+          "id": "b",
+          "text": "Move the limit to the top of the system prompt and write it in capital letters.",
+          "correct": false,
+          "why": "Emphasis may cut the failures, but prompt compliance is probabilistic. A rule about money needs a guarantee."
+        },
+        {
+          "id": "c",
+          "text": "Add few-shot examples of the agent escalating large refunds instead of processing them.",
+          "correct": false,
+          "why": "Examples improve behavior on average, yet they still can't guarantee that every large refund is stopped."
+        },
+        {
+          "id": "d",
+          "text": "Review refunds in a nightly report and reverse any that went over the limit.",
+          "correct": false,
+          "why": "This catches the problem after the money has moved and the customer has been told. Blocking the call prevents it."
+        }
+      ],
+      "takeaway": "When a business rule must always hold, intercept the tool call in code instead of relying on prompt instructions.",
+      "difficulty": 1,
+      "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-02",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.4"
+      ],
+      "stem": "Customer Support Resolution Agent. The agent escalates a billing dispute with `escalate_to_human`. The human agent who picks it up has no access to the conversation. What should the escalation contain?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A structured summary: customer ID, disputed charge and amount, root cause, what was tried, and a recommended action.",
+          "correct": true,
+          "why": "Correct. The person can act at once instead of starting the investigation over or asking the customer to repeat everything."
+        },
+        {
+          "id": "b",
+          "text": "A link to the conversation transcript so the human can read the case from the beginning.",
+          "correct": false,
+          "why": "The human can't open the transcript. Even if they could, a summary of findings is faster to act on than a full chat."
+        },
+        {
+          "id": "c",
+          "text": "The customer's last message, word for word, to keep the customer's own framing of the problem in front of the human agent.",
+          "correct": false,
+          "why": "The last message rarely holds the account details, the findings or what the agent already tried."
+        },
+        {
+          "id": "d",
+          "text": "A short note: \"Billing dispute, customer upset, needs a human.\"",
+          "correct": false,
+          "why": "It tells the human almost nothing, so the work and the questions to the customer start again."
+        }
+      ],
+      "takeaway": "Escalations to people who lack the transcript need a structured handoff: who, what, root cause, what was tried, and the recommended next step.",
+      "difficulty": 1,
+      "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-03",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.4",
+        "1.5"
+      ],
+      "stem": "Customer Support Resolution Agent. An audit finds refunds paid on orders that belong to other customers: the agent sometimes calls `process_refund` with an order number the customer typed, without first confirming it with `lookup_order`. The system prompt already tells it to confirm. Which TWO changes give a guarantee? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A prerequisite gate: `process_refund` refuses any order ID that `lookup_order` hasn't returned for this customer.",
+          "correct": true,
+          "why": "Correct. The refund can't run until the earlier step has succeeded, whatever the model decides."
+        },
+        {
+          "id": "b",
+          "text": "A hook that blocks `process_refund` when the order's customer ID doesn't match the verified customer.",
+          "correct": true,
+          "why": "Correct. Interception in code is deterministic, and the hook's deny reason can steer the agent back to the right step."
+        },
+        {
+          "id": "c",
+          "text": "Repeat the instruction at the end of the system prompt as well as at the start.",
+          "correct": false,
+          "why": "Repetition can lower the failure rate, but it is still a request the model may not follow every time."
+        },
+        {
+          "id": "d",
+          "text": "Add few-shot examples to the system prompt in which the agent always calls `lookup_order` before it calls `process_refund`.",
+          "correct": false,
+          "why": "A reasonable improvement, but examples shape behavior on average; they don't guarantee the order of calls."
+        },
+        {
+          "id": "e",
+          "text": "Ask the agent to state, before each refund, which order it confirmed and how, and log that statement as a record for the auditors.",
+          "correct": false,
+          "why": "A self-reported statement isn't a check. The agent can claim to have confirmed an order it never looked up."
+        }
+      ],
+      "takeaway": "Guarantees about tool order come from code (prerequisite gates or interception hooks), not from repeating or illustrating the instruction.",
+      "difficulty": 2,
+      "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-04",
+      "skillId": "1C",
+      "scenario": 4,
+      "covers": [
+        "1.7"
+      ],
+      "stem": "Developer Productivity with Claude. On Tuesday an engineer mapped a legacy auth module in a session named \"auth-map\"; the agent read about 30 files. Overnight a teammate's merge changed two of them, `session.py` and `tokens.py`. How should the engineer continue on Wednesday?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `claude --resume auth-map`, say that `session.py` and `tokens.py` changed, and ask the agent to re-read just those two.",
+          "correct": true,
+          "why": "Correct. Most of the earlier context is still valid. Naming the changed files gives targeted re-analysis without starting over."
+        },
+        {
+          "id": "b",
+          "text": "Start a new session and have it explore all 30 files again, since some of them changed.",
+          "correct": false,
+          "why": "Twenty-eight files are unchanged. Re-exploring everything throws away valid work and costs time and context."
+        },
+        {
+          "id": "c",
+          "text": "Resume the session and carry on without mentioning the merge; the agent will notice changed files on its own.",
+          "correct": false,
+          "why": "The session holds Tuesday's file contents. Unless told, the agent keeps reasoning from the old versions."
+        },
+        {
+          "id": "d",
+          "text": "Run `claude --resume auth-map --fork-session`, so Tuesday's session stays as it was.",
+          "correct": false,
+          "why": "A fork copies the same out-of-date history. Forking is for exploring two directions, not for catching up on changes."
+        }
+      ],
+      "takeaway": "Resume when the earlier context is mostly valid, and tell the session exactly which files changed so it re-reads only those.",
+      "difficulty": 2,
+      "source": "Manage session state, resumption, and forking (1.7)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-05",
+      "skillId": "1C",
+      "scenario": 2,
+      "covers": [
+        "1.7"
+      ],
+      "stem": "Code Generation with Claude Code. Three weeks ago a developer had a long session analyzing the order service. Since then the team has renamed most modules and replaced the database layer. The developer now wants Claude Code to help plan the next refactor. Which TWO moves are sound? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a new session and give it a short structured summary of the earlier findings, noting what has changed since.",
+          "correct": true,
+          "why": "Correct. With most of the old tool results out of date, a fresh session with injected notes is more reliable than resuming."
+        },
+        {
+          "id": "b",
+          "text": "Have the new session re-read the renamed modules and the new database layer before relying on the summary.",
+          "correct": true,
+          "why": "Correct. The summary is a starting point; the changed areas need fresh reads before planning depends on them."
+        },
+        {
+          "id": "c",
+          "text": "Resume the old session by name, as its tool results already describe the code in detail.",
+          "correct": false,
+          "why": "Those detailed results describe code that no longer exists. Resuming brings the stale reads back as if they were current."
+        },
+        {
+          "id": "d",
+          "text": "Resume the old session and ask it to update its own notes about the order service from what it remembers of the code.",
+          "correct": false,
+          "why": "Its memory is the stale part. Updating notes from memory repeats old facts with new confidence."
+        },
+        {
+          "id": "e",
+          "text": "Fork the old session to keep the earlier analysis separate from the new work.",
+          "correct": false,
+          "why": "A fork starts with the same outdated history, so the new branch inherits the stale results."
+        }
+      ],
+      "takeaway": "When earlier tool results are stale, start fresh with a structured summary and re-check what changed; don't resume old reads.",
+      "difficulty": 3,
+      "source": "Manage session state, resumption, and forking (1.7)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-06",
+      "skillId": "1C",
+      "scenario": 6,
+      "covers": [
+        "1.5"
+      ],
+      "stem": "Structured Data Extraction. Your extraction runs as an Agent SDK agent that calls two MCP tools you don't control. One returns prices as integer cents (`129900`); the other returns strings like `\"$1,299.00\"`. Now and then the agent records 129900 as dollars. Which fix is most reliable?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A `PostToolUse` hook that converts both tools' prices to one format before the agent sees them.",
+          "correct": true,
+          "why": "Correct. The conversion happens in code on every result, so the model never has to guess which format it is reading."
+        },
+        {
+          "id": "b",
+          "text": "Describe both formats in the system prompt and give the agent a clear conversion rule for each of the two tools.",
+          "correct": false,
+          "why": "This helps, but it still depends on the model applying the rule correctly on every call, which is probabilistic."
+        },
+        {
+          "id": "c",
+          "text": "A `PreToolUse` hook that rewrites each tool call to ask both tools for prices in dollars.",
+          "correct": false,
+          "why": "You can only rewrite inputs a tool accepts. These tools have no such option, and the problem is in their output."
+        },
+        {
+          "id": "d",
+          "text": "Validate the final records with a JSON schema that requires each price to be a number.",
+          "correct": false,
+          "why": "Both 129900 and 1299.00 are numbers, so the schema passes the wrong value. Schemas catch syntax, not meaning."
+        }
+      ],
+      "takeaway": "Normalize inconsistent tool outputs with a `PostToolUse` hook so the agent always reasons over one format.",
+      "difficulty": 3,
+      "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-1A-01",
+      "skillId": "1A",
+      "title": "Trace an agent loop turn by turn",
+      "goal": "Follow one support request through the tool loop, decide at each reply whether the loop continues, write the message your code sends back, and choose a decomposition for two jobs.",
+      "steps": [
+        "Pick your path. Path A runs real code and needs an API key (optional). Path B needs no key: open \"How tool use works\" and \"Handle tool calls\" on platform.claude.com and read their request and response JSON. Paper: print or copy the three replies in the next step.",
+        "Read these three replies, which your loop receives in order. For each, write \"continue\" or \"stop\", and why.\nReply 1:\n```json\n{\"stop_reason\": \"tool_use\", \"content\": [{\"type\": \"text\", \"text\": \"Let me find that order.\"}, {\"type\": \"tool_use\", \"id\": \"toolu_A\", \"name\": \"lookup_order\", \"input\": {\"order_id\": \"SAMPLE-1\"}}]}\n```\nReply 2:\n```json\n{\"stop_reason\": \"tool_use\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_B\", \"name\": \"get_customer\", \"input\": {\"email\": \"pat@example.com\"}}]}\n```\nReply 3:\n```json\n{\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"Order SAMPLE-1 arrives Friday.\"}]}\n```",
+        "Write the user message your code sends after Reply 1, as JSON. It needs a `tool_result` block with the right `tool_use_id` and some made-up content, such as `{\"status\": \"shipped\"}`.",
+        "Path A only: run the Python loop from the lesson with one fake `lookup_order` tool that always returns `{\"status\": \"shipped\"}`. Print `stop_reason` on every turn and compare with your predictions. Path B: find the docs example where a reply holds both text and a `tool_use` block, and note what the docs say the loop does next.",
+        "Decompose two jobs on paper. Job 1: every Friday, check each changed file for missing docstrings, then write one summary. Job 2: find out why the test suite got 40% slower this month. For each, choose \"fixed chain\" or \"adaptive plan\" and write one sentence on why.",
+        "Check your answers: Reply 1 continue (text plus a tool call), Reply 2 continue, Reply 3 stop. After Reply 1 the message is `{\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_A\", \"content\": \"{\\\"status\\\": \\\"shipped\\\"}\"}]}`. Job 1 is a fixed chain; Job 2 is an adaptive plan."
+      ],
+      "checklist": [
+        "I marked each reply \"continue\" or \"stop\" from `stop_reason`, not from its text",
+        "I wrote the `tool_result` message with the matching `tool_use_id`",
+        "I chose a fixed chain or an adaptive plan for both jobs and gave a reason",
+        "I compared my answers with the key (and, on Path A, with real output)"
+      ],
+      "safetyNote": "Use only the made-up order SAMPLE-1 and the example.com address. On Path A, keep your API key out of any file you share or commit, keep `max_tokens` small, and let the fake tool return fixed data so nothing touches a real system.",
+      "reviewed": false
+    },
+    {
+      "id": "m-1B-01",
+      "skillId": "1B",
+      "title": "Write what a subagent needs to know",
+      "goal": "See that a subagent knows only its prompt, then write complete, structured subagent prompts for a small research job and mark which ones can run in parallel.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in an empty practice folder. No-key path: open \"Subagents in the SDK\" on code.claude.com and read the section \"What subagents inherit\". Paper: just a pen; skip to step 4.",
+        "Claude Code path: create the file `.claude/agents/fact-checker.md` with this content:\n```markdown\n---\nname: fact-checker\ndescription: Checks one claim against the files in this folder. Use when a claim needs checking.\ntools: Read, Grep, Glob\n---\nYou check one claim. Reply with: the claim, \"supported\" or \"not found\", and the file and line.\n```\nThen add a file `notes.txt` with two made-up lines, such as \"Library opens at 9\" and \"Library closes at 6\".",
+        "Claude Code path: start `claude` in the folder and tell it: \"Our team agreed the library closes at 5.\" Then ask: \"Use the fact-checker subagent to check the closing time we agreed on.\" When it finishes, ask: \"Show me the exact prompt you gave the subagent.\" Did the agreed time reach the subagent only because the main agent wrote it into the prompt? No-key path: from the docs table, list what a non-fork subagent receives and what it doesn't.",
+        "Paper (everyone): a coordinator must answer \"Should our town add a weekend farmers market?\" Write the prompt for three subagents: (1) a search for markets in similar towns, (2) an analysis of a made-up survey of 200 residents, (3) synthesis. Each prompt must state the goal, what counts as good enough, and the output format. Use this format for findings:\n```json\n{\"claim\": \"…\", \"source\": \"…\", \"location\": \"page 3\", \"date\": \"2026-05\"}\n```",
+        "Mark which of the three can run at the same time (in one coordinator response) and which must wait. Then check your synthesis prompt: does it contain the complete findings, or only \"use what the others found\"?"
+      ],
+      "checklist": [
+        "I saw, or read in the docs, that a subagent gets only its own prompt and system prompt",
+        "Each of my three prompts states a goal, a quality bar and an output format",
+        "My findings format keeps the claim apart from its source and location",
+        "I marked search and survey analysis as parallel, and synthesis as waiting for both"
+      ],
+      "safetyNote": "Use a new, empty practice folder and only the made-up notes and survey in the steps. Don't point Claude Code at a folder with real or private files, and keep the subagent's tools read-only as shown.",
+      "reviewed": false
+    },
+    {
+      "id": "m-1C-01",
+      "skillId": "1C",
+      "title": "Turn a rule into a lock",
+      "goal": "Block an action with a hook instead of a prompt, then practice the three session moves: name, resume and fork.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: open \"Hooks reference\" on code.claude.com and find the `PreToolUse` example that returns `permissionDecision: \"deny\"`. Paper: just a pen; do steps 5 and 6.",
+        "Claude Code path: create `.claude/settings.json` in the practice folder:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/no_env.py\"}]\n      }\n    ]\n  }\n}\n```",
+        "Claude Code path: create `.claude/hooks/no_env.py`. It reads the tool call from stdin and denies writes to `.env` files:\n```python\nimport json, sys\ncall = json.load(sys.stdin)\npath = call.get(\"tool_input\", {}).get(\"file_path\", \"\")\nif path.endswith(\".env\"):\n    print(json.dumps({\"hookSpecificOutput\": {\n        \"hookEventName\": \"PreToolUse\",\n        \"permissionDecision\": \"deny\",\n        \"permissionDecisionReason\": \"Never write .env files here; use .env.example.\"}}))\n```",
+        "Claude Code path: start a named session and test the lock, then try the session moves:\n```bash\nclaude -n hook-lab\n```\nAsk: \"Create a .env file containing SAMPLE_KEY=123.\" The write should be blocked, and Claude should mention .env.example. Exit, then run `claude --resume hook-lab` and ask what happened earlier. Finally run `claude --resume hook-lab --fork-session` and notice the fork gets its own session. No-key path: from the docs, write down what Claude sees when the hook denies a call.",
+        "Paper (everyone): sort these four rules into \"prompt is enough\" or \"needs code\": (1) answer in a friendly tone; (2) never refund more than $150 without a person; (3) check the order belongs to the customer before refunding; (4) keep replies under 120 words.",
+        "Paper (everyone): write the handoff for a made-up escalation as JSON:\n```json\n{\"customer_id\": \"C-0000\", \"issue\": \"…\", \"root_cause\": \"…\", \"tried\": [\"…\"], \"amount\": 0, \"recommended_action\": \"…\"}\n```"
+      ],
+      "checklist": [
+        "I saw a hook block an action (or found the deny example in the docs)",
+        "I resumed a named session and created a fork with its own session",
+        "I sorted the four rules: the refund limit and order check need code; tone and length are fine in a prompt",
+        "My handoff JSON has the customer, issue, root cause, what was tried, amount and recommended action"
+      ],
+      "safetyNote": "Work only in a new, empty practice folder with made-up values like SAMPLE_KEY=123 and C-0000. Never put real keys or customer details in files or prompts. The hook only blocks writes; delete the practice folder when you are done.",
+      "reviewed": false
+    }
+  ]
+}

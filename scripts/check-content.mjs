@@ -10,6 +10,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { oddOneOut, reasonGap, openerCues, OPENER_MIN_OPTIONS, OPENER_GAP_POINTS, REASON_GAP_POINTS } from './answer-cues.mjs';
+import { itemCodeProblems, questionTagProblems, taskCoverage, MIN_QUESTIONS_PER_TASK } from './content-rules.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -156,7 +157,8 @@ function checkCourse(entry, coursePath) {
     }
     if (isObj(exam.passMark)) requireFields(file, 'exam.passMark', exam.passMark, { score: 'number', scaleMin: 'number', scaleMax: 'number' });
     if (isObj(exam.fee)) requireFields(file, 'exam.fee', exam.fee, { amount: 'number', currency: 'string' });
-    if (isStr(exam.guideEffectiveDate) && !/^\d{4}-\d{2}-\d{2}$/.test(exam.guideEffectiveDate)) err(file, 'exam.guideEffectiveDate must be YYYY-MM-DD');
+    // A guide that names only a month ("Effective November 2026") is stored as YYYY-MM.
+    if (isStr(exam.guideEffectiveDate) && !/^\d{4}-\d{2}(-\d{2})?$/.test(exam.guideEffectiveDate)) err(file, 'exam.guideEffectiveDate must be YYYY-MM-DD (or YYYY-MM when the guide gives only a month)');
     if (isStr(exam.officialGuideUrl) && !/^https:\/\//.test(exam.officialGuideUrl)) err(file, 'exam.officialGuideUrl must be an https:// URL');
   }
 
@@ -180,6 +182,32 @@ function checkCourse(entry, coursePath) {
     err(file, `domain weights total ${weightTotal}%, expected 100%`);
   }
 
+  // Exam scenarios (optional): ids 1–N, each with a title and summary.
+  const scenarioIds = new Set();
+  if (course.scenarios !== undefined) {
+    if (!Array.isArray(course.scenarios)) err(file, '"scenarios" must be an array');
+    else course.scenarios.forEach((sc, i) => {
+      const where = `scenarios[${i}]`;
+      if (!requireFields(file, where, sc, { id: 'int', title: 'string', summary: 'string' })) return;
+      if (scenarioIds.has(sc.id)) err(file, `${where}: duplicate scenario id ${sc.id}`);
+      scenarioIds.add(sc.id);
+      for (const d of sc.primaryDomains ?? []) if (!domainIds.has(d)) err(file, `${where}: primaryDomains has unknown domain "${d}"`);
+    });
+  }
+
+  // Task statements (optional): the guide's numbered objectives, each in one domain.
+  const taskStatements = new Map();
+  if (course.taskStatements !== undefined) {
+    if (!Array.isArray(course.taskStatements)) err(file, '"taskStatements" must be an array');
+    else course.taskStatements.forEach((ts, i) => {
+      const where = `taskStatements[${i}]${ts?.id ? ` (${ts.id})` : ''}`;
+      if (!requireFields(file, where, ts, { id: 'string', domainId: 'string', title: 'string' })) return;
+      if (taskStatements.has(ts.id)) err(file, `${where}: duplicate task statement id "${ts.id}"`);
+      if (!domainIds.has(ts.domainId)) err(file, `${where}: domainId "${ts.domainId}" does not exist`);
+      taskStatements.set(ts.id, ts);
+    });
+  }
+
   // Skills
   const skills = new Map();
   (Array.isArray(course.skills) ? course.skills : []).forEach((s, i) => {
@@ -187,22 +215,36 @@ function checkCourse(entry, coursePath) {
     if (!requireFields(file, where, s, { id: 'string', domainId: 'string', title: 'string', summary: 'string' })) return;
     if (skills.has(s.id)) err(file, `${where}: duplicate skill id "${s.id}"`);
     if (!domainIds.has(s.domainId)) err(file, `${where}: domainId "${s.domainId}" does not exist`);
+    if (s.covers !== undefined) {
+      if (!Array.isArray(s.covers) || s.covers.length === 0) err(file, `${where}: "covers" must be a non-empty array of task statement ids`);
+      else for (const c of s.covers) {
+        const ts = taskStatements.get(c);
+        if (!ts) err(file, `${where}: covers unknown task statement "${c}"`);
+        else if (ts.domainId !== s.domainId) err(file, `${where}: covers task statement ${c}, which belongs to ${ts.domainId}`);
+      }
+    }
     skills.set(s.id, { ...s, lessons: 0, questions: 0, missions: 0 });
   });
   for (const d of domainIds) {
     if (![...skills.values()].some((s) => s.domainId === d)) warn(file, `domain "${d}" has no skills`);
   }
+  if (taskStatements.size) {
+    const covered = new Set([...skills.values()].flatMap((s) => s.covers ?? []));
+    for (const id of taskStatements.keys()) if (!covered.has(id)) err(file, `task statement ${id} is not covered by any skill`);
+  }
 
   // Domain files
   const itemIds = new Map(); // id -> file where first seen
   const lengthStats = []; // one entry per domain file
+  const allQuestions = [];
+  const domainsWithContent = new Set();
   const courseDir = dirname(coursePath);
   const listed = new Set();
   (Array.isArray(course.domainFiles) ? course.domainFiles : []).forEach((name) => {
     if (!isStr(name)) return err(file, `domainFiles contains a non-string entry`);
     if (listed.has(name)) err(file, `domainFiles lists "${name}" twice`);
     listed.add(name);
-    checkDomainFile(join(courseDir, name), { domainIds, skills, itemIds, lengthStats });
+    checkDomainFile(join(courseDir, name), { domainIds, skills, itemIds, lengthStats, scenarioIds, taskStatements, allQuestions, domainsWithContent });
   });
   // Files on disk that are not listed would never load in the app.
   for (const f of readdirSync(courseDir)) {
@@ -214,7 +256,17 @@ function checkCourse(entry, coursePath) {
   for (const s of skills.values()) {
     if (s.lessons === 0) warn(file, `skill ${s.id} "${s.title}" has no lesson`);
   }
-  coverageTables.push({ course, skills, lengthStats });
+  // Task statements: within a domain that has content, each should be tested by
+  // at least MIN_QUESTIONS_PER_TASK questions.
+  let taskRows = [];
+  if (taskStatements.size) {
+    const cov = taskCoverage([...taskStatements.values()], allQuestions, domainsWithContent);
+    taskRows = cov.rows;
+    for (const r of cov.under) {
+      warn(file, `task statement ${r.id} "${taskStatements.get(r.id).title}" is covered by ${r.count} question(s); aim for at least ${MIN_QUESTIONS_PER_TASK}`);
+    }
+  }
+  coverageTables.push({ course, skills, lengthStats, taskRows, taskStatements });
 }
 
 // Lesson format: inShort + 2–3 examples with title, body and why (errors since M5).
@@ -268,6 +320,8 @@ function checkDomainFile(path, ctx) {
     if (isObj(l.sections)) checkLessonFormat(file, where, l.sections);
     if (l.estimatedMinutes > 4) warn(file, `${where}: estimatedMinutes is ${l.estimatedMinutes}; lessons should take about 3 minutes`);
     if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
+    for (const p of itemCodeProblems('lesson', l)) err(file, `${where}: ${p}`);
+    ctx.domainsWithContent.add(doc.domainId);
   });
 
   const lengths = { file, domainId: doc.domainId, total: 0, longest: 0, questions: doc.questions };
@@ -282,6 +336,12 @@ function checkDomainFile(path, ctx) {
     claimId(q.id, where);
     const s = checkSkill(q.skillId, where);
     if (s) s.questions++;
+    ctx.allQuestions.push(q);
+    ctx.domainsWithContent.add(doc.domainId);
+    for (const p of itemCodeProblems('question', q)) err(file, `${where}: ${p}`);
+    const tags = questionTagProblems(q, { scenarioIds: ctx.scenarioIds, taskStatements: ctx.taskStatements, domainId: doc.domainId, skillCovers: s?.covers ?? null });
+    for (const e of tags.errors) err(file, `${where}: ${e}`);
+    for (const w of tags.warnings) warn(file, `${where}: ${w}`);
     if (q.difficulty < 1 || q.difficulty > 3) err(file, `${where}: difficulty must be 1, 2 or 3 (got ${q.difficulty})`);
     if (q.selectCount < 1) err(file, `${where}: selectCount must be at least 1`);
 
@@ -337,6 +397,7 @@ function checkDomainFile(path, ctx) {
     if (m.steps.length === 0) err(file, `${where}: needs at least one step`);
     m.steps.forEach((st, j) => { if (!isStr(st)) err(file, `${where}: steps[${j}] must be a non-empty string`); });
     m.checklist.forEach((c, j) => { if (!isStr(c)) err(file, `${where}: checklist[${j}] must be a non-empty string`); });
+    for (const p of itemCodeProblems('mission', m)) err(file, `${where}: ${p}`);
   });
 }
 
@@ -382,6 +443,14 @@ for (const { course, skills } of coverageTables) {
   }
   console.log('-'.repeat(w + 28));
   console.log(`${pad('Total', w)}${pad(totals.lessons, 9)}${pad(totals.questions, 11)}${totals.missions}`);
+}
+
+for (const { course, taskRows, taskStatements } of coverageTables) {
+  if (!taskRows?.length) continue;
+  console.log(`\nTask statements — ${course.code} (questions covering each, domains with content only; aim for ${MIN_QUESTIONS_PER_TASK}+)`);
+  for (const r of taskRows) {
+    console.log(`  ${pad(r.id, 6)}${pad(r.count, 4)}${taskStatements.get(r.id).title}${r.count < MIN_QUESTIONS_PER_TASK ? '  ← fewer than ' + MIN_QUESTIONS_PER_TASK : ''}`);
+  }
 }
 
 for (const { course, lengthStats } of coverageTables) {

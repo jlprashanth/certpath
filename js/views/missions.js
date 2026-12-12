@@ -1,5 +1,5 @@
 // Missions: hands-on tasks in claude.ai, with a checklist and "Mark done".
-import { h, toast } from '../dom.js';
+import { h, toast, paragraphs, inlineRich } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress, updateCourse } from '../store.js';
 import { withCourse, coursePath, notFound } from './common.js';
@@ -56,7 +56,7 @@ export async function missionView({ params }) {
           c.missions[m.id] = s;
         }),
       }),
-      h('label', { for: id }, item));
+      h('label', { for: id }, inlineRich(item)));
   }));
 
   const doneBtn = h('button', { class: 'btn primary block', type: 'button', 'aria-pressed': 'false' });
@@ -87,11 +87,11 @@ export async function missionView({ params }) {
     node: h('article', { class: 'stack mission' },
       h('p', { class: 'eyebrow' }, t('missionForSkill', { skill: `${skill.id} ${skill.title}` })),
       heading,
-      h('section', {}, h('h2', {}, t('missionGoal')), h('p', {}, m.goal)),
+      h('section', {}, h('h2', {}, t('missionGoal')), paragraphs(m.goal)),
       h('aside', { class: 'safety', 'aria-labelledby': 'safety-h' },
         h('h2', { id: 'safety-h' }, h('span', { 'aria-hidden': 'true' }, '⚠︎ '), t('missionSafety')),
-        h('p', {}, m.safetyNote)),
-      h('section', {}, h('h2', {}, t('missionSteps')), h('ol', { class: 'steps' }, m.steps.map((s) => h('li', {}, s)))),
+        paragraphs(m.safetyNote)),
+      h('section', {}, h('h2', {}, t('missionSteps')), h('ol', { class: 'steps' }, m.steps.map((s) => h('li', {}, inlineRich(s))))),
       m.checklist.length ? h('section', {}, h('h2', {}, t('missionChecklist')), checklist) : null,
       status,
       doneBtn),

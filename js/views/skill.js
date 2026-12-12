@@ -1,9 +1,9 @@
 // Skill flow: lesson (one screen) → 5–8 questions with full feedback → summary.
-import { h, paragraphs, focusEl } from '../dom.js';
+import { h, paragraphs, inlineRich, focusEl } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress, updateCourse } from '../store.js';
 import { recordAnswer, answersLeftToClear, pickSkillQuestions, nextSkill } from '../learning.js';
-import { withCourse, coursePath, notFound } from './common.js';
+import { withCourse, coursePath, notFound, scenarioName } from './common.js';
 import { questionView } from './question.js';
 
 export default async function skillView({ params }) {
@@ -83,6 +83,7 @@ export default async function skillView({ params }) {
     return questionView({
       question: q,
       eyebrow: `${t('questionEyebrow', { n: i + 1, total: questions.length })} · ${skill.id} ${skill.title}`,
+      scenario: scenarioName(course, q),
       onSubmit: (isCorrect) => {
         results.push({ q, correct: isCorrect });
         let outcome = 'none';
@@ -121,7 +122,7 @@ export default async function skillView({ params }) {
             h('li', { class: r.correct ? 'good' : 'bad' },
               h('span', { class: 'mark', 'aria-hidden': 'true' }, r.correct ? '✓' : '✗'),
               h('span', { class: 'visually-hidden' }, r.correct ? t('resultCorrect') : t('resultIncorrect')),
-              h('span', {}, r.q.takeaway)))),
+              h('span', {}, inlineRich(r.q.takeaway))))),
         ] : null,
         h('div', { class: 'actions stack-sm' },
           upNext && upNext.id !== skill.id

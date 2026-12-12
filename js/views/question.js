@@ -1,6 +1,6 @@
 // One question: options → Submit → every option marked right/wrong with its
 // "why", plus the takeaway. Used by the skill flow and the review session.
-import { h, focusEl } from '../dom.js';
+import { h, focusEl, paragraphs, inlineRich } from '../dom.js';
 import { t } from '../i18n.js';
 import { shuffle } from '../learning.js';
 
@@ -11,12 +11,13 @@ let uid = 0;
  * @param {object} opts
  * @param {object} opts.question   question from content
  * @param {string} opts.eyebrow    e.g. "Question 1 of 3"
+ * @param {string} [opts.scenario] scenario name shown above the stem (e.g. "Scenario 3: …"), if the question has one
  * @param {(isCorrect:boolean)=>{outcome:string,left:number}} opts.onSubmit  records the answer; returns the review
  *   outcome and how many more right answers clear the question
  * @param {string} opts.nextLabel  label for the button after feedback
  * @param {()=>void} opts.onNext
  */
-export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext }) {
+export function questionView({ question: q, eyebrow, scenario = null, onSubmit, nextLabel, onNext }) {
   const id = `q${++uid}`;
   const multi = q.selectCount > 1;
   const options = q.shuffleOptions === false ? q.options : shuffle(q.options);
@@ -47,7 +48,7 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
     const label = h('label', { class: 'option', for: `${id}-${o.id}` },
       input,
       h('span', { class: 'letter', 'aria-hidden': 'true' }, LETTERS[i]),
-      h('span', { class: 'option-text' }, o.text));
+      h('span', { class: 'option-text' }, inlineRich(o.text)));
     return { o, input, label, wrap: h('li', { class: 'option-item' }, label) };
   });
 
@@ -69,7 +70,8 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
   const heading = h('h1', { class: 'eyebrow-heading' }, eyebrow);
   const root = h('article', { class: 'question', 'aria-labelledby': `${id}-h` },
     heading,
-    h('p', { class: 'stem pre-line', id: `${id}-stem` }, q.stem),
+    scenario ? h('p', { class: 'scenario-label' }, scenario) : null,
+    h('div', { class: 'stem', id: `${id}-stem` }, paragraphs(q.stem)),
     q.reviewed === false ? h('p', { class: 'draft-note' }, t('questionNotReviewed')) : null,
     form);
   heading.id = `${id}-h`;
@@ -88,7 +90,7 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
           h('span', { 'aria-hidden': 'true' }, o.correct ? '✓ ' : '✗ '),
           o.correct ? t('optionCorrect') : t('optionIncorrect'),
           chosen ? h('span', { class: 'chosen-tag' }, t('optionYourChoice')) : null),
-        h('p', { class: 'why' }, o.why)));
+        h('div', { class: 'why' }, paragraphs(o.why))));
     }
     submit.remove();
     counter?.remove();
@@ -107,7 +109,7 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
       outcomeText ? h('p', { class: 'muted' }, outcomeText) : null);
     const takeaway = h('section', { class: 'takeaway', 'aria-labelledby': `${id}-tk` },
       h('h3', { id: `${id}-tk` }, t('takeaway')),
-      h('p', {}, q.takeaway));
+      paragraphs(q.takeaway));
     const next = h('button', { class: 'btn primary block', type: 'button', onclick: onNext }, nextLabel);
 
     // Verdict above the options; every option's "why" inline; takeaway last.

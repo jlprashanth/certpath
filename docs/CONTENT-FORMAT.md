@@ -71,8 +71,36 @@ errors listed at the end of this page.
 ```
 
 - `exam.items.scored + unscored` must equal `total` (when both are given).
-- `guideEffectiveDate` is `YYYY-MM-DD`; `officialGuideUrl` must be `https://`.
+- `guideEffectiveDate` is `YYYY-MM-DD`, or `YYYY-MM` when the guide names only
+  a month ("Effective November 2026"); `officialGuideUrl` must be `https://`.
+- Optional exam text fields, shown on the course page when present:
+  `itemTypes` (e.g. `["multiple-choice", "multiple-response"]`),
+  `prerequisites`, `intendedCandidate`.
 - `framework` is optional; when present it is shown on the course page.
+
+### Scenarios and task statements (optional)
+
+Some exams (CCAR-F) frame questions in a fixed set of scenarios and list
+numbered task statements. Both are optional.
+
+```json
+"scenarios": [
+  { "id": 1, "title": "Customer Support Resolution Agent", "summary": "Our own words…", "primaryDomains": ["d1", "d2", "d5"] }
+],
+"taskStatements": [
+  { "id": "1.1", "domainId": "d1", "title": "Agentic loops for autonomous tasks" }
+],
+"skills": [
+  { "id": "1A", "domainId": "d1", "covers": ["1.1", "1.6"], "title": "…", "summary": "…" }
+]
+```
+
+- Scenario `id`s are integers (1–6 for CCAR-F). Titles match the guide so
+  learners recognize them; summaries are our own words.
+- Task statement ids are the guide's numbers. A skill's `covers` lists the
+  task statements it teaches; every task statement must be covered by a skill.
+- When a course has task statements, skill ids shouldn't look like them
+  (CCAR-F uses `1A`, `1B` …) so a skill isn't mistaken for a task statement.
 - Domain `weight`s are percentages and **must total 100**.
 - Skill order in `skills` is the study order ("Continue" follows it).
 - Skill numbering is ours, not official. Summaries are our own plain words.
@@ -146,8 +174,9 @@ Sections appear on screen in this order:
   string and no `examples` (under "Example", after the rule of thumb), and it
   treats `inShort` as optional, but the content check no longer accepts that
   format. If a lesson has both, `examples` wins.
-- Text is plain (no HTML/Markdown). A blank line (`\n\n`) starts a new
-  paragraph; a single `\n` is a line break.
+- Text is plain (no HTML). A blank line (`\n\n`) starts a new
+  paragraph; a single `\n` is a line break. Code is the one exception — see
+  [Code in text](#code-in-text).
 - Aim for about 3 minutes with the examples closed. Over 4 minutes warns.
 - The skill flow shows the first lesson for a skill.
 - `reviewed` is optional for lessons; `false` shows a "draft" note.
@@ -183,6 +212,29 @@ Sections appear on screen in this order:
 | `source` | The exam-guide skill name this item tests. |
 | `reviewed` | `true` only after a human has checked accuracy and wording. `false` shows a "draft" note. |
 | `shuffleOptions` | Optional, default `true`. |
+| `scenario` | Optional. The exam scenario (1–6) the question is set in. The app shows its name above the stem. The stem should still name it. |
+| `covers` | Optional. Task statement ids (e.g. `["1.4", "1.5"]`) the question tests. Must belong to the question's domain; should be in its skill's `covers`. |
+
+### Code in text
+
+Any text field of a lesson, question or mission (sections, example title, body
+and why, stem, option text and why, takeaway, goal, steps, checklist, safety
+note) can hold code:
+
+- `` `inline code` `` — one pair of backticks, on one line.
+- A fenced block: a line with three backticks and a language, the code, then a
+  line with three backticks only. Languages we use: `json` (first choice),
+  `python` (short), `yaml` and `markdown` (CLAUDE.md, rules files), `bash`
+  (CLI commands). No TypeScript.
+
+```text
+"body": "The API replies:\n```json\n{\"stop_reason\": \"tool_use\"}\n```\nso the loop runs the tool."
+```
+
+Code is shown escaped (as text), in a monospace font, and long lines scroll
+sideways on a phone. The check fails on a fence that never closes and on a
+```` ```json ```` block that isn't valid JSON, so JSON examples must be
+complete (use `"…"` inside a string, not `...` outside one).
 
 A skill sitting shows `max(5, number of unseen questions in the skill)`
 questions, at most 8: ones due for review first, then unseen ones, then the
@@ -211,7 +263,11 @@ safety note is always shown; steps must only use non-sensitive sample data.
 
 ## What the check enforces
 
-**Errors (fail):** invalid JSON · missing/wrong-type required fields ·
+**Errors (fail):** invalid JSON · a code fence that never closes, or a
+```` ```json ```` block that doesn't parse, in any text field · a question
+`scenario` that isn't a whole number 1–6 (or isn't in the course's
+`scenarios`) · `covers` naming an unknown task statement or one from another
+domain · a task statement no skill covers · missing/wrong-type required fields ·
 duplicate ids (courses, domains, skills, items, option ids) · unknown
 `skillId` or `domainId` · item in the wrong domain file · number of correct
 options ≠ `selectCount` · option without a `why` · stem's "Select N" ≠
@@ -222,7 +278,10 @@ or more than 3 `examples`, or with an example missing `title`, `body` or
 `why` · a file in `js/`, `css/` or `icons/` that's missing
 from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
 
-**Warnings (pass):** a skill with no lesson · a domain with no skills · a
+**Warnings (pass):** a skill with no lesson · in a course with task
+statements, a question with no `covers`, and a task statement in a domain that
+has content but fewer than 2 questions covering it (the check prints a table)
+· a domain with no skills · a
 lesson over 4 minutes · a question with more than one stock-trap option (see
 below) · a JSON file in a course folder not listed in `domainFiles` · a domain
 where the correct answer is the longest option in more than 40% of questions ·

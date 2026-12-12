@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "ccar-f",
+  "title": "Claude Certified Architect – Foundations",
+  "code": "CCAR-F",
+  "exam": {
+    "items": { "total": 60 },
+    "itemsNote": "Each exam shows 4 of the 6 scenarios below, picked at random. A scenario frames a group of questions.",
+    "timeMinutes": 120,
+    "format": "Multiple choice and multiple response. Each item tells you how many answers to select.",
+    "itemTypes": ["multiple-choice", "multiple-response"],
+    "passMark": { "score": 720, "scaleMin": 100, "scaleMax": 1000 },
+    "fee": { "amount": 125, "currency": "USD" },
+    "delivery": "Pearson VUE — online proctored or at a test center",
+    "validityMonths": 12,
+    "scoreReport": "Pass or fail with a scaled score, plus your percentage correct in each domain.",
+    "prerequisites": "None listed. The guide expects about 6 months of hands-on building with the Claude API, Agent SDK, Claude Code and MCP.",
+    "intendedCandidate": "A solution architect who designs and builds production applications with Claude.",
+    "guideVersion": "1.1",
+    "guideEffectiveDate": "2026-11",
+    "officialGuideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf"
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Customer Support Resolution Agent",
+      "summary": "An Agent SDK support agent handles returns, billing disputes and account problems through custom MCP tools: get_customer, lookup_order, process_refund and escalate_to_human. The goal is to resolve at least 80% of cases on first contact and to hand off the rest at the right moment.",
+      "primaryDomains": ["d1", "d2", "d5"]
+    },
+    {
+      "id": 2,
+      "title": "Code Generation with Claude Code",
+      "summary": "A team uses Claude Code to write, refactor, debug and document code, with custom slash commands and CLAUDE.md files, and has to choose between plan mode and direct execution.",
+      "primaryDomains": ["d3", "d5"]
+    },
+    {
+      "id": 3,
+      "title": "Multi-Agent Research System",
+      "summary": "An Agent SDK coordinator hands work to specialist subagents (web search, document analysis, synthesis and report writing) to produce thorough research reports with citations.",
+      "primaryDomains": ["d1", "d2", "d5"]
+    },
+    {
+      "id": 4,
+      "title": "Developer Productivity with Claude",
+      "summary": "An Agent SDK tool helps engineers explore unfamiliar code, understand legacy systems, generate boilerplate and automate chores, using the built-in tools (Read, Write, Bash, Grep, Glob) and MCP servers.",
+      "primaryDomains": ["d2", "d3", "d1"]
+    },
+    {
+      "id": 5,
+      "title": "Claude Code for Continuous Integration",
+      "summary": "Claude Code runs inside a CI/CD pipeline to review code, write test cases and comment on pull requests. Its prompts must give feedback developers can act on, with few false alarms.",
+      "primaryDomains": ["d3", "d4"]
+    },
+    {
+      "id": 6,
+      "title": "Structured Data Extraction",
+      "summary": "Claude pulls information out of unstructured documents, checks the output against JSON schemas, copes with odd cases, and hands clean data to downstream systems.",
+      "primaryDomains": ["d4", "d5"]
+    }
+  ],
+  "domains": [
+    { "id": "d1", "title": "Agentic Architecture & Orchestration", "weight": 27 },
+    { "id": "d2", "title": "Tool Design & MCP Integration", "weight": 18 },
+    { "id": "d3", "title": "Claude Code Configuration & Workflows", "weight": 20 },
+    { "id": "d4", "title": "Prompt Engineering & Structured Output", "weight": 20 },
+    { "id": "d5", "title": "Context Management & Reliability", "weight": 15 }
+  ],
+  "taskStatements": [
+    { "id": "1.1", "domainId": "d1", "title": "Agentic loops for autonomous tasks" },
+    { "id": "1.2", "domainId": "d1", "title": "Coordinator–subagent orchestration" },
+    { "id": "1.3", "domainId": "d1", "title": "Subagent invocation, context passing and spawning" },
+    { "id": "1.4", "domainId": "d1", "title": "Multi-step workflows with enforcement and handoffs" },
+    { "id": "1.5", "domainId": "d1", "title": "Agent SDK hooks for interception and normalization" },
+    { "id": "1.6", "domainId": "d1", "title": "Task decomposition strategies" },
+    { "id": "1.7", "domainId": "d1", "title": "Session state, resumption and forking" },
+    { "id": "2.1", "domainId": "d2", "title": "Tool interfaces with clear descriptions and boundaries" },
+    { "id": "2.2", "domainId": "d2", "title": "Structured error responses for MCP tools" },
+    { "id": "2.3", "domainId": "d2", "title": "Tool distribution across agents and tool_choice" },
+    { "id": "2.4", "domainId": "d2", "title": "MCP servers in Claude Code and agent workflows" },
+    { "id": "2.5", "domainId": "d2", "title": "Built-in tools: Read, Write, Edit, Bash, Grep, Glob" },
+    { "id": "3.1", "domainId": "d3", "title": "CLAUDE.md hierarchy, scoping and modular files" },
+    { "id": "3.2", "domainId": "d3", "title": "Custom slash commands and skills" },
+    { "id": "3.3", "domainId": "d3", "title": "Path-specific rules" },
+    { "id": "3.4", "domainId": "d3", "title": "Plan mode or direct execution" },
+    { "id": "3.5", "domainId": "d3", "title": "Iterative refinement" },
+    { "id": "3.6", "domainId": "d3", "title": "Claude Code in CI/CD pipelines" },
+    { "id": "4.1", "domainId": "d4", "title": "Explicit criteria for precision and fewer false positives" },
+    { "id": "4.2", "domainId": "d4", "title": "Few-shot prompting for consistent output" },
+    { "id": "4.3", "domainId": "d4", "title": "Structured output with tool use and JSON schemas" },
+    { "id": "4.4", "domainId": "d4", "title": "Validation, retry and feedback loops" },
+    { "id": "4.5", "domainId": "d4", "title": "Batch processing strategies" },
+    { "id": "4.6", "domainId": "d4", "title": "Multi-instance and multi-pass review" },
+    { "id": "5.1", "domainId": "d5", "title": "Keeping key facts in long conversations" },
+    { "id": "5.2", "domainId": "d5", "title": "Escalation and ambiguity resolution" },
+    { "id": "5.3", "domainId": "d5", "title": "Error propagation in multi-agent systems" },
+    { "id": "5.4", "domainId": "d5", "title": "Context in large codebase exploration" },
+    { "id": "5.5", "domainId": "d5", "title": "Human review and confidence calibration" },
+    { "id": "5.6", "domainId": "d5", "title": "Provenance and uncertainty in multi-source synthesis" }
+  ],
+  "skills": [
+    { "id": "1A", "domainId": "d1", "covers": ["1.1", "1.6"], "title": "Agentic loops and task decomposition", "summary": "Drive the tool loop by stop_reason, feed every tool result back, and choose between a fixed chain of steps and a plan that adapts to what the agent finds." },
+    { "id": "1B", "domainId": "d1", "covers": ["1.2", "1.3"], "title": "Coordinator–subagent orchestration and context passing", "summary": "Let a coordinator split the work, choose which subagents to call, and give each one everything it needs in its prompt, because subagents start without the coordinator's history." },
+    { "id": "1C", "domainId": "d1", "covers": ["1.4", "1.5", "1.7"], "title": "Enforcement, hooks, handoffs and session state", "summary": "Use code (hooks and prerequisite gates), not prompt wording, for rules that must always hold; write handoffs a person can act on; and choose between resuming, forking or starting fresh." },
+
+    { "id": "2A", "domainId": "d2", "covers": ["2.1", "2.3"], "title": "Tool interfaces, distribution and tool_choice", "summary": "Write tool descriptions that tell similar tools apart, give each agent only the tools its role needs, and use tool_choice when a tool call must happen." },
+    { "id": "2B", "domainId": "d2", "covers": ["2.2", "2.4"], "title": "MCP servers and structured errors", "summary": "Return tool errors the agent can act on, and set up MCP servers at project or user scope without committing secrets." },
+    { "id": "2C", "domainId": "d2", "covers": ["2.5"], "title": "Built-in tools", "summary": "Pick the right built-in tool: Grep to search inside files, Glob to find files by name, Read and Write for whole files, Edit for targeted changes." },
+
+    { "id": "3A", "domainId": "d3", "covers": ["3.1", "3.3"], "title": "CLAUDE.md hierarchy and path-specific rules", "summary": "Put instructions at the right level (user, project, directory), keep them modular with imports and .claude/rules/, and scope rules to file patterns." },
+    { "id": "3B", "domainId": "d3", "covers": ["3.2", "3.6"], "title": "Commands, skills and CI", "summary": "Share slash commands and skills through the repository, control them with frontmatter, and run Claude Code without prompts in CI with structured output." },
+    { "id": "3C", "domainId": "d3", "covers": ["3.4", "3.5"], "title": "Plan mode and iterative refinement", "summary": "Plan before big or uncertain changes, act directly on small clear ones, and steer results with examples, tests and questions." },
+
+    { "id": "4A", "domainId": "d4", "covers": ["4.1", "4.2"], "title": "Explicit criteria and few-shot examples", "summary": "Replace vague instructions with concrete criteria, and show a few targeted examples to get consistent output and handle tricky cases." },
+    { "id": "4B", "domainId": "d4", "covers": ["4.3", "4.4"], "title": "Structured output and validation loops", "summary": "Get schema-shaped output through tool use, design schemas that don't force guesses, and retry with specific error feedback when a retry can actually help." },
+    { "id": "4C", "domainId": "d4", "covers": ["4.5", "4.6"], "title": "Batch processing and multi-pass review", "summary": "Send work that can wait to the Message Batches API, and split big reviews into focused passes run by an independent reviewer." },
+
+    { "id": "5A", "domainId": "d5", "covers": ["5.1", "5.4"], "title": "Conversation context and large codebases", "summary": "Keep key facts safe from summarizing, trim noisy tool output, and use subagents, scratchpad files and /compact in long explorations." },
+    { "id": "5B", "domainId": "d5", "covers": ["5.2", "5.3"], "title": "Escalation and error propagation", "summary": "Escalate on clear criteria, not mood or self-rated confidence, and pass failures up with enough context for the coordinator to recover." },
+    { "id": "5C", "domainId": "d5", "covers": ["5.5", "5.6"], "title": "Human review, confidence and provenance", "summary": "Check accuracy by segment before cutting human review, route uncertain items to people, and keep every claim tied to its source and date." }
+  ],
+  "domainFiles": ["d1.json", "d2.json", "d3.json", "d4.json", "d5.json"]
+}

@@ -1,5 +1,7 @@
 // Minimal DOM helpers. Text is always set with text nodes, never innerHTML,
 // so content files can't inject markup.
+import { parseBlocks, parseInline } from './richtext.js';
+import { t } from './i18n.js';
 
 /**
  * h('button', { class: 'btn', onclick: fn, 'aria-label': 'x' }, 'Text', child)
@@ -35,11 +37,46 @@ function append(el, children) {
   }
 }
 
-/** Plain text with blank-line paragraphs and single line breaks preserved. */
+/** Text runs with `inline code` as <code> elements. */
+function inlineNodes(text) {
+  return parseInline(text).map((r) => (r.type === 'code' ? h('code', { class: 'code-inline' }, r.value) : r.value));
+}
+
+/**
+ * A fenced code block: monospace, escaped (a text node), scrolls sideways on
+ * a phone. `phrasing` builds it from spans so it can sit inside a <label>.
+ */
+function codeBlock({ lang, code }, phrasing = false) {
+  const label = t('codeBlockLabel', { lang: lang || t('codeBlockPlain') });
+  const tag = phrasing ? 'span' : 'pre';
+  return h(phrasing ? 'span' : 'div', { class: 'code-block' },
+    lang ? h('span', { class: 'code-lang', 'aria-hidden': 'true' }, lang) : null,
+    h(tag, { class: 'code-scroll', tabindex: '0', role: 'region', 'aria-label': label },
+      h('code', {}, code)));
+}
+
+/**
+ * Content text as block nodes: blank lines start a new paragraph, a single
+ * line break is kept, `inline code` and ```lang fenced blocks are rendered as
+ * code (see js/richtext.js).
+ */
 export function paragraphs(text, cls = '') {
-  return String(text)
-    .split(/\n\s*\n/)
-    .map((p) => h('p', { class: `pre-line ${cls}`.trim() }, p.trim()));
+  return parseBlocks(text).blocks.map((b) => (b.type === 'code'
+    ? codeBlock(b)
+    : h('p', { class: `pre-line ${cls}`.trim() }, inlineNodes(b.text))));
+}
+
+/**
+ * Content text for places that only allow inline content (option labels,
+ * checklist labels, list items): paragraphs become line-separated spans and
+ * code blocks are built from spans.
+ */
+export function inlineRich(text) {
+  const blocks = parseBlocks(text).blocks;
+  if (blocks.length === 1 && blocks[0].type === 'para') return inlineNodes(blocks[0].text);
+  return blocks.map((b) => (b.type === 'code'
+    ? codeBlock(b, true)
+    : h('span', { class: 'rich-p pre-line' }, inlineNodes(b.text))));
 }
 
 let toastTimer;
