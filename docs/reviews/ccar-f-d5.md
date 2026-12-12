@@ -65,3 +65,37 @@ recovery.
 | q-5A-05 | 5.4 | 2 | Guide 5.4 (`/compact` when context fills with verbose discovery output; subagents isolate verbose exploration). `/clear` empties the conversation and `/compact` continues it: CC commands. Plan mode blocks edits, not reads: the permission-modes page already checked for l-3C-01. The why on option a adds focus instructions and automatic compaction: CC context window. |
 | q-5A-06 | 5.4 | 4 | Guide 5.4 (summarize key findings from one exploration phase and inject them into the next phase's subagents). Subagents start fresh and don't message each other: checked for l-1B-01. |
 | m-5A-01 | 5.1, 5.4 | — | Path B pages and section names: Messages API ("Multiple conversational turns"), CC context window ("What survives compaction"). `/context`, `/compact focus on …`: CC commands, CC context window. Not run end to end in this session (no API key or Claude Code login here). |
+
+### Skill 5B — Escalation and error propagation (5.2, 5.3)
+
+Lesson examples: QA regression run whose payments subagent reported "0
+failures" while the test environment was down; a dental-clinic booking agent
+whose `find_patient` picked the latest of two "Sam Ortiz" records; a pricing
+subagent that retries brief catalog rate limits (429) itself and passes up only
+refused keys or lasting limits. Named in plainWords: the guide's competitor
+price-match example; a `permission_denied` query on `sales_2025` with US and
+APAC totals kept. Questions use an explicit "real person" request about a late
+package, three "Maria Lopez" accounts, 4 scanned reports out of 15, a store
+credit transfer the policy doesn't mention, a day of mixed escalation
+decisions, and a clinical-studies search that returned an empty success both
+for no matches and for expired credentials. None reuses a lesson situation.
+
+How the items stay clear of the samples: no item has escalation sent to
+straightforward cases while policy exceptions are handled alone, none measures
+first-contact resolution, and no option offers a classifier trained on past
+tickets. Explicit criteria with examples are taught in plainWords (guide skill
+line) but no question is "how do you calibrate escalation". No item has a
+subagent time out: the 5.3 failures are unreadable scans, expired credentials,
+a down test environment, a refused database permission and rate limits. No
+option uses "search unavailable".
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-5B-01 | 5.2, 5.3 | — | Triggers (request for a person, policy exceptions or gaps, no meaningful progress), immediate hand-off without investigating, acknowledge frustration and offer resolution, escalate if the customer reiterates; competitor price match as a policy gap; sentiment and self-reported confidence as unreliable proxies; explicit criteria with few-shot examples; extra identifiers for multiple matches: Guide 5.2. Structured error context (failure type, attempted query, partial results, alternatives); access failures vs valid empty results; generic statuses; silent suppression and whole-workflow termination as anti-patterns; local recovery for transient failures; coverage annotations: Guide 5.3. HTTP 429 as a rate-limit status is standard HTTP; the example is made up. JSON blocks valid (content check). |
+| q-5B-01 | 5.2 | 1 | Guide 5.2 (honor explicit requests for a human immediately, without first investigating; sentiment is an unreliable proxy). |
+| q-5B-02 | 5.2 | 1 | Guide 5.2 (multiple customer matches need additional identifiers, not heuristic selection). |
+| q-5B-03 | 5.3 | 3 | Guide 5.3 (partial results with what was attempted; don't terminate the workflow on one failure; generic statuses hide context; coverage annotations for gaps from unavailable sources). Retry fits transient failures only: Guide 2.2 / 5.3. |
+| q-5B-04 | 5.2 | 1 | Guide 5.2 (escalate when policy is ambiguous or silent on the customer's specific request). Store-credit transfer is made up and is not the guide's price-match example. |
+| q-5B-05 | 5.2 | 1 | Guide 5.2 (triggers; offer resolution to a frustrated customer and escalate if they still want a person; sentiment, self-reported confidence and complexity alone are not triggers; "policy exceptions/gaps (not just complex cases)"). |
+| q-5B-06 | 5.3 | 3 | Guide 5.3 (distinguish access failures from valid empty results; generic statuses hide context). |
+| m-5B-01 | 5.2, 5.3 | — | Path B: Guide 5.2–5.3; "Handling errors with is_error" in Handle tool calls (checked for D2). `.claude/agents/*.md` with `name`, `description`, `tools`: the format checked for m-1B-01. Not run end to end in this session. |

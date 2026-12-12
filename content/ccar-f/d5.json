@@ -31,6 +31,36 @@
         "ruleOfThumb": "Facts in a block that is never summarized, findings in a notes file, bulky searches in a subagent, and only trimmed tool results in the conversation.",
         "commonTrap": "Trusting a summary because it reads well. It sounds complete, so nobody notices that an exact date or amount is gone until the agent states it wrong. Keep those facts where the summary can't touch them."
       }
+    },
+    {
+      "id": "l-5B-01",
+      "skillId": "5B",
+      "title": "Hand off for clear reasons, report failures in full",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Pass a case to a person for clear reasons: they asked for one, the policy doesn't cover it, or the agent is stuck. Not because the customer sounds upset or the model feels unsure. And when part of a job fails, say what failed, what was tried and what you still have.",
+        "plainWords": "Escalation (5.2). Good triggers:\n• The customer asks for a person. Hand off right away, without investigating first.\n• The policy has a gap or needs an exception. The guide's example: a customer asks you to match a competitor's price, and the policy only covers price adjustments on your own site. Silence in the policy is a reason to ask a person, not a yes or a no.\n• No meaningful progress: the agent has tried what it can and is going in circles.\n\nPoor triggers:\n• Sentiment. An angry customer can have a simple problem, and a calm one can need a policy exception. If the fix is within the agent's reach, acknowledge the frustration and offer it; if the customer still wants a person, escalate.\n• Self-rated confidence. A model's own confidence score is poorly calibrated: it can be sure and wrong on the hard cases.\n• Complexity alone. A long case that the policy covers is still the agent's to solve.\nPut the criteria in the system prompt, with a few short examples of cases to escalate and cases to resolve.\n\nSeveral matches: when a lookup returns more than one customer or order that could fit, ask for another identifier (an email, an order number). Don't pick the likeliest one.\n\nErrors in multi-agent systems (5.3). A subagent that can't finish passes up structured context:\n```json\n{\"status\": \"partial\", \"failure_type\": \"permission_denied\", \"attempted\": \"query sales_2025 for EU totals\", \"partial_results\": {\"US\": 412000, \"APAC\": 198500}, \"missing\": [\"EU\"], \"alternatives\": [\"request read access to sales_2025\", \"use the quarterly summary table\"]}\n```\n• An access failure (timeout, refused login) is not the same as a valid empty result (the query ran and matched nothing). Report them differently.\n• A generic status such as \"unavailable\" hides what the coordinator needs to decide.\n• Two anti-patterns: hiding a failure as an empty success, and stopping the whole workflow over one failed subtask.\n• Subagents retry short-lived failures themselves and pass up only what they can't fix, with what they tried and any partial results.\n• The final output says which findings are well supported and which areas have gaps because a source wasn't available.",
+        "examples": [
+          {
+            "title": "QA: a test run that hid a dead environment",
+            "body": "Situation: a coordinator runs four regression suites through subagents before each release. One night the payments test environment was down. The payments subagent caught the connection errors and reported \"0 failures\", and the release went ahead.\n\nGood move: the subagent reports what really happened, and the release summary shows it:\n```json\n{\"suite\": \"payments\", \"status\": \"not_run\", \"failure_type\": \"environment_unreachable\", \"attempted\": \"3 connection attempts over 10 minutes\", \"partial_results\": {\"passed\": 12, \"not_run\": 88}}\n```",
+            "why": "\"0 failures\" read as \"tested and clean\". \"Not run: environment unreachable, 12 of 100 passed\" lets the coordinator hold the release or run the suite again later."
+          },
+          {
+            "title": "Developer: two patients with one name",
+            "body": "Situation: a developer builds a booking agent for a dental clinic. `find_patient` searches by name, and when two records matched it used to return the one with the latest visit. A reminder went to the wrong Sam Ortiz.\n\nGood move: the tool returns every match, and the agent asks:\n```json\n{\"matches\": 2, \"patients\": [\n  {\"patient_id\": \"P-3307\", \"name\": \"Sam Ortiz\", \"birth_year\": 1988},\n  {\"patient_id\": \"P-5120\", \"name\": \"Sam Ortiz\", \"birth_year\": 2011}\n]}\n```\nThe system prompt adds: \"If more than one patient matches, ask for the date of birth before you book or change anything.\"",
+            "why": "\"Latest visit\" is a guess, and sometimes a wrong one. Asking for one more detail costs a single message and finds the right record every time."
+          },
+          {
+            "title": "Architect: retry here, report there",
+            "body": "Situation: an architect reviews a pricing subagent that calls a supplier's catalog API. Every error went straight to the coordinator, which restarted the whole subagent, even for brief rate limits that clear in seconds.\n\nGood move: the subagent handles short-lived errors itself and passes up only what it can't fix:\n```python\nfor attempt in range(3):\n    result = call_catalog(sku)\n    if result.status != 429:  # 429 = rate limited, usually brief\n        break\n    time.sleep(2 ** attempt)\n```\nA rate limit that clears is never reported. A refused API key, or a rate limit that outlasts three tries, goes up with the SKUs tried and the prices already found.",
+            "why": "The coordinator hears only about problems it has to decide on, and when it does, it gets what it needs: what failed, what was tried and what is already done."
+          }
+        ],
+        "ruleOfThumb": "Escalate on a request, a policy gap or a dead end; ask when several records match; report every failure with what failed, what was tried and what you have.",
+        "commonTrap": "Escalating on mood or on the model's own confidence score. Both feel like sensible signals, but an angry customer can have a two-minute fix, and a model can be confidently wrong on exactly the cases that need a person."
+      }
     }
   ],
   "questions": [
@@ -285,6 +315,258 @@
       "difficulty": 3,
       "source": "Manage context effectively in large codebase exploration (5.4)",
       "reviewed": false
+    },
+    {
+      "id": "q-5B-01",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer's first message reads: \"My package is three days late. I want to talk to a real person, not a bot.\" One `lookup_order` call would show the delivery status. What should the agent do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Call `escalate_to_human` right away, passing along what the customer has said so far.",
+          "correct": true,
+          "why": "Correct. An explicit request for a person is honored at once, without investigating first. Passing on what the customer said saves them repeating it."
+        },
+        {
+          "id": "b",
+          "text": "Look up the order first, so the human agent receives the delivery status along with the case.",
+          "correct": false,
+          "why": "It sounds helpful, but the customer asked for a person. The guide says to honor that request immediately, without investigating first."
+        },
+        {
+          "id": "c",
+          "text": "Explain that the delay is easy to check and offer to solve it, since the issue is straightforward.",
+          "correct": false,
+          "why": "Offering to resolve fits a frustrated customer who hasn't asked for a person. This customer asked, so the agent hands off."
+        },
+        {
+          "id": "d",
+          "text": "Escalate only if a sentiment check rates the message as strongly negative.",
+          "correct": false,
+          "why": "Sentiment doesn't decide escalation. The explicit request does, whatever the tone."
+        }
+      ],
+      "takeaway": "When a customer explicitly asks for a person, escalate immediately; don't investigate or try to resolve first.",
+      "difficulty": 1,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-02",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer gives the name Maria Lopez and asks why the account was charged twice. `get_customer` returns three accounts with that name. The agent chose the one with the most recent order and opened a billing dispute on it, but it was the wrong account. How should the agent handle several matches?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the customer for another identifier, such as the account email or an order number, before choosing an account.",
+          "correct": true,
+          "why": "Correct. Only the customer can say which account is theirs, and one more identifier settles it without guessing."
+        },
+        {
+          "id": "b",
+          "text": "Choose the account whose billing address matches the city the customer mentions, then confirm the charges with them.",
+          "correct": false,
+          "why": "Still a guess: two of the three could share a city, and confirming charges with the wrong person exposes someone else's account."
+        },
+        {
+          "id": "c",
+          "text": "Hand every multiple-match case to `escalate_to_human`, since a person can tell the accounts apart.",
+          "correct": false,
+          "why": "A person would ask the same question. Escalating a case the customer can settle with one more detail wastes reviewer time."
+        },
+        {
+          "id": "d",
+          "text": "Open the dispute on all three accounts and close the ones that turn out to be wrong.",
+          "correct": false,
+          "why": "This acts on two other customers' accounts on purpose. Ask first, then act on one account."
+        }
+      ],
+      "takeaway": "When a lookup returns several possible matches, ask for an additional identifier instead of choosing by a heuristic.",
+      "difficulty": 1,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-03",
+      "skillId": "5B",
+      "scenario": 3,
+      "covers": [
+        "5.3"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent is asked to analyze 15 industry reports. Four are scanned images with no text layer, which it can't read. Today it returns findings from the other 11 with no mention of the four, and the final report presents its coverage as complete. Which TWO changes fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Return the 11 sets of findings along with a structured note naming the four unread reports, why they failed and what was tried.",
+          "correct": true,
+          "why": "Correct. The coordinator keeps the good work and learns exactly what is missing, so it can find another source or mark the gap."
+        },
+        {
+          "id": "b",
+          "text": "Have the final report mark which topics are well supported and which have gaps because sources couldn't be read.",
+          "correct": true,
+          "why": "Correct. Coverage notes tell readers where the report is solid and where it rests on fewer sources than it should."
+        },
+        {
+          "id": "c",
+          "text": "Fail the whole analysis and return nothing until all 15 reports can be read, so the report is never incomplete.",
+          "correct": false,
+          "why": "One problem with four files shouldn't stop the work. The 11 analyses are useful, and the coordinator can decide what to do about the rest."
+        },
+        {
+          "id": "d",
+          "text": "Retry reading the four scanned reports with backoff until they succeed.",
+          "correct": false,
+          "why": "A scanned image won't gain a text layer on a second try. Retrying fits short-lived failures, not this one."
+        },
+        {
+          "id": "e",
+          "text": "Add one line to the end of the subagent's output saying \"Some documents were unavailable\", so readers know the coverage isn't full.",
+          "correct": false,
+          "why": "Better than silence, but too vague: the coordinator can't tell which reports or topics are affected, or whether another source covers them."
+        }
+      ],
+      "takeaway": "Pass up partial results with structured details of what failed, and annotate the final output with its coverage gaps.",
+      "difficulty": 2,
+      "source": "Implement error propagation strategies across multi-agent systems (5.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-04",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. A customer asks the agent to move their $60 store credit to their spouse's account. The credit policy explains how credits are issued and when they expire, but says nothing about transfers. What should the agent do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Escalate to a person with a summary of the request, because the policy doesn't cover it.",
+          "correct": true,
+          "why": "Correct. The policy is silent on this request, so the decision belongs to a person, not the agent."
+        },
+        {
+          "id": "b",
+          "text": "Make the transfer, since nothing in the policy forbids it and the amount is small.",
+          "correct": false,
+          "why": "Silence isn't permission. The agent would be setting policy on its own, which is a person's call."
+        },
+        {
+          "id": "c",
+          "text": "Decline the request, because transfers aren't among the uses the policy lists.",
+          "correct": false,
+          "why": "Silence isn't a refusal either. The policy doesn't answer the question, so a person decides."
+        },
+        {
+          "id": "d",
+          "text": "Check with `get_customer` that the spouse's account is in good standing, and transfer the credit if it is.",
+          "correct": false,
+          "why": "The agent has invented a rule. A sensible-sounding check doesn't fill a gap in the policy."
+        }
+      ],
+      "takeaway": "Escalate when the policy is silent or ambiguous on the specific request; don't treat silence as a yes or a no.",
+      "difficulty": 2,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-05",
+      "skillId": "5B",
+      "scenario": 1,
+      "covers": [
+        "5.2"
+      ],
+      "stem": "Customer Support Resolution Agent. You are checking a day of the agent's decisions against your escalation criteria. Which TWO cases should have gone to a person? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A frustrated customer turned down the agent's offer to reship a missing item: \"No thanks, I'd still rather speak to a person.\"",
+          "correct": true,
+          "why": "Correct. Offering a fix to a frustrated customer was right; once the customer says they still want a person, the agent hands off."
+        },
+        {
+          "id": "b",
+          "text": "A customer was charged twice; after checking both payments, the order and the account, the agent still can't find the second charge.",
+          "correct": true,
+          "why": "Correct. The agent has used the moves it has without making progress, which is a trigger for escalation."
+        },
+        {
+          "id": "c",
+          "text": "A customer writes several angry lines in all capital letters about a package that `lookup_order` shows will arrive early tomorrow morning.",
+          "correct": false,
+          "why": "Anger alone isn't a trigger. The answer is within the agent's reach: acknowledge the frustration and give the delivery date."
+        },
+        {
+          "id": "d",
+          "text": "The agent rated its own confidence 4 out of 10 on a return that is inside the return window and has a receipt.",
+          "correct": false,
+          "why": "Self-rated confidence isn't a reliable signal. A return inside the window with a receipt is routine work."
+        },
+        {
+          "id": "e",
+          "text": "A customer has five orders, each with a different problem, and the return or billing policy covers every one.",
+          "correct": false,
+          "why": "Complex isn't the same as needing a person. Each issue is covered by policy, so the agent works through them."
+        }
+      ],
+      "takeaway": "Escalate on explicit triggers (a request for a person, a policy gap, no way to make progress), not on anger, self-rated confidence or complexity.",
+      "difficulty": 3,
+      "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5B-06",
+      "skillId": "5B",
+      "scenario": 3,
+      "covers": [
+        "5.3"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent searches an internal database of clinical studies. In two recent runs it returned `{\"status\": \"success\", \"results\": []}`: once because no study matched, and once because the database rejected the subagent's expired credentials. Both times the coordinator wrote \"no relevant studies were found\". What should change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report the no-match as a success with an empty list, and the rejected login as an access failure with its type and the query tried.",
+          "correct": true,
+          "why": "Correct. The coordinator can trust a true empty result, and for the failure it can renew access, try another source or mark a gap."
+        },
+        {
+          "id": "b",
+          "text": "Mark every empty result as an error, so the coordinator double-checks each one before reporting that nothing was found.",
+          "correct": false,
+          "why": "A search that ran and found nothing is a valid answer. Treating it as an error sends the coordinator after problems that don't exist."
+        },
+        {
+          "id": "c",
+          "text": "Have the subagent retry any search that comes back empty up to three times before it reports.",
+          "correct": false,
+          "why": "Retries can't fix expired credentials, and a true no-match returns the same empty list every time."
+        },
+        {
+          "id": "d",
+          "text": "Return a single \"lookup problem\" status for both cases, so the coordinator knows to treat them with caution.",
+          "correct": false,
+          "why": "One vague status for two different outcomes hides what the coordinator needs to know: whether there were no studies or no access."
+        }
+      ],
+      "takeaway": "Report access failures as errors with context and valid empty results as successes, so the coordinator can tell them apart.",
+      "difficulty": 3,
+      "source": "Implement error propagation strategies across multi-agent systems (5.3)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -309,6 +591,29 @@
         "I kept a notes file and tried `/compact` with a focus (or listed what survives compaction)"
       ],
       "safetyNote": "Use only the made-up chat, rental data and practice project. Don't paste real customer conversations or company code. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5B-01",
+      "skillId": "5B",
+      "title": "Escalate, resolve or ask, and report what failed",
+      "goal": "Sort made-up support messages into escalate, resolve or ask, write escalation criteria with short examples, and design the failure report a subagent should send its coordinator.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: re-read task statements 5.2 and 5.3 in the official exam guide, and on platform.claude.com read \"Handling errors with is_error\" in \"Handle tool calls\". Claude Code path (Pro plan): steps 5 and 6. Paper: steps 2–4 and 7 in a notebook.",
+        "A made-up bike-rental shop. Label each message escalate, resolve or ask: (1) \"Your app charged me twice!!! Fix it NOW\" (both charges show in the payment tool, and the policy refunds duplicate charges); (2) \"Can I talk to a human, please?\"; (3) \"I'm Alex Kim, where's my refund?\" (`find_customer` returns two Alex Kims); (4) \"Can I hitch my dog's trailer to a rental bike?\" (the rental policy doesn't mention trailers); (5) two remote unlock attempts have failed and the customer is still stuck at the dock; (6) \"I want a person\", sent after the agent has offered once to fix a billing typo.",
+        "Write the escalation part of a system prompt: the triggers, what isn't a trigger, and two short examples (one escalate, one resolve). Path A: send messages 1–4 as separate requests with your system prompt and compare Claude's choices with your labels.",
+        "A made-up failure: a `ride_history` subagent must fetch 30 days of rides for a monthly report. Days 1–24 come back; then the ride database refuses the subagent's account. Write the JSON it should return to the coordinator (status, failure type, what was attempted, partial results, alternatives), then the one line the final report should carry about the gap.",
+        "Claude Code path: in a new, empty folder, create `rides-01.txt`, `rides-02.txt` and `rides-03.txt` with a few made-up rides each, and `.claude/agents/ride-reader.md`:\n```markdown\n---\nname: ride-reader\ndescription: Reads ride files and totals the rides. Use for ride counts.\ntools: Read, Glob\n---\nRead each file you are asked for. Reply in JSON: status, the total for each file, and for any file you could not read, the file name, the failure type and what you tried. Never report a missing file as zero rides.\n```",
+        "Start `claude` in the folder and ask: \"Use the ride-reader subagent to total the rides in rides-01.txt to rides-04.txt.\" (There is no `rides-04.txt`.) Does the reply keep the three totals and name the missing file as a failure, instead of counting it as 0 rides or giving up?",
+        "Check: (1) resolve: the duplicate charge is covered, whatever the tone; (2) escalate at once; (3) ask for another identifier, such as the account email; (4) escalate: the policy is silent; (5) escalate: no progress; (6) escalate: after one offer, the customer asked for a person. Your failure JSON keeps days 1–24, names days 25–30 as not fetched because of an access failure, and offers alternatives (request access, use a daily totals table). The report line says the last 6 days are missing, not that there were no rides."
+      ],
+      "checklist": [
+        "I labeled all six messages and checked them against the triggers",
+        "My escalation criteria say what is and isn't a trigger, with one example of each",
+        "My failure report keeps the partial results and says what was tried",
+        "I wrote how the final report marks the gap"
+      ],
+      "safetyNote": "Use only the made-up shop, messages and ride files. Don't paste real customer messages or account details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder and keep the subagent's tools read-only as shown.",
       "reviewed": false
     }
   ]
