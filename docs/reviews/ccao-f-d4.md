@@ -135,3 +135,53 @@ Choices worth a reviewer's look:
   touches Domain 6 (use-case appropriateness and bias). It stays on who does
   each step and doesn't judge whether AI screening is allowed. The mission's
   redesign step asks what check to add if Claude sorts applications.
+
+## Skill 4.3 — Repeatable workflow design
+
+Lesson l-4.3-01, questions q-4.3-01 to q-4.3-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-4.3-01.
+
+As asked, the items test what makes a workflow repeatable, not which
+capability to pick. Every right answer moves something out of one person's
+prompt, head or chats into a shared, written setup, or tests it with
+someone else.
+
+| Topic | Items |
+|---|---|
+| Consistency across people | q-4.3-01, q-4.3-03, q-4.3-06; lesson QA example |
+| Consistency across runs | q-4.3-04; lesson operations example |
+| Written steps and definitions | q-4.3-03 b, q-4.3-04, q-4.3-06; mission steps 2 and 6 |
+| Code-run steps for numbers | q-4.3-03 b, q-4.3-04, q-4.3-06; lesson QA and operations examples |
+| Testing with someone else or known answers | q-4.3-06; lesson QA and operations examples; mission step 5 |
+| Handoff to a new owner | q-4.3-02, q-4.3-05; lesson education example |
+
+Help Center facts the handoff items rest on:
+
+- Chats in a Project don't share context unless it's in the knowledge base,
+  and chats in a shared Project stay private unless shared ("How can I create
+  and manage projects?", "Manage project visibility and sharing"). Basis for
+  q-4.3-02 a and c, and the lesson's handoff paragraph.
+- "Can edit" lets a member change instructions and knowledge; "Can view"
+  doesn't. Basis for q-4.3-05 a and c.
+- Connectors use each person's own permissions, and each person
+  authenticates individually ("Use connectors…"). Basis for q-4.3-05 b and d.
+- A shared chat is a view-only snapshot ("Share a chat with specific
+  people"). Basis for q-4.3-02 b.
+
+Overlap check against D3: q-3.1-03 (weekly report: Project plus connector)
+and q-3.1-06 (incident summaries: a Skill) ask which capability fits. Here
+the capabilities are given or named only as "the shared setup", and the
+question is how to make results the same for every person and every run.
+
+Choices worth a reviewer's look:
+
+- q-4.3-04 b (paste last month's report as a pattern) is a real, partly
+  useful technique. It's wrong because it copies last month's choices and
+  never defines the measures.
+- q-4.3-06 and the lesson say memory "comes from each person's own chats".
+  The Help Center says memory is built from your chats and each Project has
+  its own memory; it doesn't say how memory works for several people in one
+  shared Project, so no item depends on that.
+- The lesson's QA example says the lead puts the format "into a Skill the
+  team uses". Sharing Skills depends on the plan and an owner setting; the
+  lesson's last paragraph says so.

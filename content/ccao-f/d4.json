@@ -61,6 +61,36 @@
         "ruleOfThumb": "Easy to undo and easy to check: Claude. Matters if wrong: Claude, then a person checks. Needs judgment, care or someone's signature: a person.",
         "commonTrap": "Handing over too much because the first results were good: letting Claude's output go straight to customers or staff, or letting it make a call about a person. Good results are a reason to keep the check light, not to drop it, and the accountable person still owns the result."
       }
+    },
+    {
+      "id": "l-4.3-01",
+      "skillId": "4.3",
+      "title": "Same result every time, for everyone",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A repeatable workflow is like a good recipe card: anyone can pick it up and cook the same dish. Write the steps down, keep the ingredients in one shared place, and test it with someone who didn't write it.",
+        "plainWords": "If a recurring task depends on whoever writes the prompt that day, the results will vary from week to week and from person to person. To make it repeatable:\n• Write the steps down: what goes in, the steps in order, where a person checks, what the result looks like, and what \"done\" means.\n• Put the fixed parts in a shared setup, not in anyone's head. A Project holds standing instructions and reference files, so everyone starts from the same base. A Skill holds a procedure or format Claude should follow the same way wherever it's used. A connector reads the current version of a live file instead of last month's copy. Code-run steps give the same numbers from the same data every time.\n• Keep each request short: only what changes this time, such as this week's file or this event's details.\n• Test it: have two people run it on the same data, or run it on two past weeks where you know the answer. If results differ, find what each person did differently and move that into the setup.\n\nHandoffs. When a colleague takes over, the workflow can't live in your head or your old chats. Chats in a shared Project stay private unless you share them, and Claude in a new chat doesn't see your past ones. So write decisions and quirks into the Project's instructions or knowledge. Check access: edit rights on the Project if they'll maintain it, their own connection to each connector (a connector uses each person's own account), and access to any Skill. Then do one run together and let them do the next while you watch.\n\nSharing Projects and Skills with colleagues is a Team and Enterprise feature, and admins decide what's turned on. Names and menus also differ between versions of claude.ai.",
+        "examples": [
+          {
+            "title": "QA: a weekly test summary anyone on the team can write",
+            "body": "Situation: each tester writes the weekly test summary differently. One gives pass rates, another lists bugs, and a third forgets blocked tests.\n\nGood move: the QA lead writes the steps and the five-section format into a Skill the team uses, puts the release scope and severity definitions in the team's Project, and has code calculate the pass rates. Two testers then run it on the same test export and compare.",
+            "why": "The format and the numbers no longer depend on who writes the summary. Comparing two runs on the same data shows anything still left to chance."
+          },
+          {
+            "title": "Operations: from improvised prompts to a written routine",
+            "body": "Situation: each week, a store manager pastes the staff roster into Claude and asks something slightly different, and sometimes misses a shift without a first-aider.\n\nGood move: write three fixed checks into the Project's instructions: every shift has a first-aider, nobody works over 40 hours, and any gaps are listed. Code adds up the hours. Test it on two past rosters where the problems are already known.",
+            "why": "Fixed checks run the same way every week. Testing on rosters with known answers shows the routine catches what it should before anyone relies on it."
+          },
+          {
+            "title": "Education: handing over the term attendance report",
+            "body": "Situation: a school administrator is handing the term attendance report to a colleague. Over time, the know-how ended up in their chats, such as \"leave out the week of the school trip\".\n\nGood move: write the steps and these decisions into the Project's instructions and knowledge, then run the report together once. Next term, the colleague runs it while the administrator watches.",
+            "why": "The colleague can't see the administrator's chats, so anything left there is lost. Written steps and a supervised run carry the know-how across."
+          }
+        ],
+        "ruleOfThumb": "Fixed parts in the shared setup, changing parts in the request, steps written down, and a test run by someone else before you call it repeatable.",
+        "commonTrap": "Calling a workflow repeatable because it works well for you. If it relies on your own prompt wording, your old chats, what Claude remembers about you or your own access, it breaks when someone else runs it."
+      }
     }
   ],
   "questions": [
@@ -519,6 +549,234 @@
       "difficulty": 3,
       "source": "Delegation and workflow redesign",
       "reviewed": false
+    },
+    {
+      "id": "q-4.3-01",
+      "skillId": "4.3",
+      "stem": "Five press officers each use Claude to write media advisories for company events. The advisories vary: the sections come in different orders, and some leave out the media contact or the parking details. The team is on a Team plan and wants every advisory to come out the same way. What would help most?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree one template and checklist in a shared Project's instructions, so each request only gives the event's details.",
+          "correct": true,
+          "why": "Correct. The parts that never change live in one shared setup, so every officer starts from the same base. Each request adds only what's new."
+        },
+        {
+          "id": "b",
+          "text": "Have each officer save the prompt that works best for them and reuse it, word for word, for every advisory they write.",
+          "correct": false,
+          "why": "Each officer gets steady results, but five saved prompts still give five different styles. The team needs one shared setup."
+        },
+        {
+          "id": "c",
+          "text": "Have the team lead edit every advisory into the right format before it goes out, to keep them uniform across all five officers.",
+          "correct": false,
+          "why": "This fixes the output by hand every time and depends on one person. The workflow itself stays inconsistent."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude in each chat to follow the team's usual advisory format.",
+          "correct": false,
+          "why": "Claude doesn't know the team's usual format unless it's written down and given to it. Each chat would guess differently."
+        }
+      ],
+      "takeaway": "Put the parts that never change in one shared setup; each request adds only what's new.",
+      "difficulty": 1,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-02",
+      "skillId": "4.3",
+      "stem": "An operations analyst built a weekly inventory forecast in a Project on the company's Team plan. They are moving to another team, and a colleague will own the forecast from now on. Over the months, the analyst made several decisions in chats, such as leaving out a discontinued product line. What matters most for a clean handoff?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write those decisions and the steps into the Project's instructions or knowledge, and give the colleague edit access.",
+          "correct": true,
+          "why": "Correct. Claude in a new chat sees the Project's instructions and knowledge, not earlier chats, and each person's chats in a shared Project stay private. Decisions carry over only if they're written into the setup."
+        },
+        {
+          "id": "b",
+          "text": "Share a link to the latest forecast chat, so the colleague can see how it was done last time.",
+          "correct": false,
+          "why": "A shared chat is a view-only snapshot of one conversation. The decisions are spread across many chats, and a snapshot isn't a setup the colleague can maintain."
+        },
+        {
+          "id": "c",
+          "text": "Leave the setup as it is, since the colleague can ask Claude in the Project what the analyst usually did and why.",
+          "correct": false,
+          "why": "Claude in the colleague's chat can't see the analyst's past chats. It can't report decisions that were never written into the Project."
+        },
+        {
+          "id": "d",
+          "text": "Ask the colleague to build their own version of the forecast from scratch, with the analyst on hand to answer questions.",
+          "correct": false,
+          "why": "Starting over throws away a tested setup, and the new version may differ from the forecast people rely on."
+        }
+      ],
+      "takeaway": "For a clean handoff, write the decisions into the shared setup and give the new owner the access to maintain it.",
+      "difficulty": 1,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-03",
+      "skillId": "4.3",
+      "stem": "Two coordinators take turns producing a weekly portfolio summary with Claude from the same project tracker. Their summaries differ: one lists risks by project and the other by severity, and their on-time percentages sometimes differ for the same week. Which TWO changes would make the summaries consistent? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write one agreed structure for the summary into the setup both coordinators share, in place of their own prompts.",
+          "correct": true,
+          "why": "Correct. When the structure lives in the shared setup, such as Project instructions or a Skill, it no longer depends on who writes the request."
+        },
+        {
+          "id": "b",
+          "text": "Write down what counts as on time, and have code calculate the percentages so they match whoever runs it.",
+          "correct": true,
+          "why": "Correct. Different numbers for the same week usually mean different definitions or estimates. One written definition, calculated with code, gives the same answer every time."
+        },
+        {
+          "id": "c",
+          "text": "Give each coordinator alternate months instead of alternate weeks, so each month at least looks the same.",
+          "correct": false,
+          "why": "This hides the differences between people instead of removing them, and the numbers would still shift from month to month."
+        },
+        {
+          "id": "d",
+          "text": "Ask each coordinator to tell Claude that this week's summary must match last week's.",
+          "correct": false,
+          "why": "Claude doesn't see the other coordinator's chats, and \"match\" doesn't say which structure or definition to use."
+        },
+        {
+          "id": "e",
+          "text": "Have both coordinators use the most capable model at high effort, since the percentages keep coming out differently.",
+          "correct": false,
+          "why": "The model isn't the cause. The coordinators are working from different structures and definitions, and any model follows what it's given."
+        }
+      ],
+      "takeaway": "Consistent results across people come from a shared structure and written definitions, with code for the numbers.",
+      "difficulty": 2,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-04",
+      "skillId": "4.3",
+      "stem": "A marketing analyst produces a monthly social-media report by uploading the platform's export and asking Claude to \"summarize performance\". Each month the report highlights different measures, so leadership can't compare one month with the next. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the fixed measures, their definitions and the layout in standing instructions, with code doing the math.",
+          "correct": true,
+          "why": "Correct. Fixed measures and a fixed layout make each month comparable, and code gives the same result from the same data every time."
+        },
+        {
+          "id": "b",
+          "text": "Paste last month's report into each new chat and ask Claude to follow the same pattern and pick the same measures.",
+          "correct": false,
+          "why": "This helps, but it copies last month's choices and any mistakes, depends on someone remembering, and never defines how each measure is calculated."
+        },
+        {
+          "id": "c",
+          "text": "Let Claude pick the measures that changed most each month, because those are what leadership should see.",
+          "correct": false,
+          "why": "Highlighting changes can be useful, but if the measures change every month, there's no trend to compare. Keep the core measures fixed."
+        },
+        {
+          "id": "d",
+          "text": "Turn on memory so that Claude remembers which measures it used last month.",
+          "correct": false,
+          "why": "Memory is background about you, not a reliable record of exact definitions. The measures belong in written instructions."
+        }
+      ],
+      "takeaway": "Runs stay comparable when the measures, their definitions and the layout are written into the setup, not left to each request.",
+      "difficulty": 2,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-05",
+      "skillId": "4.3",
+      "stem": "An education coordinator runs the term enrollment report in a Project on the school district's Team plan. The Project holds the instructions and the reporting guide, and the coordinator uses the Google Drive connector to read the live enrollment sheet. A colleague will take over the report and maintain it from next term. Which TWO steps does the handoff need? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Share the Project with the colleague with permission to edit it, since they'll be updating it.",
+          "correct": true,
+          "why": "Correct. The colleague will maintain the report, so they need to change its instructions and guide. View-only access lets them use the Project but not update it."
+        },
+        {
+          "id": "b",
+          "text": "Have the colleague connect Google Drive from their own account and check that they can open the enrollment sheet.",
+          "correct": true,
+          "why": "Correct. A connector works through each person's own account and permissions, so the coordinator's connection doesn't carry over."
+        },
+        {
+          "id": "c",
+          "text": "Share the Project with view-only access, so the colleague can't change the tested setup by mistake.",
+          "correct": false,
+          "why": "Protecting the setup sounds careful, but the colleague will own the report. Without edit access they can't update the instructions or the guide when things change."
+        },
+        {
+          "id": "d",
+          "text": "Keep the coordinator's Google Drive connection in the Project, so the colleague can start next term without any setup.",
+          "correct": false,
+          "why": "Connectors aren't part of the Project. Each person connects their own account, and Claude can reach only what that person can open."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude in the Project to remember the coordinator's usual steps for the colleague to pick up later.",
+          "correct": false,
+          "why": "Memory is background built up from chats, not a set of steps everyone can see. Write the steps into the Project's instructions."
+        }
+      ],
+      "takeaway": "A handoff needs the new owner to have edit access to the setup and their own connection to every source it reads.",
+      "difficulty": 3,
+      "source": "Repeatable workflow design",
+      "reviewed": false
+    },
+    {
+      "id": "q-4.3-06",
+      "skillId": "4.3",
+      "stem": "An HR operations team wants anyone on the team to be able to produce the monthly headcount report with Claude. In a trial, the team lead's reports were right. When two colleagues ran it, one got different totals and the other's commentary had a different structure. The lead had typed a long prompt with tips the others didn't have. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the lead's tips into the shared instructions, have code do the totals, and test it with both colleagues on one month.",
+          "correct": true,
+          "why": "Correct. The know-how moves out of one person's prompt into the shared setup, and testing with other people on the same data shows whether anything is still left to chance."
+        },
+        {
+          "id": "b",
+          "text": "Have the team lead run the report every month, since their version already works.",
+          "correct": false,
+          "why": "This works until the lead is away. The goal was a workflow anyone can run, and this one still depends on one person."
+        },
+        {
+          "id": "c",
+          "text": "Ask each colleague to write their own detailed prompt, using the lead's as a model and adding anything they think is missing.",
+          "correct": false,
+          "why": "Three detailed prompts still give three versions of the report. The steps need to live in one shared setup."
+        },
+        {
+          "id": "d",
+          "text": "Have each colleague turn on memory so Claude learns over time how the lead likes the report.",
+          "correct": false,
+          "why": "Memory comes from each person's own chats and isn't an exact set of steps. It wouldn't give the colleagues the lead's tips reliably."
+        }
+      ],
+      "takeaway": "A workflow is repeatable only when the know-how is in the shared setup and someone other than its author has tested it.",
+      "difficulty": 3,
+      "source": "Repeatable workflow design",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -565,6 +823,28 @@
         "I wrote how the process would change if Claude did step 3"
       ],
       "safetyNote": "Use only the made-up bookshop process. Don't paste real job applications, names or any personal details about candidates or staff.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4.3-01",
+      "skillId": "4.3",
+      "title": "Make a weekly note repeatable",
+      "goal": "Turn a small recurring task into a Project with written instructions, test it on two different inputs, and write a short handoff note.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: weekly team note\".",
+        "Set its instructions: \"Turn the notes I paste into a weekly team note with exactly three sections: Done, Next, Help needed. At most 120 words. Plain words. Don't add anything that isn't in the notes. If a section has nothing, write: Nothing this week.\"",
+        "Start a chat in the Project and paste these made-up notes: \"Finished the new visitor sign-in sheet. Booked the room for the March training. Next: order name badges, send the training agenda. Need someone to cover the front desk on Friday morning.\"",
+        "Start a second chat in the same Project and paste: \"Updated the supplier contact list. Next: plan the spring clean-up day.\" Notice that there is nothing for Help needed.",
+        "Compare the two notes. Same three sections, in the same order? Did the second one say \"Nothing this week\"? If anything varied, add a line to the instructions that fixes it.",
+        "Write a five-line handoff note for a made-up colleague: what goes in, where the instructions live, what to check before sending, what to do if a section is empty, and who to ask."
+      ],
+      "checklist": [
+        "I put the fixed parts in the Project's instructions",
+        "I ran the same setup on two different inputs and compared them",
+        "I fixed one thing that varied, or confirmed nothing did",
+        "I wrote a five-line handoff note"
+      ],
+      "safetyNote": "Use only the made-up notes in the steps. Don't paste real work updates, names or anything confidential. You can delete the practice Project afterward.",
       "reviewed": false
     }
   ]
