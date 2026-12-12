@@ -158,3 +158,58 @@ Choices worth a reviewer's look:
 - The lesson's QA example calls "Claude decides whether the release ships"
   not appropriate on accountability grounds, not because the Usage Policy
   forbids it.
+
+## Skill 6.2 — Data protection in practice
+
+Lesson l-6.2-01, questions q-6.2-01 to q-6.2-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-6.2-01 (the "de-identify a made-up document before
+asking Claude to analyze it" mission).
+
+| Guide topic | Items |
+|---|---|
+| Classification before data goes anywhere | q-6.2-01 (public data needs no anonymizing), q-6.2-05 (restricted files left out of a connector request), q-6.2-06 (the approved account); lesson step 1; mission step 2 |
+| Redaction and anonymization (identifiers out, codes in, key kept outside) | q-6.2-06 b; lesson QA example; mission step 3 |
+| Free text and small groups still identify people | q-6.2-03; lesson communications example; mission steps 3–4 |
+| Upload judgment for code-run analysis | q-6.2-03, q-6.2-06; mission step 5 |
+| Memory and incognito on purpose, in line with policy | q-6.2-02, q-6.2-04; lesson project-management example |
+| Incognito changes what's kept, not what's disclosed | q-6.2-02, q-6.2-03 c, q-6.2-05 c, q-6.2-06 c; lesson and common trap |
+| Which account | q-6.2-06; lesson step 1 |
+
+Help Center facts the items rest on:
+
+- A chat with memory turned off in the + menu doesn't use or add to memory
+  and stays in chat history; an incognito chat isn't saved to history or
+  memory (memory article; "Use incognito chats"). Basis for q-6.2-04.
+- On Team and Enterprise plans, incognito chats are kept under the
+  organization's retention policy and included in its data exports
+  ("Use incognito chats"). Basis for q-6.2-02 b's `why`; no period is given.
+- In the new Claude experience, incognito chats can't create files or run
+  code ("Use incognito chats"). q-6.2-03 c's `why` says "in some versions".
+- Claude reads only what the connected account can open, and accesses it
+  when a request calls for it (Workspace article). Basis for q-6.2-05 a.
+- Memory doesn't save sensitive topics by default (memory article); lesson
+  only.
+
+Overlap check against D1–D5 and the sample: q-3.3-02 (D3) uses incognito
+for a personal, non-work message, and q-5.1-04 (D5) turns memory off for one
+Project chat. D6 asks a different question: which control fits a policy
+(q-6.2-04 has to keep the chat in history, so incognito is wrong), and what
+the controls don't do (q-6.2-02). q-1.2-05, q-1.3-02, q-2.2-07 and
+q-3.1-02 use "anonymized" data as a given; none tests how to get there.
+Sample item 3's scenario isn't reused: q-6.2-03 is a teacher survey where
+names were already removed, and the question is what still identifies
+people; q-6.2-06 is about the account and the fields, not the method.
+
+Choices worth a reviewer's look:
+
+- q-6.2-01 is an over-caution item: the right answer is to go ahead with
+  public data. The stem says the data is on the public website so the class
+  is clear.
+- q-6.2-04 d's `why` and q-6.2-06 rest on a made-up policy in the stem. The
+  items test following the stated policy, not a general rule about which
+  account is allowed.
+- q-6.2-05 b: whether Claude would "open" files it is told to skip depends
+  on how the request is handled; the `why` keeps to the safe reading that a
+  whole-folder request reads the folder.
+- The mission uses a Settings label that differs by version ("Create and
+  edit files" or "Code execution and file creation"), and both are named.

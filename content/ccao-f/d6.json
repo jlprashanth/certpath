@@ -31,6 +31,36 @@
         "ruleOfThumb": "Green: Claude drafts, you check. Amber: name the safeguard (a person who decides, disclosure, de-identified data, limited tool access). Red: a policy rules it out. Always add one line saying why.",
         "commonTrap": "Asking \"Is Claude allowed?\" instead of \"Is this use allowed?\" The same tool can be green for a summary, amber for a hiring shortlist and red for fake reviews. The other trap is trusting a Skill or connector because a colleague shared it or many people use it: check who made it and what it can reach or run."
       }
+    },
+    {
+      "id": "l-6.2-01",
+      "skillId": "6.2",
+      "title": "Sort it, then strip it: data before it goes anywhere",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Treat data like mail: check its label before you send it, and send only what the reader needs. Names and other details that point to a person come out, or become codes, before anything is uploaded.",
+        "plainWords": "Two steps come before any upload, paste or connector search.\n\n1. Classify. Use your organization's labels, such as public, internal, confidential and restricted. Personal data (names, contact details, ID numbers, pay, health, performance) and clients' confidential material usually sit in the higher classes. Your policy says which classes may go into which tools, and through which account: a work account and a personal account can fall under very different rules. If you don't know the class, find out before you share.\n\n2. Minimize. Send only what the task needs:\n• Remove direct identifiers: names, emails, phone numbers, addresses, ID numbers.\n• Replace them with codes (Customer 014) when you need to tell records apart, and keep the key that links codes to people outside Claude.\n• Generalize: a region instead of an address, an age band instead of a birth date.\n• Read the free text. Comments and notes mention names, job titles and events that point to one person.\n• Watch small groups. \"The only night-shift supervisor in Leeds\" is a person, even without a name. Merge groups that are too small, or leave them out.\n\nThis matters most for code-run analysis, because the whole file is uploaded. De-identify it first: asking Claude to anonymize it after upload means the data has already been shared.\n\nThen use memory and incognito on purpose, as your policy says. A chat with memory turned off (in the + menu) stays out of memory but stays in your history. An incognito chat isn't saved to your history or memory. Neither changes what you disclosed: the content was still sent, and on Team and Enterprise plans incognito chats are still kept under the organization's retention rules. By default, memory doesn't save sensitive topics such as health unless you turn that on. How long data is kept, and how it may be used, depends on your account and its settings, so check your organization's policy.",
+        "examples": [
+          {
+            "title": "QA: customer details in the error logs",
+            "body": "Situation: a tester wants Claude to turn a failed checkout run into a bug report. The logs show three customers' email addresses, the last four digits of their cards and their delivery addresses.\n\nGood move: before pasting, replace the emails with User A, B and C, cut the card and address lines, and keep the error codes, timestamps and steps. Then ask for the bug report.",
+            "why": "Developers need the error and the steps, not who the customers were. Taking the details out first means nothing personal is shared, and the report is just as useful."
+          },
+          {
+            "title": "Communications: a case study everyone can decode",
+            "body": "Situation: a communications officer wants Claude to turn notes on a difficult customer dispute into an internal case study. The customer's name is out, but the notes still say \"the only hospital in town that buys our cold-storage units\" and give the date of the dispute.\n\nGood move: generalize what points to the customer (\"a healthcare customer\", \"last spring\") before the notes go to Claude, then check the draft for anything else that gives them away.",
+            "why": "Removing a name isn't enough when a description fits only one customer. Anyone in the industry could tell who it was, so the describing details have to go too."
+          },
+          {
+            "title": "Project management: memory that kept a client's numbers",
+            "body": "Situation: a project manager notices Claude bringing up a client's confidential budget figures in unrelated chats. The company's policy says client financial details must not be kept in AI memory.\n\nGood move: open memory in Settings and delete the entries with the figures. From now on, turn memory off in the + menu before starting any chat about that client's budget.",
+            "why": "Memory keeps useful context, but here it kept something the policy says it shouldn't. Deleting the entries fixes the past, and choosing memory off for those chats stops it happening again."
+          }
+        ],
+        "ruleOfThumb": "Classify first. Then send only what's needed: names out, codes in, free text read, small groups merged. Memory and incognito change what's kept, not what's shared.",
+        "commonTrap": "Thinking an incognito chat, a restricted Project or deleting the chat afterward makes it fine to upload personal data. Those change what's remembered or who sees it later, not what you already disclosed. The other trap is removing the names and stopping there: comments, job titles and small groups can still point to one person."
+      }
     }
   ],
   "questions": [
@@ -261,6 +291,234 @@
       "difficulty": 3,
       "source": "Use-case appropriateness",
       "reviewed": false
+    },
+    {
+      "id": "q-6.2-01",
+      "skillId": "6.2",
+      "stem": "An HR coordinator wants Claude to tidy a spreadsheet of the company's office addresses, opening hours and main switchboard numbers, all of which are on the company's public website. A colleague says nothing can go to Claude until it has been anonymized. What should the coordinator do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Go ahead: it's public business information about offices, so there's nothing personal to remove.",
+          "correct": true,
+          "why": "Correct. Classifying first shows this is public data about offices, not people. Protection should match the class, and there's nothing here to anonymize."
+        },
+        {
+          "id": "b",
+          "text": "Replace each office's address and phone number with a code first, then send the spreadsheet to Claude.",
+          "correct": false,
+          "why": "Codes protect people's identities. These are published office details, so coding them only makes the result harder to use."
+        },
+        {
+          "id": "c",
+          "text": "Do the work in an incognito chat to be safe, as the colleague is worried about it.",
+          "correct": false,
+          "why": "Incognito controls what's kept, not what's shared, and there's nothing sensitive here anyway. Choosing controls by habit instead of by the data's class adds friction without adding protection."
+        },
+        {
+          "id": "d",
+          "text": "Ask the legal team to approve the upload before any office details go to Claude.",
+          "correct": false,
+          "why": "Approval steps are for confidential or restricted data. Information already on the company's public website doesn't need them."
+        }
+      ],
+      "takeaway": "Classify data before choosing protections: public information needs no anonymizing; personal and confidential data does.",
+      "difficulty": 1,
+      "source": "Data protection in practice",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.2-02",
+      "skillId": "6.2",
+      "stem": "A marketing manager wants Claude's help with a pricing proposal and plans to paste in a client's confidential price list. They say: \"I'll use an incognito chat, so it won't count as sharing it.\" Which statement is accurate?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Incognito keeps the chat out of history and memory, but the price list still goes to Claude.",
+          "correct": true,
+          "why": "Correct. Incognito changes what's kept, not what's disclosed. The price list still goes to Claude, so the manager needs to check how the policy classifies it and whether it may be shared at all."
+        },
+        {
+          "id": "b",
+          "text": "Incognito chats are deleted as soon as they're closed, so nothing has been shared once the chat ends.",
+          "correct": false,
+          "why": "An incognito chat isn't saved to your history, but that doesn't undo sending the content. On Team and Enterprise plans, incognito chats are also kept under the organization's retention rules."
+        },
+        {
+          "id": "c",
+          "text": "Incognito is only for personal accounts, so on a work account the price list is protected anyway.",
+          "correct": false,
+          "why": "Incognito chats are available on every plan, Team and Enterprise included. And the account doesn't decide whether confidential client data may be shared; the policy does."
+        },
+        {
+          "id": "d",
+          "text": "Incognito is fine for client data as long as memory is also turned off in Settings.",
+          "correct": false,
+          "why": "Incognito chats already don't use or add to memory. Adding memory controls still doesn't change what was sent."
+        }
+      ],
+      "takeaway": "Incognito changes what's kept, not what's disclosed: classify the data and follow policy before sharing it.",
+      "difficulty": 1,
+      "source": "Data protection in practice",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.2-03",
+      "skillId": "6.2",
+      "stem": "An education coordinator wants code-run analysis of a feedback survey from 300 teachers across 12 schools. Each row has the school, the subject taught, years of experience, a 1–5 rating and a free-text comment; names were removed at export. The district's rules allow AI analysis of staff data only once no individual teacher can be picked out. Which TWO steps are needed before uploading? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the comments and generalize names, roles or events, since these can point to one teacher.",
+          "correct": true,
+          "why": "Correct. Removing the name column doesn't touch the comments, where teachers mention colleagues, their own role or a one-off event. Free text has to be read."
+        },
+        {
+          "id": "b",
+          "text": "Merge or leave out rows where a school-and-subject group has only one or two teachers.",
+          "correct": true,
+          "why": "Correct. In a group of one or two, \"physics at Oak Hill\" is a person. Merging small groups or leaving them out stops a rating from pointing to someone."
+        },
+        {
+          "id": "c",
+          "text": "Upload the file in an incognito chat, so it isn't saved to the chat history.",
+          "correct": false,
+          "why": "Incognito changes what's kept, not what's disclosed: the identifiable rows would still be shared. In some versions, incognito chats can't run code at all."
+        },
+        {
+          "id": "d",
+          "text": "Upload it and ask Claude not to mention any names it finds in the comments.",
+          "correct": false,
+          "why": "The comments would already have been shared by then. A request not to repeat names doesn't undo the upload."
+        },
+        {
+          "id": "e",
+          "text": "Remove the ratings column before uploading, since ratings are the most sensitive part of the survey.",
+          "correct": false,
+          "why": "The ratings are what the analysis is for. It's the details that point to a teacher that need handling, not the answers themselves."
+        }
+      ],
+      "takeaway": "Removing names isn't enough: read the free text and merge small groups before data goes in for analysis.",
+      "difficulty": 2,
+      "source": "Data protection in practice",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.2-04",
+      "skillId": "6.2",
+      "stem": "A customer support lead's company AI policy says chats about customer cases must stay in chat history for audits, and nothing from them may be saved to Claude's memory. Memory is on for the lead's work account. They're about to use Claude to help with a billing dispute. What should they do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a chat with Memory off in the + menu before the first message, and work on the case there.",
+          "correct": true,
+          "why": "Correct. A chat with memory off doesn't use or add to memory, and it stays in chat history, so it meets both parts of the policy."
+        },
+        {
+          "id": "b",
+          "text": "Use an incognito chat, since it keeps the case out of memory as the policy asks.",
+          "correct": false,
+          "why": "Incognito keeps the case out of memory, but it also keeps the chat out of history, which the policy says must hold case chats for audits."
+        },
+        {
+          "id": "c",
+          "text": "Work in a normal chat, then delete any memory entries about the case once it's closed.",
+          "correct": false,
+          "why": "Memory updates as you chat, so the case details would be saved in the meantime. Cleaning up afterward doesn't meet a rule that says nothing may be saved."
+        },
+        {
+          "id": "d",
+          "text": "Stay in a normal chat: billing disputes aren't sensitive enough to need any memory controls at all.",
+          "correct": false,
+          "why": "The policy covers all customer cases, not just sensitive ones. Memory controls should follow the policy, not a personal sense of how sensitive a case is."
+        }
+      ],
+      "takeaway": "Choose memory controls to fit the policy: memory off keeps a chat out of memory but in history; incognito keeps it out of both.",
+      "difficulty": 2,
+      "source": "Data protection in practice",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.2-05",
+      "skillId": "6.2",
+      "stem": "An operations manager wants Claude, with the Google Drive connector on, to summarize \"everything in the Fleet folder\" for a new colleague. The folder holds route plans and maintenance logs, plus scans of drivers' licenses and their medical certificates. The company's policy classifies driver ID and health documents as restricted and doesn't allow them in AI tools. What is the best approach?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Name the route plans and maintenance logs in the request, and leave the restricted files out of it.",
+          "correct": true,
+          "why": "Correct. Claude reads what the request points it at, within the manager's access. Naming the files the summary needs keeps restricted documents out of the chat, which is what the policy requires."
+        },
+        {
+          "id": "b",
+          "text": "Ask for a summary of the whole folder, and tell Claude to skip anything personal.",
+          "correct": false,
+          "why": "To skip personal files, Claude would have to open them first, so restricted documents would still be read into the chat. Choose the files before the request, not during it."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the whole folder in an incognito chat, so the summary isn't saved to the history or to memory.",
+          "correct": false,
+          "why": "Incognito changes what's kept, not what's read. The restricted scans would still be shared with Claude."
+        },
+        {
+          "id": "d",
+          "text": "Ask for a summary of the whole folder, then delete the chat once the summary has been copied out.",
+          "correct": false,
+          "why": "Deleting the chat afterward doesn't change what was read during it. The policy rules out the restricted files going into the tool at all."
+        }
+      ],
+      "takeaway": "With a connector, classification decides what you point Claude at: name the files the task needs and leave restricted ones out.",
+      "difficulty": 3,
+      "source": "Data protection in practice",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.2-06",
+      "skillId": "6.2",
+      "stem": "A sales operations analyst wants to finish a customer-segmentation analysis over the weekend. The data is the company's customer list: contact names, emails, company size, industry, region and annual spend. The AI policy says customer data may go only into the company's work account, and only the fields a task needs. The analyst also has a personal Claude account at home. Which TWO steps follow the policy? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Do the analysis in the company's work account, not in the personal one.",
+          "correct": true,
+          "why": "Correct. The policy names the account customer data may go into. A personal account is outside it, whatever settings are used there."
+        },
+        {
+          "id": "b",
+          "text": "Upload only company size, industry, region and spend, so no contact names or emails go in.",
+          "correct": true,
+          "why": "Correct. Segmentation needs the business details, not who the contacts are. Sending only those fields meets the policy's second rule."
+        },
+        {
+          "id": "c",
+          "text": "Use the personal account in an incognito chat, so nothing is saved to its history or memory.",
+          "correct": false,
+          "why": "Incognito changes what's kept, not where the data went. The customer list would still be shared through an account the policy doesn't allow."
+        },
+        {
+          "id": "d",
+          "text": "Upload the full list to the work account, since the policy allows customer data there.",
+          "correct": false,
+          "why": "The policy allows customer data in the work account only for the fields a task needs. Names and emails add risk without helping the segmentation."
+        },
+        {
+          "id": "e",
+          "text": "Use the personal account with memory turned off, and delete the chat as soon as the analysis is done.",
+          "correct": false,
+          "why": "Memory off and deleting the chat change what's kept afterward. The data would still have gone into an account the policy rules out."
+        }
+      ],
+      "takeaway": "Follow both parts of a data rule: the approved account, and only the fields the task needs.",
+      "difficulty": 3,
+      "source": "Data protection in practice",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -284,6 +542,29 @@
         "I checked at least one call against the Usage Policy myself"
       ],
       "safetyNote": "This is a paper exercise with one short chat. Use only the made-up company and names in the steps. Don't post reviews, send emails or connect any connector for this mission, and keep prompts short.",
+      "reviewed": false
+    },
+    {
+      "id": "m-6.2-01",
+      "skillId": "6.2",
+      "title": "De-identify a feedback file, then analyze it",
+      "goal": "Take a made-up feedback file that holds personal details, de-identify it yourself, and only then ask Claude to analyze it with code.",
+      "steps": [
+        "On your computer, make a plain-text file called \"workshop-feedback.csv\" with these made-up rows:\nname,email,workshop,role,rating,comment\nAna Test,ana@example.com,Budgeting,Team lead,4,Good pace. Ana from Finance asked great questions.\nBen Sample,ben@example.com,Budgeting,Analyst,2,Too fast for me.\nCara Demo,cara@example.com,Budgeting,Analyst,3,Useful templates.\nDev Trial,dev@example.com,Negotiation,Manager,5,Best session this year.\nEli Mock,eli@example.com,Negotiation,Analyst,4,The role-plays helped.\nFay Fake,fay@example.com,Safety,Director,1,As the only director there I felt it was pitched too low.",
+        "Classify it first: if this were real staff feedback, what would your organization call it? Write one word, such as internal or confidential.",
+        "De-identify it yourself, before it goes anywhere: delete the name and email columns; add an id column (R1, R2 …); read each comment and remove names and details that point to one person; and decide what to do with the Safety workshop, which has only one attendee (merge it into \"Other\" or leave the row out).",
+        "Save the result as \"workshop-feedback-deid.csv\" and read it once more, asking: could someone who was there tell who wrote any row?",
+        "In claude.ai on your personal account, check that code execution is on in Settings (\"Create and edit files\" or \"Code execution and file creation\", depending on your version). Start a new chat, turn Memory off in the + menu, upload only the de-identified file and send: \"Using code, give the average rating and number of responses per workshop, then list the main themes in the comments.\"",
+        "Check one average by hand. Then write one line: which detail would have identified someone if you had left it in?",
+        "Delete both practice files and the chat."
+      ],
+      "checklist": [
+        "I classified the data before doing anything else",
+        "I removed names and emails and added codes",
+        "I read every comment and dealt with the one-person group",
+        "I uploaded only the de-identified file and checked one figure by hand"
+      ],
+      "safetyNote": "Use only the made-up rows above, never real feedback or real names. Even with made-up data, practice the real habit: de-identify before uploading. Keep prompts short, and delete the files and the chat afterward.",
       "reviewed": false
     }
   ]
