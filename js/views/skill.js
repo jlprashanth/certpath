@@ -1,8 +1,8 @@
-// Skill flow: lesson (one screen) → 3–5 questions with full feedback → summary.
+// Skill flow: lesson (one screen) → 5–8 questions with full feedback → summary.
 import { h, paragraphs, focusEl } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress, updateCourse } from '../store.js';
-import { recordAnswer, pickSkillQuestions, nextSkill } from '../learning.js';
+import { recordAnswer, answersLeftToClear, pickSkillQuestions, nextSkill } from '../learning.js';
 import { withCourse, coursePath, notFound } from './common.js';
 import { questionView } from './question.js';
 
@@ -14,7 +14,7 @@ export default async function skillView({ params }) {
 
   const cp = courseProgress(course.id);
   const lesson = (course.lessonsBySkill.get(skill.id) ?? [])[0] ?? null;
-  const questions = pickSkillQuestions(course, cp, skill.id, 5);
+  const questions = pickSkillQuestions(course, cp, skill.id);
   const missions = course.missionsBySkill.get(skill.id) ?? [];
   const results = []; // { q, correct }
 
@@ -71,8 +71,12 @@ export default async function skillView({ params }) {
       onSubmit: (isCorrect) => {
         results.push({ q, correct: isCorrect });
         let outcome = 'none';
-        updateCourse(course.id, (c) => { outcome = recordAnswer(c, q.id, isCorrect); });
-        return outcome;
+        let left = 0;
+        updateCourse(course.id, (c) => {
+          outcome = recordAnswer(c, q.id, isCorrect);
+          left = answersLeftToClear(c, q.id);
+        });
+        return { outcome, left };
       },
       nextLabel: last ? t('seeSummary') : t('nextQuestion'),
       onNext: () => next(i + 1),

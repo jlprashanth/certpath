@@ -9,6 +9,16 @@
 export const REVIEW_INTERVALS_DAYS = [1, 3, 7];
 export const CLEAR_AFTER = 3;
 
+// An answer given within this many hours of the last counted answer to the
+// same question is practice: it still counts as an attempt and still feeds the
+// review list, but it doesn't change the score (answers[id].last / lastAt).
+export const PRACTICE_WINDOW_HOURS = 12;
+const PRACTICE_WINDOW_MS = PRACTICE_WINDOW_HOURS * 60 * 60 * 1000;
+
+// A skill sitting shows max(SITTING_MIN, unseen questions), at most SITTING_MAX.
+export const SITTING_MIN = 5;
+export const SITTING_MAX = 8;
+
 
 /** Local midnight `days` days after `date`, so "next day" means tomorrow, whatever the hour. */
 export function dueDate(date, days) {
@@ -32,8 +42,14 @@ export function recordAnswer(cp, questionId, isCorrect, now = new Date()) {
   const a = cp.answers[questionId] ?? { attempts: 0, correct: 0, last: false, lastAt: null };
   a.attempts += 1;
   if (isCorrect) a.correct += 1;
-  a.last = isCorrect;
-  a.lastAt = iso;
+  // Practice (a quick retry) doesn't change the score. If the clock moved
+  // backwards (negative gap) the answer counts, so the score can't get stuck.
+  const gap = a.lastAt ? now.getTime() - new Date(a.lastAt).getTime() : Infinity;
+  const isPractice = gap >= 0 && gap < PRACTICE_WINDOW_MS;
+  if (!isPractice) {
+    a.last = isCorrect;
+    a.lastAt = iso;
+  }
   cp.answers[questionId] = a;
 
   const item = cp.review[questionId];
@@ -59,6 +75,12 @@ export function recordAnswer(cp, questionId, isCorrect, now = new Date()) {
   return 'advanced';
 }
 
+/** How many more right answers (on later days) clear this question from the review list. */
+export function answersLeftToClear(cp, questionId) {
+  const item = cp.review[questionId];
+  return item ? Math.max(0, CLEAR_AFTER - item.streak) : 0;
+}
+
 /** Review queue for a course: due items first (oldest due first), then the rest. */
 export function reviewQueue(course, cp, now = new Date()) {
   const items = Object.entries(cp.review)
@@ -68,13 +90,21 @@ export function reviewQueue(course, cp, now = new Date()) {
   return { due: items.filter((i) => i.due), later: items.filter((i) => !i.due) };
 }
 
+/** How many questions a skill sitting shows: max(5, unseen), capped at 8. */
+export function sittingSize(questions, cp) {
+  const unseen = questions.filter((q) => !cp.answers[q.id]).length;
+  return Math.min(SITTING_MAX, Math.max(SITTING_MIN, unseen));
+}
+
 /**
- * Pick up to `max` questions for a skill session: questions due for review
- * first, then unseen ones, then the rest (last answered wrong before last
- * answered right). The picked questions keep their course order.
+ * Pick questions for a skill session: questions due for review first, then
+ * unseen ones, then the rest (last answered wrong before last answered right).
+ * `max` defaults to the sitting size (see sittingSize). The picked questions
+ * keep their course order.
  */
-export function pickSkillQuestions(course, cp, skillId, max = 5, now = new Date()) {
+export function pickSkillQuestions(course, cp, skillId, max = null, now = new Date()) {
   const qs = course.questionsBySkill.get(skillId) ?? [];
+  const size = max ?? sittingSize(qs, cp);
   const rank = (q) => {
     const item = cp.review[q.id];
     if (item && isDue(item, now)) return 0;
@@ -85,7 +115,7 @@ export function pickSkillQuestions(course, cp, skillId, max = 5, now = new Date(
   return qs
     .map((q, i) => ({ q, i, r: rank(q) }))
     .sort((x, y) => x.r - y.r || x.i - y.i)
-    .slice(0, max)
+    .slice(0, size)
     .sort((x, y) => x.i - y.i)
     .map((x) => x.q);
 }

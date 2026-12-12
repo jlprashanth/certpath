@@ -38,6 +38,9 @@ export default {
   courseStatusActive: 'Available',
   courseStatusComingSoon: 'Coming soon',
   courseCardProgress: (p) => `${p.answered} of ${p.total} questions answered`,
+  safariTipTitle: 'Open CertPath from your Home Screen',
+  safariTipText: 'Safari and the Home Screen app keep separate progress. Open CertPath from its Home Screen icon so your progress stays in one place.',
+  safariTipDismiss: 'Got it',
   unofficialShort: 'Unofficial study aid. Not affiliated with Anthropic.',
 
   // Course page
@@ -80,7 +83,10 @@ export default {
 
   // Skill flow
   lessonEyebrow: (p) => `Skill ${p.skill} · Lesson · about ${p.minutes} min`,
+  lessonInShort: 'The big idea',
   lessonPlainWords: 'In plain words',
+  lessonExamples: 'Examples',
+  lessonWhyItWorks: 'Why it works',
   lessonRuleOfThumb: 'Rule of thumb',
   lessonExample: 'Example',
   lessonCommonTrap: 'Common trap',
@@ -96,7 +102,9 @@ export default {
   resultCorrect: 'Correct!',
   resultIncorrect: 'Not quite.',
   resultAddedToReview: 'This question is now in your review list. It will come back tomorrow.',
-  resultReviewStreak: 'Right again! One more correct answer on a later day clears it from your list.',
+  resultReviewStreak: (p) => p.n === 1
+    ? 'Right again! 1 more right answer on a later day clears it.'
+    : `Right again! ${p.n} more right answers on later days clear it.`,
   resultCleared: 'Cleared from your review list.',
   optionCorrect: 'Correct answer',
   optionIncorrect: 'Not correct',
@@ -111,6 +119,7 @@ export default {
   summaryScore: (p) => `You got ${p.correct} of ${p.total} right.`,
   summaryNoQuestions: 'There are no questions for this skill yet.',
   summaryMissed: (p) => `${p.n} missed ${plural(p.n, 'question is', 'questions are')} in your review list. ${plural(p.n, 'It', 'They')} will come back on a later day.`,
+  summaryRemember: 'Remember',
   summaryTakeaways: 'Takeaways',
   summaryNextSkill: (p) => `Next skill: ${p.skill}`,
   summaryTryMission: 'Try the mission',
@@ -135,7 +144,7 @@ export default {
 
   // Progress
   progressTitle: 'Progress report',
-  progressIntro: 'Like the real score report: % correct by domain, based on your latest answer to each question.',
+  progressIntro: (p) => `Like the real score report: % correct by domain, based on your latest answer to each question. Trying the same question again within ${p.hours} hours counts as practice and doesn’t change the score.`,
   progressLessons: 'Lessons read',
   progressAnswered: 'Questions answered',
   progressMissions: 'Missions done',

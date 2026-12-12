@@ -11,7 +11,8 @@ let uid = 0;
  * @param {object} opts
  * @param {object} opts.question   question from content
  * @param {string} opts.eyebrow    e.g. "Question 1 of 3"
- * @param {(isCorrect:boolean)=>string} opts.onSubmit  records the answer, returns review outcome
+ * @param {(isCorrect:boolean)=>{outcome:string,left:number}} opts.onSubmit  records the answer; returns the review
+ *   outcome and how many more right answers clear the question
  * @param {string} opts.nextLabel  label for the button after feedback
  * @param {()=>void} opts.onNext
  */
@@ -75,7 +76,7 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
 
   function showFeedback() {
     const isCorrect = q.options.every((o) => o.correct === selected.has(o.id));
-    const outcome = onSubmit(isCorrect);
+    const { outcome, left } = onSubmit(isCorrect);
 
     for (const { o, input, label, wrap } of optionEls) {
       input.disabled = true;
@@ -95,7 +96,7 @@ export function questionView({ question: q, eyebrow, onSubmit, nextLabel, onNext
     const outcomeText = {
       added: t('resultAddedToReview'),
       reset: t('resultAddedToReview'),
-      advanced: t('resultReviewStreak'),
+      advanced: t('resultReviewStreak', { n: left }),
       cleared: t('resultCleared'),
     }[outcome];
     const resultHeading = h('h2', { class: `result ${isCorrect ? 'good' : 'bad'}` },

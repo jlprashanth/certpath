@@ -2,7 +2,7 @@
 import { h, progressBar } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress } from '../store.js';
-import { courseStats, domainStats, skillStats } from '../learning.js';
+import { courseStats, domainStats, skillStats, PRACTICE_WINDOW_HOURS } from '../learning.js';
 import { withCourse, coursePath } from './common.js';
 
 function pctLine(s) {
@@ -25,7 +25,7 @@ export default async function progressView({ params }) {
     node: h('section', { class: 'stack' },
       h('p', { class: 'eyebrow' }, course.code),
       heading,
-      h('p', { class: 'muted' }, t('progressIntro')),
+      h('p', { class: 'muted' }, t('progressIntro', { hours: PRACTICE_WINDOW_HOURS })),
       h('ul', { class: 'tiles', role: 'list' },
         tile(t('progressLessons'), t('ofTotal', { n: cs.lessonsSeen, total: cs.lessons })),
         tile(t('progressAnswered'), t('ofTotal', { n: cs.answered, total: cs.total })),
