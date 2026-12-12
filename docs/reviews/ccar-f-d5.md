@@ -130,3 +130,69 @@ that drop claim-source mappings. None reuses a lesson situation (see doubt 3).
 | q-5C-05 | 5.5 | 6 | Guide 5.5 (stratified random sampling of high-confidence extractions for ongoing error measurement and novel pattern detection; contradictory sources to human review). |
 | q-5C-06 | 5.6 | 3 | Guide 5.6 (attribution lost when findings are compressed without claim-source mappings; subagents output mappings that synthesis must preserve and merge). |
 | m-5C-01 | 5.5, 5.6 | — | Path B pages and sections: Citations ("Response structure"), Reduce hallucinations. Document-block request shape: Citations. Arithmetic in step 7 checked by hand (950/1,000; 588/600, 291/300, 71/100; 118/120, 51/60, 11/20). Not run end to end in this session. |
+
+## Coverage
+
+Task statement → questions: 5.1 → 3 (q-5A-01, 03, 04) · 5.2 → 4 (q-5B-01,
+02, 04, 05) · 5.3 → 2 (q-5B-03, 06) · 5.4 → 3 (q-5A-02, 05, 06) · 5.5 → 3
+(q-5C-01, 03, 05) · 5.6 → 3 (q-5C-02, 04, 06).
+
+Scenario → questions: 1 Customer Support Resolution Agent × 6 · 2 Code
+Generation with Claude Code × 1 · 3 Multi-Agent Research System × 6 · 4
+Developer Productivity with Claude × 2 · 5 Claude Code for Continuous
+Integration × 0 · 6 Structured Data Extraction × 3. (The guide lists Domain 5
+as a primary domain of scenarios 1, 2, 3 and 6, not 4 or 5.)
+
+Per skill: 2 easy, 2 medium, 2 hard. "Select TWO" items with 5 options: 2 per
+skill; single-answer items have 4 options.
+
+## Answer cues (from `node scripts/check-content.mjs`)
+
+Correct answer is the longest option in 4 of 18 (22%). Odd one out 0 of 18.
+Reason clause on 42% of right and 48% of wrong options (gap 6). Openers: only
+"have" reaches 5 options (5 of 11 right, against 31% overall: within 40
+points). No warnings.
+
+## Where the guide and the current docs differ
+
+| Topic | Guide | Current docs | How the items handle it |
+|---|---|---|---|
+| Compaction in Claude Code | Use `/compact` when verbose discovery output fills the context during long exploration (5.4). | Claude Code compacts automatically near the auto-compact window (`/autocompact`), and long idle sessions too; `/compact [instructions]` takes a focus; a "Compact Instructions" section in CLAUDE.md steers it; project-root CLAUDE.md is reloaded afterward, chat-only instructions can be lost (CC context window, CC how it works, CC memory). | l-5A-01 teaches `/compact` and adds one line on automatic compaction, focus and what is reloaded; q-5A-05's right-option why gives the focus form and automatic compaction; m-5A-01 runs `/compact focus on …`. |
+| Conversation history in the API | Pass the complete conversation history in each request (5.1). | "By default, the Messages API is stateless"; the beta message threads store a conversation for up to an hour so you send only new messages. | l-5A-01 says "By default"; threads are not in items (logged in the watch list). |
+| Trimming and clearing context in the API | Trim tool results yourself; keep a case-facts block (5.1). | Server-side compaction (beta) and context editing (`clear_tool_uses_20250919`) can summarize or clear old turns and tool results. | Not in items; the guide's approach still works and is what the exam tests. Logged in the watch list. |
+| Long inputs | Key findings summary at the beginning, explicit section headers (5.1). | Put long documents at the top and the question at the end; wrap documents in `<document>` tags with `<source>`. | Compatible; items use the guide's wording (l-5A-01, q-5A-03). Logged. |
+| Exploration subagents | Spawn subagents for specific questions while the main agent coordinates (5.4). | Claude Code sends broad searches to the built-in Explore agent on its own, and its subagents run in the background by default. | Already taught in l-3C-01 and l-1B-01; q-5A-05 option b ("ask Claude to hand narrow questions … to subagents") is right either way. No change. |
+| Crash recovery | Each agent exports state to a known place; the coordinator loads a manifest on resume (5.4). | SDK sessions can be resumed by ID or through a session store, and the docs add: "Don't rely on session resume … pass them into a fresh session's prompt." | Agree in substance; items teach the guide's manifest (l-5A-01 example 3). |
+| Provenance | Subagents output claim-source mappings that synthesis preserves (5.6). | The API can attach citations (`cited_text` and a location) to answers about documents you send; citations can't be combined with structured outputs. | One line in l-5C-01; m-5C-01 Path A uses citations. Logged. |
+
+## Doubts for the reviewer
+
+1. **q-5A-05.** Right by the guide (`/compact` plus subagents), but today's
+   Claude Code compacts on its own and delegates broad searches to Explore
+   without being asked. A learner who uses current Claude Code may hesitate.
+   Option e (plan mode keeps tool output out of the context) is a
+   misconception, not a documented behavior; check it reads as believable.
+2. **q-5B-05.** Option b relies on "no meaningful progress": the agent can't
+   find a second charge after checking everything it has. A reviewer may feel
+   a billing dispute is within the agent's reach. Option a follows the guide's
+   "acknowledge frustration … escalating only if the customer reiterates their
+   preference"; the guide also says to honor an explicit request at once
+   (q-5B-01). The two are reconciled by making option a's first message a
+   frustrated one with no request.
+3. **q-5C-03 and l-5C-01 example 2.** Both calibrate per-field confidence on
+   documents with known answers. The question is about spending 300 reviews a
+   day on shipping manifests (calibration is one of two right moves); the
+   example sets thresholds for purchase orders. Same principle, different
+   task, but the right option restates the example's move.
+4. **q-5C-05.** Options a (stratified sample) and c (plain random 1%) differ
+   only in stratification. The guide names stratified sampling explicitly, and
+   c's why explains the rare-type gap, but it is the closest call in the
+   domain. Option b overlaps q-5C-03's contradictory-source idea.
+5. **q-5A-03.** Option a follows the guide (key findings first, section
+   headers); the prompting docs put long documents first and the question
+   last, which a reader of the docs could see as a different rule. Option d
+   (read the input twice) may be too weak a distractor.
+6. l-5A-01 is 484 words with the examples closed (the D4 batch lesson is the
+   same length); if it reads long, the last paragraph of current-docs notes is
+   the first thing to cut.
+7. Missions m-5A-01, m-5B-01 and m-5C-01 were not run end to end here.

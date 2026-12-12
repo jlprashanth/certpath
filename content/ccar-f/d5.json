@@ -532,7 +532,7 @@
           "id": "b",
           "text": "A customer was charged twice; after checking both payments, the order and the account, the agent still can't find the second charge.",
           "correct": true,
-          "why": "Correct. The agent has used the moves it has without making progress, which is a trigger for escalation."
+          "why": "Correct. The agent has tried everything available to it without making progress, which is a trigger for escalation."
         },
         {
           "id": "c",
