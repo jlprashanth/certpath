@@ -20,6 +20,11 @@ const { webkit, chromium, devices } = require('playwright');
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const BASE = `http://localhost:${PORT}/certpath/`;
 const d1 = JSON.parse(readFileSync(join(ROOT, 'content/ccao-f/d1.json'), 'utf8'));
+// The progress page counts questions across the whole course, not just Domain 1.
+const course = JSON.parse(readFileSync(join(ROOT, 'content/ccao-f/course.json'), 'utf8'));
+const totalQuestions = course.domainFiles
+  .map((f) => JSON.parse(readFileSync(join(ROOT, 'content/ccao-f', f), 'utf8')).questions.length)
+  .reduce((a, b) => a + b, 0);
 
 function pickBrowser() {
   if (process.env.BROWSER !== 'chromium') {
@@ -158,13 +163,13 @@ async function run() {
     await page.getByRole('button', { name: 'Reset all progress' }).click();
     await page.getByRole('button', { name: 'Yes, delete everything' }).click();
     await page.goto(`${BASE}#/course/ccao-f/progress`);
-    await page.getByText(`0 of ${d1.questions.length}`, { exact: true }).waitFor();
+    await page.getByText(`0 of ${totalQuestions}`, { exact: true }).waitFor();
     await page.goto(`${BASE}#/settings`);
     await page.locator('#import-code').fill(code);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     await page.getByRole('button', { name: 'Yes, replace' }).click();
     await page.goto(`${BASE}#/course/ccao-f/progress`);
-    await page.getByText(`${sitting.length} of ${d1.questions.length}`, { exact: true }).waitFor();
+    await page.getByText(`${sitting.length} of ${totalQuestions}`, { exact: true }).waitFor();
     const pct = Math.round((100 * (sitting.length - 1)) / sitting.length);
     await page.locator('.report-pct', { hasText: `${pct}% correct` }).waitFor();
     step('export → reset → import restores progress');

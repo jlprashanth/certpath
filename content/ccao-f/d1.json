@@ -18,9 +18,9 @@
             "why": "The new version answers what a new colleague would ask: who it's for, what it's for, which facts to use and what shape it takes. Claude no longer has to guess any of them."
           },
           {
-            "title": "Marketing: a launch post",
-            "body": "Before: \"Write a LinkedIn post about our new feature.\"\n\nAfter: \"Write a LinkedIn post announcing our new shared-calendar feature. Readers are office managers at small accounting firms, not tech experts. Use only the facts in the release note below. Keep it under 120 words and friendly, with one clear call to start a free trial.\"",
-            "why": "Naming the readers and the one action you want gives the post a focus. Limiting it to the release note stops Claude from inventing features to fill the space."
+            "title": "QA: a bug report developers can act on",
+            "body": "Before: \"Write a bug report for the checkout problem.\"\n\nAfter: \"Write a bug report for our developers, who know the app well but didn't see this happen. Use only my steps and the error message below, and don't guess at the cause. Use our team's bug-report format: title, steps to reproduce, expected result, actual result, browser. My steps: added two items to the cart, entered code SPRING10, pressed Pay, on Chrome. Error shown: 'Payment could not be processed.'\"",
+            "why": "Naming the readers and the team's format tells Claude what a useful report looks like. Sticking to the tester's own steps and error message stops Claude from guessing a cause that could send developers the wrong way."
           },
           {
             "title": "Operations: a second opinion on a procedure",
@@ -48,9 +48,9 @@
             "why": "Choosing the format first means the agenda and the invitation build on a decision you made, not one Claude guessed. Fixing the timings before the invitation keeps the two in step."
           },
           {
-            "title": "Education: a new three-week unit",
-            "body": "Before: \"Create a three-week unit on persuasive writing for my ninth graders, with lesson plans and a quiz.\"\n\nAfter, in stages:\n1. \"Here are the learning goals and our 45-minute periods. Outline the unit, one line per lesson.\" Checkpoint: cut one lesson and swap the order of two.\n2. \"Write the plan for lesson 1 from the agreed outline.\" Checkpoint: check the timings fit a real period, then repeat for each lesson.\n3. \"Write a ten-question quiz that covers only what the plans teach.\"",
-            "why": "Approving the outline first means every lesson rests on a plan you've checked. Writing the quiz last, from the finished plans, makes sure it tests what was actually taught."
+            "title": "QA: a test plan for a new feature",
+            "body": "Before: \"Write a test plan and all the test cases for our new 'save for later' feature.\"\n\nAfter, in stages:\n1. \"Here is the user story for 'save for later' in the shopping cart. Outline the areas we should test, one line each.\" Checkpoint: add an area Claude missed (shoppers who aren't logged in) and drop one that's out of scope.\n2. \"Write test cases, with steps and expected results, for the first area in the agreed outline.\" Checkpoint: check them against the user story, then repeat for each area.\n3. \"From the approved test cases only, write a short regression checklist to run before each release.\"",
+            "why": "Agreeing on the test areas first means no part of the feature is missed or tested twice. Building the checklist last, from approved cases, means it only holds checks you've already reviewed."
           },
           {
             "title": "Operations: why deliveries run late",
@@ -78,9 +78,9 @@
             "why": "The draft was mostly right, so one follow-up that names the missing context fixes it. Starting over would throw away the parts that already worked."
           },
           {
-            "title": "Marketing: the wrong product sheet",
-            "body": "Weak result: three drafts into a chat about a product email, every version describes last year's model.\n\nGap: the first message had last year's product sheet pasted in by mistake (missing context: the right source).\n\nFix, by editing the first message: swap in the correct sheet and send it again. Claude answers afresh from there, and the three old drafts drop out of the chat.",
-            "why": "The problem sat in one early message, and nothing after it was worth keeping. Fixing that message is quicker and cleaner than correcting each draft."
+            "title": "QA: test cases from last sprint's story",
+            "body": "Weak result: three rounds into a chat about test cases for the password-reset screen, every version still tests a security-question step the team has removed.\n\nGap: the first message had last sprint's user story pasted in by mistake (missing context: the right source).\n\nFix, by editing the first message: swap in the current user story and send it again. Claude answers afresh from there, and the old test cases drop out of the chat.",
+            "why": "The problem sat in one early message, and nothing after it was worth keeping. Fixing that message is quicker and cleaner than correcting test case after test case."
           },
           {
             "title": "Project management: a launch plan that slips back",
@@ -128,7 +128,7 @@
       "takeaway": "When an output is correct but misses the mark, check whether the prompt named the audience and the goal.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-02",
@@ -170,7 +170,7 @@
       "takeaway": "When facts must come from one place and the result must fit a specific slot, put both in the prompt: the source and the format.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-03",
@@ -206,7 +206,7 @@
       "takeaway": "Generic output usually means the prompt was missing context that only you have.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-04",
@@ -242,7 +242,7 @@
       "takeaway": "If you already know the format you need, put it in the prompt instead of fixing it afterward.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-05",
@@ -284,7 +284,7 @@
       "takeaway": "The biggest gains come from what only you know: the source facts and the situation behind the request.",
       "difficulty": 3,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-06",
@@ -320,7 +320,7 @@
       "takeaway": "Once role, task and format are set, the missing piece is usually your context and constraints, not a grander role or more format detail.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.1-07",
@@ -332,7 +332,7 @@
           "id": "a",
           "text": "Ask Claude to review it as the HR compliance lead would, flagging handbook conflicts and rules open to dispute.",
           "correct": true,
-          "why": "Correct. Claude already had the draft and the handbook; what it lacked was the point of view. A reviewing role tells Claude whose standards to apply, so it looks for conflicts and loose rules instead of style."
+          "why": "Correct. Claude already had the draft and the handbook; what it lacked was the point of view and what to look for. Naming the reviewer and what they check for (handbook conflicts, rules open to dispute) points Claude at those problems instead of style."
         },
         {
           "id": "b",
@@ -353,10 +353,10 @@
           "why": "Common practice elsewhere isn't the standard here: the company's own handbook is. Outside policies add noise and may pull the review toward rules that don't apply."
         }
       ],
-      "takeaway": "When you need a particular kind of review, tell Claude whose eyes to read with; a role sets what it looks for.",
+      "takeaway": "When you need a particular kind of review, give Claude the reviewer's role and what they check for.",
       "difficulty": 3,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.2-01",
@@ -620,7 +620,7 @@
       "takeaway": "If the request hasn't changed, the result won't change much either: fix the gap, don't just regenerate.",
       "difficulty": 1,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-02",
@@ -662,7 +662,7 @@
       "takeaway": "When an output answers a different question, look for a missing goal or a missing requirement in the prompt.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-03",
@@ -734,7 +734,7 @@
       "takeaway": "When a chat keeps building on an early mistake, restart with a prompt that carries over what's worth keeping; iterate when the chat is on track.",
       "difficulty": 3,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-05",
@@ -776,7 +776,7 @@
       "takeaway": "Invented details and broken rules usually mean missing context and missing constraints, not a weak model.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-06",
@@ -812,7 +812,7 @@
       "takeaway": "When repeated tweaks don't help, change the approach, often by splitting the task, instead of tweaking again.",
       "difficulty": 3,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -882,7 +882,7 @@
         "I can say when I'd iterate, edit or restart"
       ],
       "safetyNote": "Use made-up details only. Don't include real colleagues' names, real company information or anything confidential. Try the editing step only in this practice chat, since editing a message can remove the messages after it.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

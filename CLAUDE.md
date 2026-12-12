@@ -64,10 +64,13 @@ fails otherwise. Content files are discovered automatically.
 - Every item is tagged to exactly one skill (`skillId`) and lives in that
   skill's domain file.
 - **Every lesson:** `inShort` (the big idea, 1–2 simple, memorable sentences),
-  `plainWords`, 3 `examples` from different job roles (HR, marketing,
-  operations, education, communications, project management) each with a
-  "why it works", `ruleOfThumb`, `commonTrap`. About 3 minutes with the
-  examples closed.
+  `plainWords`, 3 `examples` each with a "why it works", `ruleOfThumb`,
+  `commonTrap`. About 3 minutes with the examples closed.
+- **3 examples per lesson:** exactly one from QA / software testing (manual or
+  automation, done in claude.ai, readable without coding knowledge — e.g. test
+  cases, bug reports, test plans, test summaries) and two from business roles
+  (HR, marketing, operations, education, communications, project management).
+  Questions stay in business roles, like the exam.
 - **Questions stay exam-style:** realistic work scenarios for non-technical
   professionals using claude.ai. Simplicity belongs in lessons, not in easier
   questions.
