@@ -7,7 +7,7 @@
       "skillId": "5A",
       "title": "Keep the facts, drop the noise",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A summary keeps the story and loses the numbers, like a friend retelling a phone call. Keep exact facts in a block that is never summarized, and keep bulky output out of the main conversation.",
         "plainWords": "By default, the Messages API keeps no memory between requests: each request sends the whole conversation so far. Everything you keep costs tokens and attention on every turn, so choose what stays.\n\nLong conversations (5.1):\n• Summaries blur facts. When old turns are condensed, \"a $1,240 credit on invoice 5512 by June 3\" can become \"the customer is owed a credit\". Pull amounts, dates, order numbers, statuses and promises into a case-facts block, and send it with every request, outside the summarized history. When a session has several issues, keep one entry per issue.\n• Tool results pile up. A tool that returns dozens of fields when a handful matter fills the context with noise. Trim each result to the fields the task needs before it goes into the conversation.\n• Lost in the middle. Models use the start and end of a long input reliably and can miss things in the middle. When you combine many results, put a short summary of key findings first and give the details clear section headers.\n• If the next agent has a small context budget, ask the agent before it for structured data (key facts, citations, relevance scores, dates, where each fact came from), not long prose and reasoning.\n\nLarge codebases (5.4):\n• Context degradation: answers start to contradict earlier ones and talk about \"typical patterns\" instead of the specific classes found an hour ago.\n• Send specific questions (\"find all test files\", \"trace what calls the refund service\") to subagents. Their verbose output stays in their context; the main agent gets the answers and keeps the big picture.\n• Keep a scratchpad file of key findings (paths, class names, decisions) and read it for later questions.\n• Between phases, summarize what one phase found and put that summary in the next phase's subagent prompts.\n• Crash recovery: each agent saves its state to a known place, and the coordinator keeps a manifest that it loads on resume to give each agent its saved state.\n• In Claude Code, `/compact` summarizes the conversation to free space when discovery output fills it.\n\nToday's Claude Code also compacts on its own as the context fills. `/compact focus on …` steers what the summary keeps, and the project-root CLAUDE.md is reloaded afterward, but instructions given only in the chat can be lost.",
@@ -37,7 +37,7 @@
       "skillId": "5B",
       "title": "Hand off for clear reasons, report failures in full",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Pass a case to a person for clear reasons: they asked for one, the policy doesn't cover it, or the agent is stuck. Not because the customer sounds upset or the model feels unsure. And when part of a job fails, say what failed, what was tried and what you still have.",
         "plainWords": "Escalation (5.2). Good triggers:\n• The customer asks for a person. Hand off right away, without investigating first.\n• The policy has a gap or needs an exception. The guide's example: a customer asks you to match a competitor's price, and the policy only covers price adjustments on your own site. Silence in the policy is a reason to ask a person, not a yes or a no.\n• No meaningful progress: the agent has tried what it can and is going in circles.\n\nPoor triggers:\n• Sentiment. An angry customer can have a simple problem, and a calm one can need a policy exception. If the fix is within the agent's reach, acknowledge the frustration and offer it; if the customer still wants a person, escalate.\n• Self-rated confidence. A model's own confidence score is poorly calibrated: it can be sure and wrong on the hard cases.\n• Complexity alone. A long case that the policy covers is still the agent's to solve.\nPut the criteria in the system prompt, with a few short examples of cases to escalate and cases to resolve.\n\nSeveral matches: when a lookup returns more than one customer or order that could fit, ask for another identifier (an email, an order number). Don't pick the likeliest one.\n\nErrors in multi-agent systems (5.3). A subagent that can't finish passes up structured context:\n```json\n{\"status\": \"partial\", \"failure_type\": \"permission_denied\", \"attempted\": \"query sales_2025 for EU totals\", \"partial_results\": {\"US\": 412000, \"APAC\": 198500}, \"missing\": [\"EU\"], \"alternatives\": [\"request read access to sales_2025\", \"use the quarterly summary table\"]}\n```\n• An access failure (timeout, refused login) is not the same as a valid empty result (the query ran and matched nothing). Report them differently.\n• A generic status such as \"unavailable\" hides what the coordinator needs to decide.\n• Two anti-patterns: hiding a failure as an empty success, and stopping the whole workflow over one failed subtask.\n• Subagents retry short-lived failures themselves and pass up only what they can't fix, with what they tried and any partial results.\n• The final output says which findings are well supported and which areas have gaps because a source wasn't available.",
@@ -67,7 +67,7 @@
       "skillId": "5C",
       "title": "Trust by segment, keep every claim's source",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A great average can hide a weak spot, the way a hotel with glowing reviews can still have one room with a broken heater. Check accuracy for each document type and field before you cut human review, and keep every claim tied to its source and date.",
         "plainWords": "Human review and confidence (5.5):\n• An overall accuracy figure, such as 97%, can hide a document type or a field that is often wrong. Before you reduce human review, measure accuracy by document type and by field, and automate only the segments that hold up.\n• Field-level confidence: have the model give a confidence score for each extracted field. The raw scores aren't trustworthy on their own, so calibrate them: compare the scores with a labeled validation set (documents whose right answers are known) and set review thresholds from what you find.\n• Routing: send low-confidence fields, and documents that are ambiguous or contradict themselves, to people first. Reviewer time is limited, so spend it where errors are likely.\n• Keep measuring: have people check a stratified random sample of high-confidence extractions (some from each document type and field) to track error rates and spot new kinds of errors. A plain random sample may barely touch the rare types.\n\nProvenance (5.6):\n• Summaries lose attribution. Have subagents output claim-source mappings (the claim, the source URL or document name, the relevant excerpt, the publication or collection date), and require the synthesis agent to keep and merge them.\n• Conflicting figures from credible sources: keep both values, each with its source, and mark the conflict. Let the coordinator decide how to reconcile them; don't pick one at random.\n• Dates: a figure from 2019 and one from 2025 can both be right. Without dates, a change over time looks like a contradiction.\n• Report layout: separate well-established findings from contested ones, keep each source's own wording and method notes, and match the format to the content: financial data as tables, news as prose, technical findings as lists.\n\nToday's API can also attach citations to answers about documents you send (`\"citations\": {\"enabled\": true}` on a document block), each with the cited text and where it is. Citations can't be combined with structured outputs in the same request.",
@@ -132,7 +132,7 @@
       "takeaway": "Keep transactional facts (amounts, dates, IDs, statuses, promises) in a persistent block outside the summarized history.",
       "difficulty": 1,
       "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5A-02",
@@ -172,7 +172,7 @@
       "takeaway": "In long explorations, keep key findings in a scratchpad file and consult it, so answers stay tied to what was actually found.",
       "difficulty": 1,
       "source": "Manage context effectively in large codebase exploration (5.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5A-03",
@@ -218,7 +218,7 @@
       "takeaway": "Put key findings first with clear section headers, and have upstream agents return structured facts, not long prose, when the next agent's context is tight.",
       "difficulty": 2,
       "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5A-04",
@@ -258,7 +258,7 @@
       "takeaway": "Trim verbose tool results to the fields the task needs before they accumulate in context.",
       "difficulty": 2,
       "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5A-05",
@@ -304,7 +304,7 @@
       "takeaway": "In long explorations, `/compact` frees space taken by discovery output, and subagents keep verbose searches out of the main conversation.",
       "difficulty": 3,
       "source": "Manage context effectively in large codebase exploration (5.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5A-06",
@@ -344,7 +344,7 @@
       "takeaway": "Summarize one phase's key findings and inject them into the next phase's subagent prompts.",
       "difficulty": 3,
       "source": "Manage context effectively in large codebase exploration (5.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-01",
@@ -384,7 +384,7 @@
       "takeaway": "When a customer explicitly asks for a person, escalate immediately; don't investigate or try to resolve first.",
       "difficulty": 1,
       "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-02",
@@ -424,7 +424,7 @@
       "takeaway": "When a lookup returns several possible matches, ask for an additional identifier instead of choosing by a heuristic.",
       "difficulty": 1,
       "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-03",
@@ -470,7 +470,7 @@
       "takeaway": "Pass up partial results with structured details of what failed, and annotate the final output with its coverage gaps.",
       "difficulty": 2,
       "source": "Implement error propagation strategies across multi-agent systems (5.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-04",
@@ -510,7 +510,7 @@
       "takeaway": "Escalate when the policy is silent or ambiguous on the specific request; don't treat silence as a yes or a no.",
       "difficulty": 2,
       "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-05",
@@ -556,7 +556,7 @@
       "takeaway": "Escalate on explicit triggers (a request for a person, a policy gap, no way to make progress), not on anger, self-rated confidence or complexity.",
       "difficulty": 3,
       "source": "Design effective escalation and ambiguity resolution patterns (5.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5B-06",
@@ -596,7 +596,7 @@
       "takeaway": "Report access failures as errors with context and valid empty results as successes, so the coordinator can tell them apart.",
       "difficulty": 3,
       "source": "Implement error propagation strategies across multi-agent systems (5.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-01",
@@ -636,7 +636,7 @@
       "takeaway": "Before reducing human review, check accuracy by document type and field; an aggregate figure can mask weak segments.",
       "difficulty": 1,
       "source": "Design human review workflows and confidence calibration (5.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-02",
@@ -676,7 +676,7 @@
       "takeaway": "When credible sources conflict, keep both values with their sources and mark the conflict instead of picking one.",
       "difficulty": 1,
       "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-03",
@@ -722,7 +722,7 @@
       "takeaway": "Calibrate field-level confidence thresholds on labeled data, then send low-confidence fields and contradictory documents to reviewers first.",
       "difficulty": 2,
       "source": "Design human review workflows and confidence calibration (5.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-04",
@@ -762,7 +762,7 @@
       "takeaway": "Require publication or collection dates in subagent outputs, so differences over time aren't mistaken for contradictions.",
       "difficulty": 2,
       "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-05",
@@ -808,7 +808,7 @@
       "takeaway": "Keep sampling high-confidence output, stratified by document type and field, and send contradictory sources to people even when confidence is high.",
       "difficulty": 3,
       "source": "Design human review workflows and confidence calibration (5.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-5C-06",
@@ -848,7 +848,7 @@
       "takeaway": "Pass structured claim-source mappings through every step, and require synthesis to preserve and merge them.",
       "difficulty": 3,
       "source": "Preserve information provenance and handle uncertainty in multi-source synthesis (5.6)",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -873,7 +873,7 @@
         "I kept a notes file and tried `/compact` with a focus (or listed what survives compaction)"
       ],
       "safetyNote": "Use only the made-up chat, rental data and practice project. Don't paste real customer conversations or company code. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-5B-01",
@@ -896,7 +896,7 @@
         "I wrote how the final report marks the gap"
       ],
       "safetyNote": "Use only the made-up shop, messages and ride files. Don't paste real customer messages or account details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder and keep the subagent's tools read-only as shown.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-5C-01",
@@ -919,7 +919,7 @@
         "Every number in my paragraph keeps its source and date, and I named the real conflict"
       ],
       "safetyNote": "Use only the made-up receipts, scores and sources. Don't upload real receipts, invoices or documents with personal details. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

@@ -196,3 +196,11 @@ points). No warnings.
    same length); if it reads long, the last paragraph of current-docs notes is
    the first thing to cut.
 7. Missions m-5A-01, m-5B-01 and m-5C-01 were not run end to end here.
+
+## M18 Step 0 — master review done (2026-12-12)
+
+The owner's master review of Domain 5 is complete. Every Domain 5 item is
+now `reviewed: true`: 3 lessons (`l-5A-01`, `l-5B-01`, `l-5C-01`),
+18 questions (`q-5A-01` … `q-5C-06`) and 3 missions (`m-5A-01`, `m-5B-01`,
+`m-5C-01`). Any item changed later by the M18 blind audit goes back to
+`reviewed: false` and is logged below.
