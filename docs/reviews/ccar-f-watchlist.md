@@ -201,8 +201,9 @@ Added on 2026-12-12 (M15, Domain 4).
   Sonnet 5.5, Fable 5.1 and Mythos 5.1 return a 400 error for both (and that
   manual extended thinking rejects them on any model); they suggest `auto` with
   `strict: true` tools, or structured outputs. Items teach the guide's options
-  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01
-  (and D2 skill 2A when it is built)
+  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01,
+  l-2A-01, q-2A-03, m-2A-01 (2A adds the docs' advice for those models: keep
+  `auto` and say in the prompt when the tool applies — What's new in Opus 5.5)
 - **Med — docs add to the guide.** `tool_choice` has a fourth value,
   `{"type": "none"}`, which turns tools off; the guide names three. —
   l-4B-01, q-4B-03
@@ -241,3 +242,19 @@ Added on 2026-12-12 (M15, Domain 4).
 
 - **Med.** `/code-review` "reviews the diff in a fresh subagent that hasn't
   seen your conversation". — m-4C-01
+
+## Tool definitions — [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+
+Added on 2026-12-12 (M16, Domain 2).
+
+- **Med — docs add to the guide.** The guide (2.1) teaches splitting generic
+  tools into purpose-specific ones; the docs' best practices also say
+  "Consolidate related operations into fewer tools" (one tool with an `action`
+  parameter instead of `create_pr`, `review_pr`, `merge_pr`). Not a conflict
+  (both remove look-alike tools); l-2A-01 gives both in one line. No question
+  makes consolidation the wrong answer. — l-2A-01
+- **Med.** Descriptions: "by far the most important factor in tool
+  performance"; "Aim for at least 3–4 sentences for each tool description". —
+  l-2A-01, m-2A-01
+- **Low.** `.claude/agents/*.md` `tools` field limits a subagent's tools. —
+  m-2A-01 (see Subagents above)

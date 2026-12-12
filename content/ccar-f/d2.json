@@ -1,7 +1,317 @@
 {
   "schemaVersion": 1,
   "domainId": "d2",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-2A-01",
+      "skillId": "2A",
+      "title": "Tool descriptions, tool sets and tool_choice",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Claude picks a tool by reading its description, the way a new hire picks a form by its label: vague labels mean the wrong form. Say when to use each tool and when not to, and give each agent only the few tools its job needs.",
+        "plainWords": "The description is the main thing Claude uses to choose a tool. With one-line descriptions, two similar tools look the same and Claude guesses. A useful description says:\n• what the tool does and what it returns\n• the input it expects, in what format, with an example query\n• edge cases and limits\n• when to use a similar tool instead\nThe docs suggest at least 3–4 sentences per tool.\n\nOverlap causes misrouting. The guide's example is `analyze_content` and `analyze_document` with near-identical descriptions. Rename and narrow one (`analyze_content` becomes `extract_web_results`, described as web-only), or split a do-everything tool into tools with clear inputs and outputs (`extract_data_points`, `summarize_content`, `verify_claim_against_source`). The docs also suggest grouping closely related actions on one thing (create, review, merge) into one tool with an `action` parameter. Both aim at the same thing: no two tools that look alike.\n\nRead the system prompt too. A keyword rule such as \"if the user says 'report', call generate_report\" creates links you didn't mean and can override a good description.\n\nTool sets: an agent with 18 tools chooses less reliably than one with 4–5, and an agent holding tools outside its role tends to use them (the guide's example: a synthesis agent running web searches). Give each agent the tools its role needs. If one cross-role need comes up often, add one narrow tool for it and send the harder cases through the coordinator. Swap generic tools for constrained ones: instead of `fetch_url`, a `load_document` that accepts only document URLs.\n\n`tool_choice`, as in 4B:\n• `{\"type\": \"auto\"}` (the default): Claude may call a tool or reply in text.\n• `{\"type\": \"any\"}`: Claude must call a tool, and picks which.\n• `{\"type\": \"tool\", \"name\": \"…\"}`: Claude must call that tool. Use it to make one step run first, then return to `auto` in later turns.\n`{\"type\": \"none\"}` turns tools off. The exam expects these options. Today, the docs say the newest models (such as Opus 5.5 and Sonnet 5.5) reject `any` and forced `tool` with an error; there, keep `auto`, say in the prompt when the tool applies, and check in code that the call happened.",
+        "examples": [
+          {
+            "title": "QA: two test tools the agent kept mixing up",
+            "body": "Situation: a QA team's agent has `get_test_case` (\"Gets test info\") and `get_test_run` (\"Gets test results\"). Asked \"Why did TC-1042 fail last night?\", it calls `get_test_case` and answers from the written steps without looking at any run.\n\nGood move: rewrite both descriptions. The new one for runs:\n```json\n{\n  \"name\": \"get_test_run\",\n  \"description\": \"Returns the results of one automated test run: pass or fail for each test case, error messages and screenshots. Input: a run ID such as RUN-88123, or a date (YYYY-MM-DD) for that night's run. Use it for questions about whether, when or why a test passed or failed. It does not return the written test steps; use get_test_case for those.\"\n}\n```",
+            "why": "The description now says what comes back, what input it takes and when to use the other tool, so \"why did it fail\" points to run results."
+          },
+          {
+            "title": "Architect: one agent with every tool, split by role",
+            "body": "Situation: an incident assistant has 21 tools from four MCP servers (logs, metrics, tickets, deploys). It often picks the wrong log tool, and once called `rollback_deploy` while it was only meant to summarize an incident.\n\nGood move: three roles with small tool sets. The investigator gets the log and metric tools. The writer gets `get_incident` and `post_summary`. Rollbacks stay with a person. The investigator's generic `run_query` (any SQL) becomes `get_error_counts(service, hours)`, which can only read.",
+            "why": "Each agent chooses among a few tools that fit its job, and the risky tool isn't there to misuse. The narrow query tool does the one thing the role needs."
+          },
+          {
+            "title": "Developer: a pipeline step that must end in a tool call",
+            "body": "Situation: a release bot reads each merged commit and must call either `add_to_changelog` or `skip_commit`. About 1 time in 30 it replies in plain text (\"This looks like a minor refactor…\"), and the pipeline drops the commit.\n\nGood move:\n```python\nreply = client.messages.create(\n    model=MODEL, max_tokens=512,\n    tools=[ADD_TO_CHANGELOG, SKIP_COMMIT],\n    tool_choice={\"type\": \"any\"},\n    messages=messages)\n```\n`any` means Claude must call one of the two tools; it still decides which.",
+            "why": "Plain text is no longer a possible answer, and `skip_commit` gives an honest way out. On models that reject `any`, keep `auto`, say in the prompt that every commit ends in one of the two calls, and treat a reply with no `tool_use` block as a failed step."
+          }
+        ],
+        "ruleOfThumb": "Describe tools so a stranger could choose between them, and give each agent only the tools its job needs.",
+        "commonTrap": "Patching wrong tool picks with keyword rules in the system prompt (\"if the message mentions X, call Y\"). They fire on messages you didn't mean and can override good descriptions. Fix the descriptions first."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-2A-01",
+      "skillId": "2A",
+      "scenario": 3,
+      "covers": [
+        "2.1"
+      ],
+      "stem": "Multi-Agent Research System. The web search subagent has two tools: `search_news` (\"Searches for articles\") and `search_journals` (\"Searches for papers\"). For questions such as \"What do clinical trials say about this drug?\", it often calls `search_news` and cites press coverage instead of the studies. What is the best first fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite both descriptions so each says which sources it searches, gives an example question, and names when to use the other.",
+          "correct": true,
+          "why": "Correct. The descriptions are what the subagent chooses by. Today they say almost the same thing, so it guesses; a clear boundary fixes the cause."
+        },
+        {
+          "id": "b",
+          "text": "Add to the subagent's system prompt: \"If the question contains the words 'study', 'trial' or 'research', use search_journals.\"",
+          "correct": false,
+          "why": "A keyword rule fires on the wrong messages (\"a free trial of the app\") and misses research questions without those words. It can also override good descriptions."
+        },
+        {
+          "id": "c",
+          "text": "Remove `search_news` and let `search_journals` handle every query, since journals are the stronger source.",
+          "correct": false,
+          "why": "Some questions need current news, which journals don't cover. Removing a tool hides the problem instead of making the choice clear."
+        },
+        {
+          "id": "d",
+          "text": "Have the coordinator decide which search tool fits each question and name that tool in every prompt it sends to the subagent.",
+          "correct": false,
+          "why": "The coordinator would make the same guess with less information, on every query, and the two tools would still look alike."
+        }
+      ],
+      "takeaway": "When similar tools get mixed up, first rewrite their descriptions to say what each one covers and when to use the other.",
+      "difficulty": 1,
+      "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-02",
+      "skillId": "2A",
+      "scenario": 4,
+      "covers": [
+        "2.3"
+      ],
+      "stem": "Developer Productivity with Claude. Your boilerplate subagent writes new service skeletons. To keep setup simple, it was given every tool on the platform, including `run_migration` and `restart_service` from the ops MCP server. Logs show it sometimes runs a migration to \"check\" the code it generated. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Limit its tools to what the job needs, such as Read, Write, Glob and Grep, so the ops tools are out of reach.",
+          "correct": true,
+          "why": "Correct. An agent tends to use the tools it holds, even outside its role. Taking the ops tools away removes the misuse and makes the remaining choices easier."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Never run migrations or restart services\" to the subagent's system prompt, and keep its tool list as it is.",
+          "correct": false,
+          "why": "An instruction lowers the chance; it doesn't remove the tool. The subagent still chooses among every tool on the platform."
+        },
+        {
+          "id": "c",
+          "text": "Add a hook that logs every ops call the subagent makes, and have the team review that log each week.",
+          "correct": false,
+          "why": "Logging shows the misuse after the migration has already run. It doesn't prevent it."
+        },
+        {
+          "id": "d",
+          "text": "Give each ops tool a longer description that explains when running a migration is safe.",
+          "correct": false,
+          "why": "Better descriptions help a tool's rightful users choose well. This subagent has no reason to run migrations at all."
+        }
+      ],
+      "takeaway": "Give each agent only the tools its role needs; tools outside its role get misused.",
+      "difficulty": 1,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-03",
+      "skillId": "2A",
+      "scenario": 6,
+      "covers": [
+        "2.3"
+      ],
+      "stem": "Structured Data Extraction. Each annual filing (60–200 pages) should first go through `locate_sections`, which returns the page ranges of the financial statements; the extraction tools then read only those pages. With `tool_choice` set to `auto`, Claude sometimes calls `extract_balance_sheet` on the whole filing straight away. Your model supports forced tool use. How should you set `tool_choice`?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use `{\"type\": \"tool\", \"name\": \"locate_sections\"}` on the first request only, and `auto` for the follow-up turns.",
+          "correct": true,
+          "why": "Correct. Forcing the named tool guarantees the step the others depend on, and `auto` afterwards lets Claude pick the extraction tools it needs. (On models that reject forced tool use, send only `locate_sections` in the first request and check the call in code.)"
+        },
+        {
+          "id": "b",
+          "text": "Use `{\"type\": \"tool\", \"name\": \"locate_sections\"}` on every request in the conversation, from the first turn to the last.",
+          "correct": false,
+          "why": "Every turn would have to call `locate_sections` again, so the extraction tools could never run."
+        },
+        {
+          "id": "c",
+          "text": "Use `{\"type\": \"any\"}` on the first request, so that Claude has to start with a tool call.",
+          "correct": false,
+          "why": "`any` guarantees a tool call, not which one. Claude could still start with `extract_balance_sheet`."
+        },
+        {
+          "id": "d",
+          "text": "Keep `auto` and add \"Always call locate_sections first\" to the system prompt.",
+          "correct": false,
+          "why": "That makes the right first step more likely, not certain. Forcing the tool is the setting that guarantees it."
+        }
+      ],
+      "takeaway": "To make one tool run first, force it with `{\"type\": \"tool\", \"name\": …}` on the first request, then let later turns use `auto`.",
+      "difficulty": 2,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-04",
+      "skillId": "2A",
+      "scenario": 1,
+      "covers": [
+        "2.1"
+      ],
+      "stem": "Customer Support Resolution Agent. To speed up refunds, someone added to the system prompt: \"When the customer mentions money, call process_refund.\" Now the agent starts refunds when customers ask what they were charged or when a payment is due. The description of `process_refund` is \"Processes a refund.\" Which TWO changes fix this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the keyword rule with a line on when a refund applies, as the word alone says nothing about intent.",
+          "correct": true,
+          "why": "Correct. The rule ties a common word to a risky tool, so it fires on billing questions. Describing the situation removes the false trigger."
+        },
+        {
+          "id": "b",
+          "text": "Expand the tool's description: what it does, what it needs, and that it isn't for billing questions.",
+          "correct": true,
+          "why": "Correct. A description with boundaries tells the agent when the tool doesn't apply, which a three-word description can't."
+        },
+        {
+          "id": "c",
+          "text": "Add more trigger words to the rule, such as \"refund\", \"charge\" and \"payment\", so it catches every request about money.",
+          "correct": false,
+          "why": "More keywords mean more false triggers: \"charge\" and \"payment\" appear in exactly the billing questions that go wrong now."
+        },
+        {
+          "id": "d",
+          "text": "Have the agent confirm with the customer (\"Would you like a refund?\") before every `process_refund` call it makes.",
+          "correct": false,
+          "why": "It hides the misrouting behind an odd question in billing chats, and the agent still treats a refund as the next step."
+        },
+        {
+          "id": "e",
+          "text": "Move `process_refund` into a separate refunds subagent, which the main agent calls whenever a customer brings up money.",
+          "correct": false,
+          "why": "The same \"money\" trigger now picks the subagent, so the wrong cases just move one step further."
+        }
+      ],
+      "takeaway": "Keyword rules in the system prompt can override good tool descriptions; describe when a tool applies, in the prompt and in the tool's description.",
+      "difficulty": 2,
+      "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-05",
+      "skillId": "2A",
+      "scenario": 4,
+      "covers": [
+        "2.3",
+        "2.1"
+      ],
+      "stem": "Developer Productivity with Claude. One agent has 23 tools: the built-ins plus tools from ticket, CI, docs and database MCP servers. Asked \"Is ticket PAY-212 still blocked?\", it sometimes queries the database or searches the docs instead of using the ticket tools, and it mixes up `get_build` and `get_build_log`. Which TWO changes improve tool choice most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the work across agents by role (code explorer, ticket helper, build helper), each with only its role's tools.",
+          "correct": true,
+          "why": "Correct. Fewer, relevant tools per agent make each choice simpler. The guide's point: tool choice gets less reliable as one agent's tool count grows."
+        },
+        {
+          "id": "b",
+          "text": "Rewrite the descriptions of `get_build` and `get_build_log` so each says what it returns and when to use the other.",
+          "correct": true,
+          "why": "Correct. Even in a small set, two near-identical tools get mixed up until their descriptions draw the line."
+        },
+        {
+          "id": "c",
+          "text": "Add a system-prompt section that lists all 23 tools with a one-line rule for each, so the agent always has a map to follow.",
+          "correct": false,
+          "why": "The agent still faces 23 choices at every step, now with a long list of rules on top. It treats the symptom, not the size of the tool set."
+        },
+        {
+          "id": "d",
+          "text": "Give every agent all 23 tools, and let each one decide per task which ones it needs.",
+          "correct": false,
+          "why": "That recreates the original problem in each agent: too many options, and tools outside the role that get misused."
+        },
+        {
+          "id": "e",
+          "text": "Remove the docs and database servers, since most requests are about tickets and builds.",
+          "correct": false,
+          "why": "Engineers still need docs and schema lookups. Give those tools to the role that uses them instead of dropping them."
+        }
+      ],
+      "takeaway": "Too many tools on one agent hurts tool choice: give each role a small, relevant set, and make look-alike tools distinct by description.",
+      "difficulty": 3,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-06",
+      "skillId": "2A",
+      "scenario": 5,
+      "covers": [
+        "2.3",
+        "2.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. The review job posts its comments through an MCP tool, `github_api(method, path, body)`, that can call any endpoint. Twice this month it closed a pull request while \"cleaning up\" after a review. The job only needs to read the diff and post review comments. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace `github_api` with `get_pr_diff` and `post_review_comment`, each with fixed inputs (PR number, file, line, text).",
+          "correct": true,
+          "why": "Correct. Constrained tools with clear inputs give the job exactly its role's abilities. Closing a pull request is no longer something it can do."
+        },
+        {
+          "id": "b",
+          "text": "Split `github_api` by HTTP method into `github_get`, `github_post`, `github_patch` and `github_delete`, each with its own description.",
+          "correct": false,
+          "why": "The split follows HTTP verbs, not the job. The review job still holds `github_patch`, which can close a pull request, and now has four generic tools to choose among."
+        },
+        {
+          "id": "c",
+          "text": "Keep `github_api` and add to the prompt: \"Use github_api only to read diffs and post comments.\"",
+          "correct": false,
+          "why": "The rule makes misuse less likely, but the tool can still call any endpoint, and the next \"cleanup\" idea can get through."
+        },
+        {
+          "id": "d",
+          "text": "Give the review job a read-only GitHub token, so any write it tries fails.",
+          "correct": false,
+          "why": "Posting a comment is a write too, so the job could no longer do its main task."
+        }
+      ],
+      "takeaway": "Replace a generic, do-anything tool with narrow tools that match the agent's role and have defined inputs.",
+      "difficulty": 3,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-2A-01",
+      "skillId": "2A",
+      "title": "Tell two look-alike tools apart, and scope a subagent's tools",
+      "goal": "Write descriptions that separate two made-up tools, test which one Claude picks, and set up a subagent that holds only the tools its job needs.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key and sends real requests. Path B needs no key: on platform.claude.com, read \"Best practices for tool definitions\" and \"Forcing tool use\" in \"Define tools\", and predict instead of sending. Claude Code path (Pro plan): do step 5 in Claude Code. Paper: work in a notebook.",
+        "Make a new, empty practice folder. Everything here is made up: a small library app with two tools, `find_book` (\"Finds a book\") and `find_loan` (\"Finds a loan\").",
+        "Write three test messages: \"Is Dune on the shelf?\", \"Who has copy 4471 right now?\" and \"When is my loan for The Hobbit due?\". For each, predict which tool Claude will pick with the one-line descriptions. Path A: send each with both tools and `tool_choice` `auto`, and note the `name` in the `tool_use` block.",
+        "Rewrite both descriptions in 3–4 sentences each: what the tool returns, its input with an example, edge cases, and when to use the other tool. Path A: send the three messages once more and compare the picks. Then send \"Hello!\" with `tool_choice` `{\"type\": \"any\"}` and see that Claude still calls a tool. If your model rejects `any` with an error, write down the error: the newest models do this.",
+        "Claude Code path: in the practice folder, add a made-up `books.csv` with five rows and create `.claude/agents/catalog-reader.md` with frontmatter `name: catalog-reader`, a `description` and `tools: Read, Grep, Glob`. Ask Claude to use the catalog-reader subagent to list the books by one author, then to have the same subagent add a sixth row. Press `Ctrl+O` to see which tools the subagent called, and read what it reports about the write.",
+        "Paper and Path B: for a research assistant with a searcher, a summarizer and a writer, list the tools each role gets. Circle any tool two roles need, and decide whether it becomes one narrow cross-role tool or goes through the coordinator.",
+        "Check: with one-line descriptions, the loan question is the likeliest mix-up, because both tools sound like they find a book. After the rewrite, each message should map to one tool. The catalog-reader can't write, because Write and Edit aren't in its `tools` list."
+      ],
+      "checklist": [
+        "My descriptions say what each tool returns, its input with an example, and when to use the other tool",
+        "I predicted the tool for each message before checking",
+        "My subagent (or paper design) gives each role only the tools it needs",
+        "I can say what `auto`, `any` and a forced `tool` each guarantee"
+      ],
+      "safetyNote": "Use only the made-up library data, in a new, empty practice folder. Don't connect a real MCP server or a real account. On Path A, keep your API key out of files and keep `max_tokens` small.",
+      "reviewed": false
+    }
+  ]
 }
