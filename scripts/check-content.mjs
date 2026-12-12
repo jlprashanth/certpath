@@ -9,6 +9,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { oddOneOut, reasonGap, openerCues, OPENER_MIN_OPTIONS, OPENER_GAP_POINTS, REASON_GAP_POINTS } from './answer-cues.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -269,7 +270,7 @@ function checkDomainFile(path, ctx) {
     if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
   });
 
-  const lengths = { file, domainId: doc.domainId, total: 0, longest: 0 };
+  const lengths = { file, domainId: doc.domainId, total: 0, longest: 0, questions: doc.questions };
   ctx.lengthStats.push(lengths);
 
   doc.questions.forEach((q, i) => {
@@ -393,6 +394,32 @@ for (const { course, lengthStats } of coverageTables) {
     console.log(`  ${pad(s.domainId, 6)}${pad(`${s.longest} of ${s.total}`, 10)}${pct}%`);
     if (share > LONGEST_CORRECT_WARN) {
       warn(s.file, `the correct answer is the longest option in ${s.longest} of ${s.total} questions (${pct}%); vary option lengths so length doesn't give the answer away`);
+    }
+  }
+}
+
+// Surface cues (scripts/answer-cues.mjs): can a learner find the answer without
+// reading it, from which options carry a reason clause or how they start?
+for (const { course, lengthStats } of coverageTables) {
+  const withQuestions = lengthStats.filter((s) => s.total > 0);
+  if (withQuestions.length === 0) continue;
+  console.log(`\nAnswer cues — ${course.code} (odd one out: warn above max(2, 15%); reason gap: warn above ${REASON_GAP_POINTS} points; openers: ${OPENER_MIN_OPTIONS}+ options, warn above ${OPENER_GAP_POINTS} points)`);
+  for (const s of withQuestions) {
+    const qs = s.questions.filter((q) => isObj(q) && Array.isArray(q.options));
+    const odd = oddOneOut(qs);
+    const gap = reasonGap(qs);
+    const op = openerCues(qs);
+    const pct = (n) => `${Math.round(n)}%`;
+    console.log(`  ${pad(s.domainId, 6)}odd one out ${odd.ids.length} of ${qs.length} · reason clause on ${pct(gap.correctPct)} of right / ${pct(gap.wrongPct)} of wrong options (gap ${Math.round(gap.gap)}) · right options overall ${pct(op.overallPct)}`);
+    if (op.words.length) console.log(`        openers: ${op.words.map((w) => `${w.word} ${w.correct}/${w.count} right`).join(', ')}`);
+    if (odd.warn) {
+      warn(s.file, `${odd.ids.length} questions can be answered by picking the option(s) with, or without, a reason clause ("so…", "since…", "because…"): ${odd.ids.join(', ')}. Give some right options a reason and take it off some wrong ones`);
+    }
+    if (gap.warn) {
+      warn(s.file, `${pct(gap.correctPct)} of right options but ${pct(gap.wrongPct)} of wrong options carry a reason clause (gap ${Math.round(gap.gap)} points, limit ${REASON_GAP_POINTS}); write right and wrong options the same way`);
+    }
+    for (const w of op.words.filter((x) => x.warn)) {
+      warn(s.file, `options starting with "${w.word}" are right ${w.correct} of ${w.count} times (${pct(w.correctPct)}) against ${pct(op.overallPct)} overall; vary how right and wrong options start`);
     }
   }
 }

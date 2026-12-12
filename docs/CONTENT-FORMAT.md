@@ -225,7 +225,8 @@ from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
 **Warnings (pass):** a skill with no lesson · a domain with no skills · a
 lesson over 4 minutes · a question with more than one stock-trap option (see
 below) · a JSON file in a course folder not listed in `domainFiles` · a domain
-where the correct answer is the longest option in more than 40% of questions.
+where the correct answer is the longest option in more than 40% of questions ·
+the three answer-cue warnings below.
 
 **Stock traps.** These are wrong answers that exam-prep content reuses so
 often that learners spot them without reading. A question should have at most
@@ -243,9 +244,11 @@ answer when the official guide supports it). The check looks for:
   again", "run exactly the same … prompt", "ask again", "send the original
   prompt again")
 
-A good wrong answer is a move a capable professional might really make, with
-a reason attached ("so that…", "since…"), and wrong for a specific reason the
-`why` explains.
+A good wrong answer is a move a capable professional might really make, and
+wrong for a specific reason the `why` explains. Write right and wrong options
+the same way: about half of each carry a short reason. Nothing on the surface
+(a reason clause, length, an opening word, a "then" two-step) may point to the
+answer.
 
 The patterns live in `STOCK_TRAPS` in `scripts/check-content.mjs`. They are
 word matches, so a warning means "take a look", not "this is wrong".
@@ -253,5 +256,21 @@ word matches, so a warning means "take a look", not "this is wrong".
 It also prints, per domain, how often the correct answer is the longest
 option (ties count). Learners notice when the right answer is usually the
 longest — or never the longest — so aim for roughly a quarter.
+
+**Answer cues.** Per domain, the check also looks for surface patterns that let
+a learner pick the answer without reading it (`scripts/answer-cues.mjs`, tested
+in `tests/answer-cues.test.mjs`). A "reason clause" is any match of
+`/\b(so that|so |since|because|as it|as they|as the|to keep|to save|to avoid|to make)\b/i`
+(it is a word match, so "so far" or "as it is" count too).
+
+- **Odd one out:** in a question, the options with a reason clause are exactly
+  the wrong ones, or exactly the right ones. Warns when a domain has more than
+  max(2, 15% of its questions) such questions, and lists them.
+- **Reason gap:** warns when the share of right options with a reason clause
+  and the share of wrong options with one differ by more than 25 points.
+- **Opener:** takes each option's first word (lowercased). Warns when a word
+  starts 5 or more options in a domain and the share of right answers among
+  them differs from the domain's overall share of right options by more than
+  40 points (e.g. "Check…" options that are nearly always right).
 
 It also prints a coverage table (lessons / questions / missions per skill).

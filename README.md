@@ -98,7 +98,7 @@ table per skill.
 ## Tests
 
 ```sh
-node --test tests/learning.test.mjs     # unit tests, no dependencies
+npm test                                # unit tests (node:test), no dependencies
 npm install && npx playwright install webkit
 node tests/smoke.mjs                    # opens the app, does the sample skill,
                                         # export/import, offline reload
@@ -119,7 +119,7 @@ Everything uses relative paths, so it works under any repo name.
 ### Release checklist
 
 1. `node scripts/check-content.mjs` — must pass.
-2. `node --test tests/learning.test.mjs` (and `node tests/smoke.mjs` if you
+2. `npm test` (and `node tests/smoke.mjs` if you
    have Playwright).
 3. **Bump `APP_VERSION` in `sw.js`** (e.g. `0.1.0` → `0.1.1`). This is what
    makes installed apps download the new version and show

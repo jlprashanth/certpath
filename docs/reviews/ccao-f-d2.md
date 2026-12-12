@@ -28,3 +28,65 @@ an independent review session or the owner's master review checks it.
   back to, share).
 - q-2.4-06: relies on the Help Center's description of custom Skills for
   company templates.
+
+## M7 Step 0: answer giveaways
+
+On 2026-12-12 (milestone M7). The master review found that 15 of 24
+questions could be answered by picking the option(s) with no reason clause:
+wrong options had "since/so/because…" 69 of 72 times, right options 8 of 32,
+and options starting "Check/Verify/Confirm/Find" were right 8 of 10 times.
+`scripts/check-content.mjs` now warns on three surface cues per domain (see
+`docs/CONTENT-FORMAT.md`, "Answer cues"), and Domain 2 was reworded until
+all three are silent. No option changed meaning, and no option changed from
+right to wrong or back.
+
+| Measure | Before | After (25 questions, with q-2.2-07) |
+|---|---|---|
+| Odd one out | 15 of 24 | 0 of 25 |
+| Right options with a reason clause | 25% | 55% |
+| Wrong options with a reason clause | 96% | 65% |
+| "Check…" options that are right | 6 of 8 | 1 of 6 |
+| Options starting with a checking verb (check, verify, confirm, find, compare, open, read, reread, look) that are right | 9 of 12 | 9 of 18 |
+| Correct answer is the longest option | 7 of 24 | 5 of 25 |
+| Correct answer is the shortest option | 3 of 24 | 4 of 25 |
+| "then" two-steps (right / wrong options) | 5 of 32 / 2 of 72 | 2 of 33 / 4 of 75 |
+
+What was done, in short:
+
+- About half the right options now carry a short, true reason (q-2.1-01 a,
+  q-2.1-02 a, q-2.1-03 a, q-2.1-04 a, q-2.2-02 a, q-2.2-03 b, q-2.2-04 a,
+  q-2.2-06 b, q-2.3-04 a, q-2.3-06 b, q-2.4-03 b, plus the ones that had one).
+- Reasons came off wrong options that stay believable without one (for
+  example "Split the hour evenly between the two outputs", "Ask Claude to add
+  two more sources for each claim", "Send the draft to legal and the
+  incident lead unchanged").
+- Some wrong options now start with a checking verb and check the wrong
+  thing: q-2.2-06 c "Check how many sources give March 1", q-2.2-06 d
+  "Confirm the rule from the law firm's article", q-2.3-02 d "Check the
+  spelling and grammar", q-2.3-04 c "Check the internal notes most closely",
+  q-2.2-03 d "Open each link…", joining q-2.1-03 d, q-2.2-02 c, q-2.3-01 b
+  and q-2.3-03 e. Some right options start differently: q-2.1-03 b "Make
+  sure…", q-2.2-02 a "Look up…", q-2.2-04 a "Go back to…", q-2.3-06 a "Hold
+  it until…".
+- Two right options lost a "then" two-step (q-2.2-04 a, q-2.4-05 a) and a
+  wrong one gained it (q-2.3-05 b).
+- A few right options were shortened so the right answer is sometimes the
+  shortest (q-2.1-05 a, q-2.2-05 a, q-2.2-06 a, q-2.4-02 a).
+
+Other Step 0 changes:
+
+- **q-2.2-07 (new, `reviewed: false`).** Bias: an exit-interview summary
+  says people left "mainly over pay" and calls younger staff "less loyal".
+  The answer checks the summary against the interview notes; the
+  distractors ask Claude to judge its own balance, soften the wording, or add
+  an AI disclaimer. The guide lists bias under hallucination detection and
+  verification, and no Domain 2 question tested it before.
+- **q-2.4-04 c `why`:** no longer says a spreadsheet can't be shared. It now
+  says a pasted copy goes stale as soon as the schedule changes in the chat,
+  leaving two versions to keep in sync.
+- **m-2.4-01 step 7:** names the setting: Settings → Capabilities → "Create
+  and edit files" ("Code execution and file creation" in older layouts), and
+  says Skills need it too. Source: Help Center, "Create and edit files with
+  Claude" and "Use skills in Claude".
+- **Flags:** every Domain 2 lesson, question and mission is `reviewed: true`
+  (owner's master review), except q-2.2-07.

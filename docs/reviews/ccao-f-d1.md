@@ -143,3 +143,47 @@ against the official guide and the Help Center:
 - Flags: every Domain 1 question and mission `reviewed: true` (owner's master
   review). The three lessons are `reviewed: false` until the owner checks the
   new QA examples.
+
+## M7 Step 0: answer giveaways
+
+On 2026-12-12 (milestone M7). The master review found that some questions
+could be answered by picking the option(s) without a reason clause ("so…",
+"since…"). `scripts/check-content.mjs` now warns on three surface cues per
+domain (see `docs/CONTENT-FORMAT.md`, "Answer cues"), and Domain 1 was
+reworded until all three are silent. No option changed meaning, and no
+option changed from right to wrong or back.
+
+| Measure | Before | After |
+|---|---|---|
+| Odd one out (reasons on exactly the wrong, or exactly the right, options) | 5 of 19: q-1.1-02, q-1.2-05, q-1.3-01, q-1.3-03, q-1.3-04 | 0 of 19 |
+| Right options with a reason clause | 20% | 48% |
+| Wrong options with a reason clause | 49% | 44% |
+| Correct answer is the longest option | 5 of 19 | 3 of 19 |
+| Correct answer is the shortest option | 7 of 19 | 3 of 19 |
+| "then" two-steps (right / wrong options) | 5 of 25 / 5 of 57 | 4 of 25 / 5 of 57 |
+| Opener warnings | none | none |
+
+| Item | What changed |
+|---|---|
+| q-1.1-01 | d: reason removed (glossary for board members to look up). |
+| q-1.1-02 | b (right): reason added (so the web team can paste them in). d (stock trap): reason removed. |
+| q-1.1-04 | c: reason removed. |
+| q-1.1-05 | e: reason removed. |
+| q-1.1-06 | a (right): shortened to "What they know: …". |
+| q-1.1-07 | d: reason removed. |
+| q-1.2-01 | a (right): "four stages so each gets proper attention". |
+| q-1.2-02 | b (right): "so the parts fit together". d: slightly longer, same meaning. |
+| q-1.2-03 | a (right): "so you can correct it". c: reason added (so the lead can choose). |
+| q-1.2-04 | a (right): "so there's a real choice". d: reason added (so the team can judge it). |
+| q-1.2-05 | e: reason removed. |
+| q-1.2-06 | a (right): shortened. |
+| q-1.3-01 | a (right): "so the tone should be warm and casual". d (stock trap): reason removed. |
+| q-1.3-03 | d: reason added (a new chat "starts clean"). |
+| q-1.3-04 | d: reason added (so the figure is gone). |
+| q-1.3-05 | b (right): "since Claude can't guess them". |
+
+Flags: all Domain 1 lessons, questions and missions are `reviewed: true`
+(the owner's master review is done). That includes q-1.3-04: the Help
+Center article "Claude Cowork and chat are one Claude" now lists "Branching a
+conversation from an earlier point isn't available" under current
+limitations, which fits the item's wording.

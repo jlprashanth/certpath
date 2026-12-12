@@ -1,7 +1,851 @@
 {
   "schemaVersion": 1,
   "domainId": "d3",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-3.1-01",
+      "skillId": "3.1",
+      "title": "The right tool for the job",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Picking a Claude capability is like packing a bag: take what the trip needs, not everything you own. First name what the task needs that a plain chat can't give, then add the one tool that gives it.",
+        "plainWords": "Most tasks need only a plain chat. Reach for something more when the task needs something a chat can't give it:\n• Plain chat: a one-off question or draft where you can paste in everything Claude needs.\n• Project: work you come back to, with the same files (its knowledge) and standing instructions every time.\n• Artifact: something you'll keep editing, come back to or share, like a document, a table or a small tool. It opens beside the chat.\n• Research: a question that needs many sources gathered, compared and cited. For one quick fact, an ordinary chat that searches the web is enough.\n• Code-run analysis: exact numbers or charts from a data file, or a real Excel, Word, PowerPoint or PDF file.\n• Skill: a procedure or template you want followed the same way every time, in any chat.\n• Connector: live information from an app such as Google Drive, Gmail or a calendar, instead of a pasted copy that goes out of date.\n• Memory: context about you and your work that carries from one chat to the next, so you don't repeat it.\n\nTools combine. A weekly report might use a Project for the standing instructions, a connector for this week's data and code for the totals. But each extra tool adds setup and uses more of your plan's usage, so pick the smallest set that does the job.\n\nMost of these are on every plan. Research needs a paid plan, and at work your admin decides what's turned on. Names and menus differ between versions of claude.ai, but the idea stays the same.",
+        "examples": [
+          {
+            "title": "QA: a release test summary every sprint",
+            "body": "Situation: a QA lead writes the same release summary every two weeks: pass rates per feature from an exported results file, written up in the team's format.\n\nGood move: set up a Project with the summary format and the team's quality bar as instructions. Each sprint, upload the new results file in a chat there, ask Claude to calculate the pass rates with code, then ask for the summary.",
+            "why": "The Project holds what stays the same, so the lead doesn't explain it again. Code gets the numbers exact. The results file changes every sprint, so it goes into the chat, not the Project's knowledge."
+          },
+          {
+            "title": "Marketing: a quick fact or a real scan?",
+            "body": "Situation: a marketing manager wants two things: a rival's current list price for one product, and an overview of how five rivals position themselves, with sources.\n\nGood move: ask for the single price in an ordinary chat, where Claude can search the web, and open the link it gives. Use Research for the five-rival overview, then open the key citations.",
+            "why": "One fact takes a search or two. Research is built for questions that need many sources gathered and compared, and its citations make the overview checkable."
+          },
+          {
+            "title": "HR: a one-off reply",
+            "body": "Situation: an HR advisor needs a short, kind reply to one employee who asked to move their start date by a week. A colleague suggests setting up a Project for it.\n\nGood move: use a plain chat. Paste the request and the facts (the new date works and the manager has agreed) and ask for a three-sentence reply.",
+            "why": "Everything Claude needs fits in one message, and the task won't come back. A Project would add setup without making the reply any better."
+          }
+        ],
+        "ruleOfThumb": "Ask what the task needs that a plain chat can't give. If nothing, stay in chat; if something, add the one tool that fills the gap.",
+        "commonTrap": "Reaching for the most powerful-sounding tool, such as Research for a fact you could check in seconds, or a Project for a one-off email. The opposite trap is forcing a chat to do a job it isn't built for, like adding up a large spreadsheet in its written reply."
+      }
+    },
+    {
+      "id": "l-3.2-01",
+      "skillId": "3.2",
+      "title": "Match the model and effort to the task",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Choosing a model is like choosing a vehicle: a bike for a quick errand, a truck for moving house. Match the model and effort to how hard and how important the task is, and remember that no engine helps if you gave it the wrong address.",
+        "plainWords": "The model menu next to the send button holds three settings:\n• Model: more capable models handle harder reasoning and long, detailed material better. Faster, lighter models answer sooner and use less of your plan's usage. At the time of writing, the menu lists models such as Haiku, Sonnet and Opus, with others on some plans. What you see depends on your plan and, at work, on your admin.\n• Effort: how much work Claude puts into each reply. Higher effort is more thorough, but slower, and it uses up your plan faster. Low or medium suits routine tasks.\n• Thinking: on some models, a switch that lets Claude reason before it answers. On the newest models it's always on, so you pick a lower effort to make it think less.\n\nYou can change these at any point in a chat; the change applies from the next reply.\n\nHow to choose:\n• Go bigger (a more capable model, more effort) when the task needs several steps of reasoning, careful reading of long or conflicting material, or when a mistake would be costly.\n• Go lighter when the task is routine, repeated or low stakes, or when you need many quick answers. If the lighter setting does the job, it's the right choice, not a compromise.\n• Diagnose first. If the output is wrong because Claude didn't have the facts, the instructions or the right file, a bigger model or more effort won't fix it. Fix the context.\n\nBe ready to defend your choice: what would the alternative cost in quality, speed or usage?",
+        "examples": [
+          {
+            "title": "QA: tidy titles or a risk call?",
+            "body": "Situation: a tester has two jobs. One: rewrite 150 test-case titles into the team's \"Feature – action – expected result\" pattern. Two: decide which areas of a release to test first, using conflicting requirement notes and last sprint's bug list.\n\nGood move: use a faster, lighter model at low effort for the titles, and spot-check a few. Use the most capable model on the plan, at higher effort, for the test priorities, and review its reasoning.",
+            "why": "Renaming titles follows one simple pattern, so speed matters more than depth. Ranking risks means weighing sources that disagree, where deeper reasoning pays off."
+          },
+          {
+            "title": "Operations: quick shift reminders",
+            "body": "Situation: an operations coordinator sends about 20 short shift reminders a week, each built from a name, a date and a location. They've been using the most capable model at high effort.\n\nGood move: try a faster model at low effort on one week's reminders and compare them with last week's. If they're just as good, keep the lighter setting.",
+            "why": "A simple, repeated task doesn't need deep reasoning. The lighter setting is quicker and saves usage, and the comparison shows it's enough."
+          },
+          {
+            "title": "Education: when the model wasn't the problem",
+            "body": "Situation: a teacher asks for a unit plan and gets something generic. They move to the most capable model at maximum effort and get a longer plan that is just as generic.\n\nGood move: go back to a normal setting and add what was missing: the curriculum standards, the class's reading level, the number of lessons and what students covered last unit.",
+            "why": "The plan was generic because Claude didn't know the class or the standards. More effort can't supply facts that aren't in the prompt."
+          }
+        ],
+        "ruleOfThumb": "Hard and high-stakes: go bigger. Routine and repeated: go lighter. Missing facts: fix the prompt, not the model.",
+        "commonTrap": "Treating the biggest model at maximum effort as the safe default for everything. It's slower and uses up your plan faster, often for no gain. The other trap is blaming the model when the prompt lacked the facts or instructions Claude needed."
+      }
+    },
+    {
+      "id": "l-3.3-01",
+      "skillId": "3.3",
+      "title": "Keep Claude's context clean",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Context is like a desk: the more piles you leave on it, the harder it is to find what matters. Clear it with a fresh start and a summary, file what lasts in a Project, keep memory tidy, and use an incognito chat when nothing should be kept.",
+        "plainWords": "Everything in a chat stays in play. In a long chat, early mistakes, dropped ideas and old figures can creep back into new answers. Long chats also use more of your plan's usage, and claude.ai may condense older parts to make room, so details can blur.\n\nYour moves:\n• Restart: when a chat drifts, keeps repeating an old mistake, or you move on to a different task, start a new chat.\n• Summarize: before you restart, ask Claude for a short summary of the decisions and open questions, check it, and paste it into the new chat.\n• Persist to a Project: put what you'll need again and again (key files, standing instructions, a running list of decisions) into a Project. Chats in a Project don't see each other, so anything that must carry over goes into its knowledge or instructions.\n• Rely on memory: Claude can remember context about you and your work, such as your role, your team and ongoing work, and bring it into new chats. Each Project keeps its own memory, apart from other Projects. Memory is useful background, not a record of exact facts.\n\nKeep memory tidy. Every so often, look at what Claude remembers in Settings, fix what's wrong and delete what's out of date. You can also tell Claude in a chat to remember or forget something.\n\nWhen nothing should be kept, use an incognito chat. It isn't saved to your chat history or to memory, and it doesn't use your memory. It works only outside Projects, and it doesn't make it fine to share data your rules say to keep out. To skip memory but keep the chat, turn memory off for that one chat before your first message.",
+        "examples": [
+          {
+            "title": "QA: a triage chat that keeps reviving a fixed bug",
+            "body": "Situation: a QA lead has run bug triage in one chat for three weeks. Claude keeps listing a login bug that was fixed and closed in week one.\n\nGood move: ask Claude to list the open bugs and the decisions made so far. Correct the list against the bug tracker, then start a new chat with the corrected list. Since triage happens every week, keep that list in a Project's knowledge and update it after each session.",
+            "why": "The closed bug is buried in weeks of messages, so it keeps coming back. A checked summary carries forward what's true and leaves the clutter behind."
+          },
+          {
+            "title": "HR: memory that has gone out of date",
+            "body": "Situation: an HR advisor notices that Claude keeps mentioning last year's leave policy and a manager who has left the company.\n\nGood move: open the memory page in Settings, find the entries about the old policy and the former manager, and edit or delete them. Keep the current policy in the HR Project's knowledge, where Claude reads the approved version.",
+            "why": "Memory keeps what came up in past chats, and it doesn't know when things change. A quick review removes stale details before they end up in a staff email."
+          },
+          {
+            "title": "Communications: a chat nobody needs to keep",
+            "body": "Situation: a communications officer wants help wording a personal note to a neighbor about a noisy renovation. It has nothing to do with work, and they don't want it shaping Claude's suggestions in their work chats.\n\nGood move: start an incognito chat, write the note, copy what they need, and close the chat.",
+            "why": "An incognito chat isn't saved to the chat history or to memory, so this one-off personal task stays out of their work context."
+          }
+        ],
+        "ruleOfThumb": "Long and drifting: summarize and restart. Needed again: put it in a Project. About you: let memory hold it, and review it. Not to be kept: go incognito.",
+        "commonTrap": "Treating memory as a filing cabinet for facts that must be exact, like prices or policy rules. Memory is background, and it can go out of date. The other trap is thinking incognito makes it fine to share confidential data: it controls what's kept, not what you disclose."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-3.1-01",
+      "skillId": "3.1",
+      "stem": "A marketing manager on the company's Team plan needs a two-page overview of how five competitors price and position their project-management software, for a strategy meeting next week. Leadership will want to see where each claim came from. Which approach fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use Research, since it gathers and cites many current sources for each competitor.",
+          "correct": true,
+          "why": "Correct. The task needs many current sources gathered and compared, with citations leadership can check. That is what Research is built for."
+        },
+        {
+          "id": "b",
+          "text": "Ask in a plain chat for an overview from what Claude already knows, since these are well-known products.",
+          "correct": false,
+          "why": "Claude's own knowledge may be out of date and comes without sources to check. Prices change often, and leadership wants to see where each claim came from."
+        },
+        {
+          "id": "c",
+          "text": "Set up a Project with the brand guide as knowledge and ask for the overview there.",
+          "correct": false,
+          "why": "A Project helps with recurring work and a consistent voice. The need here is current facts from many sources, which a Project doesn't provide."
+        },
+        {
+          "id": "d",
+          "text": "Upload last year's competitor deck and ask Claude to update the figures in it.",
+          "correct": false,
+          "why": "Claude can't update figures it doesn't have. Without current sources it would guess, or repeat last year's numbers."
+        }
+      ],
+      "takeaway": "When a question needs many current sources gathered, compared and cited, use Research.",
+      "difficulty": 1,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-02",
+      "skillId": "3.1",
+      "stem": "An HR analyst has a spreadsheet of 2,400 anonymized training records. For a slide at Thursday's leadership meeting, they need the exact completion rate for each department and a simple bar chart. Which request fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the file and ask Claude to use code for the rates and the chart, so every row counts.",
+          "correct": true,
+          "why": "Correct. Exact figures from a large file should come from code, which works through every row the same way. Code can make the chart from the same results."
+        },
+        {
+          "id": "b",
+          "text": "Turn on Research, as it reads large amounts of material and cites where each figure comes from.",
+          "correct": false,
+          "why": "Research gathers information from the web and connected apps. The data is already in the analyst's file; what's needed is an exact calculation."
+        },
+        {
+          "id": "c",
+          "text": "Paste the first 200 rows into a chat and ask Claude to estimate the rates for the whole file.",
+          "correct": false,
+          "why": "A sample gives an estimate, not the exact rates the slide needs, and nothing says the first 200 rows are typical."
+        },
+        {
+          "id": "d",
+          "text": "Ask for the rates in Claude's written reply, then build the chart by hand.",
+          "correct": false,
+          "why": "Adding up 2,400 rows in a written reply is where slips happen. A chart built by hand is only as good as the numbers under it."
+        }
+      ],
+      "takeaway": "For exact numbers or charts from a data file, ask Claude to use code.",
+      "difficulty": 1,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-03",
+      "skillId": "3.1",
+      "stem": "Every Monday, an operations manager writes the same supplier performance report. It follows the same instructions and uses the same two reference documents each week, plus the latest delivery log, which the warehouse team updates daily in Google Drive. The manager works on it alone, in their own account. Which TWO choices set this up best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A Project holding the report instructions and the two reference documents.",
+          "correct": true,
+          "why": "Correct. The instructions and reference documents don't change, so they belong in a Project, where every chat can use them."
+        },
+        {
+          "id": "b",
+          "text": "The Google Drive connector, so Claude reads the current delivery log.",
+          "correct": true,
+          "why": "Correct. The log changes daily. A connector reads the current version instead of a copy that goes out of date."
+        },
+        {
+          "id": "c",
+          "text": "Download the delivery log each Monday and add the new copy to the Project's knowledge.",
+          "correct": false,
+          "why": "This works, but it adds a manual step every week, and last week's copy stays in the knowledge unless someone removes it, so Claude can mix them up. A connector reads the current log directly."
+        },
+        {
+          "id": "d",
+          "text": "Rely on memory to carry the report instructions and format from one Monday to the next.",
+          "correct": false,
+          "why": "Memory carries general context about you and your work; it isn't built to hold a report's exact instructions. Project instructions apply to every chat in the Project."
+        },
+        {
+          "id": "e",
+          "text": "Run Research each Monday so the report covers the suppliers' latest public news.",
+          "correct": false,
+          "why": "The report is about delivery performance from the company's own log, not the suppliers' public news. Research would add time and usage without answering the question."
+        }
+      ],
+      "takeaway": "Put what stays the same in a Project, and use a connector for data that keeps changing.",
+      "difficulty": 2,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-04",
+      "skillId": "3.1",
+      "stem": "An operations lead uses Claude every day for many unrelated tasks: emails, meeting notes and planning. They turned memory off months ago. Now, in almost every new chat, they explain again what their role is, who is on their team and where their main projects stand, which changes from week to week. What would help most?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn memory back on so Claude carries this context forward, and review what it saves.",
+          "correct": true,
+          "why": "Correct. Memory is built for this: context about your role, your people and your ongoing work that carries from chat to chat. Reviewing it now and then keeps it accurate as projects change."
+        },
+        {
+          "id": "b",
+          "text": "Move all of their work into one Project, so every chat shares the same background.",
+          "correct": false,
+          "why": "One Project for unrelated tasks mixes everything together, and chats in a Project don't see each other unless material is added to its knowledge. A Project suits a defined body of related work."
+        },
+        {
+          "id": "c",
+          "text": "Write a Skill that describes their role, team and projects for Claude to load when needed.",
+          "correct": false,
+          "why": "A Skill holds a procedure for doing a kind of task. It isn't meant for facts about you that change every week."
+        },
+        {
+          "id": "d",
+          "text": "Keep a short profile of their role, team and projects in a note and paste it into each new chat.",
+          "correct": false,
+          "why": "This works, but it's the repeated effort they want to avoid, and the note goes stale every week unless they keep editing it."
+        }
+      ],
+      "takeaway": "For context about you and your work that should follow you into new chats, use memory, and review what it saves.",
+      "difficulty": 2,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-05",
+      "skillId": "3.1",
+      "stem": "A school events coordinator is planning the spring concert with Claude. Which TWO pairings of task and Claude capability fit best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A plain chat for a short reply to one parent asking when the concert starts.",
+          "correct": true,
+          "why": "Correct. A one-off reply, with facts the coordinator can paste in, needs nothing more than a chat."
+        },
+        {
+          "id": "b",
+          "text": "An artifact for the volunteer sign-up sheet the team keeps updating and sharing.",
+          "correct": true,
+          "why": "Correct. An artifact opens beside the chat and can be edited, revisited and shared, which suits a sheet the team keeps updating."
+        },
+        {
+          "id": "c",
+          "text": "Research for the principal's welcome speech, so the speech draws on many sources.",
+          "correct": false,
+          "why": "A welcome speech needs the school's own message and tone, not a sourced report. Research would add time and usage without making the speech better."
+        },
+        {
+          "id": "d",
+          "text": "A Project for the one-off parent reply, so the school's details are on hand.",
+          "correct": false,
+          "why": "A Project pays off for recurring work with shared files. For one short reply, it adds setup without improving the answer."
+        },
+        {
+          "id": "e",
+          "text": "Memory to store the concert's seating plan, ready for any chat that needs it.",
+          "correct": false,
+          "why": "Memory carries general context about you across chats; it isn't a place to store a document like a seating plan. Keep the plan in a file or an artifact."
+        }
+      ],
+      "takeaway": "Match each task to what it needs: a chat for one-offs, an artifact for something you keep editing and share, and bigger tools only when the task calls for them.",
+      "difficulty": 3,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.1-06",
+      "skillId": "3.1",
+      "stem": "A customer-support team lead wants every incident summary the team writes with Claude to follow the same five-part structure and wording rules. Team members write these summaries in several different Projects and in ordinary chats. The company is on a Team plan where members can share Skills. Which setup fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a shared Skill with the structure and wording rules, so it loads wherever a summary is written.",
+          "correct": true,
+          "why": "Correct. A Skill holds a procedure for one kind of task, loads when that task comes up, and works across chats and Projects. Sharing it gives everyone the same version."
+        },
+        {
+          "id": "b",
+          "text": "Add the structure to the instructions of the team's main Project, since most summaries start there.",
+          "correct": false,
+          "why": "Project instructions apply only inside that Project. Summaries written in other Projects or in ordinary chats wouldn't follow the structure."
+        },
+        {
+          "id": "c",
+          "text": "Ask each team member to turn on memory and tell Claude the structure once.",
+          "correct": false,
+          "why": "Memory is personal and isn't built to hold an exact procedure, so results would differ from person to person, and there is no single version to update."
+        },
+        {
+          "id": "d",
+          "text": "Have everyone paste the structure into their personal instructions in Settings, so it applies to every chat.",
+          "correct": false,
+          "why": "Personal instructions apply to every conversation, not just incident summaries, and each person keeps their own copy, so the copies drift apart when the structure changes."
+        }
+      ],
+      "takeaway": "For a procedure people must follow the same way wherever they work, use a shared Skill rather than Project instructions or personal settings.",
+      "difficulty": 3,
+      "source": "Capability selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-01",
+      "skillId": "3.2",
+      "stem": "An HR assistant needs to turn 40 bullet-point notes into short, polite reminders for employees who haven't finished a training module. Every reminder follows the same pattern, and the assistant will skim them all before sending. They usually work with the most capable model at high effort. Which setting fits this task best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A faster, lighter model at low effort, since the pattern is simple; check the first few.",
+          "correct": true,
+          "why": "Correct. Short reminders that follow one pattern, and get reviewed, don't need deep reasoning. A lighter setting is quicker and uses less of the plan, and checking the first few confirms it's good enough."
+        },
+        {
+          "id": "b",
+          "text": "The most capable model at maximum effort, since every reminder goes to an employee.",
+          "correct": false,
+          "why": "Going to employees doesn't make the task hard. The pattern is simple and the assistant reviews each one, so maximum effort adds time and usage for no gain."
+        },
+        {
+          "id": "c",
+          "text": "The most capable model at high effort with thinking turned on for a friendlier tone.",
+          "correct": false,
+          "why": "Thinking helps Claude reason through problems; it doesn't set the tone. Say in the prompt how friendly the reminders should be."
+        },
+        {
+          "id": "d",
+          "text": "The most capable model at low effort, which keeps quality high while running faster.",
+          "correct": false,
+          "why": "Better than maximum effort, but the most capable model still uses more than this simple pattern needs. A lighter model at low effort does the job faster."
+        }
+      ],
+      "takeaway": "For simple, repeated, low-stakes tasks, a faster, lighter setting is the right choice, not a compromise.",
+      "difficulty": 1,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-02",
+      "skillId": "3.2",
+      "stem": "An education director gives Claude three years of anonymized enrollment figures, a parent survey summary and two board reports, and asks which of four after-school programs to close, with the trade-offs. The board will vote on the recommendation. The prompt is clear and complete, but the director picked a fast, light model to save time, and the answer is a shallow list that ignores how the programs depend on each other. What should they do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move to the most capable model at higher effort, since the inputs are complete; check its reasoning.",
+          "correct": true,
+          "why": "Correct. The inputs and instructions are complete. The answer is shallow because the task means weighing several sources and linked trade-offs for a board vote, which is where a more capable model and more effort pay off."
+        },
+        {
+          "id": "b",
+          "text": "Ask the fast model for the trade-offs as a table, so the reasoning is easier to follow.",
+          "correct": false,
+          "why": "A table changes the layout, not the depth. The same shallow reasoning would just be easier to read."
+        },
+        {
+          "id": "c",
+          "text": "Keep the fast model and add \"think carefully about how the programs depend on each other\" to the prompt.",
+          "correct": false,
+          "why": "Asking Claude to think carefully doesn't change how much reasoning the setting gives it. Choose a setting built for harder reasoning."
+        },
+        {
+          "id": "d",
+          "text": "Split the question into four chats, one per program, to keep each answer focused.",
+          "correct": false,
+          "why": "The programs depend on each other, so separate chats would hide exactly the links the recommendation needs."
+        }
+      ],
+      "takeaway": "When the inputs are complete but the answer is shallow on a complex, high-stakes task, move to a more capable model and a higher effort.",
+      "difficulty": 1,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-03",
+      "skillId": "3.2",
+      "stem": "A marketing coordinator asks Claude for product descriptions for a new line of hiking boots. The results are polished but generic, and they get the waterproof rating wrong. The coordinator is already using the most capable model at high effort. The whole prompt reads: \"Write product descriptions for our new hiking boots, for our website.\" What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the spec sheet, target customer and style rules, since Claude can't guess them.",
+          "correct": true,
+          "why": "Correct. Claude can't know the real waterproof rating or who the boots are for unless the prompt says. Generic text and a wrong spec point to missing context, not a weak model."
+        },
+        {
+          "id": "b",
+          "text": "Raise the effort to maximum for the next round of descriptions.",
+          "correct": false,
+          "why": "More effort can't supply a fact that isn't in the prompt. Claude would reason harder from the same guess."
+        },
+        {
+          "id": "c",
+          "text": "Try a different model, since another one may know more about outdoor gear.",
+          "correct": false,
+          "why": "No model knows this product's specs. The wrong rating came from missing facts, so another model would guess too."
+        },
+        {
+          "id": "d",
+          "text": "Turn on extended thinking for the technical details, like the rating.",
+          "correct": false,
+          "why": "Thinking helps Claude reason through a problem, but there's nothing to reason from: the rating isn't in the prompt."
+        }
+      ],
+      "takeaway": "When output is generic or gets your own facts wrong, add the missing context before changing the model or effort.",
+      "difficulty": 2,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-04",
+      "skillId": "3.2",
+      "stem": "A project manager has three tasks today: reformat this morning's meeting notes into the team's template; write a risk analysis of the delayed launch for the steering committee, from the attached plan and vendor emails; and send a one-line reminder about Friday's deadline. Which TWO model and effort choices are sound? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A faster, lighter model at low effort for the meeting notes and the reminder.",
+          "correct": true,
+          "why": "Correct. Reformatting and a one-line reminder are routine. A lighter setting is quicker and saves usage with no loss of quality."
+        },
+        {
+          "id": "b",
+          "text": "The most capable model at higher effort for the risk analysis, since the committee will act on it.",
+          "correct": true,
+          "why": "Correct. The analysis means weighing a plan and vendor emails for a decision with real consequences. That is where more capability and effort pay off."
+        },
+        {
+          "id": "c",
+          "text": "The most capable model at maximum effort for all three tasks.",
+          "correct": false,
+          "why": "Maximum effort on routine tasks is slower and uses more of the plan without improving a reformatted note or a reminder."
+        },
+        {
+          "id": "d",
+          "text": "A faster model for the risk analysis too, because the project manager reviews it before it goes out.",
+          "correct": false,
+          "why": "Review matters, but it can't add reasoning the draft never did. If the analysis misses a risk, the reviewer has to find it from scratch."
+        },
+        {
+          "id": "e",
+          "text": "Lower effort for the risk analysis to keep it short enough for the committee.",
+          "correct": false,
+          "why": "Effort is about how thoroughly Claude works, not how long the answer is. To get a short analysis, ask for a short format in the prompt."
+        }
+      ],
+      "takeaway": "Choose the setting per task: lighter for routine work, more capable and more effort for complex, high-stakes work.",
+      "difficulty": 2,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-05",
+      "skillId": "3.2",
+      "stem": "Each morning, an operations lead has Claude sort about 30 customer emails into five fixed categories, and a colleague checks the results. They use the most capable model at maximum effort. In a two-week test, a faster, lighter model at low effort sorted the same emails just as accurately and answered much sooner. Their manager asks them to justify which setting to keep. Which TWO points best support moving to the lighter setting? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The test showed the lighter setting does this task just as well, so the extra capability buys nothing.",
+          "correct": true,
+          "why": "Correct. The choice rests on evidence from this task. If the lighter setting does the job as well, the more capable one adds cost without adding quality."
+        },
+        {
+          "id": "b",
+          "text": "It's faster and uses less of the plan's usage, which adds up on a daily task.",
+          "correct": true,
+          "why": "Correct. Speed and usage are real costs, and on a daily task the savings repeat every day."
+        },
+        {
+          "id": "c",
+          "text": "Customer emails are always low stakes and fine on the cheapest setting.",
+          "correct": false,
+          "why": "Not every customer email is low stakes, and \"always\" is the problem. The case rests on the test results for this task, not a blanket rule."
+        },
+        {
+          "id": "d",
+          "text": "A colleague checks every result, so it no longer matters which model does the sorting.",
+          "correct": false,
+          "why": "The check is a safety net, but the model still matters: a weaker setting would mean more errors for the colleague to catch. The case for the lighter setting is that the test showed no drop in accuracy."
+        },
+        {
+          "id": "e",
+          "text": "Lighter models follow fixed categories more strictly, because they don't overthink a simple sorting task.",
+          "correct": false,
+          "why": "There's no such general rule. The evidence is the test on this task, not a claim about lighter models in general."
+        }
+      ],
+      "takeaway": "Defend a model choice with evidence about this task's quality, speed and cost; a lighter setting that does the job as well is the better choice.",
+      "difficulty": 3,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.2-06",
+      "skillId": "3.2",
+      "stem": "An HR policy advisor must compare a 60-page collective agreement with the new employee handbook and list every conflict before the handbook is published. Both documents are attached, and the prompt defines what counts as a conflict and asks for the clause numbers on both sides. On the default setting, Claude finds the obvious clashes but misses ones where a definition early in the agreement changes a rule near the end. A colleague suggests the faster model, since the advisor will check the list anyway. What is the best choice?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the most capable model on the plan at higher effort, and still check every conflict.",
+          "correct": true,
+          "why": "Correct. The prompt and documents are complete; the misses come from linking a definition to a rule many pages later. That is deep reasoning on high-stakes work, where a more capable model and more effort pay off. The advisor still checks every item."
+        },
+        {
+          "id": "b",
+          "text": "Use the faster model, since the advisor's own check will catch anything it misses.",
+          "correct": false,
+          "why": "Checking matters, but it's hard to catch a conflict nobody listed. A setting that misses the subtle cases leaves the hardest work to the reviewer."
+        },
+        {
+          "id": "c",
+          "text": "Add three worked examples of conflicts to the prompt.",
+          "correct": false,
+          "why": "The prompt already defines a conflict, and Claude finds the obvious ones. The misses come from connecting distant clauses, which more examples don't fix."
+        },
+        {
+          "id": "d",
+          "text": "Keep the default setting and paste in only the agreement's rules section, to save effort.",
+          "correct": false,
+          "why": "The definitions are what create the hidden conflicts. Cutting them out makes sure those conflicts are missed."
+        }
+      ],
+      "takeaway": "When the prompt and sources are complete but the task needs careful reasoning across long material with high stakes, choose more capability and effort, and still review.",
+      "difficulty": 3,
+      "source": "Model and effort selection",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-01",
+      "skillId": "3.3",
+      "stem": "A project manager has planned a product launch with Claude in one chat for two weeks, and it now runs to hundreds of messages. Recent replies sometimes mix up two vendors discussed early on, and one used a launch date that was changed last week. The manager wants to keep working on the plan. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude summarize the plan, check it, then start a new chat with it, so old details stay behind.",
+          "correct": true,
+          "why": "Correct. The chat carries weeks of old details. A checked summary keeps the decisions and drops the clutter, so the new chat starts from what's true now."
+        },
+        {
+          "id": "b",
+          "text": "Keep going in the same chat and correct the vendor names and the launch date each time they come up.",
+          "correct": false,
+          "why": "The old details are still in the chat, so they'll keep coming back. Correcting them every time costs more than a clean restart."
+        },
+        {
+          "id": "c",
+          "text": "Raise the effort level so Claude keeps better track of the details in the long chat.",
+          "correct": false,
+          "why": "The problem is what's in the chat, not how hard Claude works on each reply. More effort on a cluttered chat still draws on the outdated details."
+        },
+        {
+          "id": "d",
+          "text": "Turn on memory, as it will help Claude remember which vendor is which.",
+          "correct": false,
+          "why": "Memory carries general context from one chat to the next. It won't clear the outdated details out of this chat."
+        }
+      ],
+      "takeaway": "When a long chat keeps pulling in outdated details, summarize what's true, check it, and start fresh.",
+      "difficulty": 1,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-02",
+      "skillId": "3.3",
+      "stem": "An HR manager wants help wording a personal message to their landlord about a late repair, using their own claude.ai account. It has nothing to do with work, and they don't want it in their chat history or shaping Claude's suggestions in their work chats. What should they use?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An incognito chat, closed when they're done.",
+          "correct": true,
+          "why": "Correct. An incognito chat isn't saved to the chat history or to memory, and it doesn't use memory, which is exactly what they want."
+        },
+        {
+          "id": "b",
+          "text": "A regular chat that they delete afterward.",
+          "correct": false,
+          "why": "Memory is updated as you chat, and deleting a chat doesn't remove memories already made from it. An incognito chat avoids both problems."
+        },
+        {
+          "id": "c",
+          "text": "A new Project with its memory switched off, so the topic stays apart from other work.",
+          "correct": false,
+          "why": "A Project is a lot of setup for one message, and its chats are still saved like any other chat. An incognito chat does the job in one step."
+        },
+        {
+          "id": "d",
+          "text": "Pause memory for the whole account, then turn it back on afterward.",
+          "correct": false,
+          "why": "Pausing memory keeps the chat out of memory, but the chat still lands in the history, and it's easy to forget to turn memory back on."
+        }
+      ],
+      "takeaway": "When a chat shouldn't be saved or remembered, use an incognito chat.",
+      "difficulty": 1,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-03",
+      "skillId": "3.3",
+      "stem": "A marketing manager's company renamed its flagship product three months ago. In new chats, Claude still sometimes uses the old name and mentions a product line that was discontinued. Memory is on, and the manager doesn't use Projects for this work. Which TWO steps fix this best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "In Settings, edit or delete the memory entries with the old name and the discontinued line.",
+          "correct": true,
+          "why": "Correct. Reviewing memory and fixing the stale entries removes the cause, and the change applies to every chat from then on."
+        },
+        {
+          "id": "b",
+          "text": "Tell Claude in a chat what changed, so it updates what it remembers.",
+          "correct": true,
+          "why": "Correct. You can update memory from a chat by telling Claude what changed or what to forget, and the update carries into later chats."
+        },
+        {
+          "id": "c",
+          "text": "Reset memory so Claude starts again from nothing, since some of what it remembers is now wrong.",
+          "correct": false,
+          "why": "Resetting deletes everything Claude remembers, including the useful context, to fix two entries. Editing or deleting those entries is enough."
+        },
+        {
+          "id": "d",
+          "text": "Use incognito chats for all marketing work from now on.",
+          "correct": false,
+          "why": "Incognito chats don't use memory, so the old name won't appear, but nothing useful will either, and the outdated entries stay in memory."
+        },
+        {
+          "id": "e",
+          "text": "Add \"use the new product name\" to the start of every marketing prompt.",
+          "correct": false,
+          "why": "This patches each prompt but leaves the wrong entries in memory, so they still show up whenever the line is left out."
+        }
+      ],
+      "takeaway": "When memory holds outdated details, fix those entries, in Settings or by telling Claude, instead of working around them.",
+      "difficulty": 2,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-04",
+      "skillId": "3.3",
+      "stem": "An education coordinator is designing a six-week teacher training program with Claude over many sessions. In each new chat they upload the same curriculum document and explain the audience again, and Claude doesn't know decisions made in earlier chats, such as dropping the week 3 workshop. What is the best way to set this up?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A Project with the curriculum, a decisions list and the audience, so every chat starts informed.",
+          "correct": true,
+          "why": "Correct. A Project gives every chat the same files and instructions. Chats in a Project don't see each other, so a decisions list in the knowledge is how each new chat learns what was agreed."
+        },
+        {
+          "id": "b",
+          "text": "One chat for all six weeks of work, with the full history in it.",
+          "correct": false,
+          "why": "A chat that runs for six weeks grows long and cluttered, and ideas that were dropped early can creep back in."
+        },
+        {
+          "id": "c",
+          "text": "Memory, to carry the curriculum, the audience and each decision from one chat to the next.",
+          "correct": false,
+          "why": "Memory holds general context about you and your work, not documents. It won't reliably carry a curriculum or every decision as agreed."
+        },
+        {
+          "id": "d",
+          "text": "A request at the start of each session for Claude to search the earlier chats and list the decisions so far.",
+          "correct": false,
+          "why": "Searching past chats can find things, but results depend on what Claude finds each time, and the curriculum still has to be uploaded again. A Project keeps both in one place."
+        }
+      ],
+      "takeaway": "For work that spans many sessions, put the files, the standing instructions and a running list of decisions in a Project.",
+      "difficulty": 2,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-05",
+      "skillId": "3.3",
+      "stem": "An operations consultant works for two clients and keeps each client in its own Project. Before setting up the Projects, they had several ordinary chats about Client B. Now, in Client A's Project, Claude has twice suggested a supplier that belongs to Client B. Memory is on. Which TWO steps best keep the clients apart? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the Client B entries in the account's memory in Settings and delete them.",
+          "correct": true,
+          "why": "Correct. Inside a Project, Claude uses that Project's memory plus memory from chats outside Projects. The Client B details came from those earlier ordinary chats, so deleting them removes the source."
+        },
+        {
+          "id": "b",
+          "text": "Turn off each client Project's use of account memory.",
+          "correct": true,
+          "why": "Correct. A Project can be set not to use account memory. Then Client A's Project relies only on its own memory, which keeps the clients fully separate."
+        },
+        {
+          "id": "c",
+          "text": "Start Client A chats in incognito mode, so no memory is used at all.",
+          "correct": false,
+          "why": "Incognito chats aren't available inside Projects, and leaving the Project would lose its files and instructions."
+        },
+        {
+          "id": "d",
+          "text": "Merge both clients into one Project with instructions never to mix them up.",
+          "correct": false,
+          "why": "One Project for both clients mixes their files and memory by design. An instruction can't reliably undo that."
+        },
+        {
+          "id": "e",
+          "text": "Move to a more capable model, because it will keep the clients' details apart better.",
+          "correct": false,
+          "why": "The model isn't the cause. The stray detail comes from memory, and any model would use what memory gives it."
+        }
+      ],
+      "takeaway": "Keep separate work in separate Projects, clear stray details from account memory, and stop a Project from using account memory when it must stay fully separate.",
+      "difficulty": 3,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-06",
+      "skillId": "3.3",
+      "stem": "A communications lead drafts press releases with Claude in a Project. Over time they have told Claude facts such as the company's headcount and number of offices, and these now appear in memory. After a reorganization, several drafts went to review with last year's headcount. The current figures are in an approved fact sheet. What should the lead do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the approved fact sheet to the Project's knowledge; delete the old figures from memory.",
+          "correct": true,
+          "why": "Correct. Figures that must be exact belong in an approved source Claude reads every time, not in memory. Deleting the stale entries stops them creeping back."
+        },
+        {
+          "id": "b",
+          "text": "Tell Claude the new figures in a chat and ask it to remember them from now on.",
+          "correct": false,
+          "why": "This updates memory, but memory is background, not a controlled record. When the figures change again, the same problem returns, and nothing points Claude to the approved source."
+        },
+        {
+          "id": "c",
+          "text": "Start each release in a new chat outside the Project, so the Project's memory isn't used.",
+          "correct": false,
+          "why": "Outside the Project, Claude still uses account memory, which may hold the same figures, and the lead loses the Project's files and instructions."
+        },
+        {
+          "id": "d",
+          "text": "Turn off memory for the account, since it caused the wrong figures.",
+          "correct": false,
+          "why": "This throws away the useful context memory provides. The fix is an approved source for exact figures, plus removing the stale entries."
+        }
+      ],
+      "takeaway": "Keep facts that must be exact in a Project's knowledge, not in memory, and remove stale memories when the facts change.",
+      "difficulty": 3,
+      "source": "Context and memory management",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-3.1-01",
+      "skillId": "3.1",
+      "title": "Three tasks, three tools",
+      "goal": "Try three small tasks with made-up data, see which Claude capability fits each one, and practice saying why.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Plain chat: ask \"Write a two-sentence thank-you to a colleague who covered my shift on Friday.\" Notice that nothing more than a chat was needed.",
+        "Code: paste this made-up data, \"Week 1: 42 orders. Week 2: 37 orders. Week 3: 51 orders. Week 4: 46 orders.\", and ask \"Use code to calculate the total and the weekly average, and make a small bar chart.\" Check the total yourself: it should be 176.",
+        "Artifact: ask \"Make a one-page checklist for welcoming a new volunteer, as an artifact I can edit.\" Change one line, either yourself or by asking Claude.",
+        "Without running anything, write which tool you would choose for each of these, and why: a single fact you need today; an overview of five competitors with sources; a weekly report built from a file a colleague updates every day.",
+        "If Claude can't run code or make files, turn on Settings → Capabilities → \"Create and edit files\" (called \"Code execution and file creation\" in older layouts). If something still isn't available, note what you would have used."
+      ],
+      "checklist": [
+        "I used a plain chat for a one-off task",
+        "I had exact numbers calculated with code and checked the total",
+        "I made an artifact and changed one line in it",
+        "I matched three more tasks to a capability and said why"
+      ],
+      "safetyNote": "Use only the made-up data in the steps. Don't upload work files, customer data or anything with real names in it.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3.2-01",
+      "skillId": "3.2",
+      "title": "Same task, two settings",
+      "goal": "Run one short task on two model or effort settings, and decide whether the cheaper setting was enough.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Open the model menu next to the send button. Note which models and effort levels you can choose. If you only have one model, use two effort levels instead.",
+        "Choose the lighter setting: a faster model, or a low effort level. Paste this made-up task: \"Turn these notes into a three-bullet update for my team: printer on floor 2 fixed Tuesday; new visitor badges arrive Friday; fire drill moved to the 14th at 10 a.m.\"",
+        "Note roughly how long the answer took, and keep a copy of it.",
+        "Start a new chat, choose the more capable model or a higher effort level, and paste the same task.",
+        "Compare the two answers. Are all three facts right? Is the wording equally clear? Which came back faster?",
+        "Write one line: was the lighter setting enough for this task? Then name one task from your own work where you would choose the more capable setting, and say why."
+      ],
+      "checklist": [
+        "I ran the same short task on two settings",
+        "I compared accuracy, clarity and speed",
+        "I decided whether the cheaper setting was enough",
+        "I named a task that would need the more capable setting"
+      ],
+      "safetyNote": "Use only the made-up notes in the steps. Keep the prompts short so the test uses little of your plan's usage, and don't paste real work information.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3.3-01",
+      "skillId": "3.3",
+      "title": "Tidy your context",
+      "goal": "Look at what Claude remembers, fix one thing, try an incognito chat, and restart a chat from a checked summary.",
+      "steps": [
+        "In claude.ai on your personal account, open Settings and find what Claude remembers about you: under \"Your Claude\", select Manage next to your memory (in older layouts, look under \"Memory\"). If memory is off, read the options and leave them as they are.",
+        "Read the entries. Is anything out of date or wrong? If so, edit or delete one entry. Don't delete anything you still want Claude to know.",
+        "Start an incognito chat: when you start a new chat outside a Project, select the ghost icon. Ask something short, such as \"Suggest three names for a book club.\" Close the chat and check that it isn't in your chat history.",
+        "Start a regular chat. Paste these made-up notes and ask for a simple plan: \"Team picnic: Saturday the 9th, Riverside Park, 25 people, budget $300, Sam brings games, Ana books the shelter.\"",
+        "Then say: \"Change of plan: it's Sunday the 10th, and Lee books the shelter instead.\" Ask: \"Summarize the current plan and the decisions so far in five bullets.\"",
+        "Check the summary against the changes. Start a new chat, paste the summary, and ask for a short invitation. Did the new chat get the new date and the right person?"
+      ],
+      "checklist": [
+        "I looked at what Claude remembers about me",
+        "I edited or deleted an entry, or confirmed nothing needed changing",
+        "I used an incognito chat and checked it wasn't saved",
+        "I restarted a chat from a summary I had checked"
+      ],
+      "safetyNote": "Use only the made-up picnic details. Don't put personal, work or sensitive information into memory or any chat for this mission, and only delete memories you're sure you no longer need.",
+      "reviewed": false
+    }
+  ]
 }
