@@ -244,3 +244,24 @@ Choices worth a reviewer's look:
   Project.
 - **Reviewed.** The owner's master review of Domain 4 is done, so every D4
   lesson, question and mission is now `reviewed: true`.
+
+## M10 Step 0 — lesson examples that gave questions away (2026-12-12)
+
+Rule added to CLAUDE.md: a question must not reuse the situation of a lesson
+example in the same skill (same principle, different role, task and details).
+Each skill's example titles were listed next to its question stems, and every
+question whose task, symptom and fix matched an example in its own skill was
+rewritten to test transfer: same principle and same kind of right answer, in a
+different role, task and details. Rewritten items are `reviewed: false` until
+the next master review.
+
+| Question | Lesson example it repeated | Old scenario → new scenario |
+|---|---|---|
+| q-4.1-01 | HR: a hybrid-work proposal built on research | research figures (rates, rents) checked before a code-run cost comparison → a draft customer survey checked before it goes out and feeds analysis |
+| q-4.1-03 | Operations: a staffing plan for the holiday rush | a code-run attendance rate that looks too high → two files combined with code, checked for dropped or doubled students before analysis |
+| q-4.3-02 | Education: handing over the term attendance report | handing an inventory forecast to a new owner → the handoff between two workflow steps (event brief to venue quote) |
+| q-4.3-03 | QA: a weekly test summary anyone on the team can write | two coordinators' weekly portfolio summaries that differ → four agents' refund replies that differ in structure and eligibility answers |
+| q-4.4-01 | QA: can we skip test design now? | director asks whether Claude can take over contract reviews → new HR assistant asks whether they can rely on Claude for benefits questions |
+| q-4.4-05 | HR: a manager who thinks it's useless | principal says AI invents quotes → finance manager says fixing drafts takes as long as writing them |
+
+Left as is, noted for the reviewer: q-4.3-05 (handing over an education term report) shares a setting with the education handover example, but tests a different fix (edit access and each person's own Drive connection), so it doesn't meet the bar. q-4.3-06 shares the "test with someone else" step with the QA example but its situation is know-how stuck in one person's prompt.

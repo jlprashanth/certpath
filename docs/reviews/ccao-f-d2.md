@@ -90,3 +90,21 @@ Other Step 0 changes:
   Claude" and "Use skills in Claude".
 - **Flags:** every Domain 2 lesson, question and mission is `reviewed: true`
   (owner's master review), except q-2.2-07.
+
+## M10 Step 0 — lesson examples that gave questions away (2026-12-12)
+
+Rule added to CLAUDE.md: a question must not reuse the situation of a lesson
+example in the same skill (same principle, different role, task and details).
+Each skill's example titles were listed next to its question stems, and every
+question whose task, symptom and fix matched an example in its own skill was
+rewritten to test transfer: same principle and same kind of right answer, in a
+different role, task and details. Rewritten items are `reviewed: false` until
+the next master review.
+
+| Question | Lesson example it repeated | Old scenario → new scenario |
+|---|---|---|
+| q-2.1-02 | Operations: a canteen notice (named in the M10 brief) | staff note on parking from a facilities email → follow-up message listing agreed meeting actions from the coordinator's notes |
+| q-2.3-01 | Marketing: workshop ideas and an ad claim | 15 team-building themes for a team vote → a private to-do list made from the coordinator's own call notes |
+| q-2.4-02 | QA: exact pass rates for a test summary | average delivery time per region from 1,200 records → revenue per ticket type after discounts from 900 registrations |
+| q-2.4-03 | Project management: one update, three destinations | survey analysis reshaped for a sales chat thread and a tracking spreadsheet → attendance analysis reshaped for a parent newsletter and spoken talking points |
+| q-2.4-06 | Operations: a procedure in the company template | monthly newsletter as a Word file in the brand template → quarterly results deck as a PowerPoint file in the brand template |

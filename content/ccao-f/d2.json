@@ -163,14 +163,14 @@
     {
       "id": "q-2.1-02",
       "skillId": "2.1",
-      "stem": "An operations coordinator pasted in an email from facilities and asked Claude for a short internal note reminding staff about new parking arrangements next week. The draft matches every detail in the email, is the length asked for, and is written in plain, friendly words. What should the coordinator do next?",
+      "stem": "A project coordinator pasted their notes from yesterday's team meeting and asked Claude for a short follow-up message listing the agreed actions for the five people involved. The draft lists every action with its owner and date exactly as in the notes, is the length asked for, and reads clearly. What should the coordinator do next?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Ready to use: it meets the brief and matches its source, so a final read before sending is enough.",
+          "text": "Ready to use: it meets the brief and matches the notes, so a final read before sending is enough.",
           "correct": true,
-          "why": "Correct. It meets the brief and matches its source, and it's a low-risk internal note. More rounds would add time, not quality."
+          "why": "Correct. It meets the brief and matches its source, and it's a low-risk message to the team. More rounds would add time, not quality."
         },
         {
           "id": "b",
@@ -180,21 +180,21 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude to review the note for mistakes before it goes out.",
+          "text": "Ask Claude to check the message against the notes for mistakes before it goes out.",
           "correct": false,
-          "why": "The coordinator has already checked it against the facilities email, which is the real test. Claude reviewing its own note adds nothing independent."
+          "why": "The coordinator has already checked it against their notes, which is the real test. Claude reviewing its own message adds nothing independent."
         },
         {
           "id": "d",
-          "text": "Send it to facilities to approve first, since the parking details all came from their own email.",
+          "text": "Send it to the project manager to approve first, since it assigns work to team members.",
           "correct": false,
-          "why": "The note already matches their email, and a short internal reminder doesn't need sign-off. Approval steps belong to higher-stakes outputs."
+          "why": "The actions were agreed in the meeting, and the message repeats them as agreed. A short follow-up to the team doesn't need sign-off; approval steps belong to higher-stakes outputs."
         }
       ],
       "takeaway": "When a draft meets the brief and matches its source, it's ready to use; extra rounds add time, not quality.",
       "difficulty": 1,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-2.1-03",
@@ -619,38 +619,38 @@
     {
       "id": "q-2.3-01",
       "skillId": "2.3",
-      "stem": "A marketing coordinator uses Claude to brainstorm 15 possible themes for a team-building day. The list will be discussed at Friday's team meeting, where the team will vote on a theme. How much review does the list need before the meeting?",
+      "stem": "A project coordinator uses Claude to turn their own scribbled notes from a supplier call into a tidy to-do list for themselves. Nobody else will see the list, and the coordinator will do or check every item this week. How much review does the list need?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "A quick read to remove anything off-topic or inappropriate, since the team will discuss and choose anyway.",
+          "text": "A quick read against their notes, since they'll handle every item themselves anyway.",
           "correct": true,
-          "why": "Correct. It's internal, low-stakes and will be debated by the team, so a light review fits. A glance still catches anything that shouldn't be shared."
+          "why": "Correct. It's a private, low-stakes list, and the coordinator will act on each item, so a light review fits. A quick read still catches anything Claude got wrong from the notes."
         },
         {
           "id": "b",
-          "text": "Check each theme against what other companies have run.",
+          "text": "Check each item against the supplier's contract and the latest purchase orders.",
           "correct": false,
-          "why": "Far more effort than a brainstorm for an internal vote needs. The team can judge originality in the meeting."
+          "why": "Far more effort than a personal to-do list needs. The coordinator will meet the details when they work through each item."
         },
         {
           "id": "c",
-          "text": "Have their manager approve the list first, since anything shared with the team reflects on the coordinator.",
+          "text": "Have their manager approve the list first, since it involves a supplier.",
           "correct": false,
-          "why": "Escalation is for work that needs someone else's authority or expertise. An ideas list for a team vote needs neither."
+          "why": "Escalation is for work that needs someone else's authority or expertise. A private to-do list needs neither."
         },
         {
           "id": "d",
-          "text": "Share it without reading it, since the team will be voting on the themes anyway.",
+          "text": "Use it without reading it, since nobody else will see it.",
           "correct": false,
-          "why": "Light review isn't no review. The person who shares it is still responsible for what's in it, even in a brainstorm."
+          "why": "Light review isn't no review. A misread note could send the coordinator chasing the wrong task, and a glance catches that."
         }
       ],
-      "takeaway": "Low-stakes internal drafts that others will discuss need a light review, but still a look.",
+      "takeaway": "Low-stakes drafts for your own use need a light review, but still a look.",
       "difficulty": 1,
       "source": "Review depth and escalation",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-2.3-02",
@@ -883,80 +883,80 @@
     {
       "id": "q-2.4-02",
       "skillId": "2.4",
-      "stem": "An operations analyst uploads a spreadsheet of 1,200 delivery records and needs the average delivery time for each region for a report to the director. The figures must be exact. Which request fits best?",
+      "stem": "An events coordinator exports 900 conference registrations, each with a ticket type, a price and any discount code used. Finance needs the exact revenue for each ticket type after discounts. Which request fits best?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Ask Claude to compute the averages with code from the file, as a table.",
+          "text": "Ask Claude to calculate the revenue for each ticket type with code from the file, as a table.",
           "correct": true,
           "why": "Correct. Exact figures from a large data file should come from code, which works through every row the same way."
         },
         {
           "id": "b",
-          "text": "Ask Claude to work out the averages in its written reply and then double-check its own arithmetic.",
+          "text": "Ask Claude to work out the totals in its written reply and then double-check its own arithmetic.",
           "correct": false,
-          "why": "Working through 1,200 rows in a written reply is where slips happen, and checking its own sums doesn't make them reliable. Code does the counting."
+          "why": "Working through 900 rows in a written reply is where slips happen, and checking its own sums doesn't make them reliable. Code does the counting."
         },
         {
           "id": "c",
-          "text": "Ask Claude to read the records and estimate the averages, since the director mainly needs the overall picture.",
+          "text": "Ask Claude to read the registrations and estimate the totals, since finance mainly needs the overall picture.",
           "correct": false,
-          "why": "The figures must be exact, and an estimate doesn't meet that, however reasonable it looks."
+          "why": "Finance needs exact figures, and an estimate doesn't meet that, however reasonable it looks."
         },
         {
           "id": "d",
-          "text": "Ask Claude to put the averages straight into a polished report document, so it's ready to send.",
+          "text": "Ask Claude to put the totals straight into a polished summary for finance, so it's ready to send.",
           "correct": false,
-          "why": "The format comes after the numbers are right. A polished document with unreliable figures is still unreliable."
+          "why": "The format comes after the numbers are right. A polished summary with unreliable figures is still unreliable."
         }
       ],
       "takeaway": "When numbers must be exact, ask Claude to calculate them with code from the data.",
       "difficulty": 1,
       "source": "Output adaptation and format selection",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-2.4-03",
       "skillId": "2.4",
-      "stem": "A marketing manager has Claude's analysis of a customer survey. They need a version for the sales team's weekly chat thread, and the same results added to the team's campaign-tracking spreadsheet. Which TWO requests fit best? (Select TWO.)",
+      "stem": "A school's data lead has Claude's detailed analysis of this term's attendance. They need a short item for the parent newsletter and talking points to read aloud in a two-minute slot at the staff meeting. Which TWO requests fit best? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "For the chat thread, three short bullets with the main findings and one suggested action.",
+          "text": "For the newsletter, a short plain paragraph with the key finding, so parents know what to do.",
           "correct": true,
-          "why": "Correct. A chat thread suits a short, scannable message that tells the sales team what matters and what to do."
+          "why": "Correct. Parents read a newsletter quickly. One plain finding and one thing they can do is what they need from it."
         },
         {
           "id": "b",
-          "text": "For the spreadsheet, fixed columns (segment, finding, score), so the results paste straight in.",
+          "text": "For the staff meeting, a few short spoken lines with one number each, easy to say aloud.",
           "correct": true,
-          "why": "Correct. Structured data with set columns drops straight into a spreadsheet without retyping."
+          "why": "Correct. Talking points are heard, not read. Short lines with one number each are easy to say and easy to follow."
         },
         {
           "id": "c",
-          "text": "For the chat thread, a link to the full analysis as an artifact, so sales have every detail.",
+          "text": "For the newsletter, the analysis's full table of attendance by year group, so parents see every detail.",
           "correct": false,
-          "why": "The full analysis is more than a weekly thread needs, and a bare link doesn't say what matters. Sales need the key points."
+          "why": "A full table is more than parents need and doesn't say what matters or what to do. Keep the facts, change the form."
         },
         {
           "id": "d",
-          "text": "For the spreadsheet, a short paragraph for each segment, so the context stays with each number.",
+          "text": "For the staff meeting, a link to the full analysis as an artifact, so staff can read it during the slot.",
           "correct": false,
-          "why": "Paragraphs don't fit spreadsheet cells and would need retyping. The tracker needs structured data."
+          "why": "Reading during a two-minute spoken slot splits attention, and a bare link doesn't say what matters. Staff need the key points."
         },
         {
           "id": "e",
-          "text": "For both, one version written for the sales team.",
+          "text": "For both, one version written for parents.",
           "correct": false,
-          "why": "Consistent facts matter, but one shape can't suit both a chat thread and a spreadsheet. Keep the facts, change the form."
+          "why": "Consistent facts matter, but one shape can't suit both a printed newsletter and a spoken slot. Keep the facts, change the form."
         }
       ],
-      "takeaway": "Shape the same content for each destination: short text for a chat thread, structured data for a spreadsheet.",
+      "takeaway": "Shape the same content for each destination: plain and short for a newsletter, short spoken lines for a meeting.",
       "difficulty": 2,
       "source": "Output adaptation and format selection",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-2.4-04",
@@ -1033,44 +1033,44 @@
     {
       "id": "q-2.4-06",
       "skillId": "2.4",
-      "stem": "A communications team sends a monthly staff newsletter as a Word document in the company's branded template. Each month a coordinator pastes Claude's draft into the template by hand and fixes the headings and fonts, which takes about an hour, and the layout still varies from month to month. Which TWO steps would best get consistent, ready-to-send newsletters? (Select TWO.)",
+      "stem": "A marketing team presents quarterly results to leadership as a PowerPoint deck in the company's brand template. Each quarter a coordinator copies Claude's draft into the template slide by slide and fixes the colors and layouts, which takes most of a morning, and the decks still look different from one quarter to the next. Which TWO steps would best get consistent, ready-to-present decks? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "Set up a Skill with the template's layout and style rules, so the Word document comes out the same each month.",
+          "text": "Set up a Skill with the template's layout and style rules, so the PowerPoint file comes out the same each quarter.",
           "correct": true,
-          "why": "Correct. A Skill holds the steps and rules for a repeated task, so the document comes out in the same layout every time without retyping instructions."
+          "why": "Correct. A Skill holds the steps and rules for a repeated task, so the deck comes out in the same layout every time without retyping instructions."
         },
         {
           "id": "b",
-          "text": "Keep checking each issue's content before it goes out, since a consistent layout doesn't make the facts right.",
+          "text": "Keep checking each deck's figures and claims before it's shared, since a consistent layout doesn't make them right.",
           "correct": true,
-          "why": "Correct. Automating the format saves time, but the team is still accountable for what the newsletter says."
+          "why": "Correct. Automating the format saves time, but the team is still accountable for what the deck says."
         },
         {
           "id": "c",
-          "text": "Ask Claude for the draft as an inline answer with the headings in bold.",
+          "text": "Ask Claude for the slide content as an inline answer with each slide title in bold.",
           "correct": false,
-          "why": "Bold headings help a little, but the coordinator still rebuilds the layout by hand each month, so it will keep varying."
+          "why": "Bold titles help a little, but the coordinator still rebuilds every slide by hand each quarter, so the decks will keep varying."
         },
         {
           "id": "d",
-          "text": "Paste a description of the template's fonts and headings into each month's prompt, so the draft follows the layout.",
+          "text": "Paste a description of the template's colors and layouts into each quarter's prompt, so the deck follows it.",
           "correct": false,
-          "why": "Better than nothing, but repeating instructions by hand is what drifts. A Skill keeps the same rules in one place for every issue."
+          "why": "Better than nothing, but repeating instructions by hand is what drifts. A Skill keeps the same rules in one place for every quarter."
         },
         {
           "id": "e",
-          "text": "Send the newsletter as an artifact link instead of a Word file.",
+          "text": "Share the results as an artifact link instead of a PowerPoint file.",
           "correct": false,
-          "why": "This changes how staff receive the newsletter and drops the branded template, instead of solving the layout problem."
+          "why": "This changes how leadership receives the results and drops the brand template, instead of solving the layout problem."
         }
       ],
       "takeaway": "For documents that must follow a set template every time, use a Skill to build them, and still review what they say.",
       "difficulty": 3,
       "source": "Output adaptation and format selection",
-      "reviewed": true
+      "reviewed": false
     }
   ],
   "missions": [

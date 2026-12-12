@@ -308,3 +308,61 @@ Choices worth a reviewer's look:
 - Model and effort traps: q-5.4-01 c and q-5.4-03 b match the check's
   "bigger model" pattern. q-5.4-04 d and q-5.4-06 b ("raise the effort
   level") are the same kind of trap but don't match the word patterns.
+
+## M10 Step 0 — lesson examples that gave questions away (2026-12-12)
+
+Rule added to CLAUDE.md: a question must not reuse the situation of a lesson
+example in the same skill (same principle, different role, task and details).
+Each skill's example titles were listed next to its question stems, and every
+question whose task, symptom and fix matched an example in its own skill was
+rewritten to test transfer: same principle and same kind of right answer, in a
+different role, task and details. Rewritten items are `reviewed: false` until
+the next master review.
+
+| Question | Lesson example it repeated | Old scenario → new scenario |
+|---|---|---|
+| q-5.1-02 | HR: two jobs, two Projects | one Project for newsletter and press statements, styles bleeding → one Project for two clients, with a contractor for one client joining |
+| q-5.1-04 | Operations: a what-if that shouldn't stick (named in the M10 brief) | workforce-plan Project, exploring a Denver office closure → lesson-plan Project, writing a deliberately flawed plan for a workshop |
+| q-5.3-06 | Project management: instructions that grew (named in the M10 brief) | press-release instructions grown to 50 lines with length clashes → job-ad instructions from two authors with clashing voices |
+| q-5.4-01 | QA: test summaries that changed overnight (named in the M10 brief) | escalation summaries reordered by a shared Skill update → sales quotes showing pre-tax prices after a shared Skill update |
+| q-5.4-02 | Operations: one person's report is missing data (named in the M10 brief; almost word for word) | logistics coordinator's carrier delays missing, connector needs reconnecting → one school office member can't open the bus-route sheet after its sharing changed |
+
+Other M10 Step 0 changes in Domain 5:
+
+- **Gmail labels (q-5.2-03 b, l-5.2-01).** The Help Center lists "Manage
+  email organization with labels and threads" among the Gmail connector's
+  abilities, but doesn't confirm that Claude can search by label, and its
+  limitations say "Some advanced Gmail filters may not be supported"
+  ([Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)).
+  Option b ("put the client's emails under one label and have Claude read only
+  that") is replaced with a move the docs support: "Have Claude list the
+  threads it will use, check that list, then draft the update from it." The
+  Help Center says Claude's response cites the emails it used, and Claude
+  searches "using natural language queries". Option d's `why` and the
+  takeaway now say "subject words" instead of "a label". In l-5.2-01, "the
+  senders, a label, and a date range" became "the senders, subject words and a
+  date range". The "Conflicts and hedges" note on Gmail labels above is
+  resolved by this change.
+- **Google Docs added from Drive aren't a fixed copy.** The same article says
+  "Google Docs added to chats and projects sync directly from Google Drive",
+  and its FAQ: "The document continues to sync with the most up-to-date
+  version in Google Drive." l-5.2-01 now says so and adds: for a fixed copy of
+  a Google Doc or Sheet, export the approved version as a file (for example a
+  PDF) and upload that. Its QA example now exports the approved spec as a PDF
+  before uploading it. The older "refresh from Drive from time to time" line
+  is gone. q-5.2-01 a and q-5.2-04 a now say "an exported copy of the
+  approved …", and their `why`s say why (a Doc added from Drive stays
+  linked). The "Conflicts and hedges" note on Drive freshness is settled in
+  favor of the Help Center's "sync" wording.
+- **Other "upload" options checked.** q-5.2-05 a uploads the approved leave
+  policy, whose format the stem didn't give; the stem now says it is "a
+  signed PDF", so the upload is a fixed copy. q-5.2-04 c (each officer
+  downloads and uploads their own copy) already describes an export, and is
+  wrong for another reason (each copy holds whatever drafts were there).
+  q-5.1-03 a, q-5.3-02 b, q-5.4-03 c, q-5.4-04 a and q-5.4-06 d don't say the
+  source is a Google Doc or Sheet, and m-5.2-01 already has the learner
+  download the doc as a text file before uploading it; none changed.
+- **Reviewed flags.** Every D5 item that Step 0 didn't change is now
+  `reviewed: true`. Changed items stay or become `reviewed: false` until the
+  next master review: l-5.2-01, q-5.1-02, q-5.1-04, q-5.2-01, q-5.2-03,
+  q-5.2-04, q-5.2-05, q-5.3-06, q-5.4-01, q-5.4-02.

@@ -90,6 +90,8 @@ fails otherwise. Content files are discovered automatically.
   answer when the guide supports it (e.g. choosing a model in Domain 3, or a
   role that sets a reviewing lens). Don't make the correct option the only one
   that repeats details from the stem.
+- A question must not reuse the situation of a lesson example in the same
+  skill: same principle, different role, task and details.
 - Missions use claude.ai on a personal account with made-up, non-sensitive
   sample data; always include a `safetyNote`.
 - `reviewed: true` once an independent review session, or the owner's master

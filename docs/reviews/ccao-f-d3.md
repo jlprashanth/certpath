@@ -174,3 +174,21 @@ Choices worth a reviewer's look:
   not saved to history or memory).
 - **Review flags.** The owner's master review is done, so every D3 lesson,
   question and mission is now `reviewed: true`, and so is q-2.2-07 in D2.
+
+## M10 Step 0 — lesson examples that gave questions away (2026-12-12)
+
+Rule added to CLAUDE.md: a question must not reuse the situation of a lesson
+example in the same skill (same principle, different role, task and details).
+Each skill's example titles were listed next to its question stems, and every
+question whose task, symptom and fix matched an example in its own skill was
+rewritten to test transfer: same principle and same kind of right answer, in a
+different role, task and details. Rewritten items are `reviewed: false` until
+the next master review.
+
+| Question | Lesson example it repeated | Old scenario → new scenario |
+|---|---|---|
+| q-3.1-01 | Marketing: a quick fact or a real scan? | marketing overview of five competitors' pricing → HR board paper on how other employers ran four-day-week trials |
+| q-3.2-01 | Operations: quick shift reminders (named in the M10 brief) | 40 training reminders from bullet notes → 60 community event listings rewritten into one fixed three-line format |
+| q-3.2-03 | Education: when the model wasn't the problem | generic hiking-boot descriptions on the most capable model → wrong health-plan deductibles after raising effort, with no plan documents attached |
+| q-3.3-01 | QA: a triage chat that keeps reviving a fixed bug | two-week launch-planning chat that mixes up vendors and an old date → one chat used all week for unrelated HR tasks that leak into each other |
+| q-3.3-03 | HR: memory that has gone out of date | memory still holding a product's old name after a rename → memory wrongly assuming the user runs a bakery after helping a friend |
