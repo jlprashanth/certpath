@@ -252,6 +252,7 @@ main {
 
 /* ---------- Tip (e.g. the Safari / Home Screen note) ---------- */
 .tip {
+  margin-bottom: 16px; /* the list after it has its margin reset, so the stack spacing doesn't apply */
   padding: 12px 14px;
   border-radius: var(--radius);
   background: var(--primary-soft);
