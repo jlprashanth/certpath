@@ -31,6 +31,36 @@
         "ruleOfThumb": "Loop while `stop_reason` is `\"tool_use\"`, stop on `\"end_turn\"`, and handle anything else on purpose. Chain steps you can list in advance; plan adaptively when each finding decides the next step.",
         "commonTrap": "Deciding the agent is finished because the reply contains text, contains a word like \"done\", or hit an iteration cap. Claude often writes a sentence and calls a tool in the same reply; only `stop_reason` tells you which it is."
       }
+    },
+    {
+      "id": "l-1B-01",
+      "skillId": "1B",
+      "title": "Coordinators, subagents, and what to tell them",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A subagent is a new colleague who missed the meeting: it knows only what you put in its prompt. The coordinator is the manager who splits the work, chooses who does what, passes every message, and checks the result.",
+        "plainWords": "Hub and spoke: the coordinator talks to every subagent, and subagents don't talk to each other. Every result and every error flows back through the coordinator, so there is one place to log what happened, handle failures the same way, and decide what each agent gets to see.\n\nThe coordinator's jobs:\n• Split the task, and pick only the subagents a query needs. A quick factual question may need just search, not the full pipeline.\n• Give each subagent a distinct slice (a subtopic or a source type) to avoid duplicate work. Split too narrowly and whole areas of the topic go missing.\n• Combine the results, check the synthesis for gaps, send targeted follow-up queries, and run synthesis again until coverage is good enough.\n\nHow it works in the Agent SDK:\n• Each subagent type is an `AgentDefinition`: a `description` (when to use it), a `prompt` (its system prompt) and `tools` (what it may use).\n• The coordinator spawns subagents through the Task tool, so its `allowedTools` must include `\"Task\"`. Current docs call it the Agent tool (renamed in Claude Code 2.1.63); `\"Task\"` still works as an alias.\n• A subagent starts fresh. It does not get the coordinator's conversation or tool results, and it shares no memory between calls. The prompt you pass is the only channel, so put complete findings in it.\n• Pass findings as structured data that keeps content apart from metadata (source URL, document name, page), so attribution survives the handoff.\n• Several Task calls in one coordinator response run in parallel; one per turn runs them one after another.\n• Tell subagents the goal and what counts as good enough, not a step-by-step script, so they can adapt to what they find.",
+        "examples": [
+          {
+            "title": "QA: a flaky-test triage team",
+            "body": "Situation: a test-automation lead builds a coordinator that hands a failing UI test to a \"log-reader\" subagent. The prompt says: \"Look into the failure we just discussed.\" The subagent searches the logs at random and reports nothing useful.\n\nGood move: write the context into the prompt. The test name (`checkout_applies_coupon`), the failing assertion, the CI run ID, and the last commit where it passed.",
+            "why": "The \"we just discussed\" part happened in the coordinator's conversation, which the subagent never sees. With the facts in its prompt, it can go straight to the right run."
+          },
+          {
+            "title": "Developer: defining a subagent",
+            "body": "Situation: a developer adds a document-analysis subagent to a research coordinator.\n\n```python\noptions = ClaudeAgentOptions(\n    allowed_tools=[\"Task\", \"Read\"],  # \"Task\" lets the coordinator spawn subagents\n    agents={\n        \"doc-analyst\": AgentDefinition(\n            description=\"Reads one PDF report and extracts claims with page numbers.\",\n            prompt=\"Return each claim as JSON: claim, document, page, published.\",\n            tools=[\"Read\"],\n        ),\n    },\n)\n```",
+            "why": "The `description` tells the coordinator when this subagent fits, the `prompt` fixes its output shape, and `tools` keeps it to reading. It still knows nothing about the research question until the coordinator writes it into the Task prompt."
+          },
+          {
+            "title": "Architect: goals, not scripts",
+            "body": "Situation: an architect reviews a coordinator whose subagent prompts read like recipes: \"Search for X. Open the first three results. Copy two statistics.\" When the first results are weak, subagents copy weak statistics.\n\nGood move: rewrite each prompt as a goal plus quality criteria. \"Find the three strongest recent sources on X. Prefer primary data from 2024 or later. Return each claim with its URL and date. Say so if you find fewer than three.\"",
+            "why": "A recipe can't react to what the subagent finds. A goal with clear criteria lets it decide how to search while still telling it what a good result looks like."
+          }
+        ],
+        "ruleOfThumb": "Route everything through the coordinator, write complete context into every subagent prompt (as structured data with sources), and spawn independent subagents in the same response.",
+        "commonTrap": "Assuming a subagent \"knows\" what the coordinator found or discussed. Unless it is a fork, it starts with only its own system prompt, the prompt it was given and project files like CLAUDE.md, never the coordinator's history."
+      }
     }
   ],
   "questions": [
@@ -286,6 +316,259 @@
       "difficulty": 3,
       "source": "Design task decomposition strategies for complex workflows (1.6)",
       "reviewed": false
+    },
+    {
+      "id": "q-1B-01",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Multi-Agent Research System. The web search and document analysis subagents return solid findings to the coordinator, but the synthesis subagent's reports keep saying \"no findings were provided\". The coordinator spawns it with the prompt \"Synthesize the findings so far into a summary.\" What is the fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the complete findings from both subagents, with sources, into its prompt.",
+          "correct": true,
+          "why": "Correct. Subagents don't inherit the coordinator's context. The prompt is the only way the findings reach synthesis."
+        },
+        {
+          "id": "b",
+          "text": "Give the synthesis subagent the web search tool so it can find the material itself.",
+          "correct": false,
+          "why": "It would redo the search work, outside its specialty, and still not see what the other subagents found."
+        },
+        {
+          "id": "c",
+          "text": "Add \"use the findings from earlier in this session\" to the synthesis subagent's system prompt.",
+          "correct": false,
+          "why": "There is nothing earlier in its session: it starts fresh. The instruction points at context it never received."
+        },
+        {
+          "id": "d",
+          "text": "Have the search and analysis subagents send their results directly to the synthesis subagent.",
+          "correct": false,
+          "why": "Subagents in this pattern don't talk to each other; results flow through the coordinator, which keeps routing, logging and error handling in one place."
+        }
+      ],
+      "takeaway": "A subagent knows only its own prompt: pass complete findings into it explicitly.",
+      "difficulty": 1,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-02",
+      "skillId": "1B",
+      "scenario": 4,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Developer Productivity with Claude. You define a \"dependency-mapper\" subagent with `AgentDefinition`, but the main agent never uses it. Logs show no attempt to spawn any subagent. The main agent's `allowedTools` is `[\"Read\", \"Grep\", \"Glob\"]`. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The main agent's `allowedTools` doesn't include `\"Task\"`, the tool it uses to spawn subagents.",
+          "correct": true,
+          "why": "Correct. The guide is explicit: a coordinator can invoke subagents only if `allowedTools` includes `\"Task\"`. (Current docs call it the Agent tool; `\"Task\"` still works as an alias.)"
+        },
+        {
+          "id": "b",
+          "text": "The subagent's `description` is too short for the main agent to know when to pick it.",
+          "correct": false,
+          "why": "A weak description can cause the wrong subagent to be picked, but here no subagent is ever attempted, which points to the missing spawning tool."
+        },
+        {
+          "id": "c",
+          "text": "Custom subagents run only when the user names them in the prompt, since automatic delegation needs a plugin.",
+          "correct": false,
+          "why": "Claude delegates automatically based on each subagent's description; naming one is optional."
+        },
+        {
+          "id": "d",
+          "text": "The subagent's own `tools` list includes `Read`, which the main agent already has.",
+          "correct": false,
+          "why": "Overlapping tools are normal. They don't stop a subagent from being spawned."
+        }
+      ],
+      "takeaway": "To spawn subagents, the coordinator's `allowedTools` must include the Task tool (`\"Task\"`; named Agent in current docs).",
+      "difficulty": 1,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-03",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. Users ask quick factual questions (\"When did this regulation take effect?\") and broad ones (\"How is AI changing hospital staffing?\"). Every query runs through all four subagents, so quick questions take minutes, and on broad topics two search subagents often return the same articles. Which TWO coordinator changes fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the coordinator judge what each query needs and call only those subagents.",
+          "correct": true,
+          "why": "Correct. Dynamic selection is a core coordinator job: a quick fact may need only search, not the full pipeline."
+        },
+        {
+          "id": "b",
+          "text": "On broad topics, give each search subagent its own subtopic or source type.",
+          "correct": true,
+          "why": "Correct. Partitioning the scope cuts duplicate results and covers more ground with the same effort."
+        },
+        {
+          "id": "c",
+          "text": "Let subagents call each other directly when they need help, without going through the coordinator.",
+          "correct": false,
+          "why": "This breaks hub and spoke: you lose one place to see, route and handle what happens."
+        },
+        {
+          "id": "d",
+          "text": "Add a fixed rule: queries under 15 words skip synthesis and report writing.",
+          "correct": false,
+          "why": "Word count is a poor proxy for complexity; a short question can be broad. The coordinator should judge each query's needs."
+        },
+        {
+          "id": "e",
+          "text": "Give every search subagent the same full topic to make sure nothing is missed.",
+          "correct": false,
+          "why": "Identical assignments are what cause the duplicate articles. Distinct slices give better coverage."
+        }
+      ],
+      "takeaway": "A coordinator picks only the subagents a query needs and splits broad work into distinct slices.",
+      "difficulty": 2,
+      "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-04",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. A user asks how remote work has affected rents and home prices in mid-sized cities. The synthesis draft has strong data on rents but almost nothing on home prices. What should the coordinator do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send search and analysis targeted queries on home prices, then have synthesis redo the report with the results.",
+          "correct": true,
+          "why": "Correct. This is the iterative refinement loop: find the gap, re-delegate narrowly, re-synthesize until coverage is sufficient."
+        },
+        {
+          "id": "b",
+          "text": "Ask the synthesis subagent to fill in the home-price section from what it already knows about housing markets in such cities.",
+          "correct": false,
+          "why": "That invites unsourced claims. Synthesis should combine findings, not invent them."
+        },
+        {
+          "id": "c",
+          "text": "Deliver the report as it is, since every subagent completed the task it was given.",
+          "correct": false,
+          "why": "Each subagent did its part, but the question isn't answered. Checking coverage against the request is the coordinator's job."
+        },
+        {
+          "id": "d",
+          "text": "Re-run the whole pipeline from the start with the same subtasks.",
+          "correct": false,
+          "why": "The same subtasks would likely produce the same gap, at full cost. Targeted follow-up queries fix what is missing."
+        }
+      ],
+      "takeaway": "The coordinator checks synthesis for gaps and re-delegates targeted queries until the question is covered.",
+      "difficulty": 2,
+      "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-05",
+      "skillId": "1B",
+      "scenario": 4,
+      "covers": [
+        "1.3"
+      ],
+      "stem": "Developer Productivity with Claude. An \"explorer\" subagent maps a legacy billing module and returns a long prose summary (\"the retry logic, which lives near the top of the payments file, calls…\"). A \"doc-writer\" subagent turns this into developer docs, but its file and line references are often wrong or missing. Which TWO changes fix the handoff? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the explorer return structured findings: each with the finding, the file path, the line range and the function name.",
+          "correct": true,
+          "why": "Correct. Structured data keeps the content apart from its location metadata, so the references survive the handoff."
+        },
+        {
+          "id": "b",
+          "text": "Pass those structured findings in full in the doc-writer's prompt, so nothing is lost in a retelling.",
+          "correct": true,
+          "why": "Correct. A retelling drops exactly the details the doc-writer needs. Complete findings in the prompt are its only source."
+        },
+        {
+          "id": "c",
+          "text": "Have the main agent merge the explorer's summary into one polished paragraph, to keep the doc-writer's prompt short.",
+          "correct": false,
+          "why": "Polishing compresses away the file paths and line numbers, which is the problem you are trying to fix."
+        },
+        {
+          "id": "d",
+          "text": "Tell the doc-writer to fill in any missing file and line references from its own sense of how billing modules are usually laid out.",
+          "correct": false,
+          "why": "Guessed references look right and are wrong. Docs need locations taken from the actual code."
+        },
+        {
+          "id": "e",
+          "text": "Let the doc-writer read the explorer's conversation history directly.",
+          "correct": false,
+          "why": "Subagents don't share history with each other. The doc-writer receives only what its prompt contains."
+        }
+      ],
+      "takeaway": "Pass findings between agents as structured data, content separate from metadata such as file, line or source, and pass them in full.",
+      "difficulty": 3,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1B-06",
+      "skillId": "1B",
+      "scenario": 3,
+      "covers": [
+        "1.3",
+        "1.2"
+      ],
+      "stem": "Multi-Agent Research System. For a report on electric-truck adoption, the coordinator needs three independent inputs: a patent search, an analysis of academic papers and a news scan, followed by synthesis. Logs show it spawns one subagent, waits for the result, then spawns the next, over three turns. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Emit the three Task calls together in one coordinator response, and spawn synthesis in a later turn once all three have returned.",
+          "correct": true,
+          "why": "Correct. Independent subagents spawned in the same response run in parallel. Synthesis depends on their results, so it comes after."
+        },
+        {
+          "id": "b",
+          "text": "Emit all four Task calls (the three inputs and synthesis) in one response, so everything runs at once.",
+          "correct": false,
+          "why": "Synthesis would start with none of the findings it is meant to combine. Only independent work belongs in the same parallel batch."
+        },
+        {
+          "id": "c",
+          "text": "Keep one subagent per turn, but shorten each subagent's prompt to speed up each run.",
+          "correct": false,
+          "why": "Shorter prompts barely change the timing, and they risk dropping context the subagents need. The waiting is the real cost."
+        },
+        {
+          "id": "d",
+          "text": "Replace the three subagents with one subagent that has all of their tools and does the three jobs in turn.",
+          "correct": false,
+          "why": "This is still sequential, and one agent juggling three specialties with many tools tends to choose tools less reliably."
+        }
+      ],
+      "takeaway": "Spawn independent subagents with several Task calls in one response; run dependent steps, like synthesis, after their inputs return.",
+      "difficulty": 3,
+      "source": "Configure subagent invocation, context passing, and spawning (1.3)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -309,6 +592,27 @@
         "I compared my answers with the key (and, on Path A, with real output)"
       ],
       "safetyNote": "Use only the made-up order SAMPLE-1 and the example.com address. On Path A, keep your API key out of any file you share or commit, keep `max_tokens` small, and let the fake tool return fixed data so nothing touches a real system.",
+      "reviewed": false
+    },
+    {
+      "id": "m-1B-01",
+      "skillId": "1B",
+      "title": "Write what a subagent needs to know",
+      "goal": "See that a subagent knows only its prompt, then write complete, structured subagent prompts for a small research job and mark which ones can run in parallel.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in an empty practice folder. No-key path: open \"Subagents in the SDK\" on code.claude.com and read the section \"What subagents inherit\". Paper: just a pen; skip to step 4.",
+        "Claude Code path: create the file `.claude/agents/fact-checker.md` with this content:\n```markdown\n---\nname: fact-checker\ndescription: Checks one claim against the files in this folder. Use when a claim needs checking.\ntools: Read, Grep, Glob\n---\nYou check one claim. Reply with: the claim, \"supported\" or \"not found\", and the file and line.\n```\nThen add a file `notes.txt` with two made-up lines, such as \"Library opens at 9\" and \"Library closes at 6\".",
+        "Claude Code path: start `claude` in the folder and tell it: \"Our team agreed the library closes at 5.\" Then ask: \"Use the fact-checker subagent to check the closing time we agreed on.\" When it finishes, ask: \"Show me the exact prompt you gave the subagent.\" Did the agreed time reach the subagent only because the main agent wrote it into the prompt? No-key path: from the docs table, list what a non-fork subagent receives and what it doesn't.",
+        "Paper (everyone): a coordinator must answer \"Should our town add a weekend farmers market?\" Write the prompt for three subagents: (1) a search for markets in similar towns, (2) an analysis of a made-up survey of 200 residents, (3) synthesis. Each prompt must state the goal, what counts as good enough, and the output format. Use this format for findings:\n```json\n{\"claim\": \"…\", \"source\": \"…\", \"location\": \"page 3\", \"date\": \"2026-05\"}\n```",
+        "Mark which of the three can run at the same time (in one coordinator response) and which must wait. Then check your synthesis prompt: does it contain the complete findings, or only \"use what the others found\"?"
+      ],
+      "checklist": [
+        "I saw, or read in the docs, that a subagent gets only its own prompt and system prompt",
+        "Each of my three prompts states a goal, a quality bar and an output format",
+        "My findings format keeps the claim apart from its source and location",
+        "I marked search and survey analysis as parallel, and synthesis as waiting for both"
+      ],
+      "safetyNote": "Use a new, empty practice folder and only the made-up notes and survey in the steps. Don't point Claude Code at a folder with real or private files, and keep the subagent's tools read-only as shown.",
       "reviewed": false
     }
   ]
