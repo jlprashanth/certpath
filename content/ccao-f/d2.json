@@ -1,7 +1,291 @@
 {
   "schemaVersion": 1,
   "domainId": "d2",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-2.1-01",
+      "skillId": "2.1",
+      "title": "Ready, revise, or hand to a person",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Judging a draft is like a teacher marking against the rubric, not against neat handwriting. Check it against what you asked for, then sort it: ready to use, needs another pass, or needs a person.",
+        "plainWords": "Claude writes smoothly even when it has missed a fact, skipped a requirement or misjudged the reader. So \"it reads well\" tells you very little. Judge the output against three things:\n• The brief: does it do what you asked, for the right reader, at the right length and in the right format?\n• The sources: does it match the material you gave it, without adding or dropping facts?\n• Professional standards: would it pass the normal rules of your field, such as your style guide, your policies or required legal wording?\n\nAs you check, look for four qualities: accurate (the facts are right), complete (nothing required is missing), relevant (no padding or off-topic parts) and fit for purpose (it will do its job for this reader).\n\nThen sort it into one of three piles:\n• Ready to use: it meets the brief and checks out against the sources. Light edits at most.\n• Needs revision: the problems are ones Claude can fix once you name them, such as the tone, the length, a missing section or a wrong fact you can point to.\n• Needs a person: the fix needs a decision, knowledge or authority Claude doesn't have, such as a policy call, a fact that isn't in any source you gave, or wording someone must sign off.\n\nNaming the pile tells you the next step: use it, send specific feedback, or take that part over yourself (or pass it to the person who owns it).",
+        "examples": [
+          {
+            "title": "HR: a parental-leave FAQ",
+            "body": "Situation: Claude drafted an FAQ from the attached leave policy. It reads well. But one answer says leave can be split into three blocks, and the policy says two. Another answer explains how the rules work for part-time staff, which the policy doesn't mention at all.\n\nVerdict: the wrong number needs revision: point Claude to the policy clause. The part-time answer needs a person: the policy owner has to decide what the rule is.",
+            "why": "Checking against the source catches the wrong figure, which Claude can fix once told. The part-time answer isn't in any source, so it needs a decision, not a better prompt."
+          },
+          {
+            "title": "QA: a test summary for the release meeting",
+            "body": "Situation: a tester pasted this week's test results and asked Claude for a one-page summary for the release meeting. The summary is the right length and easy to read. But it says \"all 48 test cases passed\", and the results show 46 passed and 2 were blocked.\n\nVerdict: needs revision. The tester names the two blocked cases and asks Claude to list them with the reason each was blocked. Whether to release stays the team's decision.",
+            "why": "Comparing the summary with the results catches the one claim the meeting depends on most. The problem is a fact you can point to, so a specific follow-up fixes it quickly."
+          },
+          {
+            "title": "Operations: a canteen notice",
+            "body": "Situation: an operations coordinator asked for a three-line staff notice that the canteen closes early on Friday, using the facilities email. The draft has the right date, time and alternative, it's short, and it's in plain words.\n\nVerdict: ready to use after a quick read. No more rounds needed.",
+            "why": "A short, low-risk notice that matches its brief and its source is done. Knowing when to stop is part of judging output too."
+          }
+        ],
+        "ruleOfThumb": "Mark the draft against the brief, the sources and your field's standards, not against how well it reads.",
+        "commonTrap": "Treating smooth writing as a sign of quality. The other trap is sending everything back to Claude: if the fix needs a decision, a missing fact or a sign-off only a person can give, another prompt won't produce it."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-2.1-01",
+      "skillId": "2.1",
+      "stem": "A communications officer asked Claude for a 150-word newsletter item for parents, using an attached event fact sheet. The draft is warm and well written, but it runs to 320 words and gives a 6:00 p.m. start time, while the fact sheet says 6:30 p.m. What is the best way to classify the draft and move forward?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Needs revision: restate the 150-word limit and point Claude to the 6:30 p.m. start time on the fact sheet.",
+          "correct": true,
+          "why": "Correct. Both problems are gaps against the brief and the source that the officer can name, so a specific follow-up fixes them."
+        },
+        {
+          "id": "b",
+          "text": "Ready to use, since the tone is right and parents can confirm the time on the school's event page.",
+          "correct": false,
+          "why": "A wrong start time in a message to parents is an accuracy failure, not a detail for readers to sort out. Tone alone doesn't make a draft ready."
+        },
+        {
+          "id": "c",
+          "text": "Needs a person: the officer should write it from scratch, since a wrong fact means the rest can't be trusted.",
+          "correct": false,
+          "why": "An overreaction. The errors are specific and easy to name, which is exactly what revision is for. A person is needed when the fix takes a decision or facts Claude doesn't have."
+        },
+        {
+          "id": "d",
+          "text": "Ready after trimming: the officer cuts it to 150 words, since length is the only part that misses the brief.",
+          "correct": false,
+          "why": "Trimming fixes the length but leaves the wrong time in. Checking the draft against the fact sheet, not just the brief, is what catches it."
+        }
+      ],
+      "takeaway": "Judge a draft against the brief and the source; if you can name the fixes, it needs revision, not a rewrite.",
+      "difficulty": 1,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.1-02",
+      "skillId": "2.1",
+      "stem": "An operations coordinator pasted in an email from facilities and asked Claude for a short internal note reminding staff about new parking arrangements next week. The draft matches every detail in the email, is the length asked for, and is written in plain, friendly words. What should the coordinator do next?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Treat it as ready to use: give it a final read against the email, then send it to staff.",
+          "correct": true,
+          "why": "Correct. It meets the brief and matches its source, and it's a low-risk internal note. More rounds would add time, not quality."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude for two alternative versions, so they can pick the strongest wording before sending.",
+          "correct": false,
+          "why": "Comparing versions can help when a draft misses the mark. This one already does its job, so extra versions only add reading."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to review the note for mistakes, since a second pass usually catches something.",
+          "correct": false,
+          "why": "The coordinator has already checked it against the facilities email, which is the real test. Claude reviewing its own note adds nothing independent."
+        },
+        {
+          "id": "d",
+          "text": "Send it to facilities to approve first, since the parking details came from their email.",
+          "correct": false,
+          "why": "The note already matches their email, and a short internal reminder doesn't need sign-off. Approval steps belong to higher-stakes outputs."
+        }
+      ],
+      "takeaway": "When a draft meets the brief and matches its source, it's ready to use; extra rounds add time, not quality.",
+      "difficulty": 1,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.1-03",
+      "skillId": "2.1",
+      "stem": "A school's volunteer coordinator asked Claude to turn the school's 12-page safeguarding policy (attached) into a one-page checklist for new volunteers. The draft is clear, friendly and fits on one page. Which TWO checks matter most before deciding whether it is ready to use? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare each checklist item with the policy to confirm nothing was added, softened or changed.",
+          "correct": true,
+          "why": "Correct. Accuracy against the source comes first: a safeguarding checklist that changes a rule is worse than none."
+        },
+        {
+          "id": "b",
+          "text": "Check that every step the policy requires, such as who to report a concern to, appears on the page.",
+          "correct": true,
+          "why": "Correct. Shrinking 12 pages to one makes gaps likely. Completeness matters as much as accuracy here."
+        },
+        {
+          "id": "c",
+          "text": "Ask a current volunteer to read it and say if it's easy to follow, since volunteers are the audience.",
+          "correct": false,
+          "why": "Readability matters, but a volunteer can't tell whether a rule was dropped or changed. That needs a check against the policy."
+        },
+        {
+          "id": "d",
+          "text": "Check that it uses the school's fonts and logo, so it matches the other volunteer materials.",
+          "correct": false,
+          "why": "Presentation is a final polish. It doesn't tell you whether the checklist is right or complete."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude to list the policy sections it drew on, so the coordinator can see it covered the whole policy.",
+          "correct": false,
+          "why": "Tempting, but it's Claude's own account of its work, not a check. The list could look complete while a step is missing from the page."
+        }
+      ],
+      "takeaway": "For a summary of a policy, check accuracy and completeness against the source before readability or polish.",
+      "difficulty": 2,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.1-04",
+      "skillId": "2.1",
+      "stem": "A marketing manager asked Claude to write descriptions of 20 products for the online store, using the supplier spec sheets and the brand style guide (both attached). Every fact matches the spec sheets. But six descriptions use exclamation marks and the phrase \"best-in-class\", both of which the style guide bans. How should the manager treat the draft?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Needs revision: point Claude to the style guide's rules on banned phrases and punctuation, and ask it to fix those six.",
+          "correct": true,
+          "why": "Correct. The style guide is a professional standard the output must meet, and the breaches are specific enough for Claude to fix once named."
+        },
+        {
+          "id": "b",
+          "text": "Ready to use, since the facts match the spec sheets and style points come down to taste.",
+          "correct": false,
+          "why": "A brand style guide isn't taste; it's the standard the store's copy must meet. Publishing banned phrases fails it."
+        },
+        {
+          "id": "c",
+          "text": "Needs a person: hand all 20 to the copywriter, since Claude missed the style guide once and may miss it again.",
+          "correct": false,
+          "why": "An overreaction. Fourteen descriptions are fine and the six breaches are easy to name. Revision is quicker and keeps the good work."
+        },
+        {
+          "id": "d",
+          "text": "Needs revision: run the same prompt in a new chat for all 20, so the tone comes out even across the set.",
+          "correct": false,
+          "why": "Sending the same request again doesn't tell Claude what went wrong, so the same breaches may come back. Name the rule that was broken."
+        }
+      ],
+      "takeaway": "Your field's standards, like a house style guide, are part of the check; breaches you can point to mean revision.",
+      "difficulty": 2,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.1-05",
+      "skillId": "2.1",
+      "stem": "An employee emails HR asking whether their unused vacation days will carry over to next year, and mentions they are on an approved leave of absence for most of this year. An HR advisor asks Claude to draft a reply using the attached handbook. The draft correctly states the handbook rule that up to five days carry over. The handbook says nothing about staff on a leave of absence. What is the right call?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Needs a person: HR must decide how the rule applies during a leave of absence before anything is sent.",
+          "correct": true,
+          "why": "Correct. The general rule is right, but the employee's real question has no answer in any source. That takes a decision someone in HR has the authority to make."
+        },
+        {
+          "id": "b",
+          "text": "Needs revision: ask Claude to add a paragraph on carry-over during a leave of absence, so the reply answers the whole question.",
+          "correct": false,
+          "why": "Tempting, because the reply does need to cover the leave. But the handbook is silent, so Claude would be inventing a rule and presenting it as company policy."
+        },
+        {
+          "id": "c",
+          "text": "Ready to use, since every statement in the draft matches the handbook and the general rule applies to all staff.",
+          "correct": false,
+          "why": "Accurate isn't the same as fit for purpose. The employee asked about their own situation, and the reply may give them the wrong answer."
+        },
+        {
+          "id": "d",
+          "text": "Needs revision: ask Claude to search the web for typical carry-over rules during a leave, so the reply follows common practice.",
+          "correct": false,
+          "why": "Other employers' practice isn't this company's policy. Using it would answer an HR question with someone else's rule."
+        }
+      ],
+      "takeaway": "When the answer needs a decision or a fact no source contains, the draft needs a person, however accurate the rest is.",
+      "difficulty": 3,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    },
+    {
+      "id": "q-2.1-06",
+      "skillId": "2.1",
+      "stem": "A project manager asked Claude for a one-page status report for the steering committee, using an export of the project tracker. The brief: highlight the risks and recommend whether to approve a budget change. The draft fits on one page and its figures match the tracker. But it lists risks only from the tracker's \"open\" tab and misses two red-flagged risks on the \"escalated\" tab, and it recommends approving the budget change. Which TWO steps should the project manager take? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it back for revision, pointing Claude to the escalated tab so both red-flagged risks are included.",
+          "correct": true,
+          "why": "Correct. The report is incomplete in a way the manager can name, so a specific follow-up fixes it."
+        },
+        {
+          "id": "b",
+          "text": "Review the budget recommendation themselves once the risks are in, since it rested on an incomplete picture.",
+          "correct": true,
+          "why": "Correct. The recommendation was made without the two most serious risks, and the manager is the one who answers for it in front of the committee."
+        },
+        {
+          "id": "c",
+          "text": "Accept the report as ready, since the figures match the tracker and it fits on the one page the brief asked for.",
+          "correct": false,
+          "why": "Matching figures and length are only part of the brief. The report misses the risks the committee most needs to see."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to add a note that the report was drafted with AI, so the committee can weigh it with that in mind.",
+          "correct": false,
+          "why": "Being open about AI use can be good practice, but a note doesn't fix missing risks or a weak recommendation."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude to check the whole report against the brief and confirm it's complete, so the manager needn't go through each tab.",
+          "correct": false,
+          "why": "Claude confirming its own work isn't an independent check, and it missed the escalated tab the first time. The manager knows where the gap is."
+        }
+      ],
+      "takeaway": "Fix the gaps you can name through revision, and keep the judgment calls you are accountable for.",
+      "difficulty": 3,
+      "source": "Output evaluation and fitness for purpose",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-2.1-01",
+      "skillId": "2.1",
+      "title": "Grade a draft: ready, revise or a person",
+      "goal": "Judge a Claude draft against a short checklist and sort it as ready to use, needs revision or needs a person.",
+      "steps": [
+        "In claude.ai on your personal account, start a new chat.",
+        "Paste this made-up fact sheet: \"Maple Street Community Garden. Open Saturdays 9 a.m. to 1 p.m. from April 5. Plots cost $20 a season. Tools are provided. Questions: ask a volunteer at the gate.\" Then ask: \"Write a welcome notice for new plot holders, under 100 words, using only these facts.\"",
+        "Before you read the reply, write a four-line checklist: under 100 words; every fact matches the sheet; nothing added that isn't on the sheet; friendly and plain for neighbors.",
+        "Check the draft against your checklist and the fact sheet. Mark anything added, missing or wrong.",
+        "Sort it: ready to use, needs revision (you can name the fix) or needs a person (the fix needs a fact or decision Claude doesn't have).",
+        "If it needs revision, send one follow-up that names the exact fixes, then check the new version.",
+        "Now ask: \"Add a line saying what happens if someone stops looking after their plot.\" The fact sheet doesn't say. Which pile does that line belong in, and why?"
+      ],
+      "checklist": [
+        "I wrote my checklist before reading the draft",
+        "I checked every fact against the fact sheet",
+        "I sorted the draft and can say why",
+        "I named at least one thing only a person could decide"
+      ],
+      "safetyNote": "Use only the made-up fact sheet. Don't paste real work documents, real names or contact details.",
+      "reviewed": false
+    }
+  ]
 }
