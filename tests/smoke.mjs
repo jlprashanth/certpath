@@ -69,7 +69,7 @@ async function run() {
 
     // ---- Course page ----
     await page.getByRole('link', { name: /CCAO-F/ }).click();
-    await page.getByRole('heading', { name: /Foundations/ }).waitFor();
+    await page.getByRole('heading', { name: /Associate – Foundations/ }).waitFor();
     await page.getByText('The AI Fluency 4Ds').waitFor();
     step('course page shows facts, 4Ds and domains');
 
@@ -79,11 +79,13 @@ async function run() {
     await page.getByRole('button', { name: /Start questions/ }).click();
     step('lesson screen');
 
-    for (const [i, q] of d1.questions.entries()) {
+    // One sitting shows up to 5 of the first skill's questions (all unseen, so in course order).
+    const sitting = d1.questions.filter((q) => q.skillId === d1.lessons[0].skillId).slice(0, 5);
+    for (const [i, q] of sitting.entries()) {
       await page.locator('.stem', { hasText: q.stem.slice(0, 40) }).waitFor();
       const submit = page.getByRole('button', { name: 'Submit' });
       assert.equal(await submit.isDisabled(), true, 'Submit starts disabled');
-      // First question: answer wrong on purpose (to feed the review queue). Second: answer right.
+      // First question: answer wrong on purpose (to feed the review queue). The rest: answer right.
       const choose = i === 0 ? [q.options.find((o) => !o.correct)] : q.options.filter((o) => o.correct);
       if (q.selectCount > 1) {
         await page.getByText(`Select ${['', 'ONE', 'TWO', 'THREE'][q.selectCount]} answers`).waitFor();
@@ -97,10 +99,10 @@ async function run() {
       await page.getByRole('heading', { name: i === 0 ? /Not quite/ : /Correct!/ }).waitFor();
       assert.equal(await page.locator('.why').count(), q.options.length, 'every option shows its why');
       await page.getByText(q.takeaway).waitFor();
-      await page.getByRole('button', { name: i === d1.questions.length - 1 ? 'See summary' : 'Next question' }).click();
+      await page.getByRole('button', { name: i === sitting.length - 1 ? 'See summary' : 'Next question' }).click();
     }
     step('questions: Select N enforced, every option explained, takeaway shown');
-    await page.getByText(`You got 1 of ${d1.questions.length} right.`).waitFor();
+    await page.getByText(`You got ${sitting.length - 1} of ${sitting.length} right.`).waitFor();
     step('skill summary');
 
     // ---- Mission ----
@@ -129,8 +131,9 @@ async function run() {
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     await page.getByRole('button', { name: 'Yes, replace' }).click();
     await page.goto(`${BASE}#/course/ccao-f/progress`);
-    await page.getByText(`${d1.questions.length} of ${d1.questions.length}`, { exact: true }).waitFor();
-    await page.locator('.report-pct', { hasText: '50% correct' }).waitFor();
+    await page.getByText(`${sitting.length} of ${d1.questions.length}`, { exact: true }).waitFor();
+    const pct = Math.round((100 * (sitting.length - 1)) / sitting.length);
+    await page.locator('.report-pct', { hasText: `${pct}% correct` }).waitFor();
     step('export → reset → import restores progress');
 
     // ---- Offline ----
