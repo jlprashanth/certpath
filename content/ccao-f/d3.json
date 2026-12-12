@@ -61,6 +61,36 @@
         "ruleOfThumb": "Hard and high-stakes: go bigger. Routine and repeated: go lighter. Missing facts: fix the prompt, not the model.",
         "commonTrap": "Treating the biggest model at maximum effort as the safe default for everything. It's slower and uses up your plan faster, often for no gain. The other trap is blaming the model when the prompt lacked the facts or instructions Claude needed."
       }
+    },
+    {
+      "id": "l-3.3-01",
+      "skillId": "3.3",
+      "title": "Keep Claude's context clean",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Context is like a desk: the more piles you leave on it, the harder it is to find what matters. Clear it with a fresh start and a summary, file what lasts in a Project, keep memory tidy, and use an incognito chat when nothing should be kept.",
+        "plainWords": "Everything in a chat stays in play. In a long chat, early mistakes, dropped ideas and old figures can creep back into new answers. Long chats also use more of your plan's usage, and claude.ai may condense older parts to make room, so details can blur.\n\nYour moves:\n• Restart: when a chat drifts, keeps repeating an old mistake, or you move on to a different task, start a new chat.\n• Summarize: before you restart, ask Claude for a short summary of the decisions and open questions, check it, and paste it into the new chat.\n• Persist to a Project: put what you'll need again and again (key files, standing instructions, a running list of decisions) into a Project. Chats in a Project don't see each other, so anything that must carry over goes into its knowledge or instructions.\n• Rely on memory: Claude can remember context about you and your work, such as your role, your team and ongoing work, and bring it into new chats. Each Project keeps its own memory, apart from other Projects. Memory is useful background, not a record of exact facts.\n\nKeep memory tidy. Every so often, look at what Claude remembers in Settings, fix what's wrong and delete what's out of date. You can also tell Claude in a chat to remember or forget something.\n\nWhen nothing should be kept, use an incognito chat. It isn't saved to your chat history or to memory, and it doesn't use your memory. It works only outside Projects, and it doesn't make it fine to share data your rules say to keep out. To skip memory but keep the chat, turn memory off for that one chat before your first message.",
+        "examples": [
+          {
+            "title": "QA: a triage chat that keeps reviving a fixed bug",
+            "body": "Situation: a QA lead has run bug triage in one chat for three weeks. Claude keeps listing a login bug that was fixed and closed in week one.\n\nGood move: ask Claude to list the open bugs and the decisions made so far. Correct the list against the bug tracker, then start a new chat with the corrected list. Since triage happens every week, keep that list in a Project's knowledge and update it after each session.",
+            "why": "The closed bug is buried in weeks of messages, so it keeps coming back. A checked summary carries forward what's true and leaves the clutter behind."
+          },
+          {
+            "title": "HR: memory that has gone out of date",
+            "body": "Situation: an HR advisor notices that Claude keeps mentioning last year's leave policy and a manager who has left the company.\n\nGood move: open the memory page in Settings, find the entries about the old policy and the former manager, and edit or delete them. Keep the current policy in the HR Project's knowledge, where Claude reads the approved version.",
+            "why": "Memory keeps what came up in past chats, and it doesn't know when things change. A quick review removes stale details before they end up in a staff email."
+          },
+          {
+            "title": "Communications: a chat nobody needs to keep",
+            "body": "Situation: a communications officer wants help wording a personal note to a neighbor about a noisy renovation. It has nothing to do with work, and they don't want it shaping Claude's suggestions in their work chats.\n\nGood move: start an incognito chat, write the note, copy what they need, and close the chat.",
+            "why": "An incognito chat isn't saved to the chat history or to memory, so this one-off personal task stays out of their work context."
+          }
+        ],
+        "ruleOfThumb": "Long and drifting: summarize and restart. Needed again: put it in a Project. About you: let memory hold it, and review it. Not to be kept: go incognito.",
+        "commonTrap": "Treating memory as a filing cabinet for facts that must be exact, like prices or policy rules. Memory is background, and it can go out of date. The other trap is thinking incognito makes it fine to share confidential data: it controls what's kept, not what you disclose."
+      }
     }
   ],
   "questions": [
@@ -519,6 +549,234 @@
       "difficulty": 3,
       "source": "Model and effort selection",
       "reviewed": false
+    },
+    {
+      "id": "q-3.3-01",
+      "skillId": "3.3",
+      "stem": "A project manager has planned a product launch with Claude in one chat for two weeks, and it now runs to hundreds of messages. Recent replies sometimes mix up two vendors discussed early on, and one used a launch date that was changed last week. The manager wants to keep working on the plan. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude summarize the plan, check it, then start a new chat with it, so old details stay behind.",
+          "correct": true,
+          "why": "Correct. The chat carries weeks of old details. A checked summary keeps the decisions and drops the clutter, so the new chat starts from what's true now."
+        },
+        {
+          "id": "b",
+          "text": "Keep going in the same chat and correct the vendor names and the launch date each time they come up.",
+          "correct": false,
+          "why": "The old details are still in the chat, so they'll keep coming back. Correcting them every time costs more than a clean restart."
+        },
+        {
+          "id": "c",
+          "text": "Raise the effort level so Claude keeps better track of the details in the long chat.",
+          "correct": false,
+          "why": "The problem is what's in the chat, not how hard Claude works on each reply. More effort on a cluttered chat still draws on the outdated details."
+        },
+        {
+          "id": "d",
+          "text": "Turn on memory, as it will help Claude remember which vendor is which.",
+          "correct": false,
+          "why": "Memory carries general context from one chat to the next. It won't clear the outdated details out of this chat."
+        }
+      ],
+      "takeaway": "When a long chat keeps pulling in outdated details, summarize what's true, check it, and start fresh.",
+      "difficulty": 1,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-02",
+      "skillId": "3.3",
+      "stem": "An HR manager wants help wording a personal message to their landlord about a late repair, using their own claude.ai account. It has nothing to do with work, and they don't want it in their chat history or shaping Claude's suggestions in their work chats. What should they use?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An incognito chat, closed when they're done.",
+          "correct": true,
+          "why": "Correct. An incognito chat isn't saved to the chat history or to memory, and it doesn't use memory, which is exactly what they want."
+        },
+        {
+          "id": "b",
+          "text": "A regular chat that they delete afterward.",
+          "correct": false,
+          "why": "Memory is updated as you chat, and deleting a chat doesn't remove memories already made from it. An incognito chat avoids both problems."
+        },
+        {
+          "id": "c",
+          "text": "A new Project with its memory switched off, so the topic stays apart from other work.",
+          "correct": false,
+          "why": "A Project is a lot of setup for one message, and its chats are still saved like any other chat. An incognito chat does the job in one step."
+        },
+        {
+          "id": "d",
+          "text": "Pause memory for the whole account, then turn it back on afterward.",
+          "correct": false,
+          "why": "Pausing memory keeps the chat out of memory, but the chat still lands in the history, and it's easy to forget to turn memory back on."
+        }
+      ],
+      "takeaway": "When a chat shouldn't be saved or remembered, use an incognito chat.",
+      "difficulty": 1,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-03",
+      "skillId": "3.3",
+      "stem": "A marketing manager's company renamed its flagship product three months ago. In new chats, Claude still sometimes uses the old name and mentions a product line that was discontinued. Memory is on, and the manager doesn't use Projects for this work. Which TWO steps fix this best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "In Settings, edit or delete the memory entries with the old name and the discontinued line.",
+          "correct": true,
+          "why": "Correct. Reviewing memory and fixing the stale entries removes the cause, and the change applies to every chat from then on."
+        },
+        {
+          "id": "b",
+          "text": "Tell Claude in a chat what changed, so it updates what it remembers.",
+          "correct": true,
+          "why": "Correct. You can update memory from a chat by telling Claude what changed or what to forget, and the update carries into later chats."
+        },
+        {
+          "id": "c",
+          "text": "Reset memory so Claude starts again from nothing, since some of what it remembers is now wrong.",
+          "correct": false,
+          "why": "Resetting deletes everything Claude remembers, including the useful context, to fix two entries. Editing or deleting those entries is enough."
+        },
+        {
+          "id": "d",
+          "text": "Use incognito chats for all marketing work from now on.",
+          "correct": false,
+          "why": "Incognito chats don't use memory, so the old name won't appear, but nothing useful will either, and the outdated entries stay in memory."
+        },
+        {
+          "id": "e",
+          "text": "Add \"use the new product name\" to the start of every marketing prompt.",
+          "correct": false,
+          "why": "This patches each prompt but leaves the wrong entries in memory, so they still show up whenever the line is left out."
+        }
+      ],
+      "takeaway": "When memory holds outdated details, fix those entries, in Settings or by telling Claude, instead of working around them.",
+      "difficulty": 2,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-04",
+      "skillId": "3.3",
+      "stem": "An education coordinator is designing a six-week teacher training program with Claude over many sessions. In each new chat they upload the same curriculum document and explain the audience again, and Claude doesn't know decisions made in earlier chats, such as dropping the week 3 workshop. What is the best way to set this up?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A Project with the curriculum, a decisions list and the audience, so every chat starts informed.",
+          "correct": true,
+          "why": "Correct. A Project gives every chat the same files and instructions. Chats in a Project don't see each other, so a decisions list in the knowledge is how each new chat learns what was agreed."
+        },
+        {
+          "id": "b",
+          "text": "One chat for all six weeks of work, with the full history in it.",
+          "correct": false,
+          "why": "A chat that runs for six weeks grows long and cluttered, and ideas that were dropped early can creep back in."
+        },
+        {
+          "id": "c",
+          "text": "Memory, to carry the curriculum, the audience and each decision from one chat to the next.",
+          "correct": false,
+          "why": "Memory holds general context about you and your work, not documents. It won't reliably carry a curriculum or every decision as agreed."
+        },
+        {
+          "id": "d",
+          "text": "A request at the start of each session for Claude to search the earlier chats and list the decisions so far.",
+          "correct": false,
+          "why": "Searching past chats can find things, but results depend on what Claude finds each time, and the curriculum still has to be uploaded again. A Project keeps both in one place."
+        }
+      ],
+      "takeaway": "For work that spans many sessions, put the files, the standing instructions and a running list of decisions in a Project.",
+      "difficulty": 2,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-05",
+      "skillId": "3.3",
+      "stem": "An operations consultant works for two clients and keeps each client in its own Project. Before setting up the Projects, they had several ordinary chats about Client B. Now, in Client A's Project, Claude has twice suggested a supplier that belongs to Client B. Memory is on. Which TWO steps best keep the clients apart? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the Client B entries in the account's memory in Settings and delete them.",
+          "correct": true,
+          "why": "Correct. Inside a Project, Claude uses that Project's memory plus memory from chats outside Projects. The Client B details came from those earlier ordinary chats, so deleting them removes the source."
+        },
+        {
+          "id": "b",
+          "text": "Turn off each client Project's use of account memory.",
+          "correct": true,
+          "why": "Correct. A Project can be set not to use account memory. Then Client A's Project relies only on its own memory, which keeps the clients fully separate."
+        },
+        {
+          "id": "c",
+          "text": "Start Client A chats in incognito mode, so no memory is used at all.",
+          "correct": false,
+          "why": "Incognito chats aren't available inside Projects, and leaving the Project would lose its files and instructions."
+        },
+        {
+          "id": "d",
+          "text": "Merge both clients into one Project with instructions never to mix them up.",
+          "correct": false,
+          "why": "One Project for both clients mixes their files and memory by design. An instruction can't reliably undo that."
+        },
+        {
+          "id": "e",
+          "text": "Move to a more capable model, because it will keep the clients' details apart better.",
+          "correct": false,
+          "why": "The model isn't the cause. The stray detail comes from memory, and any model would use what memory gives it."
+        }
+      ],
+      "takeaway": "Keep separate work in separate Projects, clear stray details from account memory, and stop a Project from using account memory when it must stay fully separate.",
+      "difficulty": 3,
+      "source": "Context and memory management",
+      "reviewed": false
+    },
+    {
+      "id": "q-3.3-06",
+      "skillId": "3.3",
+      "stem": "A communications lead drafts press releases with Claude in a Project. Over time they have told Claude facts such as the company's headcount and number of offices, and these now appear in memory. After a reorganization, several drafts went to review with last year's headcount. The current figures are in an approved fact sheet. What should the lead do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the approved fact sheet to the Project's knowledge; delete the old figures from memory.",
+          "correct": true,
+          "why": "Correct. Figures that must be exact belong in an approved source Claude reads every time, not in memory. Deleting the stale entries stops them creeping back."
+        },
+        {
+          "id": "b",
+          "text": "Tell Claude the new figures in a chat and ask it to remember them from now on.",
+          "correct": false,
+          "why": "This updates memory, but memory is background, not a controlled record. When the figures change again, the same problem returns, and nothing points Claude to the approved source."
+        },
+        {
+          "id": "c",
+          "text": "Start each release in a new chat outside the Project, so the Project's memory isn't used.",
+          "correct": false,
+          "why": "Outside the Project, Claude still uses account memory, which may hold the same figures, and the lead loses the Project's files and instructions."
+        },
+        {
+          "id": "d",
+          "text": "Turn off memory for the account, since it caused the wrong figures.",
+          "correct": false,
+          "why": "This throws away the useful context memory provides. The fix is an approved source for exact figures, plus removing the stale entries."
+        }
+      ],
+      "takeaway": "Keep facts that must be exact in a Project's knowledge, not in memory, and remove stale memories when the facts change.",
+      "difficulty": 3,
+      "source": "Context and memory management",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -565,6 +823,28 @@
         "I named a task that would need the more capable setting"
       ],
       "safetyNote": "Use only the made-up notes in the steps. Keep the prompts short so the test uses little of your plan's usage, and don't paste real work information.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3.3-01",
+      "skillId": "3.3",
+      "title": "Tidy your context",
+      "goal": "Look at what Claude remembers, fix one thing, try an incognito chat, and restart a chat from a checked summary.",
+      "steps": [
+        "In claude.ai on your personal account, open Settings and find what Claude remembers about you: under \"Your Claude\", select Manage next to your memory (in older layouts, look under \"Memory\"). If memory is off, read the options and leave them as they are.",
+        "Read the entries. Is anything out of date or wrong? If so, edit or delete one entry. Don't delete anything you still want Claude to know.",
+        "Start an incognito chat: when you start a new chat outside a Project, select the ghost icon. Ask something short, such as \"Suggest three names for a book club.\" Close the chat and check that it isn't in your chat history.",
+        "Start a regular chat. Paste these made-up notes and ask for a simple plan: \"Team picnic: Saturday the 9th, Riverside Park, 25 people, budget $300, Sam brings games, Ana books the shelter.\"",
+        "Then say: \"Change of plan: it's Sunday the 10th, and Lee books the shelter instead.\" Ask: \"Summarize the current plan and the decisions so far in five bullets.\"",
+        "Check the summary against the changes. Start a new chat, paste the summary, and ask for a short invitation. Did the new chat get the new date and the right person?"
+      ],
+      "checklist": [
+        "I looked at what Claude remembers about me",
+        "I edited or deleted an entry, or confirmed nothing needed changing",
+        "I used an incognito chat and checked it wasn't saved",
+        "I restarted a chat from a summary I had checked"
+      ],
+      "safetyNote": "Use only the made-up picnic details. Don't put personal, work or sensitive information into memory or any chat for this mission, and only delete memories you're sure you no longer need.",
       "reviewed": false
     }
   ]

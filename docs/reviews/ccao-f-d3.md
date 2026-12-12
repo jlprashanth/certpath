@@ -127,3 +127,31 @@ Choices worth a reviewer's look:
   for the lighter setting is the test evidence.
 - m-3.2-01 keeps usage low: one short made-up task, run twice. Learners
   with only one model compare two effort levels.
+
+## Skill 3.3 — Context and memory management
+
+Lesson l-3.3-01, questions q-3.3-01 to q-3.3-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-3.3-01.
+
+| Guide topic | Items |
+|---|---|
+| Restart and summarize | q-3.3-01; lesson QA example; m-3.3-01 steps 4–6 |
+| Persist to a Project | q-3.3-04, q-3.3-06; lesson QA and HR examples |
+| Rely on memory (and its limits) | q-3.3-04 c, q-3.3-06 b; lesson common trap |
+| Memory hygiene: review, edit, delete | q-3.3-03, q-3.3-05 a, q-3.3-06 a; lesson HR example; m-3.3-01 steps 1–2 |
+| Project memory vs. account memory | q-3.3-05 |
+| Incognito chats: when they fit, and their limits | q-3.3-02; lesson communications example; q-3.3-03 d, q-3.3-05 c as wrong picks; m-3.3-01 step 3 |
+
+Choices worth a reviewer's look:
+
+- q-3.3-05 rests on the Help Center's project-memory rules: in a Project,
+  Claude uses that Project's memory plus account memory (from chats outside
+  Projects), never another Project's memory, and a Project can be set not to
+  use account memory. The stem says the Client B chats happened outside
+  Projects so that account memory is the only possible source. Incognito
+  isn't available inside Projects, which makes option c wrong.
+- q-3.3-02 b's `why` relies on two Help Center points: memory is updated as
+  you chat, and deleting a chat doesn't remove memories already made from it.
+- The lesson says claude.ai "may condense older parts" of a long chat. The
+  Help Center describes automatic context management when code execution is
+  on; the lesson hedges it and gives no sizes.
