@@ -61,6 +61,36 @@
         "ruleOfThumb": "Route everything through the coordinator, write complete context into every subagent prompt (as structured data with sources), and spawn independent subagents in the same response.",
         "commonTrap": "Assuming a subagent \"knows\" what the coordinator found or discussed. Unless it is a fork, it starts with only its own system prompt, the prompt it was given and project files like CLAUDE.md, never the coordinator's history."
       }
+    },
+    {
+      "id": "l-1C-01",
+      "skillId": "1C",
+      "title": "Locks, handoffs, and picking up where you left off",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A prompt is a request; a hook is a lock. If a rule must hold every single time, enforce it in code. When work changes hands, to a person or to a later session, pass a clear summary instead of a pile of old context.",
+        "plainWords": "Instructions in a prompt are followed most of the time, not every time: their failure rate is never zero. That is fine for tone or style. It is not fine when a slip costs money or trust, such as moving money before identity is checked or refunding above a limit. Those rules belong in code.\n\nTwo kinds of code enforcement:\n• Prerequisite gates: a tool call is refused until an earlier step has succeeded. For example, a password reset is blocked until identity verification has returned \"verified\".\n• Agent SDK hooks. A `PreToolUse` hook runs before a tool call and can block it (`permissionDecision: \"deny\"`) with a reason that tells the agent what to do instead, such as escalate to a person. A `PostToolUse` hook runs after a tool returns and can reshape the result before Claude sees it (`updatedToolOutput`), for example turning Unix timestamps, ISO 8601 dates and numeric status codes into one format.\n\nWhen one message holds several problems, split it into separate items, look into each (in parallel where you can) with the context they share, then answer once.\n\nWhen the agent escalates to a person who can't see the transcript, send a structured handoff: customer ID, the issue, the root cause found, what was tried, any amount involved, and the recommended action.\n\nSessions in Claude Code and the Agent SDK:\n• Resume (`claude --resume <session-name>`) when the earlier context is still mostly true. If files changed since, name the changed files so the agent re-reads just those.\n• Fork (`--fork-session` in the CLI, `fork_session=True` in the SDK) to try two approaches from one shared analysis; each branch gets its own session.\n• Start fresh with a short structured summary when the old tool results are stale: a new session with good notes beats a resumed one full of outdated file contents.",
+        "examples": [
+          {
+            "title": "QA: keeping test runs off the production database",
+            "body": "Situation: a test-automation agent sets up test data through an MCP tool, `mcp__db__run_sql`. Its system prompt says \"staging only\", but once in a while it targets production.\n\nGood move: a `PreToolUse` hook that blocks the call.\n\n```python\nasync def staging_only(input_data, tool_use_id, context):\n    if input_data[\"tool_input\"].get(\"database\") != \"staging\":\n        return {\"hookSpecificOutput\": {\n            \"hookEventName\": \"PreToolUse\",\n            \"permissionDecision\": \"deny\",\n            \"permissionDecisionReason\": \"Test data goes to the staging database only.\"}}\n    return {}\n\nhooks = {\"PreToolUse\": [HookMatcher(matcher=\"mcp__db__run_sql\", hooks=[staging_only])]}\n```",
+            "why": "The prompt made mistakes rare; the hook makes them impossible for that tool. The reason text tells the agent how to correct course instead of just failing."
+          },
+          {
+            "title": "Developer: one date format for the agent",
+            "body": "Situation: two MCP tools describe orders differently. The CRM returns `{\"created\": 1767225600, \"status\": 3}`; the warehouse returns `{\"created\": \"2026-01-01T00:00:00Z\", \"status\": \"SHIPPED\"}`. The agent sometimes treats the number as an order count, and doesn't know that 3 means shipped.\n\nGood move: a `PostToolUse` hook on both tools converts every result to ISO 8601 dates and status names, and returns it as `updatedToolOutput`. The agent now sees:\n```json\n{\"created\": \"2026-01-01T00:00:00Z\", \"status\": \"shipped\"}\n```",
+            "why": "Normalizing in code happens every time, before the model reasons about the data. Explaining the formats in the prompt would rely on the model converting correctly on every call."
+          },
+          {
+            "title": "Architect: two refactoring options from one analysis",
+            "body": "Situation: an architect spends an afternoon with Claude Code mapping an inventory service, in a named session. Next day they want to compare two ways to split it: by warehouse, or by product line.\n\n```bash\nclaude -n inventory-map                          # name the session at the start\nclaude --resume inventory-map --fork-session     # branch 1: split by warehouse\nclaude --resume inventory-map --fork-session     # branch 2: split by product line\n```",
+            "why": "Each fork starts from the same analysis but gets its own session ID, so the two designs don't mix. Forking copies conversation history, not files, so any edits a branch makes are real for both."
+          }
+        ],
+        "ruleOfThumb": "If breaking a rule costs money, safety or trust, enforce it with a hook or a gate, not a sentence in the prompt. Resume when the old context still holds; start fresh with a summary when it doesn't.",
+        "commonTrap": "Making the system prompt stricter (\"NEVER refund without checking!\") and calling the rule enforced. Stronger wording lowers the failure rate but can't make it zero; only code that blocks the call can."
+      }
     }
   ],
   "questions": [
@@ -180,9 +210,9 @@
         },
         {
           "id": "e",
-          "text": "End the loop as soon as a reply contains any text block, since tool calls come without text.",
+          "text": "End the loop as soon as a reply contains any text block.",
           "correct": false,
-          "why": "Replies often hold a text block and a `tool_use` block together, so this would stop in the middle of the work."
+          "why": "This assumes tool calls come without text. Replies often hold a text block and a `tool_use` block together, so this would stop in the middle of the work."
         }
       ],
       "takeaway": "Stop on `stop_reason`, not on phrases or text; an iteration cap is a safety net that marks a run as unfinished.",
@@ -569,6 +599,259 @@
       "difficulty": 3,
       "source": "Configure subagent invocation, context passing, and spawning (1.3)",
       "reviewed": false
+    },
+    {
+      "id": "q-1C-01",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.5"
+      ],
+      "stem": "Customer Support Resolution Agent. Policy lets the agent refund up to $150 on its own; anything larger needs a person. The system prompt says so, yet each week a few refunds of $200–$400 go through `process_refund`. What is the most reliable fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A hook that blocks `process_refund` calls over $150 and tells the agent to use `escalate_to_human`.",
+          "correct": true,
+          "why": "Correct. A tool-call hook gives a deterministic guarantee and redirects the case to the right workflow."
+        },
+        {
+          "id": "b",
+          "text": "Move the limit to the top of the system prompt and write it in capital letters.",
+          "correct": false,
+          "why": "Emphasis may cut the failures, but prompt compliance is probabilistic. A rule about money needs a guarantee."
+        },
+        {
+          "id": "c",
+          "text": "Add few-shot examples of the agent escalating large refunds instead of processing them.",
+          "correct": false,
+          "why": "Examples improve behavior on average, yet they still can't guarantee that every large refund is stopped."
+        },
+        {
+          "id": "d",
+          "text": "Review refunds in a nightly report and reverse any that went over the limit.",
+          "correct": false,
+          "why": "This catches the problem after the money has moved and the customer has been told. Blocking the call prevents it."
+        }
+      ],
+      "takeaway": "When a business rule must always hold, intercept the tool call in code instead of relying on prompt instructions.",
+      "difficulty": 1,
+      "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-02",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.4"
+      ],
+      "stem": "Customer Support Resolution Agent. The agent escalates a billing dispute with `escalate_to_human`. The human agent who picks it up has no access to the conversation. What should the escalation contain?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A structured summary: customer ID, disputed charge and amount, root cause, what was tried, and a recommended action.",
+          "correct": true,
+          "why": "Correct. The person can act at once instead of starting the investigation over or asking the customer to repeat everything."
+        },
+        {
+          "id": "b",
+          "text": "A link to the conversation transcript so the human can read the case from the beginning.",
+          "correct": false,
+          "why": "The human can't open the transcript. Even if they could, a summary of findings is faster to act on than a full chat."
+        },
+        {
+          "id": "c",
+          "text": "The customer's last message, word for word, to keep the customer's own framing of the problem in front of the human agent.",
+          "correct": false,
+          "why": "The last message rarely holds the account details, the findings or what the agent already tried."
+        },
+        {
+          "id": "d",
+          "text": "A short note: \"Billing dispute, customer upset, needs a human.\"",
+          "correct": false,
+          "why": "It tells the human almost nothing, so the work and the questions to the customer start again."
+        }
+      ],
+      "takeaway": "Escalations to people who lack the transcript need a structured handoff: who, what, root cause, what was tried, and the recommended next step.",
+      "difficulty": 1,
+      "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-03",
+      "skillId": "1C",
+      "scenario": 1,
+      "covers": [
+        "1.4",
+        "1.5"
+      ],
+      "stem": "Customer Support Resolution Agent. An audit finds refunds paid on orders that belong to other customers: the agent sometimes calls `process_refund` with an order number the customer typed, without first confirming it with `lookup_order`. The system prompt already tells it to confirm. Which TWO changes give a guarantee? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A prerequisite gate: `process_refund` refuses any order ID that `lookup_order` hasn't returned for this customer.",
+          "correct": true,
+          "why": "Correct. The refund can't run until the earlier step has succeeded, whatever the model decides."
+        },
+        {
+          "id": "b",
+          "text": "A hook that blocks `process_refund` when the order's customer ID doesn't match the verified customer.",
+          "correct": true,
+          "why": "Correct. Interception in code is deterministic, and the hook's deny reason can steer the agent back to the right step."
+        },
+        {
+          "id": "c",
+          "text": "Repeat the instruction at the end of the system prompt as well as at the start.",
+          "correct": false,
+          "why": "Repetition can lower the failure rate, but it is still a request the model may not follow every time."
+        },
+        {
+          "id": "d",
+          "text": "Add few-shot examples to the system prompt in which the agent always calls `lookup_order` before it calls `process_refund`.",
+          "correct": false,
+          "why": "A reasonable improvement, but examples shape behavior on average; they don't guarantee the order of calls."
+        },
+        {
+          "id": "e",
+          "text": "Ask the agent to state, before each refund, which order it confirmed and how, and log that statement as a record for the auditors.",
+          "correct": false,
+          "why": "A self-reported statement isn't a check. The agent can claim to have confirmed an order it never looked up."
+        }
+      ],
+      "takeaway": "Guarantees about tool order come from code (prerequisite gates or interception hooks), not from repeating or illustrating the instruction.",
+      "difficulty": 2,
+      "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-04",
+      "skillId": "1C",
+      "scenario": 4,
+      "covers": [
+        "1.7"
+      ],
+      "stem": "Developer Productivity with Claude. On Tuesday an engineer mapped a legacy auth module in a session named \"auth-map\"; the agent read about 30 files. Overnight a teammate's merge changed two of them, `session.py` and `tokens.py`. How should the engineer continue on Wednesday?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `claude --resume auth-map`, say that `session.py` and `tokens.py` changed, and ask the agent to re-read just those two.",
+          "correct": true,
+          "why": "Correct. Most of the earlier context is still valid. Naming the changed files gives targeted re-analysis without starting over."
+        },
+        {
+          "id": "b",
+          "text": "Start a new session and have it explore all 30 files again, since some of them changed.",
+          "correct": false,
+          "why": "Twenty-eight files are unchanged. Re-exploring everything throws away valid work and costs time and context."
+        },
+        {
+          "id": "c",
+          "text": "Resume the session and carry on without mentioning the merge; the agent will notice changed files on its own.",
+          "correct": false,
+          "why": "The session holds Tuesday's file contents. Unless told, the agent keeps reasoning from the old versions."
+        },
+        {
+          "id": "d",
+          "text": "Run `claude --resume auth-map --fork-session`, so Tuesday's session stays as it was.",
+          "correct": false,
+          "why": "A fork copies the same out-of-date history. Forking is for exploring two directions, not for catching up on changes."
+        }
+      ],
+      "takeaway": "Resume when the earlier context is mostly valid, and tell the session exactly which files changed so it re-reads only those.",
+      "difficulty": 2,
+      "source": "Manage session state, resumption, and forking (1.7)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-05",
+      "skillId": "1C",
+      "scenario": 2,
+      "covers": [
+        "1.7"
+      ],
+      "stem": "Code Generation with Claude Code. Three weeks ago a developer had a long session analyzing the order service. Since then the team has renamed most modules and replaced the database layer. The developer now wants Claude Code to help plan the next refactor. Which TWO moves are sound? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a new session and give it a short structured summary of the earlier findings, noting what has changed since.",
+          "correct": true,
+          "why": "Correct. With most of the old tool results out of date, a fresh session with injected notes is more reliable than resuming."
+        },
+        {
+          "id": "b",
+          "text": "Have the new session re-read the renamed modules and the new database layer before relying on the summary.",
+          "correct": true,
+          "why": "Correct. The summary is a starting point; the changed areas need fresh reads before planning depends on them."
+        },
+        {
+          "id": "c",
+          "text": "Resume the old session by name, as its tool results already describe the code in detail.",
+          "correct": false,
+          "why": "Those detailed results describe code that no longer exists. Resuming brings the stale reads back as if they were current."
+        },
+        {
+          "id": "d",
+          "text": "Resume the old session and ask it to update its own notes about the order service from what it remembers of the code.",
+          "correct": false,
+          "why": "Its memory is the stale part. Updating notes from memory repeats old facts with new confidence."
+        },
+        {
+          "id": "e",
+          "text": "Fork the old session to keep the earlier analysis separate from the new work.",
+          "correct": false,
+          "why": "A fork starts with the same outdated history, so the new branch inherits the stale results."
+        }
+      ],
+      "takeaway": "When earlier tool results are stale, start fresh with a structured summary and re-check what changed; don't resume old reads.",
+      "difficulty": 3,
+      "source": "Manage session state, resumption, and forking (1.7)",
+      "reviewed": false
+    },
+    {
+      "id": "q-1C-06",
+      "skillId": "1C",
+      "scenario": 6,
+      "covers": [
+        "1.5"
+      ],
+      "stem": "Structured Data Extraction. Your extraction runs as an Agent SDK agent that calls two MCP tools you don't control. One returns prices as integer cents (`129900`); the other returns strings like `\"$1,299.00\"`. Now and then the agent records 129900 as dollars. Which fix is most reliable?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A `PostToolUse` hook that converts both tools' prices to one format before the agent sees them.",
+          "correct": true,
+          "why": "Correct. The conversion happens in code on every result, so the model never has to guess which format it is reading."
+        },
+        {
+          "id": "b",
+          "text": "Describe both formats in the system prompt and give the agent a clear conversion rule for each of the two tools.",
+          "correct": false,
+          "why": "This helps, but it still depends on the model applying the rule correctly on every call, which is probabilistic."
+        },
+        {
+          "id": "c",
+          "text": "A `PreToolUse` hook that rewrites each tool call to ask both tools for prices in dollars.",
+          "correct": false,
+          "why": "You can only rewrite inputs a tool accepts. These tools have no such option, and the problem is in their output."
+        },
+        {
+          "id": "d",
+          "text": "Validate the final records with a JSON schema that requires each price to be a number.",
+          "correct": false,
+          "why": "Both 129900 and 1299.00 are numbers, so the schema passes the wrong value. Schemas catch syntax, not meaning."
+        }
+      ],
+      "takeaway": "Normalize inconsistent tool outputs with a `PostToolUse` hook so the agent always reasons over one format.",
+      "difficulty": 3,
+      "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -613,6 +896,28 @@
         "I marked search and survey analysis as parallel, and synthesis as waiting for both"
       ],
       "safetyNote": "Use a new, empty practice folder and only the made-up notes and survey in the steps. Don't point Claude Code at a folder with real or private files, and keep the subagent's tools read-only as shown.",
+      "reviewed": false
+    },
+    {
+      "id": "m-1C-01",
+      "skillId": "1C",
+      "title": "Turn a rule into a lock",
+      "goal": "Block an action with a hook instead of a prompt, then practice the three session moves: name, resume and fork.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: open \"Hooks reference\" on code.claude.com and find the `PreToolUse` example that returns `permissionDecision: \"deny\"`. Paper: just a pen; do steps 5 and 6.",
+        "Claude Code path: create `.claude/settings.json` in the practice folder:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/no_env.py\"}]\n      }\n    ]\n  }\n}\n```",
+        "Claude Code path: create `.claude/hooks/no_env.py`. It reads the tool call from stdin and denies writes to `.env` files:\n```python\nimport json, sys\ncall = json.load(sys.stdin)\npath = call.get(\"tool_input\", {}).get(\"file_path\", \"\")\nif path.endswith(\".env\"):\n    print(json.dumps({\"hookSpecificOutput\": {\n        \"hookEventName\": \"PreToolUse\",\n        \"permissionDecision\": \"deny\",\n        \"permissionDecisionReason\": \"Never write .env files here; use .env.example.\"}}))\n```",
+        "Claude Code path: start a named session and test the lock, then try the session moves:\n```bash\nclaude -n hook-lab\n```\nAsk: \"Create a .env file containing SAMPLE_KEY=123.\" The write should be blocked, and Claude should mention .env.example. Exit, then run `claude --resume hook-lab` and ask what happened earlier. Finally run `claude --resume hook-lab --fork-session` and notice the fork gets its own session. No-key path: from the docs, write down what Claude sees when the hook denies a call.",
+        "Paper (everyone): sort these four rules into \"prompt is enough\" or \"needs code\": (1) answer in a friendly tone; (2) never refund more than $150 without a person; (3) check the order belongs to the customer before refunding; (4) keep replies under 120 words.",
+        "Paper (everyone): write the handoff for a made-up escalation as JSON:\n```json\n{\"customer_id\": \"C-0000\", \"issue\": \"…\", \"root_cause\": \"…\", \"tried\": [\"…\"], \"amount\": 0, \"recommended_action\": \"…\"}\n```"
+      ],
+      "checklist": [
+        "I saw a hook block an action (or found the deny example in the docs)",
+        "I resumed a named session and created a fork with its own session",
+        "I sorted the four rules: the refund limit and order check need code; tone and length are fine in a prompt",
+        "My handoff JSON has the customer, issue, root cause, what was tried, amount and recommended action"
+      ],
+      "safetyNote": "Work only in a new, empty practice folder with made-up values like SAMPLE_KEY=123 and C-0000. Never put real keys or customer details in files or prompts. The hook only blocks writes; delete the practice folder when you are done.",
       "reviewed": false
     }
   ]
