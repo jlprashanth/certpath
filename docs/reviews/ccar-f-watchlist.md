@@ -164,3 +164,14 @@ Added on 2026-12-12 (M14, Domain 3).
   spec, then write it to SPEC.md"). — l-3C-01, m-3C-01
 - **Low.** `Ctrl+O` opens the transcript viewer with detailed tool use. —
   m-1B-01 (D1 Step 0 fix)
+
+## Prompting — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+Added on 2026-12-12 (M15, Domain 4).
+
+- **Med — guide and docs differ.** Number of few-shot examples: the guide
+  (4.2) says "2-4 targeted few-shot examples" for ambiguous scenarios; the
+  docs tip says "Include 3–5 examples for best results". The lesson gives both,
+  each attributed; no question depends on a number. — l-4A-01
+- **Low.** Wrap examples in `<example>` tags (several in `<examples>`). —
+  m-4A-01

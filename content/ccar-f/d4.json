@@ -1,7 +1,315 @@
 {
   "schemaVersion": 1,
   "domainId": "d4",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-4A-01",
+      "skillId": "4A",
+      "title": "Say exactly what counts, then show it",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Words like \"be conservative\" leave Claude guessing where the line is; explicit criteria draw the line. When careful instructions still give uneven results, show a few worked examples, including the tricky cases and why each one went the way it did.",
+        "plainWords": "A review prompt that says \"check that comments are accurate\" lets Claude decide what counts, so it flags anything slightly off. \"Flag a comment only when the behavior it describes contradicts what the code does\" tells it exactly where the line is.\n\nGeneral caution is not a filter. \"Be conservative\" or \"only report high-confidence findings\" sounds safe, but it doesn't say which kinds of issue matter, so the noise stays and some real issues go. Write categories instead:\n• Report: bugs that change behavior, security flaws.\n• Skip: minor style, naming, and patterns this codebase uses on purpose.\n\nFalse positives cost more than their own number. When one category keeps crying wolf, developers stop reading the whole report, accurate categories included. A practical fix: switch the noisy category off for now, keep the accurate ones running, and bring it back once its criteria are rewritten and tested.\n\nSeverity needs the same care. \"High, medium, low\" means different things on different days, so define each level and give a short code example for each.\n\nWhen detailed instructions still give inconsistent output, few-shot examples (worked examples in the prompt) are the most effective fix. Use them to show:\n• the exact output format, such as location, issue, severity and suggested fix\n• how to decide an ambiguous case, with the reason one choice beat a plausible alternative\n• an acceptable pattern next to a genuine issue, so Claude stops flagging the harmless one\n• how to extract from documents laid out in different ways, so required fields aren't left empty or filled with invented values.\n\nKeep them few and aimed at the cases that go wrong. The guide says 2–4 targeted examples for ambiguous cases; the current prompting docs suggest 3–5. Examples that explain their reasoning let Claude carry the judgment to cases it has never seen. A list of rules only covers the cases someone thought of.",
+        "examples": [
+          {
+            "title": "QA: what counts as a coverage gap",
+            "body": "Situation: a test-automation engineer asks Claude to list missing tests in a pull request. With \"report untested code\", it lists every function without its own test file, and misses functions that have a test but never run one of their branches.\n\nGood move: add two worked examples to the prompt.\nExample 1: `apply_coupon()` has one test, with a valid code. The branch for an expired code never runs. Report it: that branch decides whether a customer is charged the full price.\nExample 2: `log_event()` has no test. Skip it: it only writes a log line, and a failure there can't change what the user sees.",
+            "why": "The examples show the reasoning (an untested branch that changes behavior matters; a log-only helper doesn't), so Claude can apply it to functions the examples never mention."
+          },
+          {
+            "title": "Developer: severity levels with a code example each",
+            "body": "Situation: a review bot labels a missing null check \"high\" on one pull request and \"low\" on the next. The prompt only says \"rate severity as high, medium or low\".\n\nGood move: define each level and attach an example.\n```markdown\n- High: wrong results or lost data in normal use.\n  e.g. tax added to every item, not only taxable ones\n- Medium: fails only on unusual input.\n  e.g. `user.address.city` when a user has no address\n- Low: works, but is harder to maintain.\n  e.g. the same 10-line block copied into two functions\n```",
+            "why": "Each label now points at a concrete kind of failure, so the same issue lands at the same level whoever wrote the code and whichever day the review runs."
+          },
+          {
+            "title": "Architect: pausing the category nobody trusts",
+            "body": "Situation: a review bot reports bugs, security issues and performance concerns. Developers dismiss about 70% of the performance findings, and the team lead sees they now skim past the security findings too, which are nearly always right.\n\nGood move: switch performance findings off for now and keep bugs and security on. Rewrite the performance criteria (report a database query inside a loop over request data; skip micro-optimizations), add examples, test them on last month's pull requests, then switch the category back on.",
+            "why": "Removing the noisy category quickly restores trust in the accurate ones, and the rewrite is tested before developers see it again."
+          }
+        ],
+        "ruleOfThumb": "Name what to report and what to skip. When wording isn't enough, show a few examples with the reasoning.",
+        "commonTrap": "Adding \"be conservative\" or \"only report findings you're confident about\" to cut false positives. It sounds like a fix, but Claude still doesn't know which issues matter, so the noise stays and real issues get dropped."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-4A-01",
+      "skillId": "4A",
+      "scenario": 5,
+      "covers": [
+        "4.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job posts about 15 comments per pull request. Developers dismiss most of them: naming suggestions, \"consider extracting a helper\", and remarks on a retry wrapper that the whole repository uses on purpose. The prompt says \"Only report issues you are highly confident about.\" What change will most improve precision?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace it with criteria: report bugs that change behavior and security flaws; skip naming, style and patterns used across the repo.",
+          "correct": true,
+          "why": "Correct. Categories tell Claude which kinds of issue matter. The dismissed comments all fall in the skip list, and real bugs are still reported."
+        },
+        {
+          "id": "b",
+          "text": "Change the line to \"Be conservative: when in doubt, leave it out\" so that borderline comments are dropped.",
+          "correct": false,
+          "why": "It is still a general instruction. Claude can be quite sure about a naming nit, so the nits stay, and some real but less obvious bugs may go."
+        },
+        {
+          "id": "c",
+          "text": "Have Claude rate each finding from 1 to 10 for confidence and post only the ones rated 8 or higher.",
+          "correct": false,
+          "why": "Confidence isn't the problem: the dismissed comments aren't uncertain, they're unwanted. A score doesn't say which categories to skip."
+        },
+        {
+          "id": "d",
+          "text": "Limit each review to the three most important findings, since developers read short reviews closely and act on more of what they read.",
+          "correct": false,
+          "why": "A pull request with five real bugs loses two of them, and on a clean pull request the top three can still be nits."
+        }
+      ],
+      "takeaway": "To cut false positives, write which categories to report and which to skip; general caution or confidence filters don't define what matters.",
+      "difficulty": 1,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-02",
+      "skillId": "4A",
+      "scenario": 4,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Developer Productivity with Claude. Your onboarding agent writes a summary of each legacy module: its purpose, its entry points, and the areas that are risky to change. The prompt describes this layout in a detailed paragraph, yet the summaries come out differently: some use headings, some are one long paragraph, and some leave out the entry points. What is the most effective fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a few complete example summaries in the target layout, so that the layout is shown rather than described.",
+          "correct": true,
+          "why": "Correct. When a detailed description still gives uneven output, worked examples are the most effective way to show the exact layout. Varying the modules keeps Claude from copying one example's content."
+        },
+        {
+          "id": "b",
+          "text": "Rewrite the paragraph as a longer specification that names every heading and the order they come in.",
+          "correct": false,
+          "why": "More description of the same kind already failed. Claude reads the words a little differently from run to run; an example leaves less to interpret."
+        },
+        {
+          "id": "c",
+          "text": "Reformat each summary afterward with a script that finds the three sections and moves them into place.",
+          "correct": false,
+          "why": "The script can only move sections that exist. It can't add missing entry points, and it breaks when the headings vary."
+        },
+        {
+          "id": "d",
+          "text": "Have the agent compare each summary with the layout paragraph and fix any differences before saving, to make the output consistent.",
+          "correct": false,
+          "why": "The check relies on the same paragraph that was already read inconsistently, so it repeats the same misreadings."
+        }
+      ],
+      "takeaway": "When detailed instructions still give inconsistent output, show a few examples of the exact format you want.",
+      "difficulty": 1,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-03",
+      "skillId": "4A",
+      "scenario": 6,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Structured Data Extraction. You extract the warranty period from product manuals. Some manuals state it in a specifications table, some in a sentence (\"Coverage lasts two years from the date of purchase\"), and some in a footnote. Tables work, but for the other layouts the field often comes back null even though the manual states it, and twice it held a period that the manual never mentions. Which TWO changes address this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add worked examples that extract the warranty from a table, a sentence and a footnote, each with its expected output.",
+          "correct": true,
+          "why": "Correct. Examples of each layout show Claude where the value can hide and how to turn a sentence into the field, which fixes the empty results."
+        },
+        {
+          "id": "b",
+          "text": "Include an example of a manual with no warranty statement, where the right output is null, so that absence is shown too.",
+          "correct": true,
+          "why": "Correct. Showing that null is the right answer when nothing is stated stops Claude from inventing a period to fill the field."
+        },
+        {
+          "id": "c",
+          "text": "Make the warranty field required, as the schema then makes Claude fill it for every manual.",
+          "correct": false,
+          "why": "A required field pushes Claude to put something there even when the manual is silent, which causes more invented periods, not fewer."
+        },
+        {
+          "id": "d",
+          "text": "Add \"Read the entire manual carefully before answering\" to the prompt.",
+          "correct": false,
+          "why": "Claude already reads the text; it doesn't recognize the sentence and footnote forms as the answer. An instruction to try harder doesn't show what to look for."
+        },
+        {
+          "id": "e",
+          "text": "Convert each manual to plain text and strip out its tables first, so that every manual reaches Claude in the same layout.",
+          "correct": false,
+          "why": "That breaks the one layout that works and does nothing for sentences and footnotes."
+        }
+      ],
+      "takeaway": "Use few-shot examples that cover each document layout, including one where the value is absent, to fix empty and invented extractions.",
+      "difficulty": 2,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-04",
+      "skillId": "4A",
+      "scenario": 6,
+      "covers": [
+        "4.1"
+      ],
+      "stem": "Structured Data Extraction. Your pipeline extracts supplier invoices and adds review flags for the accounts payable team. The \"possible duplicate\" flag is wrong about 80% of the time; it fires on monthly invoices that have the same amount. The \"amount mismatch\" flag is almost always right, but the clerks have started clearing both kinds of flag without reading them. What should you do first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the duplicate flag while you rewrite and test its criteria, and keep the mismatch flag on, since it is accurate.",
+          "correct": true,
+          "why": "Correct. One noisy flag is teaching clerks to ignore all flags. Pausing it restores trust in the accurate one, and the duplicate check comes back only once its criteria are tested."
+        },
+        {
+          "id": "b",
+          "text": "Keep both flags and add a confidence score to each one, so that the clerks can decide for themselves which flags are worth reading.",
+          "correct": false,
+          "why": "The clerks already clear flags unread. A number on each flag adds work without making the duplicate check right more often."
+        },
+        {
+          "id": "c",
+          "text": "Add \"Only flag duplicates when you are sure\" to the extraction prompt and keep both flags on.",
+          "correct": false,
+          "why": "A general caution doesn't say what makes two invoices duplicates, such as the same invoice number, so the flag keeps firing the same way."
+        },
+        {
+          "id": "d",
+          "text": "Remove all flags and send every invoice to manual review until the duplicate check is fixed.",
+          "correct": false,
+          "why": "That throws away the mismatch flag, which works, and multiplies the clerks' workload."
+        }
+      ],
+      "takeaway": "A high-false-positive category erodes trust in accurate ones; pause it while you fix its criteria, and keep the accurate categories running.",
+      "difficulty": 2,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-05",
+      "skillId": "4A",
+      "scenario": 5,
+      "covers": [
+        "4.1",
+        "4.2"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job flags every `except Exception:` block as a bug. In this repository, the top-level job runners catch broad exceptions on purpose: they log the error with its traceback and raise it again. Developers dismiss about 60% of these findings, yet last month a broad `except` in a helper that silently returned an empty list caused an outage, and the job had flagged it. Which TWO changes cut the false positives without losing findings like that one? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "State the criterion: flag a broad `except` only when it hides the error, as the outage helper did, by neither logging it nor raising it.",
+          "correct": true,
+          "why": "Correct. The line between the harmless pattern and the real bug is whether the error disappears. Saying so lets Claude keep the outage-type finding and drop the job-runner ones."
+        },
+        {
+          "id": "b",
+          "text": "Add two examples with reasons: a job runner that logs and raises (fine) and a helper that silently returns `[]` (a bug).",
+          "correct": true,
+          "why": "Correct. An acceptable pattern next to a genuine issue, each with its reasoning, teaches the distinction, and Claude can apply it to broad `except` blocks that look like neither example."
+        },
+        {
+          "id": "c",
+          "text": "Tell the reviewer to report a broad `except` only when it is highly confident that the block is a real bug and not an intentional pattern.",
+          "correct": false,
+          "why": "Claude is already confident that broad `except` blocks are risky; that is why it flags them. Confidence doesn't encode this repository's rule."
+        },
+        {
+          "id": "d",
+          "text": "Add the job-runner files to an ignore list so that the review job skips them.",
+          "correct": false,
+          "why": "It hides any real problem in those files and doesn't help when the same pattern appears in a new file."
+        },
+        {
+          "id": "e",
+          "text": "Remove error handling from the review categories, since it produces most of the dismissed findings.",
+          "correct": false,
+          "why": "That drops the category that caught a real outage. Pausing a noisy category can be a short-term step, but here the criteria can be fixed directly."
+        }
+      ],
+      "takeaway": "To separate an acceptable pattern from a real issue, state the deciding criterion and show one example of each with its reasoning.",
+      "difficulty": 3,
+      "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1); Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4A-06",
+      "skillId": "4A",
+      "scenario": 3,
+      "covers": [
+        "4.2"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent labels each source \"primary\" (original data or a first-hand account) or \"secondary\" (a report on others' work). Its prompt holds 25 rules, such as \"peer-reviewed article with its own experiment: primary\" and \"news story about a study: secondary\". New kinds of source keep getting mislabeled: a preprint, a dataset's landing page, a transcript of a conference talk. Which change is most likely to make the labels hold up on source types nobody has listed yet?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap most rules for a few worked examples of borderline sources, each explaining why it got its label and not the other.",
+          "correct": true,
+          "why": "Correct. Examples that show the reasoning (who produced the evidence, and whether the source reports it first-hand) let Claude apply the same judgment to kinds of source it hasn't seen."
+        },
+        {
+          "id": "b",
+          "text": "Add rules for preprints, dataset pages and talk transcripts, and add one more rule each time a new type of source is mislabeled.",
+          "correct": false,
+          "why": "Each rule fixes one case after it has failed. The list keeps growing and still covers only the types someone has already seen."
+        },
+        {
+          "id": "c",
+          "text": "Add 20 examples, one for each source type seen so far, each showing only the source and its label.",
+          "correct": false,
+          "why": "Labels without reasons teach Claude to match look-alikes. A source that looks like none of them gets no help, and the long list adds tokens to every call."
+        },
+        {
+          "id": "d",
+          "text": "Have the subagent give a confidence score with each label, so the coordinator can drop low-confidence sources.",
+          "correct": false,
+          "why": "Dropping sources loses evidence the report may need, and the score does nothing about why the labels are wrong."
+        }
+      ],
+      "takeaway": "Few-shot examples that explain why each case was decided help Claude generalize to new cases; more rules or label-only examples don't.",
+      "difficulty": 3,
+      "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-4A-01",
+      "skillId": "4A",
+      "title": "Rewrite a noisy review prompt",
+      "goal": "Turn a vague review prompt into explicit report and skip criteria, severity levels with examples and a few worked cases, then predict (or test) how it handles six made-up snippets.",
+      "steps": [
+        "Pick your path. Path A sends real requests and needs an API key (optional). Path B needs no key: open \"Prompting best practices\" on platform.claude.com, read \"Use examples effectively\", and note how examples are wrapped in `<example>` tags. Claude Code path (Pro plan): save the snippets from step 3 as small files in an empty scratch folder. Paper: work in a notebook.",
+        "Start from this vague system prompt: \"Review the code. Be conservative and only report high-confidence issues.\" Write a better one with three parts: what to report, what to skip, and severity levels with one short code example each.",
+        "Read these six made-up snippets:\n1. `discount = price * 0.10` in a function whose docstring says \"15% off\"\n2. a variable named `tmp2`\n3. `query = f\"SELECT * FROM users WHERE id = {user_id}\"`\n4. `except Exception: return []`\n5. the same 8-line helper copied into two files\n6. `except Exception as e: log.error(e); raise`\nFor each, write whether your prompt reports it and at what severity.",
+        "Add two worked examples for the cases you found hardest, each with one sentence on why it is reported or skipped. On Path B, write the request body as JSON, for example:\n```json\n{\n  \"model\": \"MODEL_ID\",\n  \"max_tokens\": 1024,\n  \"system\": \"Report: … Skip: … Severity: …\\n<examples><example>…</example></examples>\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Review snippet 4: …\"}]\n}\n```",
+        "Path A: send each snippet with the vague prompt and with yours, and compare the replies. Claude Code path: ask for a review of the scratch folder with each prompt. Path B and Paper: compare your predictions with the key below.",
+        "Check: snippets 1, 3 and 4 are worth reporting (a wrong result, SQL built from input, an error that disappears). Snippets 2 and 5 belong on a skip list (naming, duplication) unless your criteria say otherwise. Snippet 6 is acceptable: it logs and raises. Exact severities depend on your definitions; what matters is that the definitions, not the day, decide them."
+      ],
+      "checklist": [
+        "My prompt lists what to report and what to skip, with no \"be conservative\"",
+        "Each severity level has a short code example",
+        "I added worked examples, each with a reason",
+        "I predicted all six snippets before checking"
+      ],
+      "safetyNote": "Use only the made-up snippets here; don't paste code from work or from any private repository. On Path A, keep your API key out of files you share, and keep `max_tokens` small. On the Claude Code path, work in an empty scratch folder.",
+      "reviewed": false
+    }
+  ]
 }
