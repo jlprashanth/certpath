@@ -194,7 +194,7 @@
       "takeaway": "When a draft meets the brief and matches its source, it's ready to use; extra rounds add time, not quality.",
       "difficulty": 1,
       "source": "Output evaluation and fitness for purpose",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.1-03",
@@ -650,7 +650,7 @@
       "takeaway": "Low-stakes drafts for your own use need a light review, but still a look.",
       "difficulty": 1,
       "source": "Review depth and escalation",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.3-02",
@@ -914,7 +914,7 @@
       "takeaway": "When numbers must be exact, ask Claude to calculate them with code from the data.",
       "difficulty": 1,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-03",
@@ -956,7 +956,7 @@
       "takeaway": "Shape the same content for each destination: plain and short for a newsletter, short spoken lines for a meeting.",
       "difficulty": 2,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-2.4-04",
@@ -1070,7 +1070,7 @@
       "takeaway": "For documents that must follow a set template every time, use a Skill to build them, and still review what they say.",
       "difficulty": 3,
       "source": "Output adaptation and format selection",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [

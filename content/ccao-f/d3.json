@@ -128,7 +128,7 @@
       "takeaway": "When a question needs many current sources gathered, compared and cited, use Research.",
       "difficulty": 1,
       "source": "Capability selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.1-02",
@@ -356,7 +356,7 @@
       "takeaway": "For simple, repeated, low-stakes tasks, a faster, lighter setting is the right choice, not a compromise.",
       "difficulty": 1,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-02",
@@ -428,7 +428,7 @@
       "takeaway": "When output gets your own facts wrong, add the missing source before changing the model or effort.",
       "difficulty": 2,
       "source": "Model and effort selection",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.2-04",
@@ -584,7 +584,7 @@
       "takeaway": "Start a fresh chat for a new task, so earlier, unrelated work in the chat doesn't leak into it.",
       "difficulty": 1,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-02",
@@ -662,7 +662,7 @@
       "takeaway": "When memory holds wrong details, fix those entries, in Settings or by telling Claude, instead of working around them.",
       "difficulty": 2,
       "source": "Context and memory management",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3.3-04",

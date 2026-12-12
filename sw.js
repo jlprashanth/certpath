@@ -3,7 +3,7 @@
 // RELEASE: bump APP_VERSION for every deploy. The cache name comes from it,
 // so a new version installs a fresh cache, users see "New version available",
 // and old caches are deleted once they update.
-const APP_VERSION = '0.8.0';
+const APP_VERSION = '0.8.1';
 const CACHE = `certpath-${APP_VERSION}`;
 
 // The app shell. `node scripts/check-content.mjs` fails if a file in js/,

@@ -158,7 +158,7 @@
       "takeaway": "Check a step's output before the next step uses it; a mistake that slips through early spreads into everything after it.",
       "difficulty": 1,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-02",
@@ -236,7 +236,7 @@
       "takeaway": "Before a prepared dataset feeds an analysis, check that it holds everyone once: compare the counts and trace a few records.",
       "difficulty": 2,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-04",
@@ -650,7 +650,7 @@
       "takeaway": "A clean handoff between steps needs a fixed format with every field the next step needs, and gaps marked, not hidden.",
       "difficulty": 1,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-03",
@@ -692,7 +692,7 @@
       "takeaway": "Consistent results across people come from a shared structure and written rules in the shared setup, not from each person's own prompt.",
       "difficulty": 2,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-04",
@@ -842,7 +842,7 @@
       "takeaway": "Describe what Claude does well for the task, where it can slip, and who keeps the decision.",
       "difficulty": 1,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-02",
@@ -998,7 +998,7 @@
       "takeaway": "Answer a skeptic by agreeing with the real limit and offering evidence from your own work, measured fairly.",
       "difficulty": 3,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-06",

@@ -79,7 +79,8 @@ the version effective Dec 8, 2026, read in full on 2026-12-12:
 | [Use Claude's chat search and memory…](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) | Memory off for one chat in the + menu (stays in history; works in Projects); review and delete memory in Settings; deleting a chat doesn't remove memory made from it; by default memory doesn't save sensitive topics such as health or religion unless the user turns that on; on Team and Enterprise, owners control memory and incognito chats follow the organization's retention and exports. |
 | [Use incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats) | Incognito chats aren't saved to history or memory; only outside Projects; on Team and Enterprise they're included in organizational data exports and kept under the organization's retention policy; in the new Claude experience they can't create files or run code. |
 | [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) | Code execution runs in a sandbox; owners control network access; with network access on, prompt injection could try to send data out. Used only for the mission's setting name and for "the whole file is uploaded". |
-| [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) | Claude reaches only what the connected account can open and "only accesses your data when you explicitly ask"; used for q-6.2-05 (point the request at specific files). |
+| [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) | Claude reaches only what the connected account can open and "only accesses your data when you explicitly ask". |
+| [Google Drive connector (docs)](https://claude.com/docs/connectors/google/drive) | Read on 2026-12-12 (M11). Besides letting Claude search Drive, "you can pick specific Drive files yourself" (+ > Connectors > Add from Google Drive); the picker lists Google Docs, Sheets and Slides; once connected, Claude searches and reads without asking. Basis for q-6.2-05 a. |
 
 Data-retention periods and model-training terms: the incognito and memory
 articles give retention periods, and the Workspace article mentions
@@ -185,8 +186,8 @@ Help Center facts the items rest on:
   ("Use incognito chats"). Basis for q-6.2-02 b's `why`; no period is given.
 - In the new Claude experience, incognito chats can't create files or run
   code ("Use incognito chats"). q-6.2-03 c's `why` says "in some versions".
-- Claude reads only what the connected account can open, and accesses it
-  when a request calls for it (Workspace article). Basis for q-6.2-05 a.
+- You can pick specific Drive files and attach them to a chat instead of
+  letting Claude search (Drive connector docs). Basis for q-6.2-05 a (M11).
 - Memory doesn't save sensitive topics by default (memory article); lesson
   only.
 
@@ -223,8 +224,8 @@ made-up five-line policy).
 | Guide topic | Items |
 |---|---|
 | Observed use compared with a policy | q-6.3-01, q-6.3-05, q-6.3-06; mission |
-| Policy gap (the policy doesn't cover it) | q-6.3-01; q-6.3-05 (connectors); q-6.3-06 b; lesson HR example (2); mission (b) |
-| Training gap (it does, but people don't know or apply it) | q-6.3-04; q-6.3-05 (review rule); q-6.3-06 a; lesson HR example (1); mission (a) and (c) |
+| Policy gap (the policy doesn't cover it) | q-6.3-01; q-6.3-05 (connectors); q-6.3-06 b; lesson HR example (shared Skill); mission (b) |
+| Training gap (it does, but people don't know or apply it) | q-6.3-04; q-6.3-05 (review rule); q-6.3-06 a; mission (a) and (c) |
 | No gap (the policy working) | q-6.3-06 e; mission (d) |
 | Bias | q-6.3-03; lesson QA example |
 | Transparency failures | q-6.3-02; lesson marketing example; mission (c) |
@@ -241,10 +242,9 @@ interview summary as a verification problem; q-6.3-03 is about a pattern
 across many outputs and the process fix (same criteria, human review before
 decisions), which D2 doesn't test. q-4.4-04 (D4) corrects a colleague's
 overtrust in a clause number; q-6.3-04 is about a policy that already
-covered the check. The lesson's HR example (an audit with one training gap
-and one policy gap) has the same shape as q-6.3-06, but a different role,
-task and details (a recruiter's CV and a disciplinary letter, against
-report-card comments and a personal account).
+covered the check. The lesson's HR example (since M11: one policy gap, a
+shared Skill the policy doesn't mention) uses a situation no 6.3 question
+uses; the earlier "one audit, two gaps" example repeated q-6.3-06's shape.
 
 Choices worth a reviewer's look:
 
@@ -258,10 +258,24 @@ Choices worth a reviewer's look:
   item relies only on review before the decision, which is good practice
   either way.
 - q-6.3-04 d is the one stock trap in 6.3 ("a more capable model").
-- q-6.3-06 b: the policy says staff "may use" the work account. Some
-  readers will read that as "only". The stem gives no "only", and the
-  `why` says so.
-- The lesson's HR example suggests a rule that "the employee is told AI
-  helped" on a disciplinary letter. That follows the Usage Policy's
-  disclosure requirement for disciplining a worker; the organization may
-  word it differently.
+- q-6.3-06 b: since M11 the stem says the policy "says nothing about
+  personal accounts", so the answer no longer depends on reading "may use"
+  as "only".
+
+## M11 fixes (2026-12-12)
+
+Sources re-read: the exam guide (Domain 6), the Usage Policy effective
+Dec 8, 2026 (High-risk Use Case Requirements), and the Google Drive
+connector docs page. APP_VERSION 0.8.1.
+
+| Item | Fix |
+|---|---|
+| l-6.1-01 | `plainWords`, question 2: dropped "Internal drafts and summaries that aren't the decision itself are outside that rule." The high-risk rule covers recommendations that screen, rank, evaluate or decide something about a specific person, even internal ones (q-6.3-03 already treats candidate summaries that way). New text: internal recommendations of that kind are included; general information, and drafts that don't screen, rank, evaluate or decide anything about a person (such as interview questions written from a job description), are outside it. |
+| q-6.1-02 | The annual report is "published", not "approved", in the stem, option a, the `why`s and the takeaway, so nobody reads it as unreleased results. |
+| q-6.2-05 | The right answer relied on naming files keeping Claude out of the rest of the folder, which the docs don't confirm. Now the documented move: pick the route plans and maintenance logs from Drive yourself and attach only those. The stem says they are Google Docs and Sheets (the picker lists those). New `why` and takeaway; the wrong options' `why`s still fit. |
+| l-6.3-01 | HR example "one audit, two gaps" repeated q-6.3-06's situation and was close to q-6.3-05. Replaced with "a shared Skill the policy doesn't mention": one policy gap, in a situation no 6.3 question uses. |
+| q-6.3-06 | Stem adds "It says nothing about personal accounts." so option b doesn't depend on reading "may use" as "only". |
+
+Review flags: every D1–D6 lesson, question and mission is `reviewed: true`
+except the five items above, which stay `reviewed: false` until the next
+master review.
