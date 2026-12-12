@@ -101,7 +101,9 @@ Added on 2026-12-12 (M14, Domain 3).
   "works on". — l-3A-01, q-3A-06
 - **Med.** `paths` is the only frontmatter field read from a rule; other keys
   are ignored silently, and bad YAML makes the rule load as if it had no
-  `paths`. — q-3A-02
+  `paths`. — l-3A-01 (no question depends on it since M15)
+- **Med.** `paths` takes several patterns (a YAML list or a comma-separated
+  string) and the rule loads when a file matches any of them. — q-3A-02
 - **Low.** Glob semantics: `*` stays in one folder, `**` any depth; brace
   expansion allowed. — q-3A-06, l-3A-01
 
