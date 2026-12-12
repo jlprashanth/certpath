@@ -10,7 +10,7 @@
       "reviewed": false,
       "sections": {
         "inShort": "Sort every proposed use like a traffic light: green is fine, amber is fine only with safeguards you can name, and red means don't. Write one line saying why, so others can follow your call.",
-        "plainWords": "Before a new use of Claude becomes a habit, sort it into one of three outcomes and write down why:\n• Appropriate: a task Claude does well, with the usual check. Drafting, summarizing, brainstorming and analysis for your own team usually land here.\n• Appropriate with safeguards: fine only if named protections are in place, such as a qualified person who reviews and decides, telling people AI was involved, removing personal data, or limiting what a tool can do.\n• Not appropriate: no safeguard makes it acceptable, because the Usage Policy or your organization's policy rules it out.\n\nFour questions get you there:\n1. Does the task suit Claude? Drafting, summarizing and sorting are strong fits. Work nobody can check, or where one error does serious harm, needs a person in charge.\n2. Does it decide something about a person? Anthropic's Usage Policy (anthropic.com/legal/aup) treats decisions about people's jobs, pay, performance, admission to education, housing, credit, insurance, health care and legal matters as high-risk. There, a qualified person must really review the output, with the power to change it, before it's used, and the person affected must be told AI was involved. Internal drafts and summaries that aren't the decision itself are outside that rule.\n3. What will it touch? Which data, and which tools. For a third-party Skill or connector, ask who made it and what it can reach or run. Skills that colleagues share, or that you upload, aren't reviewed by Anthropic and can carry scripts, so read the files first and look for anything that sends data elsewhere. A connector acts with your account's access: check its label (Verified, Community or Custom) and the permissions it asks for, and turn off what you don't need.\n4. Do the Usage Policy and your organization's policy allow it? The Usage Policy rules out, for example, fake reviews, posing as a real person, secretly scoring people's trustworthiness, and inferring people's emotions except for medical or safety reasons.\n\nThe written reason matters. \"Amber: Claude drafts, the panel decides, candidates are told\" lets the next person check your call.",
+        "plainWords": "Before a new use of Claude becomes a habit, sort it into one of three outcomes and write down why:\n• Appropriate: a task Claude does well, with the usual check. Drafting, summarizing, brainstorming and analysis for your own team usually land here.\n• Appropriate with safeguards: fine only if named protections are in place, such as a qualified person who reviews and decides, telling people AI was involved, removing personal data, or limiting what a tool can do.\n• Not appropriate: no safeguard makes it acceptable, because the Usage Policy or your organization's policy rules it out.\n\nFour questions get you there:\n1. Does the task suit Claude? Drafting, summarizing and sorting are strong fits. Work nobody can check, or where one error does serious harm, needs a person in charge.\n2. Does it decide something about a person? Anthropic's Usage Policy (anthropic.com/legal/aup) treats decisions about people's jobs, pay, performance, admission to education, housing, credit, insurance, health care and legal matters as high-risk. There, a qualified person must really review the output, with the power to change it, before it's used, and the person affected must be told AI was involved. That includes internal recommendations that screen, rank, evaluate or decide something about a specific person. General information, and drafts that don't screen, rank, evaluate or decide anything about a person (such as interview questions written from a job description), are outside it.\n3. What will it touch? Which data, and which tools. For a third-party Skill or connector, ask who made it and what it can reach or run. Skills that colleagues share, or that you upload, aren't reviewed by Anthropic and can carry scripts, so read the files first and look for anything that sends data elsewhere. A connector acts with your account's access: check its label (Verified, Community or Custom) and the permissions it asks for, and turn off what you don't need.\n4. Do the Usage Policy and your organization's policy allow it? The Usage Policy rules out, for example, fake reviews, posing as a real person, secretly scoring people's trustworthiness, and inferring people's emotions except for medical or safety reasons.\n\nThe written reason matters. \"Amber: Claude drafts, the panel decides, candidates are told\" lets the next person check your call.",
         "examples": [
           {
             "title": "QA: three uses before a release",
@@ -37,7 +37,7 @@
       "skillId": "6.2",
       "title": "Sort it, then strip it: data before it goes anywhere",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Treat data like mail: check its label before you send it, and send only what the reader needs. Names and other details that point to a person come out, or become codes, before anything is uploaded.",
         "plainWords": "Two steps come before any upload, paste or connector search.\n\n1. Classify. Use your organization's labels, such as public, internal, confidential and restricted. Personal data (names, contact details, ID numbers, pay, health, performance) and clients' confidential material usually sit in the higher classes. Your policy says which classes may go into which tools, and through which account: a work account and a personal account can fall under very different rules. If you don't know the class, find out before you share.\n\n2. Minimize. Send only what the task needs:\n• Remove direct identifiers: names, emails, phone numbers, addresses, ID numbers.\n• Replace them with codes (Customer 014) when you need to tell records apart, and keep the key that links codes to people outside Claude.\n• Generalize: a region instead of an address, an age band instead of a birth date.\n• Read the free text. Comments and notes mention names, job titles and events that point to one person.\n• Watch small groups. \"The only night-shift supervisor in Leeds\" is a person, even without a name. Merge groups that are too small, or leave them out.\n\nThis matters most for code-run analysis, because the whole file is uploaded. De-identify it first: asking Claude to anonymize it after upload means the data has already been shared.\n\nThen use memory and incognito on purpose, as your policy says. A chat with memory turned off (in the + menu) stays out of memory but stays in your history. An incognito chat isn't saved to your history or memory. Neither changes what you disclosed: the content was still sent, and on Team and Enterprise plans incognito chats are still kept under the organization's retention rules. By default, memory doesn't save sensitive topics such as health unless you turn that on. How long data is kept, and how it may be used, depends on your account and its settings, so check your organization's policy.",
@@ -78,9 +78,9 @@
             "why": "Claude's defaults reflected one narrow group, and nobody checked who was missing. Asking for variety on purpose, and making the check routine, fixes it for every later test plan too."
           },
           {
-            "title": "HR: one audit, two gaps",
-            "body": "Situation: an audit finds (1) a recruiter pasted a candidate's full CV, home address included, although the policy says to remove contact details first; and (2) a manager used Claude to draft a disciplinary letter, and the policy says nothing about AI and disciplinary letters.\n\nGood move: treat (1) as a training gap and walk recruiters through the rule with a before-and-after CV. Treat (2) as a policy gap: HR's policy owner adds a rule, such as \"HR reviews any AI-drafted disciplinary letter, and the employee is told AI helped\", and announces it.",
-            "why": "The first rule existed but wasn't applied, so people need help using it. The second case had no rule at all, so training would have had nothing to teach."
+            "title": "HR: a shared Skill the policy doesn't mention",
+            "body": "Situation: HR's AI policy covers what staff may paste into Claude and who reviews letters to employees. It says nothing about Skills. A coordinator installed a colleague's shared \"offer letter\" Skill, and two managers disagree about whether that was allowed.\n\nGood move: treat it as a policy gap. HR's policy owner decides and writes the rule down, for example \"The HR systems lead checks any shared Skill before anyone installs it\", and announces it. Until then, the coordinator stops using the Skill.",
+            "why": "A careful reader of the policy couldn't have known what to do, so retraining the coordinator would teach nothing and blame them for a rule that didn't exist. Writing the rule answers the question for everyone."
           },
           {
             "title": "Marketing: customer quotes nobody said",
@@ -128,25 +128,25 @@
       "takeaway": "Classify the use, not the tool: content that pretends to come from people who don't exist is not appropriate, whatever the safeguards.",
       "difficulty": 1,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.1-02",
       "skillId": "6.1",
-      "stem": "A communications officer wants Claude to turn the company's approved annual report into a one-page, plain-language summary for the staff intranet. The officer will check it against the report before it's published. How should this use be classified?",
+      "stem": "A communications officer wants Claude to turn the company's published annual report into a one-page, plain-language summary for the staff intranet. The officer will check it against the report before it's published. How should this use be classified?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Appropriate: internal drafting from an approved source, with the usual check against the report.",
+          "text": "Appropriate: internal drafting from a published source, with the usual check against the report.",
           "correct": true,
-          "why": "Correct. Summarizing suits Claude, the source is approved, nobody's personal data is involved, and the officer's check covers the risk of a wrong figure. Nothing here calls for extra safeguards."
+          "why": "Correct. Summarizing suits Claude, the report is already published, nobody's personal data is involved, and the officer's check covers the risk of a wrong figure. Nothing here calls for extra safeguards."
         },
         {
           "id": "b",
           "text": "Appropriate with safeguards: legal must approve it first, since it summarizes financial results.",
           "correct": false,
-          "why": "The figures come from a report that's already approved. A check against that report is the right control; legal review of an internal summary is out of proportion."
+          "why": "The figures come from a report that's already published. A check against that report is the right control; legal review of an internal summary is out of proportion."
         },
         {
           "id": "c",
@@ -161,7 +161,7 @@
           "why": "The report holds no personal data that this task needs protected. A safeguard should answer a real risk, not be added out of habit."
         }
       ],
-      "takeaway": "Not every use needs extra safeguards: internal drafting from an approved source, with the usual check, is appropriate.",
+      "takeaway": "Not every use needs extra safeguards: internal drafting from a published source, with the usual check, is appropriate.",
       "difficulty": 1,
       "source": "Use-case appropriateness",
       "reviewed": false
@@ -200,7 +200,7 @@
       "takeaway": "Judge a third-party connector by who made it and what it can reach or do, and grant only the access the task needs.",
       "difficulty": 2,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.1-04",
@@ -242,7 +242,7 @@
       "takeaway": "Write the reason with the outcome: decisions about people need a qualified reviewer and disclosure, and anything that breaks people's trust is out.",
       "difficulty": 2,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.1-05",
@@ -278,7 +278,7 @@
       "takeaway": "When a use decides something about a person, the safeguards are a qualified person who decides and telling the person AI was involved.",
       "difficulty": 3,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.1-06",
@@ -320,7 +320,7 @@
       "takeaway": "Before trusting a third-party Skill, find out who made it and what it can reach or run; anything that sends confidential data to an unknown party is out.",
       "difficulty": 3,
       "source": "Use-case appropriateness",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-01",
@@ -356,7 +356,7 @@
       "takeaway": "Classify data before choosing protections: public information needs no anonymizing; personal and confidential data does.",
       "difficulty": 1,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-02",
@@ -392,7 +392,7 @@
       "takeaway": "Incognito changes what's kept, not what's disclosed: classify the data and follow policy before sharing it.",
       "difficulty": 1,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-03",
@@ -434,7 +434,7 @@
       "takeaway": "Removing names isn't enough: read the free text and merge small groups before data goes in for analysis.",
       "difficulty": 2,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-04",
@@ -470,19 +470,19 @@
       "takeaway": "Choose memory controls to fit the policy: memory off keeps a chat out of memory but in history; incognito keeps it out of both.",
       "difficulty": 2,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.2-05",
       "skillId": "6.2",
-      "stem": "An operations manager wants Claude, with the Google Drive connector on, to summarize \"everything in the Fleet folder\" for a new colleague. The folder holds route plans and maintenance logs, plus scans of drivers' licenses and their medical certificates. The company's policy classifies driver ID and health documents as restricted and doesn't allow them in AI tools. What is the best approach?",
+      "stem": "An operations manager wants Claude, with the Google Drive connector on, to summarize \"everything in the Fleet folder\" for a new colleague. The folder holds route plans and maintenance logs in Google Docs and Sheets, plus scans of drivers' licenses and their medical certificates. The company's policy classifies driver ID and health documents as restricted and doesn't allow them in AI tools. What is the best approach?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Name the route plans and maintenance logs in the request, and leave the restricted files out of it.",
+          "text": "Pick the route plans and maintenance logs from Drive yourself, and attach only those to the chat.",
           "correct": true,
-          "why": "Correct. Claude reads what the request points it at, within the manager's access. Naming the files the summary needs keeps restricted documents out of the chat, which is what the policy requires."
+          "why": "Correct. Besides letting Claude search Drive, you can pick specific files yourself and attach them to the chat. Attaching only the files the summary needs, instead of letting Claude search the folder, keeps the restricted documents out of the chat, which is what the policy requires."
         },
         {
           "id": "b",
@@ -503,7 +503,7 @@
           "why": "Deleting the chat afterward doesn't change what was read during it. The policy rules out the restricted files going into the tool at all."
         }
       ],
-      "takeaway": "With a connector, classification decides what you point Claude at: name the files the task needs and leave restricted ones out.",
+      "takeaway": "With a connector, classification decides what Claude gets: pick the files the task needs yourself, and don't let it search where restricted files are.",
       "difficulty": 3,
       "source": "Data protection in practice",
       "reviewed": false
@@ -548,7 +548,7 @@
       "takeaway": "Follow both parts of a data rule: the approved account, and only the fields the task needs.",
       "difficulty": 3,
       "source": "Data protection in practice",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-01",
@@ -584,7 +584,7 @@
       "takeaway": "If the policy doesn't cover the case, it's a policy gap: the owner decides, writes the rule and tells people.",
       "difficulty": 1,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-02",
@@ -620,7 +620,7 @@
       "takeaway": "When a clear rule wasn't followed, correct the work and find out why the step was missed; a new rule isn't the answer.",
       "difficulty": 1,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-03",
@@ -662,7 +662,7 @@
       "takeaway": "Spot bias by comparing outputs across groups; fix it with the same criteria for everyone and a person who checks before decisions.",
       "difficulty": 2,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-04",
@@ -698,7 +698,7 @@
       "takeaway": "If the policy already covers it, a lapse is a training gap: help people apply the rule and build the check into the work.",
       "difficulty": 2,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-05",
@@ -734,12 +734,12 @@
       "takeaway": "When a case has both a policy gap and a training gap, fix both: write the missing rule and help people apply the existing one.",
       "difficulty": 3,
       "source": "Policy, ethics, and diligence",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-6.3-06",
       "skillId": "6.3",
-      "stem": "A school district's AI policy says: staff may use the district's Claude work account for lesson planning and letters to families; student names and records must not be entered into any AI tool; and AI-drafted messages to families must be reviewed by the sender. A usage review finds teachers pasting report-card comments with students' full names to get help rewording them, and one teacher planning lessons on a personal Claude account. Letters to families are being reviewed as required. Which TWO conclusions are right? (Select TWO.)",
+      "stem": "A school district's AI policy says: staff may use the district's Claude work account for lesson planning and letters to families; student names and records must not be entered into any AI tool; and AI-drafted messages to families must be reviewed by the sender. It says nothing about personal accounts. A usage review finds teachers pasting report-card comments with students' full names to get help rewording them, and one teacher planning lessons on a personal Claude account. Letters to families are being reviewed as required. Which TWO conclusions are right? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
@@ -800,7 +800,7 @@
         "I checked at least one call against the Usage Policy myself"
       ],
       "safetyNote": "This is a paper exercise with one short chat. Use only the made-up company and names in the steps. Don't post reviews, send emails or connect any connector for this mission, and keep prompts short.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-6.2-01",
@@ -823,7 +823,7 @@
         "I uploaded only the de-identified file and checked one figure by hand"
       ],
       "safetyNote": "Use only the made-up rows above, never real feedback or real names. Even with made-up data, practice the real habit: de-identify before uploading. Keep prompts short, and delete the files and the chat afterward.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-6.3-01",
@@ -845,7 +845,7 @@
         "Each fix names an owner"
       ],
       "safetyNote": "Use only the made-up company, policy and observations above. Don't paste your organization's real policy or real usage records. Keep prompts short.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

@@ -356,7 +356,7 @@
       "takeaway": "When you need a particular angle, give Claude the role or point of view to take and what to look for.",
       "difficulty": 3,
       "source": "Prompt construction",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.2-01",
@@ -548,7 +548,7 @@
       "takeaway": "In multi-step work, check results at the handover points, and shape each step's prompt for its kind of task.",
       "difficulty": 2,
       "source": "Task decomposition and sequencing",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.2-06",
@@ -620,7 +620,7 @@
       "takeaway": "If the request hasn't changed, the result won't change much either: fix the gap, don't just regenerate.",
       "difficulty": 1,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-02",
@@ -734,7 +734,7 @@
       "takeaway": "When a chat keeps building on an early mistake, restart with a prompt that carries over what's worth keeping; iterate when the chat is on track.",
       "difficulty": 3,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1.3-05",
