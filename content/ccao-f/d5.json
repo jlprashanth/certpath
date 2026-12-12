@@ -1,7 +1,291 @@
 {
   "schemaVersion": 1,
   "domainId": "d5",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-5.1-01",
+      "skillId": "5.1",
+      "title": "Instruction, knowledge or Skill?",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Setting up a Project is like setting up a desk for a new hire: a note on how to work (instructions), a shelf of reference files (knowledge), and a playbook they can take anywhere (a Skill). Put each thing where it does its job, and give unrelated work its own desk.",
+        "plainWords": "For each requirement in a Project, ask what kind of thing it is:\n• Instructions: how Claude should behave in every chat in this Project. The audience, the tone, the format, the rules, and what to do when something is missing. Short, and always on.\n• Knowledge: reference material Claude draws facts from, such as the policy, the price list, the glossary or the approved template. Give files clear names.\n• Skill: a procedure or format that should run the same way wherever the task comes up, for you and for anyone you share it with. A Skill loads when a request matches what it's for, so it suits a task that comes up in several Projects, or only now and then in this one. It can carry a script too, and needs code execution turned on.\n• This time's data and ask: neither of these. They go in the request.\n\nMemory has a scope too. Each Project keeps its own memory. In a Project, Claude uses that Project's memory plus your memory from chats outside Projects, but not other Projects' memory. If a Project's work should stay fully apart, turn off \"Use account memory\" in the Project's memory settings. For one chat that shouldn't shape the Project, such as a what-if, turn Memory off in the + menu before your first message. Incognito chats aren't available inside Projects.\n\nKeep unrelated work apart. If two jobs have different audiences, rules or sources, give each its own Project. Otherwise the instructions fill up with \"if this, then that\", and Claude may mix up which files and rules apply.\n\nThis describes classic Projects. A newer version of Projects (in beta) works differently, and menus vary between versions of claude.ai.",
+        "examples": [
+          {
+            "title": "QA: a Project for writing test cases",
+            "body": "Situation: a QA lead sets up a Project to turn user stories for the online checkout into test cases. The team writes test cases for three other products too, in their own Projects, and wants the same table everywhere.\n\nGood move:\n• Instructions: \"Readers are manual testers. If a story doesn't say what should happen, list it under Questions for the product owner instead of guessing.\"\n• Knowledge: the checkout business rules, named \"Checkout rules – v3, current\".\n• Skill: the test-case table (ID, steps, expected result, priority) and how to fill it in, shared with the team.",
+            "why": "Each piece sits where it does its job. The rules Claude needs as facts are in knowledge, this product's behavior is in the instructions, and the table every product uses lives once, in a Skill, instead of being copied into four Projects."
+          },
+          {
+            "title": "HR: two jobs, two Projects",
+            "body": "Situation: an HR advisor uses one Project for job ads and for replies to employee grievances. The ads start to sound stiff and cautious, and a grievance reply picks up upbeat recruiting phrases.\n\nGood move: split it. \"Job ads\" gets the employer brand guide and a lively tone. \"Employee relations replies\" gets the grievance policy and a formal tone, with \"Use account memory\" turned off so the case details stay in that Project.",
+            "why": "The two jobs have different readers, rules and sources. Separate Projects stop instructions and files from one job bleeding into the other."
+          },
+          {
+            "title": "Operations: a what-if that shouldn't stick",
+            "body": "Situation: an operations planner keeps the weekly delivery schedule in a Project, with memory on. They want to explore a made-up case, \"what if the north depot closes for a month?\", without the Project treating it as fact later.\n\nGood move: start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
+            "why": "That chat doesn't use or add to the Project's memory, so the pretend closure won't turn up in next week's schedule. An incognito chat isn't an option inside a Project."
+          }
+        ],
+        "ruleOfThumb": "How Claude should act: instructions. What Claude should know: knowledge. A procedure to run the same way anywhere: a Skill. This time's data: the request. One Project per workstream.",
+        "commonTrap": "Putting everything in the instructions: the full policy, the price list and the report procedure. The instructions get long and start to contradict each other, facts are harder to update, and the procedure can't be reused elsewhere. The other trap is one big Project for unrelated work, where one job's rules and files leak into the other."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-5.1-01",
+      "skillId": "5.1",
+      "stem": "A school office sets up a Project to draft replies to parents' emails. Its knowledge already holds the term calendar and the school's policies. The office manager wants every reply written in plain, friendly language, in short paragraphs, and signed \"Riverside School Office\". Where should this requirement go?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In the Project's instructions, which apply to every chat in the Project.",
+          "correct": true,
+          "why": "Correct. Tone, format and sign-off are about how Claude should behave every time, which is what Project instructions are for."
+        },
+        {
+          "id": "b",
+          "text": "In a Skill, so the reply style loads whenever someone asks for a parent email.",
+          "correct": false,
+          "why": "A Skill suits a procedure reused in many places or needed only now and then. This is how one Project should always behave, so the instructions are the simpler, always-on home."
+        },
+        {
+          "id": "c",
+          "text": "In the Project's knowledge, as a sample reply for Claude to copy the style from.",
+          "correct": false,
+          "why": "A sample can help with tone, but knowledge is reference material, not a rule. Claude may copy the sample's content, and the sign-off and paragraph length aren't stated anywhere."
+        },
+        {
+          "id": "d",
+          "text": "In the office manager's own instructions in Settings, because they set up the Project.",
+          "correct": false,
+          "why": "Those apply to all of the manager's own chats, including unrelated ones, and anyone else using the Project wouldn't get them."
+        }
+      ],
+      "takeaway": "How Claude should behave in every chat of a Project (audience, tone, format, sign-off) goes in the Project's instructions.",
+      "difficulty": 1,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-02",
+      "skillId": "5.1",
+      "stem": "A communications manager uses one Project for two jobs: the monthly staff newsletter and statements to the press. Its instructions now hold rules for both, and its knowledge holds old newsletters alongside the media guidelines. Newsletter items have started to sound like legal statements, and a press statement included an in-joke from the newsletter. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the work into two Projects, each with only its own instructions and knowledge.",
+          "correct": true,
+          "why": "Correct. The jobs have different readers, rules and sources. Separate Projects mean each chat loads only what belongs to its job."
+        },
+        {
+          "id": "b",
+          "text": "Add a line to the instructions: \"Never mix the style of newsletters and press statements.\"",
+          "correct": false,
+          "why": "Claude would still have both sets of rules and files in every chat. One more line doesn't separate them, and it makes the instructions longer."
+        },
+        {
+          "id": "c",
+          "text": "Start each chat by saying which job it's for, so Claude applies the right set of rules.",
+          "correct": false,
+          "why": "This helps a little, but both jobs' instructions and files still load in every chat, and anyone who forgets to say it gets the mix."
+        },
+        {
+          "id": "d",
+          "text": "Remove the old newsletters from the knowledge, since they are where the in-jokes come from.",
+          "correct": false,
+          "why": "That treats one symptom. The newsletter still needs its examples, and the two jobs' instructions still clash in one place."
+        }
+      ],
+      "takeaway": "Unrelated workstreams with different audiences, rules and sources each get their own Project.",
+      "difficulty": 1,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-03",
+      "skillId": "5.1",
+      "stem": "A marketing team is configuring a Project for this quarter's product launch emails and has listed five requirements, each with a proposed place in the setup. Which TWO placements are right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The approved product fact sheet for the launch goes in the Project's knowledge.",
+          "correct": true,
+          "why": "Correct. It's reference material Claude should draw facts from in every launch email."
+        },
+        {
+          "id": "b",
+          "text": "\"If a price or date isn't in the fact sheet, write [CHECK] so someone confirms it\" goes in the instructions.",
+          "correct": true,
+          "why": "Correct. A rule for what to do when information is missing applies every time, so it belongs in the standing instructions."
+        },
+        {
+          "id": "c",
+          "text": "The company-wide email layout, which every department uses in its own Projects, goes in this Project's instructions.",
+          "correct": false,
+          "why": "A format used the same way across many Projects fits a Skill, which loads wherever the task comes up. Copying it into each Project's instructions leaves many copies to keep in step."
+        },
+        {
+          "id": "d",
+          "text": "Last week's open and click rates go in the instructions, so Claude always takes them into account.",
+          "correct": false,
+          "why": "These figures change every week. This time's data belongs in the request; standing instructions hold what stays the same."
+        },
+        {
+          "id": "e",
+          "text": "The list of banned words goes into memory, by telling Claude once in a chat to remember it.",
+          "correct": false,
+          "why": "Memory is background picked up from chats, not a dependable rule list. Banned words need to be written down in the instructions or the knowledge."
+        }
+      ],
+      "takeaway": "Facts to draw on go in knowledge, always-on rules in instructions, procedures reused across Projects in a Skill, and this week's data in the request.",
+      "difficulty": 2,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-04",
+      "skillId": "5.1",
+      "stem": "An HR business partner keeps next year's workforce plan in a Project, with memory on. Before a leadership offsite, they want to explore a scenario in which the Denver office closes, without the Project treating the closure as part of the plan in later chats. What should they do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
+          "correct": true,
+          "why": "Correct. A Project chat started with memory off doesn't use or add to the Project's memory, so the scenario stays in that one chat."
+        },
+        {
+          "id": "b",
+          "text": "Open an incognito chat in the Project, as it keeps the scenario out of memory and chat history.",
+          "correct": false,
+          "why": "Incognito chats work only outside Projects. Inside the Project, turning memory off for the one chat does this job."
+        },
+        {
+          "id": "c",
+          "text": "Explore the scenario in a normal Project chat, then delete that chat once the offsite is over.",
+          "correct": false,
+          "why": "Deleting a chat doesn't remove memory that was already saved from it, so the closure could still turn up later."
+        },
+        {
+          "id": "d",
+          "text": "Turn off \"Use account memory\" in the Project's settings before starting on the scenario.",
+          "correct": false,
+          "why": "That stops the Project from using your memory from chats outside it. The scenario chat would still add to the Project's own memory."
+        }
+      ],
+      "takeaway": "To keep one chat from shaping a Project's memory, turn memory off for that chat before the first message; incognito isn't available inside Projects.",
+      "difficulty": 2,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-05",
+      "skillId": "5.1",
+      "stem": "An education program manager runs two workstreams: grant applications to outside funders, and training materials for the district's own teachers. Both draw on the same strategic plan and literacy data, but they have different audiences, tone and rules. A colleague suggests one Project for both, since the sources overlap. What is the best setup?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Two Projects, each with its own instructions, and the shared plan and data added to both.",
+          "correct": true,
+          "why": "Correct. Shared sources don't make two workstreams the same. Separate Projects keep each audience's rules apart; the cost is updating the plan and data in two places when they change."
+        },
+        {
+          "id": "b",
+          "text": "One Project holding the shared files, with instructions that say which rules apply to grants and which to training.",
+          "correct": false,
+          "why": "Both sets of rules load in every chat, and Claude has to work out which applies each time, so the two can blur."
+        },
+        {
+          "id": "c",
+          "text": "One Project for the shared files, with separate chats for grants and for training to keep them apart.",
+          "correct": false,
+          "why": "Chats don't have their own instructions. Every chat in a Project gets the same instructions and knowledge, so the workstreams aren't really separated."
+        },
+        {
+          "id": "d",
+          "text": "One Project with memory turned off, since memory is what lets two workstreams mix.",
+          "correct": false,
+          "why": "Memory is only one way work mixes. The instructions and knowledge for both jobs would still sit in the same Project."
+        }
+      ],
+      "takeaway": "Separate Projects by audience and rules, not by sources; the same file can sit in more than one Project.",
+      "difficulty": 3,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-06",
+      "skillId": "5.1",
+      "stem": "An operations manager is configuring a Project for monthly supplier scorecards. The same Project is also used for routine emails to the same suppliers. Which TWO requirements are better handled by a Skill than by the Project's instructions or knowledge? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The scoring method, with its weighted-score script, which regional teams will also use in their own Projects.",
+          "correct": true,
+          "why": "Correct. A procedure with a script, reused across several Projects, is what a Skill is for: one version, the same everywhere."
+        },
+        {
+          "id": "b",
+          "text": "The step-by-step scorecard procedure, so that it loads only when a scorecard is being made.",
+          "correct": true,
+          "why": "Correct. A Skill loads when a request matches it, so the email chats aren't cluttered with scorecard steps that instructions would load every time."
+        },
+        {
+          "id": "c",
+          "text": "The current supplier list and each supplier's contract terms, including delivery targets and penalty clauses.",
+          "correct": false,
+          "why": "These are reference facts Claude draws on. They belong in knowledge, where they're easy to update."
+        },
+        {
+          "id": "d",
+          "text": "Everything written here is for the operations leadership team: short, plain and free of jargon.",
+          "correct": false,
+          "why": "This applies to every chat in the Project, scorecards and emails alike, which is what instructions are for."
+        },
+        {
+          "id": "e",
+          "text": "This month's delivery figures for each supplier, which the warehouse exports at the end of the month.",
+          "correct": false,
+          "why": "They change every month, so they come with each request, or from a connector, not from a stored setup."
+        }
+      ],
+      "takeaway": "Use a Skill for a procedure that should run the same way wherever it's needed, or only when that task comes up; keep always-on rules in instructions and reference facts in knowledge.",
+      "difficulty": 3,
+      "source": "Project configuration",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-5.1-01",
+      "skillId": "5.1",
+      "title": "Build a small Project and test an edge case",
+      "goal": "Set up a Project with instructions and one knowledge file for a made-up event, then test it with a question the file can't answer.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: fair replies\".",
+        "Set its instructions: \"You draft short replies to public questions about the Riverside Community Fair. Readers are members of the public. Plain, friendly words, at most 80 words. Use only the fact sheet in this Project's knowledge. If the fact sheet doesn't answer the question, say you'll check with the organizers. Don't guess.\"",
+        "Make a text file called \"Fair fact sheet – current.txt\" with these made-up facts: \"Riverside Community Fair. Saturday, June 6, 10 a.m. to 4 p.m., Riverside Park. Free entry. Dogs on leashes welcome. Food stalls take cash and cards. Parking at the Park Street lot, $5.\" Add it to the Project's knowledge.",
+        "Start a chat in the Project and send: \"Is the fair free, and can I bring my dog?\" Check that the reply uses only the fact sheet.",
+        "Now the edge case. In a new chat in the Project, send: \"Is there wheelchair access to the main stage?\" The fact sheet doesn't say. Did Claude say it would check, or did it guess?",
+        "If it guessed, make the missing-information line in the instructions more specific, start a new chat and send the same question. Compare the two replies.",
+        "Write two lines: which requirement you put in the instructions and which in the knowledge, and what you would turn into a Skill if you had to answer questions for ten different events."
+      ],
+      "checklist": [
+        "I put how Claude should behave in the instructions and the facts in the knowledge",
+        "I tested a normal question and one the file can't answer",
+        "I fixed the instructions if Claude guessed, and checked the fix",
+        "I named one thing that would suit a Skill"
+      ],
+      "safetyNote": "Use only the made-up fair details in the steps. Don't add real event plans, names or anything confidential. Keep prompts short, and delete the practice Project when you're done.",
+      "reviewed": false
+    }
+  ]
 }

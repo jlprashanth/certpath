@@ -1,0 +1,146 @@
+# Authoring notes — CCAO-F Domain 5 (Configuration and Knowledge Management)
+
+Written on 2026-12-12 (milestone M9). Every new item is `reviewed: false`
+until an independent review session or the owner's master review checks it.
+
+## Sources read
+
+**Official exam guide v1.1, effective 2026-12-07** (`officialGuideUrl`), read
+in full for Domain 5:
+
+- **Project Configuration:** Project configuration for a defined recurring
+  use case: instructions, knowledge sources, Skills and scoped memory;
+  choosing among instruction, knowledge source and Skill for each
+  requirement; keeping unrelated workstreams isolated.
+- **Connector and Knowledge Management:** connecting sources such as Google
+  Drive and Gmail; upload-versus-connector trade-offs; curating uploads;
+  keeping connected knowledge current, relevant and free of noise.
+- **Persistent-Instruction Design:** Project instructions and other
+  persistent instructions; the division of labor between persistent
+  instructions and per-request prompts; anticipating the use cases and
+  constraints that keep outputs uniform.
+- **Configuration Lifecycle and Degradation:** an established configuration
+  whose output quality has shifted; instructions, knowledge freshness, Skill
+  versions and accumulated memory; attributing the degradation to the
+  responsible layer and restoring performance.
+
+Also read: Section 1 and 2 ("configure Claude for repeatable use";
+"designing, configuring, and maintaining repeatable … workflows"); Section 3
+(the candidate "develop[s] Claude Projects", uses "connectors such as Google
+Drive, Gmail, and calendar, and memory controls including incognito
+chats"); Section 5's rule that items don't need published figures; and
+Section 6 ("configure at least one Project with instructions, knowledge
+sources, and a Skill for a recurring task; connect a workplace data source;
+and review, edit, and delete memories").
+
+**Sample item 2** (Domain 5) was read with its rationale. Its scenario (a
+proposals Project citing a retired pricing schedule and another client's
+terms, with instructions and Skill unchanged) and its wording were not
+reused. Its rationale shapes skill 5.4: each symptom has a signature layer,
+unchanged layers can't explain a change, and a different model or effort
+level "affects reasoning quality, not whether the Project is grounded in
+current, correctly scoped knowledge". No D5 item pairs a stale document with
+another client's memory, which is the sample's pattern.
+
+**Help Center (support.claude.com) and claude.com/docs**, read on
+2026-12-12:
+
+| Page | Used for |
+|---|---|
+| [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) | Projects on all plans; knowledge and instructions; classic Projects can be shared on Team and Enterprise with "Can view" or "Can edit"; the new version of Projects (beta) works as one conversation and can't be shared. |
+| [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) | Instructions apply to all chats in a Project; knowledge is used across all its chats; context isn't shared across chats unless it's in knowledge; "Each project has its own memory"; "Use account memory"; memory off for one chat from the + menu, which in a Project "doesn't use or add to the project's memory". |
+| [Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing) | "Can view" members chat in the Project but can't edit it; sharing shares knowledge and instructions, not chats. |
+| [Use Claude's chat search and memory…](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) | Project memory scope (a Project uses its own memory plus memory from chats outside Projects, not other Projects'); "When a conversation is deleted … memory entries generated from it aren't removed"; review and delete memory in Settings or by telling Claude; incognito only outside Projects. |
+| [Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) | Account-wide instructions in Settings ("Instructions", or "Instructions for Claude" in the older layout) "will be applied to all of your conversations"; Project instructions "only apply to chats within that project"; when to use each, and Skills. |
+| [Retrieval augmented generation (RAG) for projects](https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects) | Large Project knowledge is searched rather than loaded whole; best practice "Use clear, descriptive filenames". Used for the curation advice; no capacity figures are given in the app. |
+| [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills) | Skills are procedures that load when relevant and "work everywhere across Claude"; "Skills vs. projects" (Projects give "static background knowledge that's always loaded"); "Skills vs. custom instructions". |
+| [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Shared Skills are view-only and "recipients automatically get the updated version at next use"; Skills published to an organization stay on the approved version until an update is approved. Basis for the "Skill version" layer in 5.4. |
+| [Skills overview (docs)](https://claude.com/docs/skills/overview) | Claude sees each Skill's name and description and loads the one that fits; Skills need code execution. |
+| [Create custom skills (docs)](https://claude.com/docs/skills/how-to) | When a Skill pays off (a task done repeatedly, the same way every time; a format, checklist or procedure); not for one-off tasks, live data (a connector) or "instructions for every conversation" (personal or Project instructions); "Test after each change". |
+| [Google Drive connector (docs)](https://claude.com/docs/connectors/google/drive) | Each person signs in with their own Google account and Claude reaches only what that account can open; the connector is turned on per conversation; a Drive file picked into a chat is a copy made at that moment; Drive files can be added only to a private Project's knowledge, where content "refreshes from Drive periodically"; Reconnect when access is lost. |
+| [Gmail connector (docs)](https://claude.com/docs/connectors/google/gmail) | Claude searches email "only when your request calls for it", from the connected account, within that account's permissions; on Team and Enterprise an Owner enables it first. |
+| [Get started with connectors (docs)](https://claude.com/docs/connectors/getting-started) | Owners add connectors for an organization and each member connects their own account; "You choose in each conversation whether Claude can use it"; Reconnect. |
+| [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) | Drive option "disabled for shared projects"; Claude mirrors the user's Google permissions. |
+
+## Conflicts and hedges
+
+- **Skills "attached to the Project".** Sample item 2 speaks of a Skill
+  "attached to the Project". The Help Center and docs describe Skills as
+  turned on per account (or provisioned or shared) and loaded when a request
+  matches; they don't describe attaching a Skill to one Project. Items say
+  "the team's Skill" or "a Skill the team uses", never "attached", and
+  l-5.1-01 explains Skills as loading when a request matches.
+- **Do Drive files in a Project stay current?** The Workspace article says
+  Docs added to chats and projects "sync directly from Google Drive, so
+  you're always working with the latest version". The newer Drive connector
+  docs say a file picked into a chat is a copy made at that moment, and a
+  file in a private Project's knowledge "refreshes from Drive periodically".
+  The two Help Center sources differ, and the guide doesn't say. No item
+  depends on how fast Drive files in a Project refresh: "connector" items
+  have Claude read the source in the chat with the connector on, and
+  "upload" items use an uploaded copy. l-5.2-01 says only that Drive files
+  added to a private Project's knowledge refresh "from time to time".
+- **Personal instructions inside Projects.** The personalization article
+  says account instructions apply to "all of your conversations"; it
+  doesn't say which wins when they clash with Project instructions. q-5.3-04
+  relies only on both applying, not on an order of precedence.
+- **Gmail labels.** The Gmail docs say Claude can search and label email;
+  they don't show a label-only search. q-5.2-03 b ("ask Claude to use only
+  that label") relies on ordinary Gmail search, which a reviewer may want to
+  confirm.
+- **Shared Project memory.** The Help Center says each Project has its own
+  memory and that Claude also uses each person's memory from chats outside
+  Projects. It doesn't say how a Project's memory works for several people
+  in a shared Project. Items where only one person sees a stray detail
+  (q-5.4-05) point to *that person's* memory, which the Help Center does
+  support.
+- **Classic vs. new Projects.** Everything here describes classic Projects.
+  l-5.1-01 says the new version (beta) works differently and menus vary.
+  Items that share a Project name a Team plan.
+- **Left out on purpose:** knowledge capacity and RAG figures, file-size
+  limits, prices, usage limits, model versions, styles (the Help Center
+  article couldn't be loaded, so no item relies on it), scheduled tasks and
+  admin-only settings.
+
+## Skill 5.1 — Project configuration
+
+Lesson l-5.1-01, questions q-5.1-01 to q-5.1-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-5.1-01 (the "build a small Project and test an edge
+case" mission).
+
+| Guide topic | Items |
+|---|---|
+| Instructions | q-5.1-01, q-5.1-03 b, q-5.1-06 d; mission steps 2, 5–6 |
+| Knowledge sources | q-5.1-03 a, q-5.1-06 c; lesson QA example; mission step 3 |
+| Skills | q-5.1-03 c, q-5.1-06 a and b; lesson QA example; mission step 7 |
+| Choosing among the three | q-5.1-01, q-5.1-03, q-5.1-06 |
+| Scoped memory | q-5.1-04; lesson HR and operations examples |
+| Keeping workstreams isolated | q-5.1-02, q-5.1-05; lesson HR example |
+
+Overlap check against D1–D4:
+
+- q-1.2-02 sets up a shared Project (policies as knowledge, tone as
+  instructions) for one deliverable. q-5.1-03 and q-5.1-06 instead weigh
+  five requirements, three of them wrong placements, including when a Skill
+  beats instructions.
+- q-3.1-06 picks a shared Skill for summaries written across many Projects.
+  Here a Skill is one of three placements, and q-5.1-06 b adds a reason the
+  D3 item doesn't: a Skill loads only when its task comes up.
+- q-3.3-05 fixes a client mix-up by deleting memory entries and turning off
+  account memory. q-5.1-04 is a different task (a what-if inside one
+  Project) with a different fix (memory off for one chat), and it tests
+  that incognito isn't available in Projects and that deleting a chat
+  leaves its memory behind.
+- No D1–D4 item splits workstreams by audience. q-5.1-05 tests the
+  tempting "the sources overlap, so one Project" argument.
+
+Choices worth a reviewer's look:
+
+- q-5.1-01 c (a sample reply in knowledge) is partly useful. It's wrong as
+  *the* home for a rule about tone and sign-off; the `why` says so.
+- q-5.1-04 d ("Use account memory" off) rests on the Help Center's wording
+  that this keeps the Project's memory separate from account memory. It
+  doesn't stop the chat adding to the Project's own memory.
+- q-5.1-06 b ("loads only when a scorecard is being made") rests on the
+  docs' line that a Skill "loads only when a task matches" and that
+  instructions for every conversation belong in instructions instead.
