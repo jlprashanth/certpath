@@ -36,13 +36,30 @@
       "id": "l-1.2-01",
       "skillId": "1.2",
       "title": "Big jobs: one stage at a time",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "Some work is too big, or too mixed, for one request. \"Research our options, compare them, write a recommendation and draft the email\" asks for four kinds of work at once. Each part gets less attention, and a mistake early on spreads into everything after it.\n\nSplit the work into stages and check each one before you move on. A common order is: plan or outline, then build each part, then polish. Every checkpoint is a chance to fix the direction while it is still cheap.\n\nMatch your approach to the kind of task:\n• Research: say what to find out and ask where each fact comes from.\n• Analysis: give the data and the criteria, and ask Claude to show its work.\n• Drafting: give the audience, tone and length.\n• Brainstorming: ask for many varied ideas, then narrow them down in a follow-up.\n\nFor work that runs over several sittings, use a Project, so your files and standing instructions are there each time.",
-        "ruleOfThumb": "If a request says \"and then\" more than once, it is probably several prompts. Check the output before each next step.",
-        "example": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, in stages:\n1. \"Here are our goals, team size and limits. Suggest three offsite formats with pros and cons.\" Checkpoint: pick one.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: fix the timings.\n3. \"Write a short invitation based on the agreed agenda.\"",
-        "commonTrap": "Splitting the work but not looking at the result between steps. Stages only help if you check each one; otherwise an early mistake still flows through to the end. The opposite trap is breaking a small, simple task into steps it doesn't need."
+        "inShort": "A big job is like cooking a whole dinner: you don't throw everything into one pot. Make one dish at a time, and taste it before you start the next.",
+        "plainWords": "Some work is too big, or too mixed, for one request. \"Research our options, compare them, write a recommendation and draft the email\" asks for four kinds of work at once. Each part gets less attention, and a mistake early on quietly flows into everything after it.\n\nSo split the work into stages and check each one before you move on. A common order is: plan or outline, then build each part, then polish. Each check is your chance to change direction while it's still cheap, before a whole draft rests on it.\n\nDifferent kinds of task need different prompts:\n• Research: say what to find out, and ask where each fact comes from.\n• Analysis: give the data and the criteria, and ask Claude to show its work.\n• Drafting: give the audience, tone and length.\n• Brainstorming: ask for many varied ideas, then narrow them down in a follow-up.\n\nFor work that runs over several sittings or involves several people, use a Project, so your files and standing instructions are there every time.",
+        "examples": [
+          {
+            "title": "Project management: a team offsite",
+            "body": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, in stages:\n1. \"Here are our goals, team size and budget. Suggest three offsite formats with pros and cons.\" Checkpoint: pick one.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: fix the timings.\n3. \"Write a short invitation based on the agreed agenda.\"",
+            "why": "Choosing the format first means the agenda and the invitation build on a decision you made, not one Claude guessed. Fixing the timings before the invitation keeps the two in step."
+          },
+          {
+            "title": "Education: a new three-week unit",
+            "body": "Before: \"Create a three-week unit on persuasive writing for my ninth graders, with lesson plans and a quiz.\"\n\nAfter, in stages:\n1. \"Here are the learning goals and our 45-minute periods. Outline the unit, one line per lesson.\" Checkpoint: cut one lesson and swap the order of two.\n2. \"Write the plan for lesson 1 from the agreed outline.\" Checkpoint: check the timings fit a real period, then repeat for each lesson.\n3. \"Write a ten-question quiz that covers only what the plans teach.\"",
+            "why": "Approving the outline first means every lesson rests on a plan you've checked. Writing the quiz last, from the finished plans, makes sure it tests what was actually taught."
+          },
+          {
+            "title": "Operations: why deliveries run late",
+            "body": "Before: \"Look at this delivery data, tell us why we're late and write a note to the director.\"\n\nAfter, in stages:\n1. \"Here is last quarter's delivery log. Find the main causes of late deliveries and show how you counted them.\" Checkpoint: spot-check two figures against the log.\n2. \"Using only the checked findings, suggest three fixes with pros and cons.\" Checkpoint: pick two.\n3. \"Write a half-page note to the operations director recommending those two fixes.\"",
+            "why": "Checking the numbers before anything is written stops a counting mistake from turning into a confident recommendation. Each stage also gets the prompt it needs: the method for analysis, the reader for the note."
+          }
+        ],
+        "ruleOfThumb": "If a request says \"and then\" more than once, it's probably several prompts. Check each result before you build on it.",
+        "commonTrap": "Splitting the work but not looking at the result between steps. Stages only help if you actually check each one; otherwise an early mistake still flows to the end. The opposite trap is breaking a small, simple job into steps it doesn't need."
       }
     },
     {
