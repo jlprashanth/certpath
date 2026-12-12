@@ -1,7 +1,938 @@
 {
   "schemaVersion": 1,
   "domainId": "d2",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-2A-01",
+      "skillId": "2A",
+      "title": "Tool descriptions, tool sets and tool_choice",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Claude picks a tool by reading its description, the way a new hire picks a form by its label: vague labels mean the wrong form. Say when to use each tool and when not to, and give each agent only the few tools its job needs.",
+        "plainWords": "The description is the main thing Claude uses to choose a tool. With one-line descriptions, two similar tools look the same and Claude guesses. A useful description says:\n• what the tool does and what it returns\n• the input it expects, in what format, with an example query\n• edge cases and limits\n• when to use a similar tool instead\nThe docs suggest at least 3–4 sentences per tool.\n\nOverlap causes misrouting. The guide's example is `analyze_content` and `analyze_document` with near-identical descriptions. Rename and narrow one (`analyze_content` becomes `extract_web_results`, described as web-only), or split a do-everything tool into tools with clear inputs and outputs (`extract_data_points`, `summarize_content`, `verify_claim_against_source`). The docs also suggest grouping closely related actions on one thing (create, review, merge) into one tool with an `action` parameter. Both aim at the same thing: no two tools that look alike.\n\nRead the system prompt too. A keyword rule such as \"if the user says 'report', call generate_report\" creates links you didn't mean and can override a good description.\n\nTool sets: an agent with 18 tools chooses less reliably than one with 4–5, and an agent holding tools outside its role tends to use them (the guide's example: a synthesis agent running web searches). Give each agent the tools its role needs. If one cross-role need comes up often, add one narrow tool for it and send the harder cases through the coordinator. Swap generic tools for constrained ones: instead of `fetch_url`, a `load_document` that accepts only document URLs.\n\n`tool_choice`, as in 4B:\n• `{\"type\": \"auto\"}` (the default): Claude may call a tool or reply in text.\n• `{\"type\": \"any\"}`: Claude must call a tool, and picks which.\n• `{\"type\": \"tool\", \"name\": \"…\"}`: Claude must call that tool. Use it to make one step run first, then return to `auto` in later turns.\n`{\"type\": \"none\"}` turns tools off. The exam expects these options. Today, the docs say the newest models (such as Opus 5.5 and Sonnet 5.5) reject `any` and forced `tool` with an error; there, keep `auto`, say in the prompt when the tool applies, and check in code that the call happened.",
+        "examples": [
+          {
+            "title": "QA: two test tools the agent kept mixing up",
+            "body": "Situation: a QA team's agent has `get_test_case` (\"Gets test info\") and `get_test_run` (\"Gets test results\"). Asked \"Why did TC-1042 fail last night?\", it calls `get_test_case` and answers from the written steps without looking at any run.\n\nGood move: rewrite both descriptions. The new one for runs:\n```json\n{\n  \"name\": \"get_test_run\",\n  \"description\": \"Returns the results of one automated test run: pass or fail for each test case, error messages and screenshots. Input: a run ID such as RUN-88123, or a date (YYYY-MM-DD) for that night's run. Use it for questions about whether, when or why a test passed or failed. It does not return the written test steps; use get_test_case for those.\"\n}\n```",
+            "why": "The description now says what comes back, what input it takes and when to use the other tool, so \"why did it fail\" points to run results."
+          },
+          {
+            "title": "Architect: tool sets for a new support pipeline",
+            "body": "Situation: an architect designs three agents for email support: intake, research and reply writer. The first draft gives all three the same 16 tools, including a generic `http_get` that can fetch any URL.\n\nGood move: intake gets `classify_email` and `get_customer`; research gets `search_kb` and `get_order_history`; the writer gets `draft_reply` and `send_reply`. Research's `http_get` becomes `get_kb_article(article_id)`, which can only load knowledge-base articles.",
+            "why": "Each agent chooses among a few tools that fit its job, and none holds tools it could misuse outside its role. The narrow tool does the one thing research needs, and nothing else."
+          },
+          {
+            "title": "Developer: a pipeline step that must end in a tool call",
+            "body": "Situation: a release bot reads each merged commit and must call either `add_to_changelog` or `skip_commit`. About 1 time in 30 it replies in plain text (\"This looks like a minor refactor…\"), and the pipeline drops the commit.\n\nGood move:\n```python\nreply = client.messages.create(\n    model=MODEL, max_tokens=512,\n    tools=[ADD_TO_CHANGELOG, SKIP_COMMIT],\n    tool_choice={\"type\": \"any\"},\n    messages=messages)\n```\n`any` means Claude must call one of the two tools; it still decides which.",
+            "why": "Plain text is no longer a possible answer, and `skip_commit` gives an honest way out. On models that reject `any`, keep `auto`, say in the prompt that every commit ends in one of the two calls, and treat a reply with no `tool_use` block as a failed step."
+          }
+        ],
+        "ruleOfThumb": "Describe tools so a stranger could choose between them, and give each agent only the tools its job needs.",
+        "commonTrap": "Patching wrong tool picks with keyword rules in the system prompt (\"if the message mentions X, call Y\"). They fire on messages you didn't mean and can override good descriptions. Fix the descriptions first."
+      }
+    },
+    {
+      "id": "l-2B-01",
+      "skillId": "2B",
+      "title": "Tool errors the agent can act on, and MCP servers at the right scope",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A tool error should say what went wrong and whether trying again can help, like a good error message tells a person what to do next. Share team MCP servers in a committed `.mcp.json` with `${VARIABLES}` for secrets; keep personal ones in your own `~/.claude.json`.",
+        "plainWords": "An MCP tool marks a failed call with `isError: true` in its result. The flag alone, or a bare \"Operation failed\", leaves the agent guessing: it may repeat a call that can never work, or give up on one that would work a second later. Put the details in the error's text:\n```json\n{\n  \"errorCategory\": \"transient\",\n  \"isRetryable\": true,\n  \"message\": \"The order service timed out.\"\n}\n```\n`isRetryable` says whether the same call can succeed if tried again. The guide's four kinds of error:\n• transient (timeout, service unavailable): retry.\n• validation (bad input, such as a malformed date): fix the input, then call again.\n• business (a policy says no, such as a final-sale item): don't retry; explain it to the customer. (The guide also writes this as `retriable: false`.)\n• permission (the agent isn't allowed): don't retry; escalate or ask.\n\nA search that ran fine and found nothing is not an error: return a normal result with an empty list. As an error, it makes the agent retry or escalate for nothing.\n\nA subagent retries its own transient errors and passes up only what it can't fix, with what it tried and any partial results.\n\n(Spelling: MCP uses `isError`; the Claude API's `tool_result` block and the Python Agent SDK use `is_error`.)\n\nMCP servers in Claude Code:\n• Project scope: `.mcp.json` at the repository root, committed, so the whole team gets the same servers.\n• User scope: `~/.claude.json`, for personal or experimental servers.\n`claude mcp add --scope project` writes to `.mcp.json`; `--scope user` writes to `~/.claude.json`. Today's docs add a third scope, local (the default): also in `~/.claude.json`, but for one project only.\n\nNever put a secret in `.mcp.json`. Write `${GITHUB_TOKEN}` and let each person set the variable (`${VAR:-default}` adds a fallback).\n\nTools from all configured servers are discovered at connection time and available together. (Today, tool search loads tool names first and full definitions when needed.) If the agent picks a built-in tool over a more capable MCP tool, the MCP tool's description is too thin: say what it can do and what it returns. Use existing community servers for standard systems such as Jira; build your own for team-specific workflows.\n\nResources, unlike tools, expose content to read: issue summaries, a documentation tree, database schemas. A catalog shared as a resource shows what exists without exploratory tool calls.",
+        "examples": [
+          {
+            "title": "QA: a test-data tool whose errors say what to do",
+            "body": "Situation: a test-automation agent creates accounts on a staging system with an MCP tool, `create_test_account`. When the email is already taken, the tool returns \"Operation failed\". The agent sends the identical call five times, then marks the test \"blocked by environment\".\n\nGood move: return the reason and whether a repeat can work.\n```json\n{\n  \"errorCategory\": \"validation\",\n  \"isRetryable\": false,\n  \"message\": \"The email qa-user-17@example.test is already in use. Call again with a different email.\"\n}\n```\nStaging outages now return `\"transient\"` with `isRetryable: true`.",
+            "why": "The agent changes the email instead of repeating a call that can't work, and the test report no longer blames the environment for a data clash."
+          },
+          {
+            "title": "Architect: a community server and a custom one, shared by the team",
+            "body": "Situation: a team wants its agents to read and update Jira tickets and to request sign-off through the team's own release process.\n\nGood move: use an existing community Jira server, and write a small custom server with only `request_signoff` and `get_signoff_status`. Both go in the committed `.mcp.json`, with secrets as variables:\n```json\n{\n  \"mcpServers\": {\n    \"jira\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"<jira-mcp-package>\"],\n      \"env\": {\"JIRA_API_TOKEN\": \"${JIRA_API_TOKEN}\"}\n    },\n    \"signoff\": {\n      \"type\": \"http\",\n      \"url\": \"https://signoff.internal.example/mcp\",\n      \"headers\": {\"Authorization\": \"Bearer ${SIGNOFF_TOKEN}\"}\n    }\n  }\n}\n```",
+            "why": "The standard system gets a maintained server for free; custom code covers only what is unique to the team. Every teammate gets both servers, and each person's tokens stay in their own environment."
+          },
+          {
+            "title": "Architect: a schema catalog as a resource",
+            "body": "Situation: a developer-productivity agent uses a database MCP server. To find the right table it calls `describe_table` on one table after another, often 30 calls before any real work.\n\nGood move: the server exposes the schema catalog as a resource (every table with a one-line purpose and its key columns). `describe_table` and `run_query` stay as tools for the actual work.",
+            "why": "The agent sees what exists in one read instead of exploring by trial and error, and the tools stay for actions."
+          }
+        ],
+        "ruleOfThumb": "Errors say what happened and whether to retry; secrets live in variables, never in `.mcp.json`.",
+        "commonTrap": "Treating \"nothing found\" as an error, or hiding a real failure as an empty result. Both make the agent act on something false: it retries a search that worked, or tells a customer they have no orders when the database was down."
+      }
+    },
+    {
+      "id": "l-2C-01",
+      "skillId": "2C",
+      "title": "Pick the right built-in tool",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Grep looks inside files; Glob looks at file names. Read and Write work on whole files, and Edit changes one exact spot. When that spot isn't unique, read the file and write it back whole.",
+        "plainWords": "Six built-in tools, six jobs:\n• Grep searches file contents for a pattern: a function name, an error message, an import. By default it returns the paths of matching files; it can also show the matching lines or a count, and narrow the search to files like `**/*.py`.\n• Glob finds files by name or path pattern, such as `**/*.test.tsx` or `src/**/*.sql`. It never looks inside files.\n• Read returns a file's contents with line numbers (a long file comes in pages).\n• Write creates a file, or replaces one with the full content you give it.\n• Edit replaces one exact piece of text (`old_string`) with new text (`new_string`). The old text must appear exactly once.\n• Bash runs commands: tests, builds, git.\n\nWhen Edit fails because its text appears more than once, the guide's fallback is Read + Write: load the whole file, make the change, and write the complete new version. Today's docs describe two lighter options first: a longer `old_string` with enough surrounding lines to be unique, or `replace_all: true` when every copy should change. Read + Write is the reliable route when neither fits.\n\nBuild understanding a step at a time. Reading every file up front fills the context with code you don't need. Start with Grep to find the entry points (a route, a command name, an error message), Read those files, then follow their imports one by one.\n\nWrapper modules hide names. If a module re-exports a function under another name, a Grep for the original name misses every caller that uses the new one. First list the names the wrapper exports, then Grep for each.\n\nToday in Claude Code: on macOS, Linux and WSL, the default tool set leaves out Glob and Grep, and Claude searches with `find` and `grep` through Bash instead. Naming Glob or Grep in `--tools` or `--allowedTools` (or the Agent SDK's options) brings them back. The exam treats them as standard built-in tools, so learn when each one fits.",
+        "examples": [
+          {
+            "title": "QA: which automated tests use the Pay now button?",
+            "body": "Situation: next sprint the checkout page's Pay now button gets a new ID. A QA engineer asks Claude which automated tests will need updating.\n\nGood move: Grep for the old ID, `pay-now-btn`, in files matching `tests/**/*.py`, with the matching lines shown. That lists every test and line to update. A Glob for `tests/**/*checkout*` would find only files with \"checkout\" in their names, and miss a refund test that also clicks the button.",
+            "why": "The question is about what's inside the tests, so it's a content search. File names say nothing about which buttons a test clicks."
+          },
+          {
+            "title": "Developer: an Edit that matches twice",
+            "body": "Situation: in `settings.yaml`, the line `retries: 3` appears under both `payments:` and `emails:`. Only payments should change to 5. Edit with `old_string` `retries: 3` fails: the text matches 2 times.\n\nGood move (the guide's): Read the file, change the payments value, and Write the whole file back. Today Claude Code usually tries a longer `old_string` first, which matches once:\n```yaml\npayments:\n  retries: 3\n```\n`replace_all: true` would be wrong here: it changes both.",
+            "why": "Edit needs one unique match. Read + Write always works because you control the complete new content; a longer unique snippet is the lighter fix when one exists."
+          },
+          {
+            "title": "Developer: when only running something will tell you",
+            "body": "Situation: a developer asks, \"Do the payment tests pass with the library version we actually have installed?\" `requirements.txt` says `payments-sdk>=2.1`, a range, not the installed version, and reading the tests can't say whether they pass.\n\nGood move: Bash, to run `pip show payments-sdk` and then the test command.",
+            "why": "Read and Grep tell you what files say. Bash tells you what happens when commands run: installed versions, test results, git history."
+          }
+        ],
+        "ruleOfThumb": "Inside files: Grep. File names: Glob. One unique spot: Edit. Not unique: Read, then Write the whole file.",
+        "commonTrap": "Reading every file \"to understand the codebase\" before searching. The context fills with code that doesn't matter, and the answer gets vaguer, not better. Grep for an entry point and follow the imports from there."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-2A-01",
+      "skillId": "2A",
+      "scenario": 3,
+      "covers": [
+        "2.1"
+      ],
+      "stem": "Multi-Agent Research System. The web search subagent has two tools: `search_news` (\"Searches for articles\") and `search_journals` (\"Searches for papers\"). For questions such as \"What do clinical trials say about this drug?\", it often calls `search_news` and cites press coverage instead of the studies. What is the best first fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite both descriptions so each says which sources it searches, gives an example question, and names when to use the other.",
+          "correct": true,
+          "why": "Correct. The descriptions are what the subagent chooses by. Today they say almost the same thing, so it guesses; a clear boundary fixes the cause."
+        },
+        {
+          "id": "b",
+          "text": "Add to the subagent's system prompt: \"If the question contains the words 'study', 'trial' or 'research', use search_journals.\"",
+          "correct": false,
+          "why": "A keyword rule fires on the wrong messages (\"a free trial of the app\") and misses research questions without those words. It can also override good descriptions."
+        },
+        {
+          "id": "c",
+          "text": "Remove `search_news` and let `search_journals` handle every query, since journals are the stronger source.",
+          "correct": false,
+          "why": "Some questions need current news, which journals don't cover. Removing a tool hides the problem instead of making the choice clear."
+        },
+        {
+          "id": "d",
+          "text": "Have the coordinator decide which search tool fits each question and name that tool in every prompt it sends to the subagent.",
+          "correct": false,
+          "why": "The coordinator would make the same guess with less information, on every query, and the two tools would still look alike."
+        }
+      ],
+      "takeaway": "When similar tools get mixed up, first rewrite their descriptions to say what each one covers and when to use the other.",
+      "difficulty": 1,
+      "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-02",
+      "skillId": "2A",
+      "scenario": 4,
+      "covers": [
+        "2.3"
+      ],
+      "stem": "Developer Productivity with Claude. Your boilerplate subagent writes new service skeletons. To keep setup simple, it was given every tool on the platform, including `run_migration` and `restart_service` from the ops MCP server. Logs show it sometimes runs a migration to \"check\" the code it generated. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Limit its tools to what the job needs, such as Read, Write, Glob and Grep, so the ops tools are out of reach.",
+          "correct": true,
+          "why": "Correct. An agent tends to use the tools it holds, even outside its role. Taking the ops tools away removes the misuse and makes the remaining choices easier."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Never run migrations or restart services\" to the subagent's system prompt, and keep its tool list as it is.",
+          "correct": false,
+          "why": "An instruction lowers the chance; it doesn't remove the tool. The subagent still chooses among every tool on the platform."
+        },
+        {
+          "id": "c",
+          "text": "Add a hook that logs every ops call the subagent makes, and have the team review that log each week.",
+          "correct": false,
+          "why": "Logging shows the misuse after the migration has already run. It doesn't prevent it."
+        },
+        {
+          "id": "d",
+          "text": "Give each ops tool a longer description that explains when running a migration is safe.",
+          "correct": false,
+          "why": "Better descriptions help a tool's rightful users choose well. This subagent has no reason to run migrations at all."
+        }
+      ],
+      "takeaway": "Give each agent only the tools its role needs; tools outside its role get misused.",
+      "difficulty": 1,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-03",
+      "skillId": "2A",
+      "scenario": 6,
+      "covers": [
+        "2.3"
+      ],
+      "stem": "Structured Data Extraction. Each annual filing (60–200 pages) should first go through `locate_sections`, which returns the page ranges of the financial statements; the extraction tools then read only those pages. With `tool_choice` set to `auto`, Claude sometimes calls `extract_balance_sheet` on the whole filing straight away. Your model supports forced tool use. How should you set `tool_choice`?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use `{\"type\": \"tool\", \"name\": \"locate_sections\"}` on the first request only, and `auto` for the follow-up turns.",
+          "correct": true,
+          "why": "Correct. Forcing the named tool guarantees the step the others depend on, and `auto` afterwards lets Claude pick the extraction tools it needs. (On models that reject forced tool use, send only `locate_sections` in the first request and check the call in code.)"
+        },
+        {
+          "id": "b",
+          "text": "Use `{\"type\": \"tool\", \"name\": \"locate_sections\"}` on every request in the conversation, from the first turn to the last.",
+          "correct": false,
+          "why": "Every turn would have to call `locate_sections` again, so the extraction tools could never run."
+        },
+        {
+          "id": "c",
+          "text": "Use `{\"type\": \"any\"}` on the first request, so that Claude has to start with a tool call.",
+          "correct": false,
+          "why": "`any` guarantees a tool call, not which one. Claude could still start with `extract_balance_sheet`."
+        },
+        {
+          "id": "d",
+          "text": "Keep `auto` and add \"Always call locate_sections first\" to the system prompt.",
+          "correct": false,
+          "why": "That makes the right first step more likely, not certain. Forcing the tool is the setting that guarantees it."
+        }
+      ],
+      "takeaway": "To make one tool run first, force it with `{\"type\": \"tool\", \"name\": …}` on the first request, then let later turns use `auto`.",
+      "difficulty": 2,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-04",
+      "skillId": "2A",
+      "scenario": 1,
+      "covers": [
+        "2.1"
+      ],
+      "stem": "Customer Support Resolution Agent. To speed up refunds, someone added to the system prompt: \"When the customer mentions money, call process_refund.\" Now the agent starts refunds when customers ask what they were charged or when a payment is due. The description of `process_refund` is \"Processes a refund.\" Which TWO changes fix this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the keyword rule with a line on when a refund applies, as the word alone says nothing about intent.",
+          "correct": true,
+          "why": "Correct. The rule ties a common word to a risky tool, so it fires on billing questions. Describing the situation removes the false trigger."
+        },
+        {
+          "id": "b",
+          "text": "Expand the tool's description: what it does, what it needs, and that it isn't for billing questions.",
+          "correct": true,
+          "why": "Correct. A description with boundaries tells the agent when the tool doesn't apply, which a three-word description can't."
+        },
+        {
+          "id": "c",
+          "text": "Add more trigger words to the rule, such as \"refund\", \"charge\" and \"payment\", so it catches every request about money.",
+          "correct": false,
+          "why": "More keywords mean more false triggers: \"charge\" and \"payment\" appear in exactly the billing questions that go wrong now."
+        },
+        {
+          "id": "d",
+          "text": "Have the agent confirm with the customer (\"Would you like a refund?\") before every `process_refund` call it makes.",
+          "correct": false,
+          "why": "It hides the misrouting behind an odd question in billing chats, and the agent still treats a refund as the next step."
+        },
+        {
+          "id": "e",
+          "text": "Move `process_refund` into a separate refunds subagent, which the main agent calls whenever a customer brings up money.",
+          "correct": false,
+          "why": "The same \"money\" trigger now picks the subagent, so the wrong cases just move one step further."
+        }
+      ],
+      "takeaway": "Keyword rules in the system prompt can override good tool descriptions; describe when a tool applies, in the prompt and in the tool's description.",
+      "difficulty": 2,
+      "source": "Design effective tool interfaces with clear descriptions and boundaries (2.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-05",
+      "skillId": "2A",
+      "scenario": 4,
+      "covers": [
+        "2.3",
+        "2.1"
+      ],
+      "stem": "Developer Productivity with Claude. One agent has 23 tools: the built-ins plus tools from ticket, CI, docs and database MCP servers. Asked \"Is ticket PAY-212 still blocked?\", it sometimes queries the database or searches the docs instead of using the ticket tools, and it mixes up `get_build` and `get_build_log`. Which TWO changes improve tool choice most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the work across agents by role (code explorer, ticket helper, build helper), each with only its role's tools.",
+          "correct": true,
+          "why": "Correct. Fewer, relevant tools per agent make each choice simpler. The guide's point: tool choice gets less reliable as one agent's tool count grows."
+        },
+        {
+          "id": "b",
+          "text": "Rewrite the descriptions of `get_build` and `get_build_log` so each says what it returns and when to use the other.",
+          "correct": true,
+          "why": "Correct. Even in a small set, two near-identical tools get mixed up until their descriptions draw the line."
+        },
+        {
+          "id": "c",
+          "text": "Add a system-prompt section that lists all 23 tools with a one-line rule for each, so the agent always has a map to follow.",
+          "correct": false,
+          "why": "The agent still faces 23 choices at every step, now with a long list of rules on top. It treats the symptom, not the size of the tool set."
+        },
+        {
+          "id": "d",
+          "text": "Give every agent all 23 tools, and let each one decide per task which ones it needs.",
+          "correct": false,
+          "why": "That recreates the original problem in each agent: too many options, and tools outside the role that get misused."
+        },
+        {
+          "id": "e",
+          "text": "Remove the docs and database servers, since most requests are about tickets and builds.",
+          "correct": false,
+          "why": "Engineers still need docs and schema lookups. Give those tools to the role that uses them instead of dropping them."
+        }
+      ],
+      "takeaway": "Too many tools on one agent hurts tool choice: give each role a small, relevant set, and make look-alike tools distinct by description.",
+      "difficulty": 3,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2A-06",
+      "skillId": "2A",
+      "scenario": 5,
+      "covers": [
+        "2.3",
+        "2.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. The review job posts its comments through an MCP tool, `github_api(method, path, body)`, that can call any endpoint. Twice this month it closed a pull request while \"cleaning up\" after a review. The job only needs to read the diff and post review comments. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace `github_api` with `get_pr_diff` and `post_review_comment`, each with fixed inputs (PR number, file, line, text).",
+          "correct": true,
+          "why": "Correct. Constrained tools with clear inputs give the job exactly its role's abilities. Closing a pull request is no longer something it can do."
+        },
+        {
+          "id": "b",
+          "text": "Split `github_api` by HTTP method into `github_get`, `github_post`, `github_patch` and `github_delete`, each with its own description.",
+          "correct": false,
+          "why": "The split follows HTTP verbs, not the job. The review job still holds `github_patch`, which can close a pull request, and now has four generic tools to choose among."
+        },
+        {
+          "id": "c",
+          "text": "Keep `github_api` and add to the prompt: \"Use github_api only to read diffs and post comments.\"",
+          "correct": false,
+          "why": "The rule makes misuse less likely, but the tool can still call any endpoint, and the next \"cleanup\" idea can get through."
+        },
+        {
+          "id": "d",
+          "text": "Give the review job a read-only GitHub token, so any write it tries fails.",
+          "correct": false,
+          "why": "Posting a comment is a write too, so the job could no longer do its main task."
+        }
+      ],
+      "takeaway": "Replace a generic, do-anything tool with narrow tools that match the agent's role and have defined inputs.",
+      "difficulty": 3,
+      "source": "Distribute tools appropriately across agents and configure tool choice (2.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-01",
+      "skillId": "2B",
+      "scenario": 2,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Code Generation with Claude Code. A developer set up the team's design-system MCP server, which looks up approved UI components, in their own `~/.claude.json`, with the server's access token typed into the entry. Teammates' sessions don't have the server, and new hires keep asking how to get it. Which TWO steps make it a shared team server? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the server's entry into `.mcp.json` at the repository root and commit that file.",
+          "correct": true,
+          "why": "Correct. Project scope is for shared team tooling: everyone who clones the repository gets the same server. (`claude mcp add --scope project` writes to the same file.)"
+        },
+        {
+          "id": "b",
+          "text": "Replace the token with `${DESIGN_SYSTEM_TOKEN}` and have each developer set that variable.",
+          "correct": true,
+          "why": "Correct. Environment variable expansion keeps the secret out of the repository while the configuration itself is shared."
+        },
+        {
+          "id": "c",
+          "text": "Commit the entry with the token as it is, as the repository is private to the company.",
+          "correct": false,
+          "why": "Anyone with repository access, and every clone, fork and backup, then holds a working token. A private repository is not a secret store."
+        },
+        {
+          "id": "d",
+          "text": "Send each teammate a copy of the developer's `~/.claude.json` to place in their own home folder unchanged.",
+          "correct": false,
+          "why": "That file holds the developer's personal servers and credentials, and the copies drift apart as soon as anyone changes theirs."
+        },
+        {
+          "id": "e",
+          "text": "Describe the server, its address and its purpose in the project CLAUDE.md so Claude Code connects to it.",
+          "correct": false,
+          "why": "CLAUDE.md gives Claude instructions; it doesn't configure MCP servers. Nothing would connect."
+        }
+      ],
+      "takeaway": "Shared MCP servers go in a committed `.mcp.json`, with secrets written as `${VARIABLES}` that each person sets.",
+      "difficulty": 1,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-02",
+      "skillId": "2B",
+      "scenario": 3,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Multi-Agent Research System. The document analysis subagent calls an MCP tool, `search_archive`, to find internal reports on a topic. When a query matches nothing, the tool returns `isError: true` with \"Search failed\". The subagent retries three times, and the final report lists the archive as \"unavailable\" although it was working. What should the tool return when a query matches nothing?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A normal result, without `isError`, holding an empty list of reports plus the exact query that was run.",
+          "correct": true,
+          "why": "Correct. The search worked and the answer is \"none\". A successful empty result lets the subagent move on and report a gap in the evidence, not an outage."
+        },
+        {
+          "id": "b",
+          "text": "`isError: true` with `isRetryable: false`, so the subagent stops retrying the search.",
+          "correct": false,
+          "why": "It ends the retries, but it still says the search failed, so the report still calls the archive unavailable."
+        },
+        {
+          "id": "c",
+          "text": "`isError: true` with `errorCategory` \"transient\", so the coordinator can decide whether to try later.",
+          "correct": false,
+          "why": "Nothing went wrong, so there is nothing to try later. Calling it transient sends the system after a failure that didn't happen."
+        },
+        {
+          "id": "d",
+          "text": "`isError: true` with the archive's raw status code and query text for the coordinator to interpret.",
+          "correct": false,
+          "why": "The coordinator gets more detail about a failure that never happened. A query with no matches is a successful answer."
+        }
+      ],
+      "takeaway": "A query that runs and finds nothing is a successful, empty result, not an error.",
+      "difficulty": 1,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-03",
+      "skillId": "2B",
+      "scenario": 4,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Developer Productivity with Claude. The agent updates tickets through an MCP tool, `update_ticket`, which returns \"Operation failed\" for every problem. Logs show the agent calling it five times in a row when the engineer isn't allowed to close tickets in the FIN project, and giving up at once when the tracker briefly answers \"service unavailable\". Which TWO changes to the tool's error responses fix this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "For a missing permission, return `errorCategory` \"permission\", `isRetryable: false` and the missing permission.",
+          "correct": true,
+          "why": "Correct. The agent learns that repeating the call can't help, and it can tell the engineer what access to ask for."
+        },
+        {
+          "id": "b",
+          "text": "For \"service unavailable\", return `errorCategory` \"transient\" and `isRetryable: true`, as a retry often works.",
+          "correct": true,
+          "why": "Correct. The agent now knows a short wait and a retry are worth it, instead of giving up on a blip."
+        },
+        {
+          "id": "c",
+          "text": "Have the tool retry every failure up to three times with exponential backoff before it returns any error to the agent.",
+          "correct": false,
+          "why": "One rule for every error spends retries on problems that can't change, such as a missing permission, and still hides why the call failed."
+        },
+        {
+          "id": "d",
+          "text": "Return the tracker's raw HTTP status code and full response body, so the agent has every detail it could need.",
+          "correct": false,
+          "why": "The agent has to guess what a 403 or a 503 means for its next move. A category and a retry flag say it directly."
+        },
+        {
+          "id": "e",
+          "text": "Add to the system prompt: \"If update_ticket fails, explain the failure to the engineer in plain words and stop.\"",
+          "correct": false,
+          "why": "The agent would stop on blips that a retry fixes, and it still couldn't explain a failure it can't see."
+        }
+      ],
+      "takeaway": "Return an error category and a retry flag, so the agent retries transient failures and stops on permission errors.",
+      "difficulty": 2,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-04",
+      "skillId": "2B",
+      "scenario": 4,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Developer Productivity with Claude. Your agent has an MCP tool, `find_references`, described only as \"Finds references.\" It searches all 40 of the company's repositories and returns each caller of a function with its repository, file and line. Engineers asking \"Who calls `charge_card`?\" get answers from Grep over the current repository, and callers elsewhere are missed. What should you change first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Expand the description of `find_references`: what it searches, what it returns, and when it beats a text search.",
+          "correct": true,
+          "why": "Correct. The agent picks tools by their descriptions. \"Finds references\" doesn't say this tool can do what Grep can't, so the agent falls back on the built-in it knows."
+        },
+        {
+          "id": "b",
+          "text": "Remove Grep from the agent's tools, so it has no choice but to use `find_references` for searches.",
+          "correct": false,
+          "why": "Grep is still the right tool for text searches in the current repository, such as finding an error message. Removing it trades one bad choice for another."
+        },
+        {
+          "id": "c",
+          "text": "Add a line to the system prompt telling the agent to prefer MCP tools over built-in tools whenever both could work.",
+          "correct": false,
+          "why": "A blanket rule pushes the agent toward MCP tools even when a built-in fits better, and the tool's description still says nothing useful."
+        },
+        {
+          "id": "d",
+          "text": "Rename `find_references` to `grep_all_repos` so it sounds like the tool the agent already uses.",
+          "correct": false,
+          "why": "A clearer name helps a little, but the description still doesn't say what the tool returns or when to choose it over Grep."
+        }
+      ],
+      "takeaway": "If the agent prefers a built-in tool over a more capable MCP tool, describe the MCP tool's capabilities and outputs in detail.",
+      "difficulty": 2,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-05",
+      "skillId": "2B",
+      "scenario": 3,
+      "covers": [
+        "2.4"
+      ],
+      "stem": "Multi-Agent Research System. You are designing an MCP server for the company's report library, which the document analysis subagent will use. Which TWO should the server expose as resources rather than as tools? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A catalog of every report with its title, year and topic, as the agent's map of what exists.",
+          "correct": true,
+          "why": "Correct. A catalog is content the agent should be able to see before it acts. As a resource, it shows what exists without exploratory searches."
+        },
+        {
+          "id": "b",
+          "text": "The library's topic taxonomy: the fixed list of categories that reports are filed under.",
+          "correct": true,
+          "why": "Correct. The taxonomy is reference content that helps the agent plan its queries, not an action, so it fits a resource."
+        },
+        {
+          "id": "c",
+          "text": "Full-text search across all reports, since agents need to find reports by what they say.",
+          "correct": false,
+          "why": "Search takes a query and does work each time it's called. It is an action, so it stays a tool."
+        },
+        {
+          "id": "d",
+          "text": "Requesting access to a restricted report on the user's behalf.",
+          "correct": false,
+          "why": "Requesting access changes something for the user. Actions are tools."
+        },
+        {
+          "id": "e",
+          "text": "Producing a summary of a chosen report at a length the agent asks for.",
+          "correct": false,
+          "why": "A summary made to order is work done on demand, so it belongs in a tool."
+        }
+      ],
+      "takeaway": "Expose content catalogs, such as report lists and taxonomies, as MCP resources; keep actions, such as search or access requests, as tools.",
+      "difficulty": 3,
+      "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2B-06",
+      "skillId": "2B",
+      "scenario": 1,
+      "covers": [
+        "2.2"
+      ],
+      "stem": "Customer Support Resolution Agent. You are reviewing how your MCP tools report problems. Which TWO tool results are designed well? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`lookup_order` when the order database times out: `isError: true`, `errorCategory` \"transient\", `isRetryable: true` and a short description.",
+          "correct": true,
+          "why": "Correct. The agent knows a retry is worth it, and the description helps if it later has to explain a delay."
+        },
+        {
+          "id": "b",
+          "text": "`process_refund` for an order past the 30-day refund window: `isError: true`, `isRetryable: false` and an explanation to pass on to the customer.",
+          "correct": true,
+          "why": "Correct. A business-rule error shouldn't be retried, and a customer-friendly explanation lets the agent tell the customer why (the guide writes this flag as `retriable: false`)."
+        },
+        {
+          "id": "c",
+          "text": "`lookup_order` when the email given has no orders: `isError: true`, `errorCategory` \"validation\" and `isRetryable: false`.",
+          "correct": false,
+          "why": "The lookup worked and found nothing. That is a successful, empty result, and marking it as an error makes the agent treat a normal answer as a failure."
+        },
+        {
+          "id": "d",
+          "text": "`get_customer` when the agent's service account can't read closed accounts: `errorCategory` \"permission\" and `isRetryable: true`.",
+          "correct": false,
+          "why": "A missing permission won't change on a second try. It should be marked not retryable, so the agent escalates instead of repeating the call."
+        },
+        {
+          "id": "e",
+          "text": "`process_refund` for every kind of failure: `isError: true` with the text \"Operation failed\".",
+          "correct": false,
+          "why": "A uniform message hides whether to retry, explain or escalate, so the agent can't choose a sensible recovery."
+        }
+      ],
+      "takeaway": "A good tool error names its category and whether a retry can help; business-rule errors also carry an explanation for the customer.",
+      "difficulty": 3,
+      "source": "Implement structured error responses for MCP tools (2.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-01",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks: \"List every database migration file in this repo.\" Migration files are named like `0042_add_index.sql` and sit in `migrations/` folders inside several services. Which tool call fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Glob with the pattern `**/migrations/*.sql`.",
+          "correct": true,
+          "why": "Correct. The request is about file names and locations, which is what Glob matches. It never needs to open a file."
+        },
+        {
+          "id": "b",
+          "text": "Grep for the word `migration` across the whole repository.",
+          "correct": false,
+          "why": "Grep searches contents, so it lists code and docs that mention migrations, and misses migration files that never use the word."
+        },
+        {
+          "id": "c",
+          "text": "Read the `migrations` folder to get the list of files in it.",
+          "correct": false,
+          "why": "Read opens files, not folders, and there are migration folders in several services."
+        },
+        {
+          "id": "d",
+          "text": "Grep for `CREATE TABLE`, with the output limited to file names.",
+          "correct": false,
+          "why": "That finds files whose contents create tables, test fixtures included, and misses migrations that only alter or drop tables."
+        }
+      ],
+      "takeaway": "Finding files by name or path pattern is Glob's job; Grep searches what's inside files.",
+      "difficulty": 1,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-02",
+      "skillId": "2C",
+      "scenario": 2,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Code Generation with Claude Code. Users report the message \"Your session has expired, please sign in again\" at odd times. A developer asks Claude Code to find where the app raises it, in a codebase of about 3,000 files. Which tool should it start with?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grep for a distinctive part of the message, such as `session has expired`.",
+          "correct": true,
+          "why": "Correct. Finding where a piece of text appears inside files is a content search, which is Grep's job."
+        },
+        {
+          "id": "b",
+          "text": "Glob for files with `session` or `auth` in their names, and Read each match.",
+          "correct": false,
+          "why": "File names are a guess. The message could be raised in a file with neither word in its name, and reading every match uses up context."
+        },
+        {
+          "id": "c",
+          "text": "Read the main entry file and follow its imports until the message turns up.",
+          "correct": false,
+          "why": "Following imports is how you trace a flow, not how you find one string. It could take dozens of reads to reach the right file."
+        },
+        {
+          "id": "d",
+          "text": "Use Bash to run the app and let a session expire to watch the message appear.",
+          "correct": false,
+          "why": "That shows the message, not where the code raises it."
+        }
+      ],
+      "takeaway": "To find where text such as an error message appears in code, start with Grep.",
+      "difficulty": 1,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-03",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. A test fixture file holds three identical customer records, one after another. The agent must set `\"status\": \"inactive\"` on the second record only. Its Edit call fails because the text to replace appears three times, and the lines around each record are identical too. What should it do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the whole file and Write back the complete new version, with only the second record changed.",
+          "correct": true,
+          "why": "Correct. When Edit can't find a unique anchor, Read + Write is the reliable fallback: you control the complete new content. (A longer `old_string` usually helps, but here the surrounding lines repeat as well.)"
+        },
+        {
+          "id": "b",
+          "text": "Run the Edit with `replace_all: true` so the change applies wherever the text matches.",
+          "correct": false,
+          "why": "It would mark all three records inactive. `replace_all` is for when every copy should change."
+        },
+        {
+          "id": "c",
+          "text": "Use Bash with `sed` to replace the first match of the record's status line.",
+          "correct": false,
+          "why": "The first match belongs to the first record, not the second, so the wrong customer changes."
+        },
+        {
+          "id": "d",
+          "text": "Shorten `old_string` to just the status line, which is shorter and easier to match.",
+          "correct": false,
+          "why": "A shorter snippet matches even more places. Uniqueness needs more context, not less."
+        }
+      ],
+      "takeaway": "When Edit's target text isn't unique, Read the file and Write the full new content.",
+      "difficulty": 3,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-04",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks how a refund request travels through an unfamiliar service of about 2,000 files. The agent starts by reading every file under `src/`, fills its context halfway through, and gives a vague answer. Which TWO changes to its approach fit best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start with Grep for the refund route or handler name, since that shows where requests enter.",
+          "correct": true,
+          "why": "Correct. A content search finds the entry points quickly, without reading anything else."
+        },
+        {
+          "id": "b",
+          "text": "Read the entry-point file and follow its imports one at a time, reading only what the flow touches.",
+          "correct": true,
+          "why": "Correct. Following imports from the entry point builds understanding step by step and keeps the context for code the flow actually uses."
+        },
+        {
+          "id": "c",
+          "text": "Glob `src/**/*` to list the files, and Read them in alphabetical order until the flow becomes clear.",
+          "correct": false,
+          "why": "Alphabetical order has nothing to do with the flow, so the agent reads many unrelated files first."
+        },
+        {
+          "id": "d",
+          "text": "Read the 20 largest files first, as the core logic usually lives there.",
+          "correct": false,
+          "why": "Size is a weak hint. A refund flow often passes through small handlers and helpers that this skips."
+        },
+        {
+          "id": "e",
+          "text": "Use Bash to join all files into one and Read it in a single call to save turns.",
+          "correct": false,
+          "why": "It's the same overload in one piece: the context fills with code that has nothing to do with refunds, and a file that big is read in pages anyway."
+        }
+      ],
+      "takeaway": "Explore code incrementally: Grep for entry points, then Read and follow imports, instead of reading everything up front.",
+      "difficulty": 3,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-05",
+      "skillId": "2C",
+      "scenario": 5,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Claude Code for Continuous Integration. A CI job must flag every use of the deprecated function `legacy_hash` before it is removed. It Greps for `legacy_hash` and finds 6 uses. After the removal, 9 more call sites break: `crypto/compat.py` re-exports it as `digest_v1`, and `common/helpers.py` imports it as `old_digest`. How should the job find uses next time?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect every name `legacy_hash` is exported or imported under, and Grep for each of those names.",
+          "correct": true,
+          "why": "Correct. A text search finds only the spelling it's given. Listing the aliases first makes the search complete."
+        },
+        {
+          "id": "b",
+          "text": "Grep for `hash` across the repository to catch every variant of the name.",
+          "correct": false,
+          "why": "That matches hundreds of unrelated lines, and `digest_v1` doesn't contain \"hash\" at all."
+        },
+        {
+          "id": "c",
+          "text": "Glob for files with `compat` or `helpers` in their names, and flag every function in them.",
+          "correct": false,
+          "why": "File names don't tell you which functions are aliases, and flagging everything in those files adds noise."
+        },
+        {
+          "id": "d",
+          "text": "Read every Python file in the repository and list each call that looks like hashing.",
+          "correct": false,
+          "why": "It costs far more than a few targeted searches, and it relies on judgment where an exact list of names is possible."
+        }
+      ],
+      "takeaway": "To trace a function through wrapper modules, list every name it's exported under, then Grep for each name.",
+      "difficulty": 2,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-06",
+      "skillId": "2C",
+      "scenario": 2,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Code Generation with Claude Code. A developer reviews the tools Claude Code used during a refactor. Which TWO tool choices were right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write, to create `docs/CHANGELOG.md`, a file that didn't exist yet.",
+          "correct": true,
+          "why": "Correct. Write creates a new file with the full content given."
+        },
+        {
+          "id": "b",
+          "text": "Edit, to change `MAX_RETRIES` from 3 to 5 on the one line in `config.py` that defines it.",
+          "correct": true,
+          "why": "Correct. A targeted change to text that appears once is exactly what Edit is for."
+        },
+        {
+          "id": "c",
+          "text": "Glob, to find the files that import `billing.tax`.",
+          "correct": false,
+          "why": "Imports are inside files. Finding them is a content search, which is Grep's job."
+        },
+        {
+          "id": "d",
+          "text": "Read and Write, to change one line in a 3,000-line file even though that line appears only once.",
+          "correct": false,
+          "why": "Edit fits a targeted change; rewriting the whole file risks changing other lines by accident. Read + Write is the fallback for when Edit can't find a unique match."
+        },
+        {
+          "id": "e",
+          "text": "Grep for `.md`, to list the Markdown files under `docs/`.",
+          "correct": false,
+          "why": "Grep would find lines that mention \".md\" inside files. Listing files by extension is Glob's job: `docs/**/*.md`."
+        }
+      ],
+      "takeaway": "Write creates files, Edit changes one unique spot, Grep searches contents and Glob matches file names.",
+      "difficulty": 2,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-2A-01",
+      "skillId": "2A",
+      "title": "Tell two look-alike tools apart, and scope a subagent's tools",
+      "goal": "Write descriptions that separate two made-up tools, test which one Claude picks, and set up a subagent that holds only the tools its job needs.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key and sends real requests. Path B needs no key: on platform.claude.com, read \"Best practices for tool definitions\" and \"Forcing tool use\" in \"Define tools\", and predict instead of sending. Claude Code path (Pro plan): do step 5 in Claude Code. Paper: work in a notebook.",
+        "Make a new, empty practice folder. Everything here is made up: a small library app with two tools, `find_book` (\"Finds a book\") and `find_loan` (\"Finds a loan\").",
+        "Write three test messages: \"Is Dune on the shelf?\", \"Who has copy 4471 right now?\" and \"When is my loan for The Hobbit due?\". For each, predict which tool Claude will pick with the one-line descriptions. Path A: send each with both tools and `tool_choice` `auto`, and note the `name` in the `tool_use` block.",
+        "Rewrite both descriptions in 3–4 sentences each: what the tool returns, its input with an example, edge cases, and when to use the other tool. Path A: send the three messages once more and compare the picks. Then send \"Hello!\" with `tool_choice` `{\"type\": \"any\"}` and see that Claude still calls a tool. If your model rejects `any` with an error, write down the error: the newest models do this.",
+        "Claude Code path: in the practice folder, add a made-up `books.csv` with five rows and create `.claude/agents/catalog-reader.md` with frontmatter `name: catalog-reader`, a `description` and `tools: Read, Grep, Glob`. Ask Claude to use the catalog-reader subagent to list the books by one author, then to have the same subagent add a sixth row. Press `Ctrl+O` to see which tools the subagent called, and read what it reports about the write.",
+        "Paper and Path B: for a research assistant with a searcher, a summarizer and a writer, list the tools each role gets. Circle any tool two roles need, and decide whether it becomes one narrow cross-role tool or goes through the coordinator.",
+        "Check: with one-line descriptions, the loan question is the likeliest mix-up, because both tools sound like they find a book. After the rewrite, each message should map to one tool. The catalog-reader can't write, because Write and Edit aren't in its `tools` list."
+      ],
+      "checklist": [
+        "My descriptions say what each tool returns, its input with an example, and when to use the other tool",
+        "I predicted the tool for each message before checking",
+        "My subagent (or paper design) gives each role only the tools it needs",
+        "I can say what `auto`, `any` and a forced `tool` each guarantee"
+      ],
+      "safetyNote": "Use only the made-up library data, in a new, empty practice folder. Don't connect a real MCP server or a real account. On Path A, keep your API key out of files and keep `max_tokens` small.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2B-01",
+      "skillId": "2B",
+      "title": "Design tool errors and set up a practice MCP config",
+      "goal": "Write structured errors for a made-up tool, decide what the agent should do with each, and set up a project and a personal MCP server in a practice folder without putting a secret in any file.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Handling errors with is_error\" in \"Handle tool calls\", and on code.claude.com read \"MCP installation scopes\" and \"Environment variable expansion in .mcp.json\" in the MCP page. Claude Code path (Pro plan): steps 4–6. Paper: steps 2, 3 and 7 in a notebook.",
+        "Made-up tool for a meeting-room app: `book_room(room, date, hours)`. Write the error JSON (`errorCategory`, `isRetryable`, `message`) for: (a) the booking service timed out; (b) the date is \"next Tuesday-ish\"; (c) the room is reserved for the board that day by company rule; (d) the user isn't allowed to book executive rooms. Then write the result for \"no rooms are free that day\".",
+        "Next to each, write what the agent should do: retry, fix the input, explain to the user, or escalate. Path A: define `book_room`, ask Claude to book a room, and answer its `tool_use` with a `tool_result` that has `\"is_error\": true` and your (c) JSON as its `content`. Read whether Claude retries or explains.",
+        "Claude Code path: make a new, empty practice folder and open a terminal in it (you need Node.js for `npx`). Create `.mcp.json`:\n```json\n{\n  \"mcpServers\": {\n    \"practice-files\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \".\"],\n      \"env\": {\"PRACTICE_TOKEN\": \"${PRACTICE_TOKEN}\"}\n    }\n  }\n}\n```\nThis is the reference file-system server, limited to this folder. `PRACTICE_TOKEN` is a made-up variable it ignores; it's there to practice expansion.",
+        "Run `claude mcp list` before setting the variable and read the missing-variable warning. Set it to a made-up value (`export PRACTICE_TOKEN=made-up-123`; in PowerShell, `$env:PRACTICE_TOKEN = \"made-up-123\"`) and list again. Start `claude` in the folder, approve the project server when asked, and run `/mcp` to see the server and its tools.",
+        "Add a personal server at user scope, check it, then remove it: `claude mcp add --scope user practice-notes -- npx -y @modelcontextprotocol/server-filesystem <full path to your practice folder>`, then `claude mcp list` (both servers appear), then `claude mcp remove practice-notes --scope user`.",
+        "Check: (a) transient, retryable; (b) validation, not retryable as it is: fix the date and call again; (c) a business rule: not retryable, with a message the user can read (the guide also writes `retriable: false`); (d) permission, not retryable: escalate or tell the user. \"No rooms free\" is a normal result with an empty list, not an error. Your `.mcp.json` holds `${PRACTICE_TOKEN}`, never a value."
+      ],
+      "checklist": [
+        "Each error has a category, a retry flag and a message a person can read",
+        "My \"no rooms free\" result is a normal result, not an error",
+        "My `.mcp.json` uses `${…}` for the token, and no secret is in any file",
+        "I know which scope writes to `.mcp.json` and which writes to `~/.claude.json`"
+      ],
+      "safetyNote": "Work in a new, empty practice folder with made-up data and a made-up token. The only server here is the reference file-system server limited to that folder; don't connect a real MCP server to a real account, and remove the user-scope server when you finish.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2C-01",
+      "skillId": "2C",
+      "title": "Watch which built-in tool Claude picks",
+      "goal": "Predict which built-in tool fits each task in a tiny made-up project, then check what Claude uses, including what happens when Edit's target text isn't unique.",
+      "steps": [
+        "Pick your path. Claude Code path (Pro plan): steps 2–5. Path A (optional, needs an API key): run the same requests through the Agent SDK with the `tools` option set to Read, Write, Edit, Bash, Grep and Glob. Path B, no key: read the Edit, Glob, Grep, Read and Write sections of \"Tools reference\" on code.claude.com and predict. Paper: steps 2 and 6 in a notebook.",
+        "Make a new, empty practice folder with three made-up files:\n• `app/orders.py` with a function `place_order()` that contains `raise ValueError(\"Card declined\")`\n• `app/__init__.py` with the line `from .orders import place_order as submit_order`\n• `config.yaml` with two sections, `payments:` and `emails:`, each holding the line `  timeout: 30`\nWrite down which tool you expect for each request in steps 3–5.",
+        "Start Claude Code in the folder with `claude --tools \"Read,Write,Edit,Bash,Grep,Glob\"` and ask, one at a time: \"List every .py file\", \"Where is 'Card declined' raised?\", \"Find every caller of place_order, including aliases\". Press `Ctrl+O` to see each tool call. (Without `--tools`, on macOS or Linux you may see Bash `find` and `grep` instead: that is today's default.)",
+        "Ask: \"Change the payments timeout to 60 and leave the emails timeout alone.\" In the transcript, see how the Edit call pins down the right line: a longer `old_string` that includes `payments:`, or a Read followed by a Write. Then ask for both timeouts to become 45, and see whether it uses `replace_all`.",
+        "Ask: \"Create NOTES.md with one line: practice done.\" and check that it uses Write.",
+        "Check: listing .py files is Glob (names); finding \"Card declined\" is Grep (contents); the callers need two searches, `place_order` and its alias `submit_order`. A bare `timeout: 30` matches twice, so Edit needs more context, or Read + Write, the guide's fallback. Creating a file is Write."
+      ],
+      "checklist": [
+        "I predicted a tool for each request before watching",
+        "I can explain why Edit's `old_string` must match exactly once",
+        "I found the alias by listing exported names before searching",
+        "I can say when to use Grep and when to use Glob"
+      ],
+      "safetyNote": "Use only the made-up files above, in a new, empty practice folder. Don't point Claude Code at real code or real data for this mission. On Path A, keep your API key out of files and cap the run with `max_turns`.",
+      "reviewed": false
+    }
+  ]
 }

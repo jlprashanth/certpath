@@ -139,3 +139,9 @@ Not changed, for the reviewer: q-3C-01 (a one-function fix with a stack trace)
 matches a phrase in l-3C-01's plainWords ("a single-file fix with a clear stack
 trace"). That phrase is the guide's own description of when to use direct
 execution, not a worked situation, so the question was left as it is.
+
+## M16 Step 0 — master review of the M15 rewrites (2026-12-12)
+
+The owner's master review checked the three questions rewritten in M15 Step 0
+(q-3A-01, q-3A-02, q-3C-06). No content change; all three are now
+`reviewed: true`. Every D3 item is now reviewed.

@@ -7,7 +7,7 @@
       "skillId": "4A",
       "title": "Say exactly what counts, then show it",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Words like \"be conservative\" leave Claude guessing where the line is; explicit criteria draw the line. When careful instructions still give uneven results, show a few worked examples, including the tricky cases and why each one went the way it did.",
         "plainWords": "A review prompt that says \"check that comments are accurate\" lets Claude decide what counts, so it flags anything slightly off. \"Flag a comment only when the behavior it describes contradicts what the code does\" tells it exactly where the line is.\n\nGeneral caution is not a filter. \"Be conservative\" or \"only report high-confidence findings\" sounds safe, but it doesn't say which kinds of issue matter, so the noise stays and some real issues go. Write categories instead:\n• Report: bugs that change behavior, security flaws.\n• Skip: minor style, naming, and patterns this codebase uses on purpose.\n\nFalse positives cost more than their own number. When one category keeps crying wolf, developers stop reading the whole report, accurate categories included. A practical fix: switch the noisy category off for now, keep the accurate ones running, and bring it back once its criteria are rewritten and tested.\n\nSeverity needs the same care. \"High, medium, low\" means different things on different days, so define each level and give a short code example for each.\n\nWhen detailed instructions still give inconsistent output, few-shot examples (worked examples in the prompt) are the most effective fix. Use them to show:\n• the exact output format, such as location, issue, severity and suggested fix\n• how to decide an ambiguous case, with the reason one choice beat a plausible alternative\n• an acceptable pattern next to a genuine issue, so Claude stops flagging the harmless one\n• how to extract from documents laid out in different ways, so required fields aren't left empty or filled with invented values.\n\nKeep them few and aimed at the cases that go wrong. The guide says 2–4 targeted examples for ambiguous cases; the current prompting docs suggest 3–5. Examples that explain their reasoning let Claude carry the judgment to cases it has never seen. A list of rules only covers the cases someone thought of.",
@@ -37,7 +37,7 @@
       "skillId": "4B",
       "title": "Structured output with tool use, and retries that can work",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "For data in a fixed shape, give Claude an extraction tool whose `input_schema` is that shape, and read the `input` of the `tool_use` block. A schema stops broken JSON, not wrong values: check the values in code, and retry with the exact error only when the answer is in the document.",
         "plainWords": "An extraction tool is an ordinary tool definition: `name`, `description` and `input_schema` (a JSON Schema). Claude \"calls\" it, and the data you want is the call's `input`:\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"extract_invoice\",\n     \"input\": {\"vendor\": \"Acme Supplies\", \"due_date\": null, \"stated_total\": 120.5}}\n  ]\n}\n```\n\n`tool_choice` decides whether Claude must call a tool:\n• `{\"type\": \"auto\"}` (the default): it may reply in plain text instead.\n• `{\"type\": \"any\"}`: it must call a tool but picks which, useful when there are several extraction tools and the document type is unknown.\n• `{\"type\": \"tool\", \"name\": \"extract_metadata\"}`: it must call that tool, for example so a step runs before the steps that depend on it.\n`{\"type\": \"none\"}` turns tools off. The exam expects these options. Today, the docs say the newest models (such as Opus 5.5 and Sonnet 5.5) reject `any` and forced `tool` with an error, and point to `auto` with `strict: true` tools, or to structured outputs (`output_config.format`).\n\nTool use removes JSON syntax errors; `strict: true` also guarantees types and required fields. Neither stops semantic errors, such as line items that don't add up to the total or a value in the wrong field. Those need checks in your code.\n\nSchema design:\n• If a document may not contain a value, make the field nullable (`\"type\": [\"string\", \"null\"]`). A field that must be filled pushes Claude to invent something.\n• Give enums an `\"unclear\"` value for ambiguous cases, and `\"other\"` plus a detail string for categories you didn't list.\n• Put format rules in the prompt (dates as YYYY-MM-DD, durations in months): the schema alone doesn't tidy messy sources.\n\nValidation and retry: check the result in code (for example with Pydantic). On failure, send a follow-up with the original document, the failed extraction and the specific error. That fixes format and structure mistakes. It can't fix a value that isn't there, such as a figure that only exists in a file you didn't send; route those to a person.\n\nBuild checks into the output: `calculated_total` next to `stated_total` exposes misreads, and a `conflict_detected` boolean marks sources that contradict themselves. On review findings, a `detected_pattern` field shows which code patterns developers keep dismissing.",
@@ -67,7 +67,7 @@
       "skillId": "4C",
       "title": "Batches for work that can wait, fresh eyes for review",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "The Message Batches API costs half as much but can take up to a day, so use it only for work nobody is waiting on. For review, a second Claude instance that didn't write the work catches more than the writer checking itself, and big reviews go better as focused passes.",
         "plainWords": "The Message Batches API takes many Messages requests in one call. Each request has a `custom_id` you choose and the usual `params`. You poll until the batch's `processing_status` is `\"ended\"`, then read one result per request. Results can come back in any order, so match them by `custom_id`, never by position.\n\nThe trade-off, per the Batch processing docs: every request costs 50% of the standard price; most batches finish within an hour, but a batch can take up to 24 hours, and requests not processed by then expire. Nothing guarantees how fast yours will be. So:\n• Good fit: work nobody waits on, such as overnight reports, weekly audits and nightly test generation.\n• Bad fit: anything that blocks a person or a pipeline, such as a check that must pass before code can merge.\n\nDeadlines: a document waits for the next submission, then up to 24 hours in the batch. So the gap between submissions plus 24 hours must fit inside your deadline, with some margin. The guide's example: submitting every 4 hours meets a 30-hour deadline.\n\nTools: a batch request can't pause while your code runs a tool and then carry on. If Claude asks for one of your tools, that result simply ends with `stop_reason` `\"tool_use\"`. So a multi-step loop of tool calls doesn't fit in one batch request. (Current docs: server tools such as web search do run inside a batch request.)\n\nFailures: each result has a type, `succeeded`, `errored`, `canceled` or `expired`. Send a new batch with only the failed `custom_id`s, changed where the error calls for it. Before a large batch, refine the prompt on a small sample so most requests succeed the first time.\n\nReview: a model checking its own work in the same session still has the reasoning that produced it, so it tends to agree with itself. A second, independent instance, given the work but not the writer's reasoning, catches more than self-review instructions or extended thinking.\n\nBig reviews: one pass over many files spreads attention thin, and it can contradict itself. Run focused per-file passes for local issues, then a separate integration pass for how data moves between files. A verification pass can also report its confidence for each finding, so doubtful ones go to a person.",
@@ -132,7 +132,7 @@
       "takeaway": "To cut false positives, write which categories to report and which to skip; general caution or confidence filters don't define what matters.",
       "difficulty": 1,
       "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4A-02",
@@ -172,7 +172,7 @@
       "takeaway": "When detailed instructions still give inconsistent output, show a few examples of the exact format you want.",
       "difficulty": 1,
       "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4A-03",
@@ -218,7 +218,7 @@
       "takeaway": "Use few-shot examples that cover each document layout, including one where the value is absent, to fix empty and invented extractions.",
       "difficulty": 2,
       "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4A-04",
@@ -258,7 +258,7 @@
       "takeaway": "A high-false-positive category erodes trust in accurate ones; pause it while you fix its criteria, and keep the accurate categories running.",
       "difficulty": 2,
       "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4A-05",
@@ -305,7 +305,7 @@
       "takeaway": "To separate an acceptable pattern from a real issue, state the deciding criterion and show one example of each with its reasoning.",
       "difficulty": 3,
       "source": "Design prompts with explicit criteria to improve precision and reduce false positives (4.1); Apply few-shot prompting to improve output consistency and quality (4.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4A-06",
@@ -345,7 +345,7 @@
       "takeaway": "Few-shot examples that explain why each case was decided help Claude generalize to new cases; more rules or label-only examples don't.",
       "difficulty": 3,
       "source": "Apply few-shot prompting to improve output consistency and quality (4.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-01",
@@ -385,7 +385,7 @@
       "takeaway": "For guaranteed schema-shaped output, define a tool with a JSON schema and read the `tool_use` input instead of parsing text.",
       "difficulty": 1,
       "source": "Enforce structured output using tool use and JSON schemas (4.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-02",
@@ -431,7 +431,7 @@
       "takeaway": "Let schemas say \"not stated\" (nullable) and \"ambiguous\" (an \"unclear\" enum value) so Claude doesn't have to guess.",
       "difficulty": 1,
       "source": "Enforce structured output using tool use and JSON schemas (4.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-03",
@@ -471,7 +471,7 @@
       "takeaway": "Use `tool_choice` \"any\" to guarantee a tool call when several extraction tools exist and the document type is unknown; force a named tool only when that specific tool must run.",
       "difficulty": 2,
       "source": "Enforce structured output using tool use and JSON schemas (4.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-04",
@@ -517,7 +517,7 @@
       "takeaway": "Retrying with specific error feedback fixes format and structure mistakes; it can't recover information that isn't in the source.",
       "difficulty": 2,
       "source": "Implement validation, retry, and feedback loops for extraction quality (4.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-05",
@@ -564,7 +564,7 @@
       "takeaway": "Schemas stop syntax errors, not semantic ones: check cross-field rules in code, retry misreads with the error, and flag sources that contradict themselves.",
       "difficulty": 3,
       "source": "Enforce structured output using tool use and JSON schemas (4.3); Implement validation, retry, and feedback loops for extraction quality (4.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4B-06",
@@ -604,7 +604,7 @@
       "takeaway": "Add a `detected_pattern` field to structured findings so dismissals can be analyzed per pattern and the criteria fixed where they fail.",
       "difficulty": 3,
       "source": "Implement validation, retry, and feedback loops for extraction quality (4.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-01",
@@ -644,7 +644,7 @@
       "takeaway": "Handle batch failures by `custom_id`: send only the failed requests, changed where needed (for example, chunking documents that were too long).",
       "difficulty": 1,
       "source": "Design efficient batch processing strategies (4.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-02",
@@ -690,7 +690,7 @@
       "takeaway": "Use batches for latency-tolerant work nobody is waiting on; keep anything people wait for, and multi-step tool loops, on the real-time API.",
       "difficulty": 1,
       "source": "Design efficient batch processing strategies (4.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-03",
@@ -730,7 +730,7 @@
       "takeaway": "Pick a batch submission interval so that the longest wait for a submission plus the 24-hour batch window fits inside the deadline.",
       "difficulty": 2,
       "source": "Design efficient batch processing strategies (4.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-04",
@@ -770,7 +770,7 @@
       "takeaway": "Review generated work with an independent instance that doesn't have the generator's reasoning; self-review in the same session tends to approve its own choices.",
       "difficulty": 2,
       "source": "Design multi-instance and multi-pass review architectures (4.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-05",
@@ -816,7 +816,7 @@
       "takeaway": "Split large reviews into focused per-item passes plus a separate integration pass that compares across items.",
       "difficulty": 3,
       "source": "Design multi-instance and multi-pass review architectures (4.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4C-06",
@@ -830,9 +830,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Add a verification pass in a fresh instance that rechecks each finding and reports its confidence; queue low-confidence ones for a person.",
+          "text": "Add a verification pass that reports a confidence for each finding, check the cutoff against findings people have already judged, and queue low-confidence ones for a person.",
           "correct": true,
-          "why": "Correct. An independent pass that scores each finding gives you something to route on. Check the scores against findings people have already judged before you trust a threshold."
+          "why": "Correct. This is the guide's pattern for routing review output: a confidence for each finding gives you something to route on, and testing the cutoff on findings people have already judged shows whether the scores can be trusted before you rely on them."
         },
         {
           "id": "b",
@@ -848,12 +848,12 @@
         },
         {
           "id": "d",
-          "text": "At the end of the review, ask the same session to rate its confidence in each of its findings, and queue the low-rated ones.",
+          "text": "Have the review job end with one overall confidence score for the whole run, and hold the run for a person when that score is low.",
           "correct": false,
-          "why": "The scores come from the session that produced the findings, with the same reasoning behind them, so it tends to rate its own findings highly."
+          "why": "One score for the whole run can't tell the solid findings from the doubtful ones. A low score holds back good findings with the bad, and a high score still lets the wrong ones through."
         }
       ],
-      "takeaway": "Route review findings with a verification pass that reports per-finding confidence, run independently of the reviewer that produced them.",
+      "takeaway": "Route review findings by a confidence reported for each finding in a verification pass, with the cutoff checked against findings people have already judged.",
       "difficulty": 3,
       "source": "Design multi-instance and multi-pass review architectures (4.6)",
       "reviewed": false
@@ -880,7 +880,7 @@
         "I predicted all six snippets before checking"
       ],
       "safetyNote": "Use only the made-up snippets here; don't paste code from work or from any private repository. On Path A, keep your API key out of files you share, and keep `max_tokens` small. On the Claude Code path, work in an empty scratch folder.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-4B-01",
@@ -902,7 +902,7 @@
         "My follow-up includes the document, the failed extraction and the exact error"
       ],
       "safetyNote": "Use only the made-up letter here; never paste a real offer letter, salary or personal details. On Path A, keep your API key out of files you share and keep `max_tokens` small. On the Claude Code path, run in an empty scratch folder.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-4C-01",
@@ -926,7 +926,7 @@
         "I compared a self-review with a fresh reviewer (or listed what each should see)"
       ],
       "safetyNote": "Use only the made-up reviews and the sample function. On Path A, keep your API key out of files you share, keep `max_tokens` small, and cancel the batch if you no longer need it. On the Claude Code path, work in an empty scratch folder.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

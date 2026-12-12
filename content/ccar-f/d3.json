@@ -132,7 +132,7 @@
       "takeaway": "A rule the team and CI need goes in the committed project CLAUDE.md; `CLAUDE.local.md` and `~/.claude/CLAUDE.md` stay on one machine.",
       "difficulty": 1,
       "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3A-02",
@@ -172,7 +172,7 @@
       "takeaway": "A rule's `paths` list can hold several globs; list each pattern the rule needs instead of widening one or copying the rule.",
       "difficulty": 1,
       "source": "Apply path-specific rules for conditional convention loading (3.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-3A-03",
@@ -855,7 +855,7 @@
       "takeaway": "A change that looks small but sits in unfamiliar code with hidden readers calls for plan mode: explore and plan first, then execute.",
       "difficulty": 3,
       "source": "Determine when to use plan mode vs direct execution (3.4)",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [

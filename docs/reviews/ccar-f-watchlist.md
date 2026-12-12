@@ -69,6 +69,13 @@ stable API behavior.
   text. — l-1A-01, q-1A-01, q-1A-03, q-1A-05, m-1A-01
 - **Low.** Agent SDK `max_turns` ends a run with `error_max_turns`. —
   l-1A-01, q-1A-03
+- **High — model-dependent.** On Claude Opus 5.5 the short notes between tool
+  calls arrive as progress-update `thinking` blocks, not `text` blocks (empty
+  `thinking` field at the default `display: "omitted"`); thinking blocks must
+  be passed back unchanged (append-only conversation, prefix check). Source:
+  [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5),
+  "Behavior differences" and "Thinking blocks are tied to the model and the
+  conversation". Added M16. — l-1A-01
 
 ## Published figures
 
@@ -194,8 +201,9 @@ Added on 2026-12-12 (M15, Domain 4).
   Sonnet 5.5, Fable 5.1 and Mythos 5.1 return a 400 error for both (and that
   manual extended thinking rejects them on any model); they suggest `auto` with
   `strict: true` tools, or structured outputs. Items teach the guide's options
-  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01
-  (and D2 skill 2A when it is built)
+  and give the current behavior in one line. — l-4B-01, q-4B-03, m-4B-01,
+  l-2A-01, q-2A-03, m-2A-01 (2A adds the docs' advice for those models: keep
+  `auto` and say in the prompt when the tool applies — What's new in Opus 5.5)
 - **Med — docs add to the guide.** `tool_choice` has a fourth value,
   `{"type": "none"}`, which turns tools off; the guide names three. —
   l-4B-01, q-4B-03
@@ -234,3 +242,70 @@ Added on 2026-12-12 (M15, Domain 4).
 
 - **Med.** `/code-review` "reviews the diff in a fresh subagent that hasn't
   seen your conversation". — m-4C-01
+
+## Tool definitions — [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+
+Added on 2026-12-12 (M16, Domain 2).
+
+- **Med — docs add to the guide.** The guide (2.1) teaches splitting generic
+  tools into purpose-specific ones; the docs' best practices also say
+  "Consolidate related operations into fewer tools" (one tool with an `action`
+  parameter instead of `create_pr`, `review_pr`, `merge_pr`). Not a conflict
+  (both remove look-alike tools); l-2A-01 gives both in one line. No question
+  makes consolidation the wrong answer. — l-2A-01
+- **Med.** Descriptions: "by far the most important factor in tool
+  performance"; "Aim for at least 3–4 sentences for each tool description". —
+  l-2A-01, m-2A-01
+- **Low.** `.claude/agents/*.md` `tools` field limits a subagent's tools. —
+  m-2A-01 (see Subagents above)
+
+## MCP servers and errors — [Claude Code MCP](https://code.claude.com/docs/en/mcp), [SDK MCP](https://code.claude.com/docs/en/agent-sdk/mcp), [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), MCP spec 2025-11-25 (tools, resources)
+
+- **High — guide and docs differ.** Scopes: the guide names two, project
+  (`.mcp.json`, shared) and user (`~/.claude.json`, "personal/experimental").
+  The docs have three: local (the default for `claude mcp add`, stored in
+  `~/.claude.json` under the project's path, suggested for "personal
+  development servers, experimental configurations"), project and user. Items
+  teach the guide's two and give local in one line. — l-2B-01, q-2B-01,
+  m-2B-01
+- **High — guide and docs differ.** Discovery: the guide says tools from all
+  servers are discovered at connection time and available at once. Claude
+  Code's tool search (on by default) loads only tool names and server
+  instructions at start and full definitions when needed. One line in the
+  lesson; no question depends on it. — l-2B-01
+- **Med.** `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`,
+  `url` and `headers`; an unset variable gives a warning and stays unexpanded;
+  credential names such as `ANTHROPIC_API_KEY` read as empty in a remote
+  server's `url` and `headers`. — l-2B-01, q-2B-01, m-2B-01
+- **Med — spelling differs.** MCP results use `isError`; the Claude API's
+  `tool_result` and the Python Agent SDK's tool handlers use `is_error`. —
+  l-2B-01, m-2B-01
+- **Med — guide convention, not spec.** `errorCategory`, `isRetryable` and
+  `retriable` are the guide's fields for the error's content; the MCP spec
+  defines only `isError` and a content array. The guide spells the retry flag
+  both ways. — l-2B-01, q-2B-03, q-2B-06, m-2B-01
+- **Med.** Project servers from `.mcp.json` need approval in interactive
+  sessions; `claude -p` and the Agent SDK load them without asking. `claude
+  mcp add … --scope project|user`, `claude mcp list`, `claude mcp remove
+  <name> --scope <scope>`. — m-2B-01
+- **Low.** Resources are application-driven content (files, schemas); tools
+  are model-controlled actions. Claude Code mentions resources as
+  `@server:protocol://path`. — l-2B-01, q-2B-05
+
+## Built-in tools — [Tools reference](https://code.claude.com/docs/en/tools-reference), [CLI reference](https://code.claude.com/docs/en/cli-reference)
+
+- **High — guide and docs differ.** Edit with non-unique text: the guide's
+  fallback is Read + Write. The docs say `old_string` "must appear exactly
+  once" and that Claude then supplies a longer string with more context or
+  sets `replace_all: true`. Items teach the guide's fallback and name both. —
+  l-2C-01, q-2C-03, q-2C-06, m-2C-01
+- **High — docs differ from the guide's scenario.** On macOS, Linux and WSL,
+  Claude Code's default tool set leaves out Glob and Grep (Claude uses `find`
+  and `grep` through Bash); naming them in `--tools` / `--allowedTools` or the
+  SDK options restores them. — l-2C-01, m-2C-01
+- **Med.** Grep output modes (`files_with_matches` default, `content`,
+  `count`), `glob` / `type` filters, ripgrep syntax, skips gitignored files;
+  Glob doesn't respect `.gitignore` by default. — l-2C-01
+- **Med.** Read returns line numbers, reads long files in pages, doesn't read
+  folders; Write creates or overwrites; read-before-write and read-before-edit
+  depend on the model. — l-2C-01, q-2C-01, q-2C-06
