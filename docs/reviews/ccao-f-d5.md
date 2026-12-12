@@ -144,3 +144,52 @@ Choices worth a reviewer's look:
 - q-5.1-06 b ("loads only when a scorecard is being made") rests on the
   docs' line that a Skill "loads only when a task matches" and that
   instructions for every conversation belong in instructions instead.
+
+## Skill 5.2 — Connector and knowledge management
+
+Lesson l-5.2-01, questions q-5.2-01 to q-5.2-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-5.2-01.
+
+| Guide topic | Items |
+|---|---|
+| Upload vs. connector: a fixed, approved copy | q-5.2-01, q-5.2-04, q-5.2-05 a and e; lesson QA example; mission steps 2–4 |
+| Upload vs. connector: the live version | q-5.2-05 b; lesson operations example; mission step 4 |
+| Live sources include drafts | q-5.2-01 b, q-5.2-04 b and c, q-5.2-06 c; lesson QA example; mission step 5 |
+| Live sources depend on each person's access | lesson; mission (each person connects their own account). Tested as a drift cause in q-5.4-02 |
+| Curating uploads (one version, clear names, nothing stale) | q-5.2-02, q-5.2-06 |
+| Keeping connected sources relevant and free of noise | q-5.2-03, q-5.2-05 c and d, q-5.2-06 c |
+| Gmail | q-5.2-03, q-5.2-05 d; lesson marketing example; mission step 6 |
+| Google Drive | q-5.2-01, q-5.2-02 d, q-5.2-04, q-5.2-05, q-5.2-06 c; lesson QA and operations examples; mission |
+
+Help Center facts the items rest on:
+
+- A connector reads through each person's own account and permissions, is
+  turned on per conversation, and Claude reaches only what that account can
+  open (Drive and Gmail docs, "Get started with connectors").
+- Drive files can be added only to a private Project's knowledge (Drive
+  docs; Workspace article). q-5.2-04's Project is shared, so its right
+  answer uploads a file instead of adding it from Drive.
+- "Use clear, descriptive filenames" (RAG article). Basis for the naming
+  advice in q-5.2-02, q-5.2-06 and the lesson.
+
+Overlap check against D1–D4: q-3.1-03 chose a connector for a delivery log
+updated daily, with "upload a new copy each Monday" as the wrong answer.
+D5 doesn't repeat that choice on its own. q-5.2-05 b is the only item where
+"connector for daily data" is right, and it's one half of a five-option
+question whose point is telling the approved policy (upload) from the
+tracker (connector). The other items test the opposite direction (the live
+source holds unapproved edits) and curation, which D3 and D4 don't cover.
+
+Choices worth a reviewer's look:
+
+- q-5.2-04 d (keep the connector and add a second reviewer) is sound risk
+  control, not a bad move. It's wrong as *the* change because it leaves the
+  unannounced figures in the source; the `why` says so.
+- q-5.2-03 b relies on Claude searching by Gmail label (see "Conflicts and
+  hedges").
+- q-5.2-02 b: some readers may think "always use the newest file" works.
+  The `why` explains that the names don't show which is newest and the old
+  files stay quotable.
+- The mission needs a personal Google account. Its steps keep every request
+  pointed at the practice doc, and the safety note says to approve only
+  reads and disconnect afterward.

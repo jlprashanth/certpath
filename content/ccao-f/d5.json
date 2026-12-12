@@ -31,6 +31,36 @@
         "ruleOfThumb": "How Claude should act: instructions. What Claude should know: knowledge. A procedure to run the same way anywhere: a Skill. This time's data: the request. One Project per workstream.",
         "commonTrap": "Putting everything in the instructions: the full policy, the price list and the report procedure. The instructions get long and start to contradict each other, facts are harder to update, and the procedure can't be reused elsewhere. The other trap is one big Project for unrelated work, where one job's rules and files leak into the other."
       }
+    },
+    {
+      "id": "l-5.2-01",
+      "skillId": "5.2",
+      "title": "A fixed copy or the live source?",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "An uploaded file is a photocopy: fixed, approved, and the same for everyone until you replace it. A connector is a window onto the live source: always current, but it shows the drafts too, and each person sees only what their own account can open.",
+        "plainWords": "There are two ways to give Claude your sources.\n• Upload a file to a chat or to a Project's knowledge. Claude works from that copy. It doesn't change when the original changes. That's what you want for an approved version, and a problem when the source keeps moving. In a shared Project, everyone gets the same file.\n• Connect the source, such as Google Drive or Gmail. With the connector turned on in a chat, Claude reads the current version when you ask. But it reads whatever is there, drafts and old versions included, and it reaches only what the person using it can open. Each person connects their own account.\n\nAsk one question: do I need the approved version, or the latest one? A signed policy or this quarter's approved price list: upload it. A tracker updated every day, or this week's emails: connect it.\n\nCurate uploads:\n• One current version of each document. Remove the old one when you add the new one.\n• Names that say what it is and which version: \"Travel policy – approved Nov 2026\", not \"policy_final2.pdf\".\n• Nothing out of date or off-topic. Every extra file is one more thing Claude can quote by mistake.\n\nKeep connected sources clean:\n• Point Claude at the exact file or folder, or for email the senders, a label, and a date range.\n• Keep drafts and old versions out of the folder Claude reads, or name them clearly.\n• Check that everyone who runs the workflow can open the source with their own account.\n\nIn some versions of claude.ai you can also add Drive files to a private Project's knowledge, where they refresh from Drive from time to time. Menus and options vary, so check what your version does before relying on it.",
+        "examples": [
+          {
+            "title": "QA: test cases for features that were cut",
+            "body": "Situation: a test lead has Claude write test cases from the requirements in the team's Drive folder, with the Drive connector on. The folder holds the approved spec and two older drafts, and some test cases cover features that were cut.\n\nGood move: for this release, upload the approved spec, named \"Checkout spec – approved v4\", to the Project's knowledge. Move the drafts to an archive folder so later connector searches don't find them.",
+            "why": "The connector reads whatever is in the folder, drafts included. A fixed approved copy, and a cleaner folder, mean the tests cover only what will ship."
+          },
+          {
+            "title": "Operations: a stock sheet that changes daily",
+            "body": "Situation: a warehouse supervisor uploaded the stock sheet to a Project on Monday. By Thursday, Claude's reorder suggestions still use Monday's levels.\n\nGood move: read the live stock sheet through the Google Drive connector in each chat, and remove the uploaded copy. Keep the reorder rules, which rarely change, as an uploaded file.",
+            "why": "Stock levels change every day, so the live version is the one that matters. The rules are approved and stable, so a fixed copy suits them."
+          },
+          {
+            "title": "Marketing: cutting the noise from Gmail",
+            "body": "Before: with Gmail on, \"Summarize the feedback on the spring campaign.\" The summary mixes in newsletters, out-of-office replies and last year's campaign.\n\nAfter: \"Summarize feedback on the spring campaign from emails sent by the agency or the regional managers since March 1, with 'spring campaign' in the subject.\"",
+            "why": "Claude searches the inbox the way the request points it. Senders, subject words and dates keep out everything that isn't feedback on this campaign."
+          }
+        ],
+        "ruleOfThumb": "Need the approved version? Upload it. Need the latest? Connect it. Either way: one current version, clear names, nothing stale, and nothing Claude shouldn't quote.",
+        "commonTrap": "Assuming a connector is always better because it's live. Live also means drafts, half-finished edits and everything else in the folder or inbox, and it depends on each person's access. The opposite trap is uploading a fast-changing file once and forgetting it's a snapshot."
+      }
     }
   ],
   "questions": [
@@ -42,7 +72,7 @@
       "options": [
         {
           "id": "a",
-          "text": "In the Project's instructions, which apply to every chat in the Project.",
+          "text": "In the Project's instructions, since those apply to every chat in the Project.",
           "correct": true,
           "why": "Correct. Tone, format and sign-off are about how Claude should behave every time, which is what Project instructions are for."
         },
@@ -78,7 +108,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Split the work into two Projects, each with only its own instructions and knowledge.",
+          "text": "Split the work into two Projects, so each has only its own instructions and knowledge.",
           "correct": true,
           "why": "Correct. The jobs have different readers, rules and sources. Separate Projects mean each chat loads only what belongs to its job."
         },
@@ -162,7 +192,7 @@
         },
         {
           "id": "b",
-          "text": "Open an incognito chat in the Project, as it keeps the scenario out of memory and chat history.",
+          "text": "Open an incognito chat in the Project, as it keeps the scenario out of both memory and chat history.",
           "correct": false,
           "why": "Incognito chats work only outside Projects. Inside the Project, turning memory off for the one chat does this job."
         },
@@ -240,7 +270,7 @@
         },
         {
           "id": "c",
-          "text": "The current supplier list and each supplier's contract terms, including delivery targets and penalty clauses.",
+          "text": "The current supplier list and each supplier's contract terms, including their delivery targets and penalty clauses.",
           "correct": false,
           "why": "These are reference facts Claude draws on. They belong in knowledge, where they're easy to update."
         },
@@ -260,6 +290,234 @@
       "takeaway": "Use a Skill for a procedure that should run the same way wherever it's needed, or only when that task comes up; keep always-on rules in instructions and reference facts in knowledge.",
       "difficulty": 3,
       "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-01",
+      "skillId": "5.2",
+      "stem": "A school's admissions officer answers parents' questions in a Project, using this year's admissions policy, which the board has approved. The policy is a Google Doc in a shared Drive folder, and a committee is already editing next year's changes into the same document. How should the officer give Claude the policy?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved policy to the Project's knowledge, since that copy won't change.",
+          "correct": true,
+          "why": "Correct. An uploaded copy stays at the approved version, whatever the committee changes in the live document. Naming it with the school year makes the version clear."
+        },
+        {
+          "id": "b",
+          "text": "Turn on the Google Drive connector in each chat, so Claude reads the policy document directly.",
+          "correct": false,
+          "why": "The document now holds next year's edits, so Claude could quote rules that aren't approved. Here the live version isn't the approved one."
+        },
+        {
+          "id": "c",
+          "text": "Paste the policy's main rules into the Project's instructions, as they rarely change.",
+          "correct": false,
+          "why": "A summary leaves out detail, and instructions are for how Claude should behave, not reference text. The full approved copy belongs in knowledge."
+        },
+        {
+          "id": "d",
+          "text": "Share the policy in one chat at the start of the year and ask Claude to remember it.",
+          "correct": false,
+          "why": "Memory keeps background, not a full, exact policy. Answers to parents need the approved text itself."
+        }
+      ],
+      "takeaway": "When you need the approved version and the live document is still changing, upload a fixed copy.",
+      "difficulty": 1,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-02",
+      "skillId": "5.2",
+      "stem": "An HR coordinator's onboarding Project answers new hires' questions. Its knowledge holds \"Benefits guide.pdf\", \"Benefits guide 2026.pdf\", \"Benefits guide FINAL.pdf\" and \"benefits-old.docx\". Some answers describe a dental plan the company dropped last year. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep only the current guide, renamed to show its effective date, and remove the other three.",
+          "correct": true,
+          "why": "Correct. With one current, clearly named version, there's no old plan left for Claude to quote."
+        },
+        {
+          "id": "b",
+          "text": "Add an instruction to always use the newest benefits guide in the knowledge.",
+          "correct": false,
+          "why": "Claude can't reliably tell which file is newest from these names, and the old plans stay in the knowledge, where they can still be quoted."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to name the file it used under each answer, so new hires can check it.",
+          "correct": false,
+          "why": "That helps someone spot the problem, but it doesn't remove it. New hires would still get answers from old guides."
+        },
+        {
+          "id": "d",
+          "text": "Connect the HR team's Drive folder instead, so Claude reads the guides where HR keeps them up to date.",
+          "correct": false,
+          "why": "If the folder holds the same old versions, the connector finds them too. The fix is one current version, wherever it lives."
+        }
+      ],
+      "takeaway": "Curate uploads: one current version of each document, with a clear name, and nothing out of date.",
+      "difficulty": 1,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-03",
+      "skillId": "5.2",
+      "stem": "A project manager has Claude draft a weekly client update from the week's emails, with the Gmail connector on. Recent updates included points from another client's project, an issue solved a month ago, and automated invoice notices. Which TWO changes would best keep the update relevant? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Name the client team's senders in the request and limit it to emails from the past seven days.",
+          "correct": true,
+          "why": "Correct. Claude searches the inbox the way the request points it. Named senders and a date range leave out other projects and old issues."
+        },
+        {
+          "id": "b",
+          "text": "Put the client's emails under one Gmail label and have Claude read only that, so other mail stays out.",
+          "correct": true,
+          "why": "Correct. A label gathers exactly the threads that belong to this client, so Claude reads a clean source."
+        },
+        {
+          "id": "c",
+          "text": "Export the week's threads as PDFs each Friday and upload them, to avoid anything unrelated.",
+          "correct": false,
+          "why": "It's a lot of manual work each week, threads are easy to miss, and a hand-picked export can still include the wrong ones. Narrowing the search does the same job."
+        },
+        {
+          "id": "d",
+          "text": "Add \"ignore anything irrelevant\" to the instructions of the Project the update is written in.",
+          "correct": false,
+          "why": "Claude can't know what's irrelevant to you unless you say. Senders, dates or a label say it concretely."
+        },
+        {
+          "id": "e",
+          "text": "Turn on the Google Drive connector too, so Claude can check each email against the current project plan.",
+          "correct": false,
+          "why": "Another source adds more material, not less. It doesn't stop Claude from picking up the unrelated emails."
+        }
+      ],
+      "takeaway": "Keep a connected inbox relevant by narrowing what Claude reads: named senders, a date range, a label.",
+      "difficulty": 2,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-04",
+      "skillId": "5.2",
+      "stem": "A communications team's shared Project drafts answers to journalists from the company's key-facts sheet, which officers read through the Google Drive connector. Ahead of the annual results, the finance team is updating figures directly in that sheet. Two draft answers included figures that haven't been announced. What is the best change until the results are public?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved facts sheet to the knowledge and replace it once new figures are signed off.",
+          "correct": true,
+          "why": "Correct. A fixed, approved copy keeps unannounced figures out of every answer, and replacing it later keeps it current."
+        },
+        {
+          "id": "b",
+          "text": "Keep reading the live sheet and add an instruction to use only figures that have been announced.",
+          "correct": false,
+          "why": "Claude can't tell from the sheet which figures are announced and which are drafts. The unannounced figures stay within reach."
+        },
+        {
+          "id": "c",
+          "text": "Have each officer download the sheet when they start a chat and upload their own copy.",
+          "correct": false,
+          "why": "Each copy holds whatever was in the sheet at that moment, drafts included, and officers would work from different versions."
+        },
+        {
+          "id": "d",
+          "text": "Keep the connector on, with a second officer reviewing each answer, since drafts can slip through.",
+          "correct": false,
+          "why": "A review helps, but it depends on the reviewer spotting unannounced figures every time. Taking them out of the source is the fix."
+        }
+      ],
+      "takeaway": "When a live source holds changes that aren't approved yet, work from a fixed, approved copy until they are.",
+      "difficulty": 2,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-05",
+      "skillId": "5.2",
+      "stem": "An HR manager is setting up a Project to answer managers' questions about leave. The sources are: the leave policy the board approved this year; a leave tracker in Google Sheets that HR updates daily; the HR inbox in Gmail, where managers' questions arrive; and a folder of old policy versions kept for legal reasons. Which TWO setup choices are right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved leave policy to the Project's knowledge, named with its approval date.",
+          "correct": true,
+          "why": "Correct. Answers should rest on the approved rules, and a fixed copy can't change without someone replacing it."
+        },
+        {
+          "id": "b",
+          "text": "Read the leave tracker through the Google Drive connector when needed, since balances change every day.",
+          "correct": true,
+          "why": "Correct. A copy of the tracker would be out of date by tomorrow. The connector reads the current balances when a question needs them."
+        },
+        {
+          "id": "c",
+          "text": "Connect the whole policy folder, old versions included, so Claude can explain how the rules changed.",
+          "correct": false,
+          "why": "Old versions next to the current one invite Claude to quote a rule that no longer applies. Files kept for legal reasons are noise for day-to-day answers."
+        },
+        {
+          "id": "d",
+          "text": "Let Claude search the whole HR inbox with Gmail for similar past answers it can reuse.",
+          "correct": false,
+          "why": "Past answers may rest on old rules, and the inbox holds other people's private matters that have nothing to do with the question."
+        },
+        {
+          "id": "e",
+          "text": "Read the leave policy through the connector as well, to keep every source live in one place.",
+          "correct": false,
+          "why": "The policy should be the approved version. A live document can change before anyone approves the change; a fixed copy can't."
+        }
+      ],
+      "takeaway": "Approved rules: a fixed upload. Data that changes daily: a connector. Old versions and unrelated mail: keep them out.",
+      "difficulty": 3,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-06",
+      "skillId": "5.2",
+      "stem": "An education coordinator's Project answers teachers' questions about the curriculum. Over two years its knowledge has grown to 60 files: the approved curriculum guides, three versions of the assessment calendar, unit drafts that were never adopted, and meeting notes. Answers are slower and sometimes describe a draft unit as if it were taught. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Prune it to the approved guides and the current calendar, with names that say what each file is.",
+          "correct": true,
+          "why": "Correct. Removing drafts, old calendars and notes takes away what Claude was quoting by mistake, and clear names help it find the right file."
+        },
+        {
+          "id": "b",
+          "text": "Add an instruction that lists which of the 60 files Claude should trust.",
+          "correct": false,
+          "why": "The drafts stay in the knowledge, and the list goes out of date as soon as a file changes. Removing what isn't current is simpler and lasts."
+        },
+        {
+          "id": "c",
+          "text": "Move the files to a Drive folder and use the connector, so Claude always reads the latest version.",
+          "correct": false,
+          "why": "The latest version of a draft is still a draft. The connector would find the same unadopted units."
+        },
+        {
+          "id": "d",
+          "text": "Split the files across three Projects by grade level, making each one smaller and quicker.",
+          "correct": false,
+          "why": "Each smaller Project would still hold drafts, old calendars and notes, and teachers would have to know which Project to use."
+        }
+      ],
+      "takeaway": "More knowledge isn't better knowledge: keep only what's current and approved, clearly named.",
+      "difficulty": 3,
+      "source": "Connector and knowledge management",
       "reviewed": false
     }
   ],
@@ -285,6 +543,30 @@
         "I named one thing that would suit a Skill"
       ],
       "safetyNote": "Use only the made-up fair details in the steps. Don't add real event plans, names or anything confidential. Keep prompts short, and delete the practice Project when you're done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.2-01",
+      "skillId": "5.2",
+      "title": "Copy or live: see the difference",
+      "goal": "Compare an uploaded copy with a connected Google Drive file, see how a draft in the same place adds noise, and decide when each fits.",
+      "steps": [
+        "You need a personal Google account for this mission. In Google Drive, create a folder called \"Practice CertPath\" and in it a Google Doc called \"Practice – club schedule\" with one made-up line: \"Book club: first Tuesday of the month, 7 p.m., library room 2.\"",
+        "Download the doc as a plain text file. In claude.ai on your personal account, start a chat, upload that file and send: \"When is book club?\"",
+        "In claude.ai, connect Google Drive from the Connectors directory if you haven't already. Start a second chat, turn the Google Drive connector on in the + menu, and send: \"Find my Drive doc 'Practice – club schedule' and tell me when book club is.\"",
+        "Now edit the Drive doc to say: \"Book club: moved to Wednesday, 7 p.m.\" In each chat, send: \"Check again: when is book club?\" The upload chat still has the old copy; the connector chat can read the new version.",
+        "Add a second doc to the same folder called \"Practice – club schedule (old draft)\" that says \"Book club: Mondays.\" In the connector chat, send a vague request: \"When is book club, according to my Drive?\" Did the draft get in the way? Then name the exact doc and compare.",
+        "Optional, if you use Gmail: connect Gmail, send yourself an email with the subject \"Practice: room booking\" and a made-up line, then ask Claude to summarize only emails with that exact subject from today. Compare with a vague request such as \"What did I book recently?\"",
+        "Write two lines: when would you want the fixed copy, and when the live doc? What would you do with the draft?",
+        "Clean up: delete the practice docs and email, and disconnect any connector you don't plan to use."
+      ],
+      "checklist": [
+        "I saw the uploaded copy stay the same after the source changed",
+        "I saw the connector read the current version",
+        "I saw how a draft in the same folder can add noise, and how naming the file helps",
+        "I wrote when I would use each, and I cleaned up"
+      ],
+      "safetyNote": "A connector can reach your real Drive files and email. Keep every request pointed at the practice doc or the practice subject line, don't ask Claude to search broadly, and don't let it change or send anything: approve only reads. Use made-up content only, keep prompts short, and disconnect afterward if you don't need the connector.",
       "reviewed": false
     }
   ]
