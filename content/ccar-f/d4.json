@@ -61,6 +61,36 @@
         "ruleOfThumb": "Schema for shape, code for meaning, null for missing. Retry only what the document can answer.",
         "commonTrap": "Making every field required to \"get complete data\". When the document doesn't have the value, a required field pushes Claude to invent one, and the invented value looks exactly like a real one."
       }
+    },
+    {
+      "id": "l-4C-01",
+      "skillId": "4C",
+      "title": "Batches for work that can wait, fresh eyes for review",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "The Message Batches API costs half as much but can take up to a day, so use it only for work nobody is waiting on. For review, a second Claude instance that didn't write the work catches more than the writer checking itself, and big reviews go better as focused passes.",
+        "plainWords": "The Message Batches API takes many Messages requests in one call. Each request has a `custom_id` you choose and the usual `params`. You poll until the batch's `processing_status` is `\"ended\"`, then read one result per request. Results can come back in any order, so match them by `custom_id`, never by position.\n\nThe trade-off, per the Batch processing docs: every request costs 50% of the standard price; most batches finish within an hour, but a batch can take up to 24 hours, and requests not processed by then expire. Nothing guarantees how fast yours will be. So:\n• Good fit: work nobody waits on, such as overnight reports, weekly audits and nightly test generation.\n• Bad fit: anything that blocks a person or a pipeline, such as a check that must pass before code can merge.\n\nDeadlines: a document waits for the next submission, then up to 24 hours in the batch. So the gap between submissions plus 24 hours must fit inside your deadline, with some margin. The guide's example: submitting every 4 hours meets a 30-hour deadline.\n\nTools: a batch request can't pause while your code runs a tool and then carry on. If Claude asks for one of your tools, that result simply ends with `stop_reason` `\"tool_use\"`. So a multi-step loop of tool calls doesn't fit in one batch request. (Current docs: server tools such as web search do run inside a batch request.)\n\nFailures: each result has a type, `succeeded`, `errored`, `canceled` or `expired`. Send a new batch with only the failed `custom_id`s, changed where the error calls for it. Before a large batch, refine the prompt on a small sample so most requests succeed the first time.\n\nReview: a model checking its own work in the same session still has the reasoning that produced it, so it tends to agree with itself. A second, independent instance, given the work but not the writer's reasoning, catches more than self-review instructions or extended thinking.\n\nBig reviews: one pass over many files spreads attention thin, and it can contradict itself. Run focused per-file passes for local issues, then a separate integration pass for how data moves between files. A verification pass can also report its confidence for each finding, so doubtful ones go to a person.",
+        "examples": [
+          {
+            "title": "QA: a second look at generated API tests",
+            "body": "Situation: a QA engineer has Claude write API tests for a password-reset endpoint from its spec, then asks in the same chat, \"Review these tests for gaps.\" The reply: \"The tests look complete.\"\n\nGood move: open a fresh session, give it only the spec and the test file, and ask what the tests miss. It points out that no test checks the spec's rule that a reset link expires after one hour, and that one test expects the old password to keep working after a reset.",
+            "why": "The first session reviewed with the same assumptions it wrote with. The fresh session saw only the spec and the tests, so it compared them instead of remembering why each test seemed right."
+          },
+          {
+            "title": "Developer: nightly summaries matched by custom_id",
+            "body": "Situation: every night a team summarizes the day's 3,000 support transcripts for a dashboard read the next morning. First they run the prompt on 50 transcripts with the normal Messages API and fix two problems. Then each transcript becomes one batch request:\n```json\n{\"custom_id\": \"ticket-48213\", \"params\": {\"model\": \"MODEL_ID\", \"max_tokens\": 512, \"messages\": [{\"role\": \"user\", \"content\": \"Summarize this transcript: …\"}]}}\n```\nIts result line comes back as:\n```json\n{\"custom_id\": \"ticket-48213\", \"result\": {\"type\": \"succeeded\", \"message\": {\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"…\"}]}}}\n```",
+            "why": "The ticket number as `custom_id` ties each summary to its ticket whatever order results arrive in. Testing on a sample first means few failures to send in a second batch."
+          },
+          {
+            "title": "Architect: one new field, four files",
+            "body": "Situation: a change adds `discount_code` to the checkout handler, the order event schema, the billing consumer and the email consumer.\n\nGood move: four per-file review passes (input checks, missing values, error handling in each file), then one integration pass that gets the four files' interfaces and follows `discount_code` from the handler, through the event, into both consumers. That pass finds that the email consumer reads `discountCode`.",
+            "why": "Each per-file pass has one file's detail to attend to. The integration pass looks only at how data crosses file boundaries, which no per-file pass can see."
+          }
+        ],
+        "ruleOfThumb": "Batch only what nobody waits for, and match results by `custom_id`. Review with a fresh instance, in focused passes.",
+        "commonTrap": "Asking the session that wrote something to \"now review it critically\". It still holds the reasoning that produced the work, so it mostly confirms its own choices, and extended thinking in that same session doesn't change that."
+      }
     }
   ],
   "questions": [
@@ -575,6 +605,258 @@
       "difficulty": 3,
       "source": "Implement validation, retry, and feedback loops for extraction quality (4.4)",
       "reviewed": false
+    },
+    {
+      "id": "q-4C-01",
+      "skillId": "4C",
+      "scenario": 3,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Multi-Agent Research System. Overnight, the document analysis step summarizes 2,000 papers with the Message Batches API, one request per paper, with the paper's id as `custom_id`. The results show 1,951 `succeeded`, 37 `errored` because the paper was longer than the context window, and 12 `expired`. What should you do next?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send a new batch with only the 49 failed `custom_id`s, splitting each of the 37 long papers into sections first.",
+          "correct": true,
+          "why": "Correct. Only the failed requests need another try, and the long papers need a change before they can succeed. The `custom_id`s tell you exactly which papers they are."
+        },
+        {
+          "id": "b",
+          "text": "Submit the full batch of 2,000 papers again with a larger `max_tokens`, so the failed ones get another chance to finish.",
+          "correct": false,
+          "why": "It pays a second time for the 1,951 papers that already worked, and `max_tokens` limits the reply, not the input, so the long papers still fail."
+        },
+        {
+          "id": "c",
+          "text": "Send a new batch with the 49 failed requests, unchanged.",
+          "correct": false,
+          "why": "The 12 expired requests may well succeed this time, but the 37 long papers will fail again for the same reason. The docs say a request with an invalid-request error must be fixed before it is sent again."
+        },
+        {
+          "id": "d",
+          "text": "Move all 2,000 papers to the real-time Messages API so that each failure can be handled as it happens.",
+          "correct": false,
+          "why": "It doubles the cost of the whole job to deal with 49 requests, and the long papers are still too long there."
+        }
+      ],
+      "takeaway": "Handle batch failures by `custom_id`: send only the failed requests, changed where needed (for example, chunking documents that were too long).",
+      "difficulty": 1,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-02",
+      "skillId": "4C",
+      "scenario": 5,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your platform team wants to cut API costs by moving some Claude workloads to the Message Batches API. Which TWO are good candidates? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A weekend job that drafts missing docstrings for every module in the monorepo, for owners to review on Monday.",
+          "correct": true,
+          "why": "Correct. Nobody is waiting on it, and a weekend leaves plenty of room for a batch that takes up to 24 hours."
+        },
+        {
+          "id": "b",
+          "text": "A monthly scan of all repositories for calls to a retiring API version, so team leads get a migration report.",
+          "correct": true,
+          "why": "Correct. A monthly report can tolerate a day's delay, so the lower batch price comes at no real cost."
+        },
+        {
+          "id": "c",
+          "text": "The bot that answers developers' questions in pull request comments, which they expect to see answered within a few minutes.",
+          "correct": false,
+          "why": "Developers are waiting. Most batches finish within an hour, but nothing guarantees it, so some answers could arrive the next day."
+        },
+        {
+          "id": "d",
+          "text": "An agent that fixes a failing test by calling your test-runner tool and reading its output between steps.",
+          "correct": false,
+          "why": "A batch request can't pause while your code runs a tool and then continue, so a loop of tool calls doesn't fit in one batch request."
+        },
+        {
+          "id": "e",
+          "text": "A step that labels each new pull request by risk, so the right reviewers are assigned as soon as it opens.",
+          "correct": false,
+          "why": "Assignment is wanted right away. With a batch, some pull requests could wait most of a day for reviewers."
+        }
+      ],
+      "takeaway": "Use batches for latency-tolerant work nobody is waiting on; keep anything people wait for, and multi-step tool loops, on the real-time API.",
+      "difficulty": 1,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-03",
+      "skillId": "4C",
+      "scenario": 6,
+      "covers": [
+        "4.5"
+      ],
+      "stem": "Structured Data Extraction. Scanned customs declarations arrive at any time of day, and each must be extracted within 36 hours of arriving. You plan to collect them and submit them to the Message Batches API on a fixed schedule, and you assume a batch can take up to 24 hours. Which schedule guarantees the deadline?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Submit whatever has arrived every 8 hours.",
+          "correct": true,
+          "why": "Correct. The worst case is a declaration that just missed a submission: up to 8 hours waiting plus up to 24 in the batch, 32 hours in all, inside 36 with some margin."
+        },
+        {
+          "id": "b",
+          "text": "Submit once a day at 02:00, when the queue is quietest.",
+          "correct": false,
+          "why": "A declaration arriving at 02:01 waits almost 24 hours for the next run, then up to 24 more: close to 48 hours."
+        },
+        {
+          "id": "c",
+          "text": "Submit every 16 hours to keep the number of batches low.",
+          "correct": false,
+          "why": "The worst case is 16 hours of waiting plus 24 in the batch, 40 hours in all, past the deadline. Fewer, larger batches don't make the requests any cheaper."
+        },
+        {
+          "id": "d",
+          "text": "Submit each time 500 declarations have collected, since full batches use the API most efficiently.",
+          "correct": false,
+          "why": "On a slow day the 500th declaration may take days to arrive, so the early ones miss the deadline. The schedule has to be set by time, not by count."
+        }
+      ],
+      "takeaway": "Pick a batch submission interval so that the longest wait for a submission plus the 24-hour batch window fits inside the deadline.",
+      "difficulty": 2,
+      "source": "Design efficient batch processing strategies (4.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-04",
+      "skillId": "4C",
+      "scenario": 4,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Developer Productivity with Claude. Your agent generates data-access classes for 20 database tables and then, in the same session, reviews them with the instruction \"Review the code you just wrote and list any problems.\" It reports no issues, but engineers later find that two classes never close their database cursors. What change is most likely to catch issues like this?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have a separate Claude instance review the classes, with the code and the team's conventions but not the generating conversation.",
+          "correct": true,
+          "why": "Correct. The generating session holds the reasoning behind every choice, so it tends to confirm them. A fresh instance reads the code as it is."
+        },
+        {
+          "id": "b",
+          "text": "Turn on extended thinking for the review step so the same session reasons for longer before it answers.",
+          "correct": false,
+          "why": "Longer reasoning in the same session still starts from the same assumptions. The guide favors an independent instance over extended thinking for this."
+        },
+        {
+          "id": "c",
+          "text": "Give a reviewer instance the full generating conversation so it understands why each choice was made.",
+          "correct": false,
+          "why": "That hands the reviewer the reasoning that hid the problem, which removes the independence that makes a second review useful."
+        },
+        {
+          "id": "d",
+          "text": "Change the instruction to \"Review your code as a strict senior engineer would, and look closely for resource leaks and unclosed connections.\"",
+          "correct": false,
+          "why": "Naming the bug you already found is hindsight, and a new role in the same session doesn't remove that session's own reasoning."
+        }
+      ],
+      "takeaway": "Review generated work with an independent instance that doesn't have the generator's reasoning; self-review in the same session tends to approve its own choices.",
+      "difficulty": 2,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-05",
+      "skillId": "4C",
+      "scenario": 6,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Structured Data Extraction. A mortgage-review step sends one loan file to Claude in a single request: the application, three pay stubs, two bank statements, an appraisal and a credit report, about 90 pages. Claude extracts the key fields and checks them. Results are uneven: thorough for the first documents and thin for the last, and once it called the income both \"consistent\" and \"inconsistent\" in the same output. It also missed that the income on the application doesn't match the pay stubs. Which TWO changes address these problems? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Extract and check each document in its own focused pass, so each one gets full attention.",
+          "correct": true,
+          "why": "Correct. One document per pass removes the dilution behind the thin results for later documents, and each pass has one set of facts to report on."
+        },
+        {
+          "id": "b",
+          "text": "Add a separate pass that takes the per-document results and compares values across documents, such as income and account balances.",
+          "correct": true,
+          "why": "Correct. Checks across documents need their own pass, with the extracted values side by side. That is how the income mismatch gets caught."
+        },
+        {
+          "id": "c",
+          "text": "Put the application and the credit report first in the request, as the most important documents should get the most of Claude's attention.",
+          "correct": false,
+          "why": "Reordering moves the thin coverage onto other documents. It neither removes the dilution nor adds a comparison across documents."
+        },
+        {
+          "id": "d",
+          "text": "Ask for a confidence score on each extracted field, and send fields with low scores to a person.",
+          "correct": false,
+          "why": "That can help route doubtful fields, but it doesn't fix thin coverage, and the missed mismatch never appeared as a field to score."
+        },
+        {
+          "id": "e",
+          "text": "Add \"Give every document equal attention and keep your conclusions consistent\" to the instructions.",
+          "correct": false,
+          "why": "The problems come from the shape of the task, one long pass over everything, not from missing instructions."
+        }
+      ],
+      "takeaway": "Split large reviews into focused per-item passes plus a separate integration pass that compares across items.",
+      "difficulty": 3,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-4C-06",
+      "skillId": "4C",
+      "scenario": 5,
+      "covers": [
+        "4.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job's findings are mostly right, but each week a few wrong ones reach developers. The team wants to post solid findings automatically and send doubtful ones to a human reviewer first. Which design fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a verification pass in a fresh instance that rechecks each finding and reports its confidence; queue low-confidence ones for a person.",
+          "correct": true,
+          "why": "Correct. An independent pass that scores each finding gives you something to route on. Check the scores against findings people have already judged before you trust a threshold."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Only report findings you are highly confident about\" to the review prompt and post everything that remains.",
+          "correct": false,
+          "why": "A general caution doesn't make the reviewer more precise, and nothing would reach the human queue, so the wrong findings still go straight to developers."
+        },
+        {
+          "id": "c",
+          "text": "Route by severity: post low-severity findings automatically and send high-severity ones to a human first, as mistakes cost most there.",
+          "correct": false,
+          "why": "Severity is how bad an issue would be, not how likely the finding is to be right. A wrong low-severity finding still reaches developers."
+        },
+        {
+          "id": "d",
+          "text": "At the end of the review, ask the same session to rate its confidence in each of its findings, and queue the low-rated ones.",
+          "correct": false,
+          "why": "The scores come from the session that produced the findings, with the same reasoning behind them, so it tends to rate its own findings highly."
+        }
+      ],
+      "takeaway": "Route review findings with a verification pass that reports per-finding confidence, run independently of the reviewer that produced them.",
+      "difficulty": 3,
+      "source": "Design multi-instance and multi-pass review architectures (4.6)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -620,6 +902,30 @@
         "My follow-up includes the document, the failed extraction and the exact error"
       ],
       "safetyNote": "Use only the made-up letter here; never paste a real offer letter, salary or personal details. On Path A, keep your API key out of files you share and keep `max_tokens` small. On the Claude Code path, run in an empty scratch folder.",
+      "reviewed": false
+    },
+    {
+      "id": "m-4C-01",
+      "skillId": "4C",
+      "title": "Plan a batch run and an independent review",
+      "goal": "Write a small batch request, predict what the API returns, decide what to send again after failures, pick a submission schedule for a deadline, and compare self-review with a fresh reviewer.",
+      "steps": [
+        "Pick your path. Path A uses the API and needs a key (optional). Path B needs no key: open \"Batch processing\" on platform.claude.com and read the create request, the batch object it returns, and the example results. Claude Code path (Pro plan): used in step 6. Paper: work in a notebook.",
+        "Write a batch request body with three made-up product reviews (\"Arrived fast, works great\", \"Broke after a week\", \"It's fine\"). Give each a `custom_id` (\"review-001\" to \"review-003\") and `params` asking for one word: positive, negative or mixed.",
+        "Predict the batch object right after you create it: its `processing_status` and its `request_counts`. Then predict how you know it has finished, and whether results come back in the order you sent them. Path A: create the batch, poll it, and compare.",
+        "These made-up results came back:\n```text\n{\"custom_id\": \"review-002\", \"result\": {\"type\": \"succeeded\", \"message\": {\"stop_reason\": \"end_turn\", \"content\": [{\"type\": \"text\", \"text\": \"negative\"}]}}}\n{\"custom_id\": \"review-001\", \"result\": {\"type\": \"errored\", \"error\": {\"type\": \"error\", \"error\": {\"type\": \"invalid_request_error\", \"message\": \"…\"}}}}\n{\"custom_id\": \"review-003\", \"result\": {\"type\": \"expired\"}}\n```\nWhich requests go into a new batch, and which one must you change before sending it?",
+        "Deadline: reviews arrive all day and each needs a label within 42 hours; assume a batch can take up to 24 hours. Which of these submission gaps meet the deadline: every 6, 12 or 24 hours?",
+        "Independent review. Claude Code path: in one session, ask Claude to write a small made-up function that turns \"1h30m\" into minutes, with tests, then ask the same session to review it. Start a fresh session (or run `/code-review`, which reviews the diff in a fresh subagent) and ask for a review of the same files. Compare the two reviews. Other paths: list what a fresh reviewer should receive (the code, the requirements) and what it shouldn't (the writer's conversation).",
+        "Check: right after creation, `processing_status` is `\"in_progress\"` and `request_counts` shows 3 processing. It has finished when `processing_status` is `\"ended\"`. Results can arrive in any order, so match them by `custom_id`. Send review-001 and review-003 in a new batch; fix review-001's request first, because an invalid request fails again unchanged. Gaps of 6 and 12 hours meet the deadline (30 and 36 hours at worst); 24 hours doesn't (48)."
+      ],
+      "checklist": [
+        "Every request in my batch has a unique `custom_id`",
+        "I predicted `processing_status` and `request_counts` before checking",
+        "I chose which failed requests to send again, and which needed a fix first",
+        "I worked out the submission gap from the deadline",
+        "I compared a self-review with a fresh reviewer (or listed what each should see)"
+      ],
+      "safetyNote": "Use only the made-up reviews and the sample function. On Path A, keep your API key out of files you share, keep `max_tokens` small, and cancel the batch if you no longer need it. On the Claude Code path, work in an empty scratch folder.",
       "reviewed": false
     }
   ]

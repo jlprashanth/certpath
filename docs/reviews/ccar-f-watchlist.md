@@ -72,8 +72,18 @@ stable API behavior.
 
 ## Published figures
 
-None used in Domain 1. (Batch figures — 50% savings, up to 24 hours — arrive
-with D4 and must be cited from the Batch docs and listed here.)
+None used in Domain 1. Domain 4 uses the batch figures below.
+
+- **High.** Message Batches price: "All usage is charged at 50 percent of the
+  standard API prices" ([Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing),
+  "Pricing"; the guide also says 50%). — l-4C-01, q-4C-02, m-4C-01
+- **High — wording differs.** Processing window: the guide says "up to
+  24-hour processing window, no guaranteed latency SLA"; the docs say "most
+  batches completing within 1 hour" and "Batches expire if processing does
+  not complete within 24 hours" (Batch processing, "Batch limitations").
+  Items use both. — l-4C-01, q-4C-02, q-4C-03, m-4C-01
+- **Med.** Results are available for 29 days; a batch holds up to 100,000
+  requests or 256 MB. Not used in items; listed so a change is noticed.
 
 ## CLAUDE.md and rules — [Memory](https://code.claude.com/docs/en/memory), [Commands](https://code.claude.com/docs/en/commands)
 
@@ -202,3 +212,25 @@ Added on 2026-12-12 (M15, Domain 4).
   `additionalProperties` must be `false`. — l-4B-01, q-4B-05
 - **Low.** With `any` or a forced tool, the reply starts with the
   `tool_use` block, with no text before it. — m-4B-01
+
+## Message Batches — [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [Batch results](https://platform.claude.com/docs/en/api/messages/batches/results)
+
+- **High — guide and docs differ.** Tools in batches: the guide says the batch
+  API "does not support multi-turn tool calling within a single request". The
+  docs list tool use and multi-turn conversations as batchable, and say server
+  tools (web search, web fetch, code execution …) run a server-side loop
+  inside a batch request. Items teach the guide's rule for your own (client)
+  tools and note server tools in one line. — l-4C-01, q-4C-02
+- **Med.** Request fields `custom_id` (1–64 characters, letters, digits,
+  `-` and `_`) and `params`; batch fields `processing_status`
+  (`in_progress`, `canceling`, `ended`) and `request_counts`; result types
+  `succeeded`, `errored`, `canceled`, `expired`; results may come back in any
+  order. — l-4C-01, q-4C-01, m-4C-01
+- **Med.** An `errored` result with `invalid_request_error` must be fixed
+  before it is sent again; other errors can be retried as they are. —
+  q-4C-01, m-4C-01
+
+## Independent review — [Best practices (Claude Code)](https://code.claude.com/docs/en/best-practices)
+
+- **Med.** `/code-review` "reviews the diff in a fresh subagent that hasn't
+  seen your conversation". — m-4C-01
