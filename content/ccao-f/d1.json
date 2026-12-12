@@ -6,39 +6,90 @@
       "id": "l-1.1-01",
       "skillId": "1.1",
       "title": "Brief Claude like a new colleague",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "Claude is capable, but unless you tell it, it doesn't know your job, your organization or your readers. Anything you leave out, it has to guess, and guesses give you generic results.\n\nBefore you send a request, check that it covers the parts that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role: the expertise Claude should bring, when that helps.\n\nThe aim is a first response that is fit for purpose. Then your time goes into improving a good draft, not explaining what you meant.",
+        "inShort": "Claude is like a brilliant helper on their first day: great at the work, but it only knows what you tell it. So tell it who it's for, what you need, and what to use.",
+        "plainWords": "Claude is good at the work itself, but it doesn't know your job, your organization or your readers unless you tell it. Anything you leave out, it has to guess, and guesses come out generic: polished, but not quite right for you.\n\nSo before you send a request, check that it covers the things that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role or perspective: whose eyes Claude should use, when that changes the answer, such as \"review this as our compliance lead would.\"\n\nYou won't need every item every time. Ask yourself what a new colleague would need to know. When the answers are in your first message, your time goes into improving a good draft, not explaining what you meant.",
+        "examples": [
+          {
+            "title": "HR: a welcome email for new starters",
+            "body": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the three people who start next Monday. The goal is that they arrive on time, relaxed and ready. Use only the details in the attached first-day sheet. Keep it warm and plain, under 200 words, and end with a short 'What to bring' list.\"",
+            "why": "The new version answers what a new colleague would ask: who it's for, what it's for, which facts to use and what shape it takes. Claude no longer has to guess any of them."
+          },
+          {
+            "title": "Marketing: a launch post",
+            "body": "Before: \"Write a LinkedIn post about our new feature.\"\n\nAfter: \"Write a LinkedIn post announcing our new shared-calendar feature. Readers are office managers at small accounting firms, not tech experts. Use only the facts in the release note below. Keep it under 120 words and friendly, with one clear call to start a free trial.\"",
+            "why": "Naming the readers and the one action you want gives the post a focus. Limiting it to the release note stops Claude from inventing features to fill the space."
+          },
+          {
+            "title": "Operations: a second opinion on a procedure",
+            "body": "Before: \"Check this new returns procedure.\"\n\nAfter: \"Review this returns procedure as our warehouse shift supervisor would: someone who has to run it at 6 a.m. with two staff. List any step that would be hard to follow on a busy shift, and suggest simpler wording for each.\"",
+            "why": "\"Check this\" usually gets grammar fixes. The role tells Claude whose eyes to use, so it looks for the problems that matter to the people who will actually run the procedure."
+          }
+        ],
         "ruleOfThumb": "If a new colleague would need to ask you something before starting, put the answer in the prompt.",
-        "example": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the people who start next Monday (audience). The goal is that they arrive on time, relaxed and with what they need (goal). Use only the details in the attached first-day sheet (source). Keep it warm and plain, under 200 words, with no jargon (constraints). End with a short 'What to bring' list (format).\"",
-        "commonTrap": "Making the prompt longer or adding \"be accurate\" feels like progress but rarely is. A role can help with tone and focus, but calling Claude a \"world-class expert\" can't give it facts it doesn't have. What changes the result most is information Claude can't guess: the audience, the goal, your facts and your limits."
+        "commonTrap": "Making the prompt longer or adding \"be accurate\" feels like progress, but it gives Claude nothing new to work with. A role helps when it brings a real point of view, like a reviewer's lens, but calling Claude a \"world-class expert\" can't give it facts it doesn't have. What changes the result most is what Claude can't guess: your audience, your goal, your facts and your limits."
       }
     },
     {
       "id": "l-1.2-01",
       "skillId": "1.2",
       "title": "Big jobs: one stage at a time",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "Some work is too big, or too mixed, for one request. \"Research our options, compare them, write a recommendation and draft the email\" asks for four kinds of work at once. Each part gets less attention, and a mistake early on spreads into everything after it.\n\nSplit the work into stages and check each one before you move on. A common order is: plan or outline, then build each part, then polish. Every checkpoint is a chance to fix the direction while it is still cheap.\n\nMatch your approach to the kind of task:\n• Research: say what to find out and ask where each fact comes from.\n• Analysis: give the data and the criteria, and ask Claude to show its work.\n• Drafting: give the audience, tone and length.\n• Brainstorming: ask for many varied ideas, then narrow them down in a follow-up.\n\nFor work that runs over several sittings, use a Project, so your files and standing instructions are there each time.",
-        "ruleOfThumb": "If a request says \"and then\" more than once, it is probably several prompts. Check the output before each next step.",
-        "example": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, in stages:\n1. \"Here are our goals, team size and limits. Suggest three offsite formats with pros and cons.\" Checkpoint: pick one.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: fix the timings.\n3. \"Write a short invitation based on the agreed agenda.\"",
-        "commonTrap": "Splitting the work but not looking at the result between steps. Stages only help if you check each one; otherwise an early mistake still flows through to the end. The opposite trap is breaking a small, simple task into steps it doesn't need."
+        "inShort": "A big job is like cooking a whole dinner: you don't throw everything into one pot. Make one dish at a time, and taste it before you start the next.",
+        "plainWords": "Some work is too big, or too mixed, for one request. \"Research our options, compare them, write a recommendation and draft the email\" asks for four kinds of work at once. Each part gets less attention, and a mistake early on quietly flows into everything after it.\n\nSo split the work into stages and check each one before you move on. A common order is: plan or outline, then build each part, then polish. Each check is your chance to change direction while it's still cheap, before a whole draft rests on it.\n\nDifferent kinds of task need different prompts:\n• Research: say what to find out, and ask where each fact comes from.\n• Analysis: give the data and the criteria, and ask Claude to show its work.\n• Drafting: give the audience, tone and length.\n• Brainstorming: ask for many varied ideas, then narrow them down in a follow-up.\n\nFor work that runs over several sittings or involves several people, use a Project, so your files and standing instructions are there every time.",
+        "examples": [
+          {
+            "title": "Project management: a team offsite",
+            "body": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, in stages:\n1. \"Here are our goals, team size and budget. Suggest three offsite formats with pros and cons.\" Checkpoint: pick one.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: fix the timings.\n3. \"Write a short invitation based on the agreed agenda.\"",
+            "why": "Choosing the format first means the agenda and the invitation build on a decision you made, not one Claude guessed. Fixing the timings before the invitation keeps the two in step."
+          },
+          {
+            "title": "Education: a new three-week unit",
+            "body": "Before: \"Create a three-week unit on persuasive writing for my ninth graders, with lesson plans and a quiz.\"\n\nAfter, in stages:\n1. \"Here are the learning goals and our 45-minute periods. Outline the unit, one line per lesson.\" Checkpoint: cut one lesson and swap the order of two.\n2. \"Write the plan for lesson 1 from the agreed outline.\" Checkpoint: check the timings fit a real period, then repeat for each lesson.\n3. \"Write a ten-question quiz that covers only what the plans teach.\"",
+            "why": "Approving the outline first means every lesson rests on a plan you've checked. Writing the quiz last, from the finished plans, makes sure it tests what was actually taught."
+          },
+          {
+            "title": "Operations: why deliveries run late",
+            "body": "Before: \"Look at this delivery data, tell us why we're late and write a note to the director.\"\n\nAfter, in stages:\n1. \"Here is last quarter's delivery log. Find the main causes of late deliveries and show how you counted them.\" Checkpoint: spot-check two figures against the log.\n2. \"Using only the checked findings, suggest three fixes with pros and cons.\" Checkpoint: pick two.\n3. \"Write a half-page note to the operations director recommending those two fixes.\"",
+            "why": "Checking the numbers before anything is written stops a counting mistake from turning into a confident recommendation. Each stage also gets the prompt it needs: the method for analysis, the reader for the note."
+          }
+        ],
+        "ruleOfThumb": "If a request says \"and then\" more than once, it's probably several prompts. Check each result before you build on it.",
+        "commonTrap": "Splitting the work but not looking at the result between steps. Stages only help if you actually check each one; otherwise an early mistake still flows to the end. The opposite trap is breaking a small, simple job into steps it doesn't need."
       }
     },
     {
       "id": "l-1.3-01",
       "skillId": "1.3",
       "title": "When the answer misses: find the gap",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "A weak answer is usually a clue about the request, not a sign that Claude is broken. Before you change anything, work out what was missing. Most problems trace back to one of four gaps:\n• Missing context: Claude didn't know a fact, so it guessed.\n• Ambiguous instruction: your words could be read more than one way.\n• Missing constraint: you didn't say what to avoid or what must stay.\n• Wrong strategy: the task needed a different approach, such as stages or an example.\n\nThen choose your next move:\n• Iterate in the same chat when the answer is mostly right. Say exactly what to change and why.\n• Restart in a new chat with a better prompt, carrying over what is worth keeping, when the chat has drifted off track or keeps building on an early mistake.\n• Change approach when repeated tweaks don't help, because the task itself needs splitting up or different material.",
-        "ruleOfThumb": "Name the gap before you fix it. \"Make it better\" is not feedback; \"the readers are parents, not teachers\" is.",
-        "example": "Weak result: a training reminder that sounds stiff and is far too long.\n\nGap: the prompt never said it was a quick chat message to a friendly team (missing context).\n\nFix, in the same chat: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
-        "commonTrap": "Pressing regenerate, switching models or adding \"be more accurate\" without changing what you asked. If the gap is still in the request, the new answer will usually miss in the same way."
+        "inShort": "A weak answer is like a GPS taking you to the wrong street: usually the address you typed was off, not the GPS. Find what your request was missing, and fix that.",
+        "plainWords": "A weak answer is usually a clue about the request, not a sign that Claude is broken. So before you change anything, work out what was missing. Most problems trace back to one of four gaps:\n• Missing context: Claude didn't know a fact, so it guessed.\n• Ambiguous instruction: your words could be read more than one way.\n• Missing constraint: you didn't say what to avoid or what must stay.\n• Wrong strategy: the task needed a different approach, such as stages or an example.\n\nThen choose your next move:\n• Iterate: reply in the same chat when the answer is mostly right. Say exactly what to change and why.\n• Edit an earlier message: when the problem sits in one early message and little after it is worth keeping, fix that message. The chat carries on from that point, and the replies that came after it are no longer part of it. Depending on your version of claude.ai, you may be able to switch back to them, or they may be gone.\n• Restart: when the chat keeps building on an early mistake but a lot of later work must be kept, open a new chat with a better prompt that carries that work over.\n• Change approach: when repeated tweaks don't help, the task itself may need splitting up or different material.",
+        "examples": [
+          {
+            "title": "HR: a stiff training reminder",
+            "body": "Weak result: a training reminder that sounds stiff and is far too long.\n\nGap: the prompt never said it was a quick chat message to a friendly team (missing context).\n\nFix, by iterating in the same chat: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
+            "why": "The draft was mostly right, so one follow-up that names the missing context fixes it. Starting over would throw away the parts that already worked."
+          },
+          {
+            "title": "Marketing: the wrong product sheet",
+            "body": "Weak result: three drafts into a chat about a product email, every version describes last year's model.\n\nGap: the first message had last year's product sheet pasted in by mistake (missing context: the right source).\n\nFix, by editing the first message: swap in the correct sheet and send it again. Claude answers afresh from there, and the three old drafts drop out of the chat.",
+            "why": "The problem sat in one early message, and nothing after it was worth keeping. Fixing that message is quicker and cleaner than correcting each draft."
+          },
+          {
+            "title": "Project management: a launch plan that slips back",
+            "body": "Weak result: after an hour of planning a product launch, each new timeline goes back to a launch date that was moved early in the chat.\n\nGap: the old date is still in the conversation, so it keeps resurfacing despite corrections (wrong strategy: patching has stopped working).\n\nFix, by restarting: ask Claude to list the decisions made so far, check the list, then open a new chat with a prompt that holds those decisions and the correct date.",
+            "why": "Editing the early message would lose an hour of decisions. A fresh prompt keeps the good work and leaves the old date behind."
+          }
+        ],
+        "ruleOfThumb": "Name the gap before you fix it. \"Make it better\" isn't feedback; \"the readers are parents, not teachers\" is.",
+        "commonTrap": "Pressing regenerate, switching models or adding \"be more accurate\" without changing what you asked. If the gap is still in the request, the new answer will usually miss in the same way. A second trap: correcting a chat again and again when it keeps sliding back to an early mistake. Fix that message, or restart and carry over what's worth keeping."
       }
     }
   ],
@@ -51,7 +102,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Name the readers and their need: a non-technical board that has to make a decision.",
+          "text": "Name the readers and their need: a non-technical board that must reach a decision soon after reading.",
           "correct": true,
           "why": "Correct. The summary was accurate but aimed at the wrong reader. Naming the audience and the purpose fixes the real gap in the prompt."
         },
@@ -69,15 +120,15 @@
         },
         {
           "id": "d",
-          "text": "Add \"Be clear, accurate and professional throughout\" to the end of the original prompt.",
+          "text": "Ask Claude to add a glossary of the technical terms, so board members can look them up.",
           "correct": false,
-          "why": "Too vague. It doesn't say who the readers are or what they need, so the result is unlikely to change much."
+          "why": "A reasonable instinct, but it keeps the technical summary and adds more to read. Board members reading just before a short meeting need a summary written for them and for the decision, which means naming them as the audience."
         }
       ],
       "takeaway": "When an output is correct but misses the mark, check whether the prompt named the audience and the goal.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-02",
@@ -99,9 +150,9 @@
         },
         {
           "id": "c",
-          "text": "Ask Claude to be as creative as it can so the FAQ stands out from rivals' pages.",
+          "text": "Paste in two rival FAQ pages with the product sheet, so Claude covers what customers usually ask.",
           "correct": false,
-          "why": "Tempting for marketing, but it works against the rule of using only the product sheet and makes invented claims more likely."
+          "why": "Tempting, since rivals' pages show common questions. But it brings other companies' claims into a draft that must use only the product sheet, which makes mixed-up or invented facts more likely."
         },
         {
           "id": "d",
@@ -111,15 +162,15 @@
         },
         {
           "id": "e",
-          "text": "Ask Claude to make every answer as thorough and detailed as it possibly can.",
+          "text": "Name the web team as the audience, so Claude writes in terms its developers will understand.",
           "correct": false,
-          "why": "This works against the short answers the web team needs, and it invites padding beyond what the sheet says."
+          "why": "The web team pastes the FAQ in, but customers read it. Writing for the developers aims the answers at the wrong readers. What the web team needs is the right format, not to be the audience."
         }
       ],
       "takeaway": "When facts must come from one place and the result must fit a specific slot, put both in the prompt: the source and the format.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-03",
@@ -129,15 +180,15 @@
       "options": [
         {
           "id": "a",
-          "text": "It leaves out facts only the advisor knows, such as the company, hours, pay and setting.",
+          "text": "It leaves out facts only the advisor knows, such as the company, the hours, the pay and the setting.",
           "correct": true,
           "why": "Correct. Claude can't know these facts, so it wrote a generic ad. Adding the missing context is what makes it specific."
         },
         {
           "id": "b",
-          "text": "It is too short; Claude needs several paragraphs of instructions to write a useful ad.",
+          "text": "It offers no sample receptionist ad from another company for Claude to model the wording on.",
           "correct": false,
-          "why": "Length alone doesn't help. A long prompt without the company's real details would still produce a generic ad."
+          "why": "Examples help with style and layout, but this ad was already polished. A sample from another company still wouldn't hold this company's hours, pay or setting, and Claude might borrow its details instead."
         },
         {
           "id": "c",
@@ -147,15 +198,15 @@
         },
         {
           "id": "d",
-          "text": "It doesn't ask Claude to double-check the ad carefully for accuracy before it replies.",
+          "text": "It doesn't name the job site the ad will run on, so Claude can't match that site's style.",
           "correct": false,
-          "why": "There was nothing to check it against. The ad wasn't wrong, it was generic, because the prompt gave no specifics."
+          "why": "The channel can shape length and layout, but the ad's problem is that it could be for any company. Naming the site doesn't tell Claude anything about this company or this job."
         }
       ],
       "takeaway": "Generic output usually means the prompt was missing context that only you have.",
       "difficulty": 1,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-04",
@@ -165,33 +216,33 @@
       "options": [
         {
           "id": "a",
-          "text": "The exact layout: a headline under ten words, a two-sentence intro, three short bullets.",
+          "text": "The exact layout to follow: a headline under ten words, a two-sentence intro, three short bullets.",
           "correct": true,
           "why": "Correct. The writing was fine; the format was the gap. Stating the exact structure gets a draft that fits the first time."
         },
         {
           "id": "b",
-          "text": "A request to keep the draft short and easy to read, because it will appear in a newsletter.",
+          "text": "A note that staff read the newsletter on their phones, so the draft should be short and easy to scan.",
           "correct": false,
-          "why": "Tempting, but 'short and easy' still leaves Claude to guess the layout. The officer knows the exact structure, so they should say it."
+          "why": "Useful background, but \"short and easy to scan\" still leaves Claude to guess the layout. The officer knows the exact structure, so they should say it."
         },
         {
           "id": "c",
-          "text": "A note that the item is for the staff newsletter, so that Claude can choose a suitable layout.",
+          "text": "A list of the policy's key points in three bullets, so Claude knows which facts the item must cover.",
           "correct": false,
-          "why": "Claude doesn't know this newsletter's layout. Naming the channel without describing the format still leaves it guessing."
+          "why": "Last month's writing was fine, so the content wasn't the gap; the layout was. Listing the facts as bullets doesn't tell Claude the headline length or the two-sentence intro."
         },
         {
           "id": "d",
-          "text": "A plan to ask Claude to fix the formatting in a follow-up message once the draft comes back.",
+          "text": "A plan to ask for a headline under ten words and three bullets in a follow-up once the draft is back.",
           "correct": false,
-          "why": "This builds in an extra round every month. Putting the known format in the first prompt avoids the rework."
+          "why": "The officer already knows the layout, so saving it for a follow-up builds in an extra round every month. Putting it in the first prompt avoids the rework."
         }
       ],
       "takeaway": "If you already know the format you need, put it in the prompt instead of fixing it afterward.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-05",
@@ -219,9 +270,9 @@
         },
         {
           "id": "d",
-          "text": "Tell Claude that this letter is very important and that it needs to be perfect the first time.",
+          "text": "Ask for three versions of the letter in different tones, so the principal can choose the safest.",
           "correct": false,
-          "why": "Saying it matters doesn't tell Claude anything it can act on. It still lacks the policy and the background."
+          "why": "Comparing tones can help, but none of the three versions would know what the policy says or why parents were upset, so all three would guess at the content. It also triples the reading without filling either gap."
         },
         {
           "id": "e",
@@ -233,7 +284,7 @@
       "takeaway": "The biggest gains come from what only you know: the source facts and the situation behind the request.",
       "difficulty": 3,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.1-06",
@@ -255,21 +306,57 @@
         },
         {
           "id": "c",
-          "text": "An instruction to think carefully and make sure every action is realistic for the team.",
+          "text": "A note that the plan is for the eight-person warehouse team, so Claude writes the actions in plain words.",
           "correct": false,
-          "why": "Tempting, but Claude can't judge what is realistic without knowing the team size and budget. The facts do that job; the instruction doesn't."
+          "why": "Naming the readers helps the wording, but Claude still doesn't know the errors are mostly wrong labels or that there's no software budget. It may still suggest new systems the team can't use."
         },
         {
           "id": "d",
-          "text": "A fuller table description, with exact column headings, a date format and a row count.",
+          "text": "Exact headings for the actions, owners and dates, so the table drops straight into the team's tracker.",
           "correct": false,
-          "why": "The format is already clear enough. Polishing it further doesn't fill the real gap: the problem's cause and the team's limits."
+          "why": "The format is already clear enough. More detail about the table doesn't fill the real gap: what causes the errors and what the team can't do."
         }
       ],
-      "takeaway": "Once role, task and format are set, the missing piece is usually your context and constraints, not a better role or a request to 'be realistic'.",
+      "takeaway": "Once role, task and format are set, the missing piece is usually your context and constraints, not a grander role or more format detail.",
       "difficulty": 2,
       "source": "Prompt construction",
-      "reviewed": true
+      "reviewed": false
+    },
+    {
+      "id": "q-1.1-07",
+      "skillId": "1.1",
+      "stem": "An HR manager has drafted a new remote-work policy for 300 staff and asks Claude, \"Review this draft and suggest improvements.\" The prompt includes the draft and the employee handbook. Claude's reply suggests friendlier wording and a cleaner layout. Before the policy goes out, the manager needs to catch anything that conflicts with the handbook or could lead to a dispute, such as unclear rules on equipment. Which change to the prompt would best get that review?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to review it as the HR compliance lead would, flagging handbook conflicts and rules open to dispute.",
+          "correct": true,
+          "why": "Correct. Claude already had the draft and the handbook; what it lacked was the point of view. A reviewing role tells Claude whose standards to apply, so it looks for conflicts and loose rules instead of style."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to rewrite the policy in plainer words, so staff are less likely to misread the equipment rules.",
+          "correct": false,
+          "why": "Plain wording helps readers, but a rewrite answers a different request. It may smooth over a conflict with the handbook instead of pointing it out, and the manager needs to know what to fix."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the feedback as a table of section, issue and suggested fix, so the manager can work through it in order.",
+          "correct": false,
+          "why": "A table makes feedback easier to act on, but it doesn't change what Claude looks for. Without a different lens, the table would list the same style comments."
+        },
+        {
+          "id": "d",
+          "text": "Attach two other companies' remote-work policies, so Claude can compare the draft with common practice.",
+          "correct": false,
+          "why": "Common practice elsewhere isn't the standard here: the company's own handbook is. Outside policies add noise and may pull the review toward rules that don't apply."
+        }
+      ],
+      "takeaway": "When you need a particular kind of review, tell Claude whose eyes to read with; a role sets what it looks for.",
+      "difficulty": 3,
+      "source": "Prompt construction",
+      "reviewed": false
     },
     {
       "id": "q-1.2-01",
@@ -507,21 +594,21 @@
       "options": [
         {
           "id": "a",
-          "text": "Reply in the same chat saying the readers are close teammates and want a warm, casual tone.",
+          "text": "Reply in the same chat saying the readers are close teammates who would like a warm, casual tone.",
           "correct": true,
           "why": "Correct. The gap was missing context about the readers and tone. Saying it directly fixes the cause."
         },
         {
           "id": "b",
-          "text": "Keep pressing regenerate until a version finally comes back with a more relaxed, friendly tone.",
+          "text": "Ask Claude why it chose a formal style, so they understand the cause before changing the prompt.",
           "correct": false,
-          "why": "Regenerating without changing the request keeps the same gap, so the same style keeps coming back."
+          "why": "Understanding the cause is a good habit, but here it's already clear: the prompt never mentioned tone. Asking adds a round; saying who the readers are and what tone they want fixes it."
         },
         {
           "id": "c",
-          "text": "Start a brand-new chat and paste in exactly the same prompt that was used the first time.",
+          "text": "Add \"use a warm, casual tone\" to their Claude settings, so every future email comes out friendly.",
           "correct": false,
-          "why": "A fresh chat with an unchanged prompt has the same missing information, so it will likely give the same result."
+          "why": "It treats one email's need as a standing rule. Not every email should be casual, and the real gap is context about these readers, which belongs in this request."
         },
         {
           "id": "d",
@@ -533,7 +620,7 @@
       "takeaway": "If the request hasn't changed, the result won't change much either: fix the gap, don't just regenerate.",
       "difficulty": 1,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-02",
@@ -555,9 +642,9 @@
         },
         {
           "id": "c",
-          "text": "It didn't tell Claude to read every comment carefully and summarize them accurately.",
+          "text": "It didn't ask for quotes from the comments, so leadership could see what staff actually said.",
           "correct": false,
-          "why": "Tempting, but the summary wasn't inaccurate; it answered a different question. Asking for care doesn't add the missing goal or structure."
+          "why": "Quotes can make a summary more convincing, but they wouldn't change what it focused on. Without the goal and the split by department, the quotes would come from the same mixed, shift-light summary."
         },
         {
           "id": "d",
@@ -575,7 +662,7 @@
       "takeaway": "When an output answers a different question, look for a missing goal or a missing requirement in the prompt.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-03",
@@ -641,7 +728,7 @@
           "id": "d",
           "text": "Edit the early message that gave the wrong budget and carry on from that edited point.",
           "correct": false,
-          "why": "Tempting, because editing that message does remove the wrong figure. But it starts a new branch from that point, so the decisions made later in the chat are left behind. A fresh prompt can keep those decisions and drop the mistake."
+          "why": "Tempting, because editing that message does remove the wrong figure. But the chat then carries on from that point, so every decision made later is no longer part of it (and depending on the version of claude.ai, may be gone). A fresh prompt can keep those decisions and drop the mistake."
         }
       ],
       "takeaway": "When a chat keeps building on an early mistake, restart with a prompt that carries over what's worth keeping; iterate when the chat is on track.",
@@ -681,15 +768,15 @@
         },
         {
           "id": "e",
-          "text": "Tell Claude to be fully accurate and to avoid making any mistakes at all in the posts.",
+          "text": "Ask for the posts in a table with the discount in its own column, so a wrong figure is easy to spot.",
           "correct": false,
-          "why": "An instruction to be accurate gives Claude nothing to be accurate about. The facts and rules are what's missing."
+          "why": "This makes checking easier, but it doesn't fix the causes. Claude still doesn't know the real discount or the banned hashtags, so the table would show the same mistakes, just more clearly."
         }
       ],
       "takeaway": "Invented details and broken rules usually mean missing context and missing constraints, not a weak model.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-06",
@@ -711,9 +798,9 @@
         },
         {
           "id": "c",
-          "text": "Restart in a new chat and send the original prompt again for a completely fresh attempt.",
+          "text": "Move the work into a Project, so the feedback is kept as standing instructions for every reply.",
           "correct": false,
-          "why": "The same oversized prompt in a new chat will likely give the same thin result. The approach needs to change."
+          "why": "A Project keeps instructions and files handy, but the feedback was already in the chat. The problem is that a whole three-day course is being squeezed into one reply, and a Project doesn't change that."
         },
         {
           "id": "d",
@@ -725,7 +812,7 @@
       "takeaway": "When repeated tweaks don't help, change the approach, often by splitting the task, instead of tweaking again.",
       "difficulty": 3,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     }
   ],
   "missions": [
@@ -777,22 +864,25 @@
       "id": "m-1.3-01",
       "skillId": "1.3",
       "title": "Diagnose and fix a weak prompt",
-      "goal": "Name the gap behind a weak answer, fix it, and compare iterating with restarting.",
+      "goal": "Name the gap behind a weak answer, fix it, and compare three moves: iterating, editing an earlier message and restarting.",
       "steps": [
         "In claude.ai on your personal account, start a new chat and send this deliberately weak prompt: \"Write something about the team training day.\"",
         "Read the result. In one line, name the main gap: missing context, ambiguous instruction, missing constraint or wrong strategy.",
         "Iterate: reply in the same chat with only the missing information. Use made-up details, for example: it's an invitation for 12 colleagues, Thursday at 10am in Room 3, bring a laptop, friendly tone, under 100 words.",
-        "Restart: open a new chat and send one improved prompt that includes everything from the previous step.",
-        "Compare the three versions. Which gap mattered most? Did iterating or restarting work better this time, and why?"
+        "Edit: copy Claude's latest reply somewhere first, so you can compare it later. Then go back to your first message, use Edit on it, and rewrite it to include the same made-up details. Send it.",
+        "Look at what happened: Claude answered again from your edited message, and your follow-up and its reply are no longer part of the chat. If you see arrows by your message, use them to switch between the old and new versions. If you don't, the old messages were replaced.",
+        "Restart: open a new chat and send one improved prompt that includes the same made-up details.",
+        "Compare the versions. Which gap mattered most? When would you iterate, when would you edit an earlier message, and when would you restart?"
       ],
       "checklist": [
         "I named the gap before fixing it",
         "I improved the result by iterating in the same chat",
+        "I edited my first message and saw what happened to the messages after it",
         "I sent an improved prompt in a new chat",
-        "I can say when I'd iterate and when I'd restart"
+        "I can say when I'd iterate, edit or restart"
       ],
-      "safetyNote": "Use made-up details only. Don't include real colleagues' names, real company information or anything confidential.",
-      "reviewed": true
+      "safetyNote": "Use made-up details only. Don't include real colleagues' names, real company information or anything confidential. Try the editing step only in this practice chat, since editing a message can remove the messages after it.",
+      "reviewed": false
     }
   ]
 }
