@@ -96,3 +96,34 @@ Choices worth a reviewer's look:
 - q-3.1-06: relies on "Skills vs. custom instructions" and "Skills vs.
   projects" in "What are skills?". The stem says the plan lets members share
   Skills, because sharing depends on an owner setting.
+
+## Skill 3.2 — Model and effort selection
+
+Lesson l-3.2-01, questions q-3.2-01 to q-3.2-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-3.2-01.
+
+Balance, as asked:
+
+| Kind | Items |
+|---|---|
+| More capability or effort is right | q-3.2-02, q-3.2-06, q-3.2-04 b; QA example (the risk ranking) |
+| The faster or cheaper choice is right | q-3.2-01, q-3.2-05, q-3.2-04 a; QA example (the titles); operations example |
+| The model isn't the problem (missing context) | q-3.2-03; education example. Also q-3.3-05 e in skill 3.3. |
+
+"Bigger model" is the right answer in q-3.2-02 and q-3.2-06, where the stem
+says the prompt and sources are complete and the miss is in reasoning. The
+check's stock-trap list only matches "more capable / different … model" and
+"switch … model", so the right options say "the most capable model on the
+plan" and "move to"; each question still has at most one stock-trap option.
+
+Choices worth a reviewer's look:
+
+- q-3.2-04 e and the lesson: "effort is about how thoroughly Claude works,
+  not how long the answer is". The Help Center says effort controls how much
+  thinking Claude applies and how thorough a response is; it doesn't promise
+  a length, so the item tells learners to ask for a short format instead.
+- q-3.2-05 d ("a colleague checks every result, so it no longer matters which
+  model sorts") is the close distractor: review is a safety net, but the case
+  for the lighter setting is the test evidence.
+- m-3.2-01 keeps usage low: one short made-up task, run twice. Learners
+  with only one model compare two effort levels.
