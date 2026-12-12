@@ -4,9 +4,11 @@ import { courseProgress } from '../store.js';
 import { courseStats, domainStats, skillStats, nextSkill } from '../learning.js';
 import { withCourse, coursePath } from './common.js';
 
+// "2026-12-07" → "7 Dec 2026"; "2026-11" (a guide that names only a month) → "Nov 2026".
 function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const opts = d ? { day: 'numeric', month: 'short', year: 'numeric' } : { month: 'short', year: 'numeric' };
+  return new Date(y, m - 1, d || 1).toLocaleDateString(undefined, opts);
 }
 
 function formatMoney({ amount, currency }) {

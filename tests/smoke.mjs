@@ -70,7 +70,7 @@ async function run() {
       }
     });
     step('home renders and the service worker controls the page');
-    assert.equal(await page.locator('.course-card.is-disabled').count(), 2, 'two coming-soon courses');
+    assert.equal(await page.locator('.course-card.is-disabled').count(), 1, 'one coming-soon course (CCDV-F)');
 
     // ---- Safari tip: only when navigator.standalone is false; dismissal is remembered ----
     assert.equal(await page.locator('.tip').count(), 0, 'no tip outside iPhone Safari');

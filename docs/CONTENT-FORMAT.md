@@ -71,8 +71,36 @@ errors listed at the end of this page.
 ```
 
 - `exam.items.scored + unscored` must equal `total` (when both are given).
-- `guideEffectiveDate` is `YYYY-MM-DD`; `officialGuideUrl` must be `https://`.
+- `guideEffectiveDate` is `YYYY-MM-DD`, or `YYYY-MM` when the guide names only
+  a month ("Effective November 2026"); `officialGuideUrl` must be `https://`.
+- Optional exam text fields, shown on the course page when present:
+  `itemTypes` (e.g. `["multiple-choice", "multiple-response"]`),
+  `prerequisites`, `intendedCandidate`.
 - `framework` is optional; when present it is shown on the course page.
+
+### Scenarios and task statements (optional)
+
+Some exams (CCAR-F) frame questions in a fixed set of scenarios and list
+numbered task statements. Both are optional.
+
+```json
+"scenarios": [
+  { "id": 1, "title": "Customer Support Resolution Agent", "summary": "Our own words…", "primaryDomains": ["d1", "d2", "d5"] }
+],
+"taskStatements": [
+  { "id": "1.1", "domainId": "d1", "title": "Agentic loops for autonomous tasks" }
+],
+"skills": [
+  { "id": "1A", "domainId": "d1", "covers": ["1.1", "1.6"], "title": "…", "summary": "…" }
+]
+```
+
+- Scenario `id`s are integers (1–6 for CCAR-F). Titles match the guide so
+  learners recognize them; summaries are our own words.
+- Task statement ids are the guide's numbers. A skill's `covers` lists the
+  task statements it teaches; every task statement must be covered by a skill.
+- When a course has task statements, skill ids shouldn't look like them
+  (CCAR-F uses `1A`, `1B` …) so a skill isn't mistaken for a task statement.
 - Domain `weight`s are percentages and **must total 100**.
 - Skill order in `skills` is the study order ("Continue" follows it).
 - Skill numbering is ours, not official. Summaries are our own plain words.

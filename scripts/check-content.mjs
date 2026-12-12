@@ -156,7 +156,8 @@ function checkCourse(entry, coursePath) {
     }
     if (isObj(exam.passMark)) requireFields(file, 'exam.passMark', exam.passMark, { score: 'number', scaleMin: 'number', scaleMax: 'number' });
     if (isObj(exam.fee)) requireFields(file, 'exam.fee', exam.fee, { amount: 'number', currency: 'string' });
-    if (isStr(exam.guideEffectiveDate) && !/^\d{4}-\d{2}-\d{2}$/.test(exam.guideEffectiveDate)) err(file, 'exam.guideEffectiveDate must be YYYY-MM-DD');
+    // A guide that names only a month ("Effective November 2026") is stored as YYYY-MM.
+    if (isStr(exam.guideEffectiveDate) && !/^\d{4}-\d{2}(-\d{2})?$/.test(exam.guideEffectiveDate)) err(file, 'exam.guideEffectiveDate must be YYYY-MM-DD (or YYYY-MM when the guide gives only a month)');
     if (isStr(exam.officialGuideUrl) && !/^https:\/\//.test(exam.officialGuideUrl)) err(file, 'exam.officialGuideUrl must be an https:// URL');
   }
 
@@ -180,6 +181,32 @@ function checkCourse(entry, coursePath) {
     err(file, `domain weights total ${weightTotal}%, expected 100%`);
   }
 
+  // Exam scenarios (optional): ids 1–N, each with a title and summary.
+  const scenarioIds = new Set();
+  if (course.scenarios !== undefined) {
+    if (!Array.isArray(course.scenarios)) err(file, '"scenarios" must be an array');
+    else course.scenarios.forEach((sc, i) => {
+      const where = `scenarios[${i}]`;
+      if (!requireFields(file, where, sc, { id: 'int', title: 'string', summary: 'string' })) return;
+      if (scenarioIds.has(sc.id)) err(file, `${where}: duplicate scenario id ${sc.id}`);
+      scenarioIds.add(sc.id);
+      for (const d of sc.primaryDomains ?? []) if (!domainIds.has(d)) err(file, `${where}: primaryDomains has unknown domain "${d}"`);
+    });
+  }
+
+  // Task statements (optional): the guide's numbered objectives, each in one domain.
+  const taskStatements = new Map();
+  if (course.taskStatements !== undefined) {
+    if (!Array.isArray(course.taskStatements)) err(file, '"taskStatements" must be an array');
+    else course.taskStatements.forEach((ts, i) => {
+      const where = `taskStatements[${i}]${ts?.id ? ` (${ts.id})` : ''}`;
+      if (!requireFields(file, where, ts, { id: 'string', domainId: 'string', title: 'string' })) return;
+      if (taskStatements.has(ts.id)) err(file, `${where}: duplicate task statement id "${ts.id}"`);
+      if (!domainIds.has(ts.domainId)) err(file, `${where}: domainId "${ts.domainId}" does not exist`);
+      taskStatements.set(ts.id, ts);
+    });
+  }
+
   // Skills
   const skills = new Map();
   (Array.isArray(course.skills) ? course.skills : []).forEach((s, i) => {
@@ -187,10 +214,22 @@ function checkCourse(entry, coursePath) {
     if (!requireFields(file, where, s, { id: 'string', domainId: 'string', title: 'string', summary: 'string' })) return;
     if (skills.has(s.id)) err(file, `${where}: duplicate skill id "${s.id}"`);
     if (!domainIds.has(s.domainId)) err(file, `${where}: domainId "${s.domainId}" does not exist`);
+    if (s.covers !== undefined) {
+      if (!Array.isArray(s.covers) || s.covers.length === 0) err(file, `${where}: "covers" must be a non-empty array of task statement ids`);
+      else for (const c of s.covers) {
+        const ts = taskStatements.get(c);
+        if (!ts) err(file, `${where}: covers unknown task statement "${c}"`);
+        else if (ts.domainId !== s.domainId) err(file, `${where}: covers task statement ${c}, which belongs to ${ts.domainId}`);
+      }
+    }
     skills.set(s.id, { ...s, lessons: 0, questions: 0, missions: 0 });
   });
   for (const d of domainIds) {
     if (![...skills.values()].some((s) => s.domainId === d)) warn(file, `domain "${d}" has no skills`);
+  }
+  if (taskStatements.size) {
+    const covered = new Set([...skills.values()].flatMap((s) => s.covers ?? []));
+    for (const id of taskStatements.keys()) if (!covered.has(id)) err(file, `task statement ${id} is not covered by any skill`);
   }
 
   // Domain files
