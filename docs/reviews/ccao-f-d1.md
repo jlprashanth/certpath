@@ -187,3 +187,20 @@ Flags: all Domain 1 lessons, questions and missions are `reviewed: true`
 Center article "Claude Cowork and chat are one Claude" now lists "Branching a
 conversation from an earlier point isn't available" under current
 limitations, which fits the item's wording.
+
+## M10 Step 0 — lesson examples that gave questions away (2026-12-12)
+
+Rule added to CLAUDE.md: a question must not reuse the situation of a lesson
+example in the same skill (same principle, different role, task and details).
+Each skill's example titles were listed next to its question stems, and every
+question whose task, symptom and fix matched an example in its own skill was
+rewritten to test transfer: same principle and same kind of right answer, in a
+different role, task and details. Rewritten items are `reviewed: false` until
+the next master review.
+
+| Question | Lesson example it repeated | Old scenario → new scenario |
+|---|---|---|
+| q-1.1-07 | Operations: a second opinion on a procedure | HR manager's generic review of a remote-work policy draft → project manager preparing for the finance director's cost and risk questions on an extension request (role as point of view) |
+| q-1.2-05 | Operations: why deliveries run late | education coordinator analyzing why dropouts rose, then a board report → communications manager pulling quotes from a panel transcript, then a press release and posts |
+| q-1.3-01 | HR: a stiff training reminder | stiff team-lunch email, tone never given → action list from meeting notes that leaves out owners and dates the prompt never asked for |
+| q-1.3-04 | Project management: a launch plan that slips back | staffing-plan chat that keeps returning to an early wrong budget → CEO speech chat that keeps slipping back to an early jokey tone |

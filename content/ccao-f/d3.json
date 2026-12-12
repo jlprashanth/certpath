@@ -97,38 +97,38 @@
     {
       "id": "q-3.1-01",
       "skillId": "3.1",
-      "stem": "A marketing manager on the company's Team plan needs a two-page overview of how five competitors price and position their project-management software, for a strategy meeting next week. Leadership will want to see where each claim came from. Which approach fits best?",
+      "stem": "An HR director on the company's Team plan is writing a board paper on whether to trial a four-day week. The board wants to know how other employers that ran such trials set them up and what they found, and will expect a source for each claim. Which approach fits best?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Use Research, since it gathers and cites many current sources for each competitor.",
+          "text": "Use Research, since it gathers and cites many current sources on the trials.",
           "correct": true,
-          "why": "Correct. The task needs many current sources gathered and compared, with citations leadership can check. That is what Research is built for."
+          "why": "Correct. The task needs many current sources gathered and compared, with citations the board can check. That is what Research is built for."
         },
         {
           "id": "b",
-          "text": "Ask in a plain chat for an overview from what Claude already knows, since these are well-known products.",
+          "text": "Ask in a plain chat for a summary from what Claude already knows, since four-day weeks are widely discussed.",
           "correct": false,
-          "why": "Claude's own knowledge may be out of date and comes without sources to check. Prices change often, and leadership wants to see where each claim came from."
+          "why": "Claude's own knowledge may be out of date and comes without sources to check. New trial results keep coming out, and the board wants a source for each claim."
         },
         {
           "id": "c",
-          "text": "Set up a Project with the brand guide as knowledge and ask for the overview there.",
+          "text": "Set up a Project with the company's HR policies as knowledge and ask for the overview there.",
           "correct": false,
-          "why": "A Project helps with recurring work and a consistent voice. The need here is current facts from many sources, which a Project doesn't provide."
+          "why": "A Project helps with recurring work and the company's own context. The need here is outside evidence from many sources, which a Project doesn't provide."
         },
         {
           "id": "d",
-          "text": "Upload last year's competitor deck and ask Claude to update the figures in it.",
+          "text": "Upload last year's internal survey on working hours and ask Claude to draw conclusions from it.",
           "correct": false,
-          "why": "Claude can't update figures it doesn't have. Without current sources it would guess, or repeat last year's numbers."
+          "why": "A staff survey shows what employees want, not what happened at other employers. It can't answer the board's question."
         }
       ],
       "takeaway": "When a question needs many current sources gathered, compared and cited, use Research.",
       "difficulty": 1,
       "source": "Capability selection",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-3.1-02",
@@ -325,38 +325,38 @@
     {
       "id": "q-3.2-01",
       "skillId": "3.2",
-      "stem": "An HR assistant needs to turn 40 bullet-point notes into short, polite reminders for employees who haven't finished a training module. Every reminder follows the same pattern, and the assistant will skim them all before sending. They usually work with the most capable model at high effort. Which setting fits this task best?",
+      "stem": "A communications assistant has 60 event listings from a community calendar and needs each one rewritten into the same three lines (event, date and time, place) for the newsletter. They will skim every listing before it goes out. They usually work with the most capable model at high effort. Which setting fits this task best?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "A faster, lighter model at low effort, since the pattern is simple; check the first few.",
+          "text": "A faster, lighter model at low effort, since the format is fixed; check the first few.",
           "correct": true,
-          "why": "Correct. Short reminders that follow one pattern, and get reviewed, don't need deep reasoning. A lighter setting is quicker and uses less of the plan, and checking the first few confirms it's good enough."
+          "why": "Correct. Rewriting listings into one fixed format, with a review, doesn't need deep reasoning. A lighter setting is quicker and uses less of the plan, and checking the first few confirms it's good enough."
         },
         {
           "id": "b",
-          "text": "The most capable model at maximum effort, since every reminder goes to an employee.",
+          "text": "The most capable model at maximum effort, since the newsletter goes to the whole community.",
           "correct": false,
-          "why": "Going to employees doesn't make the task hard. The pattern is simple and the assistant reviews each one, so maximum effort adds time and usage for no gain."
+          "why": "A wide audience doesn't make the task hard. The format is fixed and the assistant reviews each listing, so maximum effort adds time and usage for no gain."
         },
         {
           "id": "c",
-          "text": "The most capable model at high effort with thinking turned on for a friendlier tone.",
+          "text": "The most capable model at high effort with thinking turned on, to get every date written right.",
           "correct": false,
-          "why": "Thinking helps Claude reason through problems; it doesn't set the tone. Say in the prompt how friendly the reminders should be."
+          "why": "Thinking helps Claude reason through problems; copying dates into a fixed format isn't one. The skim before sending is what catches a wrong date."
         },
         {
           "id": "d",
           "text": "The most capable model at low effort, which keeps quality high while running faster.",
           "correct": false,
-          "why": "Better than maximum effort, but the most capable model still uses more than this simple pattern needs. A lighter model at low effort does the job faster."
+          "why": "Better than maximum effort, but the most capable model still uses more than this simple format needs. A lighter model at low effort does the job faster."
         }
       ],
       "takeaway": "For simple, repeated, low-stakes tasks, a faster, lighter setting is the right choice, not a compromise.",
       "difficulty": 1,
       "source": "Model and effort selection",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-3.2-02",
@@ -397,38 +397,38 @@
     {
       "id": "q-3.2-03",
       "skillId": "3.2",
-      "stem": "A marketing coordinator asks Claude for product descriptions for a new line of hiking boots. The results are polished but generic, and they get the waterproof rating wrong. The coordinator is already using the most capable model at high effort. The whole prompt reads: \"Write product descriptions for our new hiking boots, for our website.\" What is the best next step?",
+      "stem": "An HR advisor asks Claude to compare the company's two health plans so they can answer an employee's question about out-of-pocket costs. The answer sounds confident, but its deductibles don't match the plans. The advisor raised the effort to maximum, and the next answer gave different figures that were still wrong. The prompt names the two plans and includes nothing else. What is the best next step?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Add the spec sheet, target customer and style rules, since Claude can't guess them.",
+          "text": "Attach the two plans' benefit summaries and ask Claude to answer only from them, since it can't know the real figures.",
           "correct": true,
-          "why": "Correct. Claude can't know the real waterproof rating or who the boots are for unless the prompt says. Generic text and a wrong spec point to missing context, not a weak model."
+          "why": "Correct. Claude can't know this company's plan figures unless they're in the chat. Confident but wrong numbers that change between tries point to missing facts, not a weak setting."
         },
         {
           "id": "b",
-          "text": "Raise the effort to maximum for the next round of descriptions.",
+          "text": "Switch to the most capable model, which may know more about health plans.",
           "correct": false,
-          "why": "More effort can't supply a fact that isn't in the prompt. Claude would reason harder from the same guess."
+          "why": "No model knows this company's plan figures. They weren't in the prompt, so another model would guess too."
         },
         {
           "id": "c",
-          "text": "Try a different model, since another one may know more about outdoor gear.",
+          "text": "Turn on extended thinking so Claude reasons through the deductibles step by step.",
           "correct": false,
-          "why": "No model knows this product's specs. The wrong rating came from missing facts, so another model would guess too."
+          "why": "Thinking helps Claude reason through a problem, but there's nothing to reason from: the figures aren't in the prompt."
         },
         {
           "id": "d",
-          "text": "Turn on extended thinking for the technical details, like the rating.",
+          "text": "Ask Claude to double-check its figures before it gives the final comparison.",
           "correct": false,
-          "why": "Thinking helps Claude reason through a problem, but there's nothing to reason from: the rating isn't in the prompt."
+          "why": "Claude would be checking its guesses against nothing. The real figures have to come from the plan documents."
         }
       ],
-      "takeaway": "When output is generic or gets your own facts wrong, add the missing context before changing the model or effort.",
+      "takeaway": "When output gets your own facts wrong, add the missing source before changing the model or effort.",
       "difficulty": 2,
       "source": "Model and effort selection",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-3.2-04",
@@ -553,38 +553,38 @@
     {
       "id": "q-3.3-01",
       "skillId": "3.3",
-      "stem": "A project manager has planned a product launch with Claude in one chat for two weeks, and it now runs to hundreds of messages. Recent replies sometimes mix up two vendors discussed early on, and one used a launch date that was changed last week. The manager wants to keep working on the plan. What is the best next step?",
+      "stem": "An HR advisor has used one chat all week for unrelated jobs: a job ad, a policy FAQ, and now an interview guide for a warehouse role. The interview questions keep borrowing selling phrases from the job ad and rules from the FAQ. What is the best next step?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Have Claude summarize the plan, check it, then start a new chat with it, so old details stay behind.",
+          "text": "Start a new chat for the interview guide, with only the role details and what the guide needs.",
           "correct": true,
-          "why": "Correct. The chat carries weeks of old details. A checked summary keeps the decisions and drops the clutter, so the new chat starts from what's true now."
+          "why": "Correct. Everything earlier in the chat is still there for Claude to draw on. A new chat with only what this task needs leaves the job ad and the FAQ behind."
         },
         {
           "id": "b",
-          "text": "Keep going in the same chat and correct the vendor names and the launch date each time they come up.",
+          "text": "Stay in the same chat and say each time which earlier task Claude should ignore.",
           "correct": false,
-          "why": "The old details are still in the chat, so they'll keep coming back. Correcting them every time costs more than a clean restart."
+          "why": "The earlier work is still in the chat, so it keeps leaking in. Correcting it every time costs more than a clean start."
         },
         {
           "id": "c",
-          "text": "Raise the effort level so Claude keeps better track of the details in the long chat.",
+          "text": "Raise the effort level so Claude keeps the three tasks apart in the long chat.",
           "correct": false,
-          "why": "The problem is what's in the chat, not how hard Claude works on each reply. More effort on a cluttered chat still draws on the outdated details."
+          "why": "The problem is what's in the chat, not how hard Claude works on each reply. More effort on a mixed chat still draws on the other tasks."
         },
         {
           "id": "d",
-          "text": "Turn on memory, as it will help Claude remember which vendor is which.",
+          "text": "Turn on memory, as it will help Claude remember which task is which.",
           "correct": false,
-          "why": "Memory carries general context from one chat to the next. It won't clear the outdated details out of this chat."
+          "why": "Memory carries general context from one chat to the next. It won't clear the other tasks out of this chat."
         }
       ],
-      "takeaway": "When a long chat keeps pulling in outdated details, summarize what's true, check it, and start fresh.",
+      "takeaway": "Start a fresh chat for a new task, so earlier, unrelated work in the chat doesn't leak into it.",
       "difficulty": 1,
       "source": "Context and memory management",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-3.3-02",
@@ -625,44 +625,44 @@
     {
       "id": "q-3.3-03",
       "skillId": "3.3",
-      "stem": "A marketing manager's company renamed its flagship product three months ago. In new chats, Claude still sometimes uses the old name and mentions a product line that was discontinued. Memory is on, and the manager doesn't use Projects for this work. Which TWO steps fix this best? (Select TWO.)",
+      "stem": "An operations coordinator once used Claude to help a friend price cakes for her bakery. Now Claude's suggestions in unrelated work chats sometimes assume the coordinator runs a bakery. Memory is on, and they don't use Projects for this work. Which TWO steps fix this best? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "In Settings, edit or delete the memory entries with the old name and the discontinued line.",
+          "text": "In Settings, find the memory entries about the bakery and edit or delete them.",
           "correct": true,
-          "why": "Correct. Reviewing memory and fixing the stale entries removes the cause, and the change applies to every chat from then on."
+          "why": "Correct. Reviewing memory and fixing the wrong entries removes the cause, and the change applies to every chat from then on."
         },
         {
           "id": "b",
-          "text": "Tell Claude in a chat what changed, so it updates what it remembers.",
+          "text": "Tell Claude in a chat that the bakery was a friend's, so it updates what it remembers.",
           "correct": true,
-          "why": "Correct. You can update memory from a chat by telling Claude what changed or what to forget, and the update carries into later chats."
+          "why": "Correct. You can update memory from a chat by telling Claude what to change or forget, and the update carries into later chats."
         },
         {
           "id": "c",
-          "text": "Reset memory so Claude starts again from nothing, since some of what it remembers is now wrong.",
+          "text": "Reset memory so Claude starts again from nothing, since part of what it remembers is wrong.",
           "correct": false,
-          "why": "Resetting deletes everything Claude remembers, including the useful context, to fix two entries. Editing or deleting those entries is enough."
+          "why": "Resetting deletes everything Claude remembers, including the useful context, to fix a few entries. Editing or deleting those entries is enough."
         },
         {
           "id": "d",
-          "text": "Use incognito chats for all marketing work from now on.",
+          "text": "Use incognito chats for all work from now on.",
           "correct": false,
-          "why": "Incognito chats don't use memory, so the old name won't appear, but nothing useful will either, and the outdated entries stay in memory."
+          "why": "Incognito chats don't use memory, so the bakery won't appear, but nothing useful will either, and the wrong entries stay in memory."
         },
         {
           "id": "e",
-          "text": "Add \"use the new product name\" to the start of every marketing prompt.",
+          "text": "Add \"I don't run a bakery\" to the start of every work prompt.",
           "correct": false,
           "why": "This patches each prompt but leaves the wrong entries in memory, so they still show up whenever the line is left out."
         }
       ],
-      "takeaway": "When memory holds outdated details, fix those entries, in Settings or by telling Claude, instead of working around them.",
+      "takeaway": "When memory holds wrong details, fix those entries, in Settings or by telling Claude, instead of working around them.",
       "difficulty": 2,
       "source": "Context and memory management",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-3.3-04",

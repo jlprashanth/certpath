@@ -127,38 +127,38 @@
     {
       "id": "q-4.1-01",
       "skillId": "4.1",
-      "stem": "An operations analyst is preparing a recommendation on whether to open a second warehouse. Claude's research step has gathered regional shipping rates and warehouse rents, each with a source. Next, Claude will use these figures in a code-run cost comparison and then draft the recommendation. What should the analyst do before the comparison step?",
+      "stem": "A customer-experience manager runs a three-step workflow: Claude drafts a 12-question customer survey, the survey goes to 500 customers, and a code-run analysis of the answers feeds a recommendation on store opening hours. The draft survey is ready. What should the manager do before it goes out?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Open the sources behind the rates and rents, so every figure is confirmed before the comparison uses it.",
+          "text": "Check that each question gives an answer the opening-hours decision can use, and try it on a few colleagues.",
           "correct": true,
-          "why": "Correct. The cost comparison will treat these figures as true. Checking them now stops a wrong rent or rate from flowing into the numbers and then into the recommendation."
+          "why": "Correct. Once customers have answered, a vague or off-target question can't be fixed. Checking the survey now stops a gap from flowing into the analysis and then into the recommendation."
         },
         {
           "id": "b",
-          "text": "Go ahead with the comparison and check every figure once the recommendation is drafted, so all the checking happens in one pass.",
+          "text": "Send it now and fix any unclear questions once the analysis is done, so all the checking happens in one pass.",
           "correct": false,
-          "why": "One pass at the end sounds efficient, but by then a wrong figure has shaped both the comparison and the recommendation, and fixing it means redoing both."
+          "why": "One pass at the end sounds efficient, but by then customers have answered the unclear questions, and their answers can't be redone without a second survey."
         },
         {
           "id": "c",
-          "text": "Paste the whole research chat into the comparison step, so Claude has every detail it found.",
+          "text": "Ask Claude to add questions on other topics, so the survey collects as much as possible.",
           "correct": false,
-          "why": "The full chat carries unchecked claims and dead ends into the next step. Pass on only the figures you have checked."
+          "why": "Extra topics make the survey longer and don't check that the opening-hours questions work. Fewer, checked questions serve the decision better."
         },
         {
           "id": "d",
-          "text": "Leave out the research figures and have the code-run comparison work out shipping rates from the company's own order data.",
+          "text": "Send it now; the code-run analysis will work out the results exactly, whatever the questions say.",
           "correct": false,
-          "why": "Code calculates exactly from the data it's given, but the order data doesn't contain market rates or rents. The comparison needs the outside figures, checked."
+          "why": "Code counts answers exactly, but it can't fix a question that asked the wrong thing. Exact numbers from an unclear question are still unclear."
         }
       ],
       "takeaway": "Check a step's output before the next step uses it; a mistake that slips through early spreads into everything after it.",
       "difficulty": 1,
       "source": "End-to-end deliverable workflows",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.1-02",
@@ -199,44 +199,44 @@
     {
       "id": "q-4.1-03",
       "skillId": "4.1",
-      "stem": "An education program manager is preparing a recommendation on after-school tutoring. The research step has been checked. In the analysis step, Claude used code on the district's attendance spreadsheet and reports a 94% attendance rate across all sessions, which seems high to the manager. Which TWO checks should come before Claude uses this result to draft the recommendation? (Select TWO.)",
+      "stem": "An education program manager is preparing a recommendation on after-school tutoring. First, Claude used code to combine the tutoring program's sign-up list with the district's attendance export into one file. Next, it will analyze attendance by school and draft the recommendation. Which TWO checks should come before the analysis step? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "Confirm the analysis used the whole spreadsheet, since a partial range of rows or dates can inflate a rate.",
+          "text": "Compare the student count in the combined file with the two originals, to make sure none were lost.",
           "correct": true,
-          "why": "Correct. A high rate can come from analyzing only part of the data, such as one term or only the sessions with complete records. Checking coverage finds that quickly."
+          "why": "Correct. If students were lost or counted twice when the files were joined, the counts won't match. It's a quick check that catches it before every later figure depends on it."
         },
         {
           "id": "b",
-          "text": "Work out one school's attendance rate in the spreadsheet yourself to make sure it matches Claude's figure.",
+          "text": "Trace a few students who are in both files and confirm each appears once, with the right sessions.",
           "correct": true,
-          "why": "Correct. One figure you calculate on your own shows whether the code counted what you meant, for example how it treated canceled sessions."
+          "why": "Correct. Tracing a few students you can find in both files shows whether the merge matched people correctly, for example where a name is spelled differently in the two files."
         },
         {
           "id": "c",
-          "text": "Ask Claude to explain the result in plainer words, so the school board can follow it.",
+          "text": "Ask Claude to confirm the two files were combined correctly, since it wrote the code that did the merge.",
           "correct": false,
-          "why": "Plain words matter in the final recommendation, but they don't tell you whether 94% is right. Check the number before polishing how it's said."
+          "why": "Claude's account of its own code isn't an independent check. A mismatch in how names or IDs were written can look fine from the inside."
         },
         {
           "id": "d",
-          "text": "Have Claude show the same analysis as a different kind of chart, to see whether the result still holds up from another angle.",
+          "text": "Move on to the analysis, because code combines files exactly the way it was told to.",
           "correct": false,
-          "why": "A new chart shows the same numbers in a new way. If the calculation is wrong, the chart is wrong too."
+          "why": "Code does exactly what it was told, and that's the risk: a join on names spelled two ways still runs and quietly drops or doubles students."
         },
         {
           "id": "e",
-          "text": "Move on to the recommendation, since results from code are calculated exactly.",
+          "text": "Have Claude chart the combined data and look for anything odd.",
           "correct": false,
-          "why": "Code does exactly what it was told, on the data it was given. A wrong filter or missing rows still give an exact-looking wrong number."
+          "why": "A chart shows the same combined data in a new way. If students are missing or doubled, the chart is wrong too, and nothing on it says so."
         }
       ],
-      "takeaway": "Before an analysis feeds a plan, check that it covered all the data and that one figure matches your own calculation.",
+      "takeaway": "Before a prepared dataset feeds an analysis, check that it holds everyone once: compare the counts and trace a few records.",
       "difficulty": 2,
       "source": "End-to-end deliverable workflows",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.1-04",
@@ -619,80 +619,80 @@
     {
       "id": "q-4.3-02",
       "skillId": "4.3",
-      "stem": "An operations analyst built a weekly inventory forecast in a Project on the company's Team plan. They are moving to another team, and a colleague will own the forecast from now on. Over the months, the analyst made several decisions in chats, such as leaving out a discontinued product line. What matters most for a clean handoff?",
+      "stem": "An events team works in two steps: a coordinator uses Claude in the team's shared Project to turn each client call into an event brief, and the venue team builds a quote from that brief. Quotes keep stalling because briefs leave out details such as the guest count or dietary needs, even when the coordinator's call notes include them. What matters most for a clean handoff?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Write those decisions and the steps into the Project's instructions or knowledge, and give the colleague edit access.",
+          "text": "List the brief's required fields in the Project's instructions, with missing ones marked \"Not given\".",
           "correct": true,
-          "why": "Correct. Claude in a new chat sees the Project's instructions and knowledge, not earlier chats, and each person's chats in a shared Project stay private. Decisions carry over only if they're written into the setup."
+          "why": "Correct. A fixed list of fields in the shared setup means every brief carries what the next step needs, and a field marked \"Not given\" shows a gap to ask about instead of hiding it."
         },
         {
           "id": "b",
-          "text": "Share a link to the latest forecast chat, so the colleague can see how it was done last time.",
+          "text": "Share a link to each brief's chat with the venue team, so they can look up details the brief left out.",
           "correct": false,
-          "why": "A shared chat is a view-only snapshot of one conversation. The decisions are spread across many chats, and a snapshot isn't a setup the colleague can maintain."
+          "why": "A shared chat is a view-only snapshot of one conversation. The venue team would have to dig through it, and the brief itself would stay incomplete."
         },
         {
           "id": "c",
-          "text": "Leave the setup as it is, since the colleague can ask Claude in the Project what the analyst usually did and why.",
+          "text": "Leave the setup as it is, since the venue team can ask the coordinator about anything missing.",
           "correct": false,
-          "why": "Claude in the colleague's chat can't see the analyst's past chats. It can't report decisions that were never written into the Project."
+          "why": "This keeps the stall in place: every gap becomes another round of questions. The fix is a brief that carries what the next step needs."
         },
         {
           "id": "d",
-          "text": "Ask the colleague to build their own version of the forecast from scratch, with the analyst on hand to answer questions.",
+          "text": "Ask the venue team to build their own brief from the coordinator's call notes instead.",
           "correct": false,
-          "why": "Starting over throws away a tested setup, and the new version may differ from the forecast people rely on."
+          "why": "This doubles the work and drops the step that turns a call into a brief. The handoff improves by fixing the brief, not by skipping it."
         }
       ],
-      "takeaway": "For a clean handoff, write the decisions into the shared setup and give the new owner the access to maintain it.",
+      "takeaway": "A clean handoff between steps needs a fixed format with every field the next step needs, and gaps marked, not hidden.",
       "difficulty": 1,
       "source": "Repeatable workflow design",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.3-03",
       "skillId": "4.3",
-      "stem": "Two coordinators take turns producing a weekly portfolio summary with Claude from the same project tracker. Their summaries differ: one lists risks by project and the other by severity, and their on-time percentages sometimes differ for the same week. Which TWO changes would make the summaries consistent? (Select TWO.)",
+      "stem": "Four customer service agents each use Claude to draft replies to refund requests. Their replies differ: some open with an apology and some with the decision, and agents sometimes reach different answers on whether the same kind of order can be refunded. Which TWO changes would make the replies consistent? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "Write one agreed structure for the summary into the setup both coordinators share, in place of their own prompts.",
+          "text": "Write one agreed reply structure into the setup all four agents share, in place of their own prompts.",
           "correct": true,
           "why": "Correct. When the structure lives in the shared setup, such as Project instructions or a Skill, it no longer depends on who writes the request."
         },
         {
           "id": "b",
-          "text": "Write down what counts as on time, and have code calculate the percentages so they match whoever runs it.",
+          "text": "Put the refund rules, including what counts as eligible, in the shared knowledge so all agents use them.",
           "correct": true,
-          "why": "Correct. Different numbers for the same week usually mean different definitions or estimates. One written definition, calculated with code, gives the same answer every time."
+          "why": "Correct. Different answers for the same kind of order usually mean different assumptions about the rules. One written source gives the same answer whoever asks."
         },
         {
           "id": "c",
-          "text": "Give each coordinator alternate months instead of alternate weeks, so each month at least looks the same.",
+          "text": "Have each agent handle a different product line, so each line's replies at least look the same.",
           "correct": false,
-          "why": "This hides the differences between people instead of removing them, and the numbers would still shift from month to month."
+          "why": "This hides the differences between people instead of removing them, and the refund decisions would still depend on who drafts them."
         },
         {
           "id": "d",
-          "text": "Ask each coordinator to tell Claude that this week's summary must match last week's.",
+          "text": "Ask each agent to tell Claude that today's replies must match the replies sent last week.",
           "correct": false,
-          "why": "Claude doesn't see the other coordinator's chats, and \"match\" doesn't say which structure or definition to use."
+          "why": "Claude doesn't see the other agents' chats, and \"match\" doesn't say which structure or rules to use."
         },
         {
           "id": "e",
-          "text": "Have both coordinators use the most capable model at high effort, since the percentages keep coming out differently.",
+          "text": "Have all four agents switch to the most capable model at high effort, since the answers keep differing.",
           "correct": false,
-          "why": "The model isn't the cause. The coordinators are working from different structures and definitions, and any model follows what it's given."
+          "why": "The model isn't the cause. The agents are working from different structures and assumptions, and any model follows what it's given."
         }
       ],
-      "takeaway": "Consistent results across people come from a shared structure and written definitions, with code for the numbers.",
+      "takeaway": "Consistent results across people come from a shared structure and written rules in the shared setup, not from each person's own prompt.",
       "difficulty": 2,
       "source": "Repeatable workflow design",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.3-04",
@@ -811,38 +811,38 @@
     {
       "id": "q-4.4-01",
       "skillId": "4.4",
-      "stem": "An operations director with little experience of AI asks the operations manager: \"Can Claude take over our supplier contract reviews?\" The manager has used Claude to summarize contracts for a few months. Which answer gives the most accurate picture?",
+      "stem": "A new HR assistant asks their manager: \"Can I rely on Claude to answer employees' benefits questions?\" The team uses Claude in a Project that holds the benefits handbook. Which answer gives the most accurate picture?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "It summarizes contracts and flags unusual clauses quickly, but it can misread details, so a contracts expert still checks and decides.",
+          "text": "It drafts answers from the handbook fast but can misstate details, so check each and refer odd cases.",
           "correct": true,
-          "why": "Correct. It names what Claude does well for this task, where it can slip, and who keeps the decision, without overstating or understating."
+          "why": "Correct. It names what Claude does well here, where it can slip, and what the assistant still does, without overstating or understating it."
         },
         {
           "id": "b",
-          "text": "Yes. It reads contracts faster and more accurately than people, so we could stop the manual reviews.",
+          "text": "Yes. It has the whole handbook, so its answers can go straight to employees.",
           "correct": false,
-          "why": "This overstates it. Claude is fast, but it can misread or miss clauses, and someone still has to answer for what the company signs."
+          "why": "Having the handbook doesn't mean every answer matches it. Claude can misread a rule or fill a gap with a guess, and employees act on what they're told."
         },
         {
           "id": "c",
-          "text": "No. AI can't be trusted with anything legal, so contracts should stay entirely manual.",
+          "text": "No. Benefits are too sensitive for AI, so write every answer yourself.",
           "correct": false,
-          "why": "This understates it. Summaries and flagged clauses save real time, as long as a person checks them and makes the call."
+          "why": "This undersells it. Drafts from the handbook save real time, as long as someone checks them."
         },
         {
           "id": "d",
-          "text": "Mostly. On the most capable model, its reviews are reliable enough that routine contracts could safely go ahead without a separate check.",
+          "text": "Mostly. With the most capable model, routine questions are fine to send to employees without a check.",
           "correct": false,
-          "why": "A stronger model may make fewer mistakes, but it still makes some. Routine contracts still bind the company, so someone checks."
+          "why": "A stronger model may make fewer mistakes, but it still makes some. Routine questions about pay and cover still deserve a check."
         }
       ],
       "takeaway": "Describe what Claude does well for the task, where it can slip, and who keeps the decision.",
       "difficulty": 1,
       "source": "Capability communication",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.4-02",
@@ -961,44 +961,44 @@
     {
       "id": "q-4.4-05",
       "skillId": "4.4",
-      "stem": "A school principal says: \"I tried AI once and it invented a quote from a famous author. I don't want staff wasting time on it.\" The deputy principal thinks Claude could help teachers draft the weekly parent newsletter and adapt reading passages for different levels. Which TWO responses would be most effective? (Select TWO.)",
+      "stem": "A finance manager tells the operations team: \"These AI tools are a waste of money. People spend as long fixing the drafts as they would writing from scratch.\" The operations lead has seen Claude save time on some tasks, such as summarizing supplier calls, but not on others, such as drafting contract terms. Which TWO responses would be most effective? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "Agree that invented quotes do happen, and describe the check: names, facts and quotes confirmed before anything goes out.",
+          "text": "Agree that it doesn't pay off for every task, and name where it hasn't, such as contract terms.",
           "correct": true,
-          "why": "Correct. It takes the concern seriously and shows how the risk is handled, instead of arguing it away."
+          "why": "Correct. It takes the concern seriously and shows the lead knows where the tool falls short, which makes the rest of what they say more credible."
         },
         {
           "id": "b",
-          "text": "Suggest a short trial on the parent newsletter, and report back on the time it saved and what reviewers had to fix.",
+          "text": "Offer a one-month count of time spent on two tasks, fixing included, so the decision rests on evidence.",
           "correct": true,
-          "why": "Correct. A small trial on one task replaces opinions on both sides with evidence from the school's own work."
+          "why": "Correct. Measuring the fixing time on the team's own tasks replaces opinions on both sides with evidence, whichever way it comes out."
         },
         {
           "id": "c",
-          "text": "Explain that newer AI models no longer make things up the way older ones did, so that one bad experience is now out of date.",
+          "text": "Explain that newer AI tools need far less fixing, so the finance manager's view is already out of date.",
           "correct": false,
-          "why": "This overstates it. Newer models can still produce confident errors, and the principal would be right to distrust the claim."
+          "why": "This overstates it. Newer tools still need checking and fixing, and the finance manager would be right to distrust a blanket claim."
         },
         {
           "id": "d",
-          "text": "Agree to drop the idea for now, since staff support matters more than any time saved.",
+          "text": "Agree to stop using it for now, since keeping finance on side matters more than any time saved.",
           "correct": false,
-          "why": "This gives up on a concern that has a practical answer. A check and evidence from a trial can meet the principal's worry."
+          "why": "This gives up on a concern that has a practical answer: measure it. Evidence from the team's own work can settle it."
         },
         {
           "id": "e",
-          "text": "Share a detailed article on everything AI can do for schools, to show the principal the full potential of the tool.",
+          "text": "Share a vendor case study showing large time savings at another company.",
           "correct": false,
-          "why": "A general list of possibilities doesn't answer the principal's concern or show what Claude does for these tasks, with which checks."
+          "why": "Another company's results, from a vendor, don't show what Claude does for these tasks with these checks. It doesn't answer the concern."
         }
       ],
-      "takeaway": "Answer a skeptic by agreeing with the real limit, showing the check, and offering evidence from a small trial.",
+      "takeaway": "Answer a skeptic by agreeing with the real limit and offering evidence from your own work, measured fairly.",
       "difficulty": 3,
       "source": "Capability communication",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-4.4-06",
