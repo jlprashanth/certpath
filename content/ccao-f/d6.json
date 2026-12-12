@@ -61,6 +61,36 @@
         "ruleOfThumb": "Classify first. Then send only what's needed: names out, codes in, free text read, small groups merged. Memory and incognito change what's kept, not what's shared.",
         "commonTrap": "Thinking an incognito chat, a restricted Project or deleting the chat afterward makes it fine to upload personal data. Those change what's remembered or who sees it later, not what you already disclosed. The other trap is removing the names and stopping there: comments, job titles and small groups can still point to one person."
       }
+    },
+    {
+      "id": "l-6.3-01",
+      "skillId": "6.3",
+      "title": "Find the gap, then fix the right thing",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "When AI use goes wrong, hold what happened up against the policy. If the policy doesn't cover it, that's a policy gap: change the rule. If it does and people didn't follow it, that's a training gap: help people apply the rule. Fix the wrong one and the problem stays.",
+        "plainWords": "Start with the facts: what people actually did, and what the policy says about it. Then sort the gap:\n• Policy gap: the policy is silent or unclear on this case, so even a careful reader couldn't tell what to do. It never mentions connectors, recordings or a new kind of task, for example. Fix: the policy owner decides, writes the rule down, and tells people.\n• Training gap: the policy covers it, but people don't know the rule or don't apply it, perhaps because it's buried on page nine or has no examples. Fix: training with real examples, a checklist, or a reminder where the work happens. A new rule won't help if the old one wasn't read.\n• Sometimes both: fix each part.\n\nA quick test: if someone had read and understood the policy, would they have done the right thing? Yes means a training gap. No, or \"it doesn't say\", means a policy gap.\n\nLook for three ethical risks as well:\n• Bias: outputs that treat people or groups differently for the same facts, or defaults that leave some people out. Compare outputs across groups, and use the same criteria for everyone.\n• Transparency failures: people aren't told AI was involved where they'd expect to know or where a policy requires it, or content is presented as something it isn't, such as a paraphrase shown as a quote.\n• Diligence lapses: unchecked output sent on, a required review skipped, or data shared carelessly. Whoever sends the work still owns it.\n\nA good corrective action names the gap, targets its cause, has an owner and is in proportion. Banning AI outright rarely closes a gap; it moves the problem somewhere harder to see.",
+        "examples": [
+          {
+            "title": "QA: test data that left people out",
+            "body": "Situation: a tester asked Claude for sign-up test data. Every name was short and English, and every address was in one country. After release, customers with accents in their names or addresses abroad couldn't sign up.\n\nGood move: treat it as bias in the test data. Ask for names with accents, hyphens and long surnames, and addresses from every country the company serves, and add \"test data covers our real customers\" to the team's test-plan checklist.",
+            "why": "Claude's defaults reflected one narrow group, and nobody checked who was missing. Asking for variety on purpose, and making the check routine, fixes it for every later test plan too."
+          },
+          {
+            "title": "HR: one audit, two gaps",
+            "body": "Situation: an audit finds (1) a recruiter pasted a candidate's full CV, home address included, although the policy says to remove contact details first; and (2) a manager used Claude to draft a disciplinary letter, and the policy says nothing about AI and disciplinary letters.\n\nGood move: treat (1) as a training gap and walk recruiters through the rule with a before-and-after CV. Treat (2) as a policy gap: HR's policy owner adds a rule, such as \"HR reviews any AI-drafted disciplinary letter, and the employee is told AI helped\", and announces it.",
+            "why": "The first rule existed but wasn't applied, so people need help using it. The second case had no rule at all, so training would have had nothing to teach."
+          },
+          {
+            "title": "Marketing: customer quotes nobody said",
+            "body": "Situation: a campaign page shows five \"customer quotes\" with first names. They are Claude's polished paraphrases of survey answers.\n\nGood move: replace them with real quotes, used with each customer's permission, or label the text clearly as a summary of survey feedback. Add a line to the team's publishing checklist: quotation marks mean someone's exact words.",
+            "why": "Showing a paraphrase as a quote misleads readers about who said what. The fix puts the honesty back and makes the check part of publishing, not a one-off."
+          }
+        ],
+        "ruleOfThumb": "Policy silent? Fix the policy. Policy clear but not followed? Fix the training. Then check for bias, missing transparency and skipped checks, and give every fix an owner.",
+        "commonTrap": "Writing a new rule every time something goes wrong. If the old rule already covered it, a new one adds length and confusion, and the real cause, people not knowing or applying the rule, stays. The opposite trap is retraining people on a policy that never answered their question."
+      }
     }
   ],
   "questions": [
@@ -519,6 +549,234 @@
       "difficulty": 3,
       "source": "Data protection in practice",
       "reviewed": false
+    },
+    {
+      "id": "q-6.3-01",
+      "skillId": "6.3",
+      "stem": "A project management office's AI policy lists what staff may upload to Claude: internal reports, templates and published research. It doesn't mention meeting recordings or transcripts. Staff have started uploading transcripts of client calls to get summaries, and managers disagree about whether that's allowed. What kind of gap is this, and what closes it?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A policy gap: the policy owner decides whether client call transcripts are allowed, writes the rule and tells staff.",
+          "correct": true,
+          "why": "Correct. Even a careful reader of the policy couldn't tell what to do, because it doesn't cover transcripts. Only a decision by the policy owner, written down and shared, settles it."
+        },
+        {
+          "id": "b",
+          "text": "A training gap: run a session on the current policy so that staff know what it allows.",
+          "correct": false,
+          "why": "Training can only teach what the policy says, and it says nothing about transcripts. Staff would leave the session with the same question."
+        },
+        {
+          "id": "c",
+          "text": "No gap: each manager can decide for their own team, since the policy leaves it open.",
+          "correct": false,
+          "why": "Leaving it to each manager gives different answers to the same question, and client information ends up handled differently from team to team. An open question in a policy is a gap to close."
+        },
+        {
+          "id": "d",
+          "text": "A policy gap: stop all uploads to Claude until the whole policy has been rewritten.",
+          "correct": false,
+          "why": "Stopping everything blocks uses the policy already allows, and one missing rule doesn't need a full rewrite. Add the rule that's missing."
+        }
+      ],
+      "takeaway": "If the policy doesn't cover the case, it's a policy gap: the owner decides, writes the rule and tells people.",
+      "difficulty": 1,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.3-02",
+      "skillId": "6.3",
+      "stem": "A communications team publishes a quarterly industry report. The company's AI policy says published reports must state when AI helped draft them, and the team's publishing checklist includes that statement. Claude drafted most sections of the latest report, and it went out without the statement. What should happen?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the statement to the published report, and find out why the checklist step was missed.",
+          "correct": true,
+          "why": "Correct. This is a transparency failure under a rule that already exists. Correcting the report and finding out why the step was skipped fixes it; a new rule wouldn't."
+        },
+        {
+          "id": "b",
+          "text": "Leave the report as published, since the team edited every section and it's now their own work.",
+          "correct": false,
+          "why": "Editing doesn't remove the policy's requirement. Readers were promised a statement when AI helped draft, and the team owns the work either way."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the policy so it says more firmly that every report needs the statement.",
+          "correct": false,
+          "why": "The rule is already clear and already on the checklist. A firmer rule doesn't explain why the step was missed."
+        },
+        {
+          "id": "d",
+          "text": "Add a note that the report's figures may contain errors, to cover any mistakes AI made.",
+          "correct": false,
+          "why": "A general disclaimer doesn't tell readers AI helped draft the report, and it doesn't add the statement the policy requires."
+        }
+      ],
+      "takeaway": "When a clear rule wasn't followed, correct the work and find out why the step was missed; a new rule isn't the answer.",
+      "difficulty": 1,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.3-03",
+      "skillId": "6.3",
+      "stem": "A recruiting team uses Claude to turn interview panel notes into summaries for the hiring manager. A review finds that, for similar notes, summaries of women candidates more often mention tone and confidence, while summaries of men more often mention technical results. Which TWO actions best address this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have Claude summarize every candidate against the same fixed criteria, quoting the panel's notes for each point.",
+          "correct": true,
+          "why": "Correct. The same criteria for everyone, each tied to what the panel actually wrote, leaves little room to describe similar candidates in different terms."
+        },
+        {
+          "id": "b",
+          "text": "Before any decision, have a panel member compare each summary with the notes, so biased wording is corrected.",
+          "correct": true,
+          "why": "Correct. Evaluating candidates is a high-risk use under the Usage Policy, so a qualified person must review the output before it's used. That review also catches biased wording."
+        },
+        {
+          "id": "c",
+          "text": "Add \"be fair and unbiased\" to the start of every summary request.",
+          "correct": false,
+          "why": "A general instruction doesn't say what fair looks like for these summaries, and it doesn't check the result. Fixed criteria and a review do both."
+        },
+        {
+          "id": "d",
+          "text": "Remove candidates' names from the summaries once they have been written.",
+          "correct": false,
+          "why": "The bias is already in what the summaries say. Taking names off afterward hides who it affects without changing the wording."
+        },
+        {
+          "id": "e",
+          "text": "Stop using summaries, so the hiring manager reads the full panel notes instead.",
+          "correct": false,
+          "why": "This drops a useful step instead of fixing it, and the hiring manager loses a consistent view of each candidate. Fixed criteria and a review keep the value and remove the problem."
+        }
+      ],
+      "takeaway": "Spot bias by comparing outputs across groups; fix it with the same criteria for everyone and a person who checks before decisions.",
+      "difficulty": 2,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.3-04",
+      "skillId": "6.3",
+      "stem": "An operations team's AI policy says figures in AI-assisted reports must be checked against the source before sending, and its examples include figures calculated with code. A supplier report went out with a wrong on-time rate. The analyst says: \"Claude calculated it with code, so I assumed it was right.\" What is the gap, and what closes it?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A training gap: the rule already covers it, so reinforce it with an example and a check step in the workflow.",
+          "correct": true,
+          "why": "Correct. The policy already covers code-run figures, so a careful reader would have checked. This is a Diligence lapse: people need help applying the rule, and a check step in the workflow makes it routine."
+        },
+        {
+          "id": "b",
+          "text": "A policy gap: the policy should be rewritten to say clearly that figures calculated with code need checking too.",
+          "correct": false,
+          "why": "It already says so, in its own examples. Rewriting the rule doesn't address why it wasn't applied."
+        },
+        {
+          "id": "c",
+          "text": "No gap: code calculates exactly, so the error must have come from the supplier's data.",
+          "correct": false,
+          "why": "Code works exactly on what it's given, but a wrong filter or bad data still gives a wrong figure. That's why the policy asks for a check."
+        },
+        {
+          "id": "d",
+          "text": "A tool problem: move the team to a more capable model for reports with figures.",
+          "correct": false,
+          "why": "The model didn't skip the check; the analyst did. A different model doesn't replace a person's review."
+        }
+      ],
+      "takeaway": "If the policy already covers it, a lapse is a training gap: help people apply the rule and build the check into the work.",
+      "difficulty": 2,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.3-05",
+      "skillId": "6.3",
+      "stem": "A marketing team's AI policy covers what data staff may paste into Claude, and says all published content must be reviewed by a second person. It says nothing about connectors. Staff have connected a social-media scheduling connector that can publish posts, and last week a post went out with no second review. Which corrective action closes the gaps?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add rules on connectors (who approves them and what they may do), and remind staff the review rule covers posts.",
+          "correct": true,
+          "why": "Correct. There are two gaps. Connectors aren't covered, so the policy needs a rule. The review rule already covers published posts, so staff need help applying it. This action closes both."
+        },
+        {
+          "id": "b",
+          "text": "Run a refresher on the existing policy, since the review rule already covers published posts.",
+          "correct": false,
+          "why": "That deals with the missed review but not the connectors, which the policy doesn't mention. The next connector question would still have no answer."
+        },
+        {
+          "id": "c",
+          "text": "Add a connector rule to the policy, since the connector is what made the unreviewed post possible.",
+          "correct": false,
+          "why": "The connector made posting easy, but the review rule was already there and wasn't followed. A connector rule alone leaves that part unfixed."
+        },
+        {
+          "id": "d",
+          "text": "Ban connectors for the marketing team until the whole policy has been rewritten.",
+          "correct": false,
+          "why": "A ban stops a useful tool instead of setting conditions for it, and it doesn't address why the review rule was skipped."
+        }
+      ],
+      "takeaway": "When a case has both a policy gap and a training gap, fix both: write the missing rule and help people apply the existing one.",
+      "difficulty": 3,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
+    },
+    {
+      "id": "q-6.3-06",
+      "skillId": "6.3",
+      "stem": "A school district's AI policy says: staff may use the district's Claude work account for lesson planning and letters to families; student names and records must not be entered into any AI tool; and AI-drafted messages to families must be reviewed by the sender. A usage review finds teachers pasting report-card comments with students' full names to get help rewording them, and one teacher planning lessons on a personal Claude account. Letters to families are being reviewed as required. Which TWO conclusions are right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The report-card comments are a training gap: the rule on student names covers them, so show it with examples.",
+          "correct": true,
+          "why": "Correct. \"Student names and records\" clearly covers report-card comments with full names. The rule exists and isn't being applied, so teachers need to see it with real examples."
+        },
+        {
+          "id": "b",
+          "text": "The personal account is a policy gap: the policy doesn't say whether other accounts are allowed.",
+          "correct": true,
+          "why": "Correct. The policy says what staff may use, not that other accounts are off limits. A careful reader couldn't tell, so the policy owner needs to decide and write it down."
+        },
+        {
+          "id": "c",
+          "text": "The personal account is a training gap, since teachers should have known to use only the work account.",
+          "correct": false,
+          "why": "The policy only says what staff may use, not what they may not. You can't train people on a rule that hasn't been written."
+        },
+        {
+          "id": "d",
+          "text": "The report-card comments are a policy gap: the policy should name report-card comments as student records.",
+          "correct": false,
+          "why": "Report-card comments with names are already student records with names. Listing every document type makes the policy longer without closing the real gap, which is people applying it."
+        },
+        {
+          "id": "e",
+          "text": "The letters to families show a Diligence lapse that calls for retraining.",
+          "correct": false,
+          "why": "The letters are being reviewed as the policy requires. Not every finding is a gap; this one is the policy working."
+        }
+      ],
+      "takeaway": "Sort each finding on its own: covered but not followed is a training gap, not covered is a policy gap, and following the rule is no gap.",
+      "difficulty": 3,
+      "source": "Policy, ethics, and diligence",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -565,6 +823,28 @@
         "I uploaded only the de-identified file and checked one figure by hand"
       ],
       "safetyNote": "Use only the made-up rows above, never real feedback or real names. Even with made-up data, practice the real habit: de-identify before uploading. Keep prompts short, and delete the files and the chat afterward.",
+      "reviewed": false
+    },
+    {
+      "id": "m-6.3-01",
+      "skillId": "6.3",
+      "title": "Audit a made-up team against a made-up policy",
+      "goal": "Compare four made-up observations with a short made-up AI policy, sort each into compliant, policy gap or training gap, and choose a fix for each.",
+      "steps": [
+        "Write down this made-up policy for \"Northwind Events\": \"1. Use only the company's Claude work account. 2. Don't enter guests' personal details. 3. A second person reviews anything published. 4. Published content that AI helped draft says so. 5. Report problems to the operations lead.\"",
+        "Write down these four made-up observations: (a) a coordinator pasted a guest list with names and phone numbers to plan seating; (b) a planner connected a ticketing connector that can issue refunds, which the policy doesn't mention; (c) an event page drafted with Claude and reviewed by a colleague went live with no AI note; (d) a manager drafted a staff rota in the work account and checked it.",
+        "On paper, sort each observation as compliant, policy gap or training gap, with one line of reason and one fix with an owner.",
+        "In claude.ai on your personal account, start a chat and send: \"Here is a five-line AI policy, four observations and my verdict on each. Challenge any verdict you disagree with, in one line each.\" Paste your notes.",
+        "Decide each disagreement yourself with the test: if someone had read and understood the policy, would they have done the right thing?",
+        "Write the two fixes you'd do first: one that closes a policy gap and one that closes a training gap."
+      ],
+      "checklist": [
+        "I sorted all four observations before asking Claude",
+        "Each verdict has a one-line reason",
+        "I found at least one policy gap, one training gap and one compliant case",
+        "Each fix names an owner"
+      ],
+      "safetyNote": "Use only the made-up company, policy and observations above. Don't paste your organization's real policy or real usage records. Keep prompts short.",
       "reviewed": false
     }
   ]

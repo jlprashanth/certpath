@@ -213,3 +213,55 @@ Choices worth a reviewer's look:
   whole-folder request reads the folder.
 - The mission uses a Settings label that differs by version ("Create and
   edit files" or "Code execution and file creation"), and both are named.
+
+## Skill 6.3 — Policy, ethics, and diligence
+
+Lesson l-6.3-01, questions q-6.3-01 to q-6.3-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-6.3-01 (audit four made-up observations against a
+made-up five-line policy).
+
+| Guide topic | Items |
+|---|---|
+| Observed use compared with a policy | q-6.3-01, q-6.3-05, q-6.3-06; mission |
+| Policy gap (the policy doesn't cover it) | q-6.3-01; q-6.3-05 (connectors); q-6.3-06 b; lesson HR example (2); mission (b) |
+| Training gap (it does, but people don't know or apply it) | q-6.3-04; q-6.3-05 (review rule); q-6.3-06 a; lesson HR example (1); mission (a) and (c) |
+| No gap (the policy working) | q-6.3-06 e; mission (d) |
+| Bias | q-6.3-03; lesson QA example |
+| Transparency failures | q-6.3-02; lesson marketing example; mission (c) |
+| Diligence lapses | q-6.3-02, q-6.3-04; lesson |
+| Choosing the corrective action that closes the gap | every question; mission step 6 |
+
+The test the lesson teaches ("if someone had read and understood the
+policy, would they have done the right thing?") decides every item. Two
+items (q-6.3-05 and q-6.3-06) have a policy gap and a training gap side by
+side, so a learner can't answer by spotting one keyword.
+
+Overlap check: q-2.2-07 (D2) flags a biased generalization in an exit-
+interview summary as a verification problem; q-6.3-03 is about a pattern
+across many outputs and the process fix (same criteria, human review before
+decisions), which D2 doesn't test. q-4.4-04 (D4) corrects a colleague's
+overtrust in a clause number; q-6.3-04 is about a policy that already
+covered the check. The lesson's HR example (an audit with one training gap
+and one policy gap) has the same shape as q-6.3-06, but a different role,
+task and details (a recruiter's CV and a disciplinary letter, against
+report-card comments and a personal account).
+
+Choices worth a reviewer's look:
+
+- q-6.3-02 has a clear rule and a checklist step that was skipped; the
+  item treats it as a transparency failure fixed by correcting the report
+  and finding out why the step was missed. A reviewer may prefer the label
+  "Diligence lapse" too; the lesson lists both.
+- q-6.3-03 b's `why` ties the review to the Usage Policy's high-risk
+  requirement for evaluating candidates. Interview summaries are arguably
+  "internal summarization" (excluded), but they feed a hiring decision; the
+  item relies only on review before the decision, which is good practice
+  either way.
+- q-6.3-04 d is the one stock trap in 6.3 ("a more capable model").
+- q-6.3-06 b: the policy says staff "may use" the work account. Some
+  readers will read that as "only". The stem gives no "only", and the
+  `why` says so.
+- The lesson's HR example suggests a rule that "the employee is told AI
+  helped" on a disciplinary letter. That follows the Usage Policy's
+  disclosure requirement for disciplining a worker; the organization may
+  word it differently.
