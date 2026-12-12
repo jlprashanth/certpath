@@ -243,3 +243,68 @@ Choices worth a reviewer's look:
 - q-5.3-05 e is the one stock trap ("as thorough and careful as possible").
 - q-5.3-06 b: Claude can't tell from the instructions when each line was
   added; this is reasoning, not a Help Center statement.
+
+## Skill 5.4 — Configuration lifecycle and degradation
+
+Lesson l-5.4-01, questions q-5.4-01 to q-5.4-06 (2 easy, 2 medium, 2 hard;
+2 Select TWO), mission m-5.4-01 (the "outdated file in a practice Project"
+mission).
+
+The layer at fault varies across the items, as asked:
+
+| Layer at fault | Items | Tempting wrong fix in the item |
+|---|---|---|
+| Skill version (a shared Skill updated by its owner) | q-5.4-01; q-5.4-05 a; lesson QA example | a more capable model (q-5.4-01 c) |
+| Connector access (one person's connection or access) | q-5.4-02; lesson operations example | instructions or a renamed file |
+| Instructions (an edit that changed results for everyone) | q-5.4-03 | a more capable model at higher effort (q-5.4-03 b) |
+| Knowledge freshness (a stale file) | q-5.4-04; mission | higher effort (q-5.4-04 d); clearing memory |
+| Accumulated memory (one person's stray detail) | q-5.4-05 b; lesson education example | stricter instructions |
+| Connected knowledge with noise (a draft in the folder Claude reads) | q-5.4-06 | higher effort (q-5.4-06 b); an instruction patch |
+
+Every item asks the learner to match a symptom to a layer using the
+lesson's three questions (when did it start, what do the bad results have
+in common, everyone or one person). q-5.4-05 has two symptoms and two
+layers, like the guide's sample item 2, but the layers are a Skill update
+and one person's memory, not a stale document and another client's
+memory, and the scenario is unrelated.
+
+Help Center facts the items rest on:
+
+- Shared Skills: "If you update the skill later, recipients automatically
+  get the updated version at next use"; published Skills stay on the
+  approved version until an update is approved ("Use skills in Claude").
+  Basis for q-5.4-01 and q-5.4-05 a.
+- Connectors work through each person's own account; a lost connection
+  shows Reconnect (Drive docs, "Get started with connectors"). Basis for
+  q-5.4-02.
+- Project memory and account memory scope ("How can I create and manage
+  projects?", memory article). Basis for q-5.4-05 b.
+- A different model or effort level "affects reasoning quality, not
+  whether the Project is grounded in current, correctly scoped knowledge"
+  (guide, sample 2 rationale). Basis for every model and effort `why`.
+
+Overlap check against D1–D4 and the sample: q-3.3-06 fixes outdated
+headcount in memory with a fact sheet in knowledge; q-3.3-03 edits memory
+after a product rename. D5 doesn't repeat either: q-5.4-04's stale fact is
+in the knowledge (the memory option is the wrong one), and the memory case
+in q-5.4-05 is one writer's, found by elimination. q-1.3-04 restarts a long
+chat that keeps an old figure; no D5 item is about a single chat.
+
+Choices worth a reviewer's look:
+
+- q-5.4-02 a joins two causes ("needs reconnecting, or their account lost
+  access"). Both are the connector-access layer, and the fix starts the
+  same way, so the option names the layer rather than one cause.
+- q-5.4-03 a assumes the team can find out what the edit changed (by
+  asking whoever made it). The Help Center doesn't describe a version
+  history for Project instructions, so the option doesn't mention one.
+- q-5.4-05 b relies on memory from one writer's own chats reaching their
+  Project chats. The Help Center supports that a Project uses account
+  memory from chats outside Projects unless "Use account memory" is off;
+  the stem leaves that setting unstated.
+- q-5.4-06 d (upload the official procedure as well) is partly helpful but
+  leaves the draft in the folder; the `why` says Claude would still see two
+  versions.
+- Model and effort traps: q-5.4-01 c and q-5.4-03 b match the check's
+  "bigger model" pattern. q-5.4-04 d and q-5.4-06 b ("raise the effort
+  level") are the same kind of trap but don't match the word patterns.

@@ -91,6 +91,36 @@
         "ruleOfThumb": "Same every time: standing instructions. New this time: the request. Odd cases: decide them in advance. Conflicts: settle them, don't stack them.",
         "commonTrap": "Fixing each odd result by adding another line to the instructions. They grow, start to contradict each other, and results get less predictable. The other trap is putting this week's data or a one-off ask into the standing instructions, where it keeps applying to every later chat."
       }
+    },
+    {
+      "id": "l-5.4-01",
+      "skillId": "5.4",
+      "title": "When a good setup drifts, find the layer",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "When a setup that used to work starts going wrong, something in it changed. Check the layers the way a mechanic checks a car, one part at a time, and fix the part that changed. A different model won't fix a stale file.",
+        "plainWords": "A configured workflow has layers, and any of them can change without anyone noticing. Each leaves a typical sign:\n• Instructions: someone edited them, or added a line that clashes with an older one. Sign: everyone's results changed in the same way, from about the same date.\n• Knowledge freshness: a file is out of date, or an old and a new version sit side by side. Sign: outdated facts, figures or names.\n• Skill version: whoever owns a shared Skill updated it, and everyone who uses it gets the new version. Sign: a format or procedure changed for everyone at once, with no edit in the Project.\n• Accumulated memory: Claude picked up something from past chats that doesn't belong here, such as a one-off exception. Sign: details nobody gave it in this chat, often for one person only.\n• Connector access: a connection needs reconnecting, a file moved, or someone's account can't open the source. Sign: live data missing, usually for one person.\n\nThree questions narrow it down: When did it start? What do the bad results have in common? Is it everyone, or one person? Match the sign to the layer, fix that layer, and test with an input where you already know the right answer. Two different signs can mean two layers to fix.\n\nA different model or a higher effort level helps with harder reasoning. It doesn't fix a stale file, clashing instructions or the wrong memory. It's tempting because it's quick, but it leaves the cause in place.\n\nTo catch drift early: put dates in file names, keep a short note of changes to the setup, look over memory now and then, and keep one test input with a known answer to try after each change.",
+        "examples": [
+          {
+            "title": "QA: test summaries that changed overnight",
+            "body": "Situation: on Tuesday, every tester's weekly test summary came out with a new section order, and the count of blocked tests was gone. Nobody edited the team's Project.\n\nGood move: ask the owner of the shared test-summary Skill whether it changed. It was updated on Monday. The owner restores the blocked count, and the lead tries it on last week's test results, comparing the summary with the one already sent.",
+            "why": "A change for everyone at once, with the Project untouched, points to a shared layer like the Skill. Trying it on a week with a known summary shows when it's fixed."
+          },
+          {
+            "title": "Operations: one person's report is missing data",
+            "body": "Situation: a logistics coordinator's daily report suddenly leaves out the carrier delays from a shared tracking sheet. A colleague running the same Project still gets them.\n\nGood move: check the coordinator's Google Drive connector. It shows Reconnect. After reconnecting, they confirm the sheet opens and the delays are back.",
+            "why": "One person affected, and the missing part comes from a live source: that points to their connector or their access, not to the shared setup."
+          },
+          {
+            "title": "Education: an exception that became the rule",
+            "body": "Situation: a school's admissions Project has started offering families extra time to apply. Weeks ago, the officer gave one family an extension in a chat, and nothing else has changed.\n\nGood move: review what Claude remembers for that Project, delete the entry about the extension, and check that the instructions state the deadline rule.",
+            "why": "Memory carried a one-off decision into later chats. The instructions and the knowledge were fine, so changing them would not have helped."
+          }
+        ],
+        "ruleOfThumb": "Old facts: knowledge. Everyone changed at once: instructions or a Skill. Details nobody gave it: memory. One person missing live data: their connector. Fix that layer, then test with a known answer.",
+        "commonTrap": "Reaching for a different model or higher effort, or rebuilding the whole setup, the moment results drift. Neither finds the cause. Find what changed first, and change one layer at a time so you can see what fixed it."
+      }
     }
   ],
   "questions": [
@@ -777,6 +807,234 @@
       "difficulty": 3,
       "source": "Persistent-instruction design",
       "reviewed": false
+    },
+    {
+      "id": "q-5.4-01",
+      "skillId": "5.4",
+      "stem": "A customer support team formats escalation summaries with a Skill that the quality team owns and has shared with them. Since Tuesday, every agent's summaries put the customer's history at the end instead of the start. Nobody on the support team changed anything. What should the support lead check first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the quality team updated the Skill on Tuesday, because shared Skills update for everyone.",
+          "correct": true,
+          "why": "Correct. People who use a shared Skill get the owner's updated version automatically. A change for every agent on one day, with nothing edited locally, points there."
+        },
+        {
+          "id": "b",
+          "text": "Whether each agent's memory has picked up a new preference, since memory builds up over time from chats.",
+          "correct": false,
+          "why": "Memory is personal. It wouldn't change every agent's summaries in the same way on the same day."
+        },
+        {
+          "id": "c",
+          "text": "Whether the agents need a more capable model now that the summaries have gotten longer.",
+          "correct": false,
+          "why": "Nothing suggests the task got harder. A change for everyone at once points to a shared layer, and the Skill is the shared piece."
+        },
+        {
+          "id": "d",
+          "text": "Whether each agent should add \"put history first\" to every request from now on.",
+          "correct": false,
+          "why": "That patches the symptom in every request and leaves the cause in place. Find what changed first."
+        }
+      ],
+      "takeaway": "A change that hits everyone at once, with nothing edited locally, points to a shared layer such as an updated Skill.",
+      "difficulty": 1,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-02",
+      "skillId": "5.4",
+      "stem": "For months, a logistics coordinator's daily report in a shared Project has included carrier delays from a tracking sheet in Google Drive. Since Monday, their reports leave the delays out, and Claude says it can't open the sheet. A colleague using the same Project still gets the delays. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The coordinator's Google Drive connection needs reconnecting, or their account lost access to the sheet.",
+          "correct": true,
+          "why": "Correct. A connector works through each person's own account. One person affected, with Claude unable to open the file, points to their connection or their access."
+        },
+        {
+          "id": "b",
+          "text": "Someone edited the Project's instructions on Monday and removed the line about carrier delays.",
+          "correct": false,
+          "why": "Instructions apply to everyone in the Project, so the colleague would be affected too. And it wouldn't stop Claude from opening the sheet."
+        },
+        {
+          "id": "c",
+          "text": "The tracking sheet was renamed on Monday, and the Project's instructions still refer to it by the old name.",
+          "correct": false,
+          "why": "A renamed file would affect the colleague in the same way, and they still get the delays."
+        },
+        {
+          "id": "d",
+          "text": "The Project's memory now treats the delays as old news that doesn't need repeating.",
+          "correct": false,
+          "why": "Memory wouldn't make Claude say it can't open the sheet. That message points to access."
+        }
+      ],
+      "takeaway": "When one person loses live data and Claude can't open the source, check that person's connector and their access to the file.",
+      "difficulty": 1,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-03",
+      "skillId": "5.4",
+      "stem": "A marketing team's Project for product descriptions worked well for a year. For the past week, every writer's descriptions have been about half as long, and they leave out the care instructions. The Project's knowledge and the team's description Skill haven't changed. The Project's instructions were last edited eight days ago. What should the team do first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find out what the edit eight days ago changed in the instructions, and fix or undo that line.",
+          "correct": true,
+          "why": "Correct. The only recent change is to the instructions, and the timing matches. An added length limit, for example, would explain both symptoms."
+        },
+        {
+          "id": "b",
+          "text": "Switch to a more capable model at a higher effort level, since descriptions got shorter for everyone.",
+          "correct": false,
+          "why": "The model didn't change and the task didn't get harder. The instructions did change, the day before the problem started."
+        },
+        {
+          "id": "c",
+          "text": "Upload the care guide to the knowledge again, in case Claude has lost track of it.",
+          "correct": false,
+          "why": "The knowledge hasn't changed. Another copy adds a duplicate without touching the cause."
+        },
+        {
+          "id": "d",
+          "text": "Ask each writer to add \"include the care instructions\" to their requests.",
+          "correct": false,
+          "why": "This patches every request instead of fixing the shared setup, and the descriptions would still be short."
+        }
+      ],
+      "takeaway": "When results change for everyone, check what changed in the shared setup and when; matching timing is a strong clue.",
+      "difficulty": 2,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-04",
+      "skillId": "5.4",
+      "stem": "An events coordinator's Project drafts booking emails to a conference venue. This month, the drafts quote a 30-day cancellation period, but the venue changed it to 60 days in a new contract last month. The Project's knowledge still holds last year's contract. Which TWO steps should the coordinator take? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace last year's contract in the knowledge with the new one, named with its start date.",
+          "correct": true,
+          "why": "Correct. The outdated terms come from the outdated file. Replacing it, rather than adding the new one beside it, leaves one current version."
+        },
+        {
+          "id": "b",
+          "text": "Ask a question whose answer they know, such as the cancellation period, to make sure the fix worked.",
+          "correct": true,
+          "why": "Correct. A known answer shows the setup is right again before new emails go to the venue."
+        },
+        {
+          "id": "c",
+          "text": "Turn on the Gmail connector in each chat so Claude finds the venue's latest email about the terms.",
+          "correct": false,
+          "why": "Email holds discussion and drafts, not only the signed terms. The approved contract belongs in the knowledge as a fixed copy."
+        },
+        {
+          "id": "d",
+          "text": "Raise the effort level, since Claude missed a change it should have noticed.",
+          "correct": false,
+          "why": "Claude didn't miss anything it had: the only contract in the Project is last year's. More effort can't fix a stale file."
+        },
+        {
+          "id": "e",
+          "text": "Clear the Project's memory, because the old terms keep coming back in every draft.",
+          "correct": false,
+          "why": "The old terms come from the contract in the knowledge, which every chat reads. Clearing memory leaves that file in place."
+        }
+      ],
+      "takeaway": "Outdated facts point to the knowledge: replace the stale file, then test with a question whose answer you know.",
+      "difficulty": 2,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-05",
+      "skillId": "5.4",
+      "stem": "Three writers draft customer case studies in a shared Project on a Team plan, using the company's case-study Skill. Two weeks ago, two problems began: every writer's headlines switched to a question format nobody asked for, and one writer's drafts began naming a customer who has withdrawn permission to be named. That customer's file left the Project's knowledge last month, and the instructions haven't changed. Which TWO checks should come first? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the case-study Skill was updated by its owner about two weeks ago.",
+          "correct": true,
+          "why": "Correct. A new format for every writer at once, with the instructions unchanged, points to the shared Skill."
+        },
+        {
+          "id": "b",
+          "text": "Whether that writer's memory holds details about the customer who withdrew permission.",
+          "correct": true,
+          "why": "Correct. A detail only one writer sees, which nobody gave Claude in the chat, points to memory built from that writer's own chats."
+        },
+        {
+          "id": "c",
+          "text": "Whether the customer's name appears in any of the Project's other knowledge files.",
+          "correct": false,
+          "why": "A knowledge file would reach every writer's drafts, not just one writer's."
+        },
+        {
+          "id": "d",
+          "text": "Whether all three writers changed their own instructions in Settings two weeks ago.",
+          "correct": false,
+          "why": "Personal instructions belong to each writer. Three people changing theirs the same way on the same day is unlikely; one shared Skill changing explains it."
+        },
+        {
+          "id": "e",
+          "text": "Whether the Project's instructions need stricter headline rules to override the new format.",
+          "correct": false,
+          "why": "The instructions haven't changed, so they aren't the cause. Rules that fight the Skill add a conflict instead of fixing it."
+        }
+      ],
+      "takeaway": "Two signs can mean two layers: a change for everyone points to a shared layer like a Skill; a detail only one person sees points to their memory.",
+      "difficulty": 3,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-06",
+      "skillId": "5.4",
+      "stem": "An operations team's Project reads the \"Current procedures\" folder in Google Drive through the connector. Since last week, answers about the returns process sometimes give the official five steps and sometimes a different three-step version. The instructions and memory show no changes, and no Skill is involved. The folder shows that a colleague saved \"Returns – proposed rewrite\" there last week. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the proposed rewrite out of that folder until it's approved, so Claude reads only adopted ones.",
+          "correct": true,
+          "why": "Correct. The draft is the new thing in the source Claude reads, and the timing matches. Taking it out of the folder removes the cause for every procedure, not just this one."
+        },
+        {
+          "id": "b",
+          "text": "Raise the effort level so Claude works out which returns process is the official one.",
+          "correct": false,
+          "why": "Claude has two documents that both look like procedures. More effort doesn't tell it which one was approved; removing the draft does."
+        },
+        {
+          "id": "c",
+          "text": "Add to the instructions: \"The returns process has five steps; ignore other versions.\"",
+          "correct": false,
+          "why": "This patches one procedure. The next draft saved in the folder causes the same problem, and the line goes stale when the process changes."
+        },
+        {
+          "id": "d",
+          "text": "Upload the official returns procedure to the Project's knowledge as well, next to the connected folder.",
+          "correct": false,
+          "why": "The draft would still be in the folder the connector reads, so Claude would still see two versions."
+        }
+      ],
+      "takeaway": "A connected folder is only as clean as what's saved in it: keep drafts out of the sources Claude reads.",
+      "difficulty": 3,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -849,6 +1107,30 @@
         "I checked my own Settings instructions for clashes"
       ],
       "safetyNote": "Use only the made-up notes in the steps. Don't paste real meeting notes or colleagues' names. Keep prompts short, and delete the practice Project when you're done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.4-01",
+      "skillId": "5.4",
+      "title": "Plant a stale file and trace the drift",
+      "goal": "Put an outdated file into a practice Project, watch the answers drift, and trace the drift to the layer responsible before fixing only that layer.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: office FAQ\". Set its instructions: \"Answer staff questions about the office using only the files in this Project's knowledge. At most two sentences. Name the file you used.\"",
+        "Make a text file called \"Office hours – current.txt\" with: \"The office is open 8 a.m. to 6 p.m., Monday to Friday. The front desk closes at 5 p.m. on Fridays.\" Add it to the Project's knowledge.",
+        "Start a chat in the Project and send: \"When does the front desk close on Friday, and is the office open on Saturday?\" Write down the answer. This is your known-good result.",
+        "Now plant the stale file. Make \"Office hours.txt\" with: \"The office is open 9 a.m. to 5 p.m., Monday to Saturday. The front desk closes at 4 p.m. on Fridays.\" Add it to the knowledge too.",
+        "Start a new chat and send the same question. Compare with your known-good result. Did the answer change, mix the two files, or name the stale one?",
+        "Trace it, one layer at a time, and write one line for each: Instructions: changed? Knowledge: anything new or out of date? Memory: anything about office hours? (Look in Settings.) Skill: any used? Connector: any turned on?",
+        "Fix only the layer responsible: remove \"Office hours.txt\" from the knowledge. Start a new chat, send the same question, and check that the answer matches your known-good result.",
+        "Write one line in this pattern: symptom, layer, fix, test."
+      ],
+      "checklist": [
+        "I recorded a known-good answer before changing anything",
+        "I saw the answers drift after the stale file went in",
+        "I checked each layer and named the one responsible",
+        "I fixed only that layer and confirmed the known-good answer came back"
+      ],
+      "safetyNote": "Use only the made-up office hours in the steps. Don't add real company files. Keep prompts short to save usage, and delete the practice Project when you're done.",
       "reviewed": false
     }
   ]
