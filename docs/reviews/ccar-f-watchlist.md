@@ -310,3 +310,38 @@ Added on 2026-12-12 (M16, Domain 2).
 - **Med.** Read returns line numbers, reads long files in pages, doesn't read
   folders; Write creates or overwrites; read-before-write and read-before-edit
   depend on the model. — l-2C-01, q-2C-01, q-2C-06
+
+## Context management — [CC context window](https://code.claude.com/docs/en/context-window), [CC commands](https://code.claude.com/docs/en/commands), [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works), [Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), [API compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+
+Added on 2026-12-12 (M17, Domain 5).
+
+- **High — guide and docs differ.** Compaction: the guide (5.4) teaches
+  running `/compact` when verbose discovery output fills the context. The docs
+  say Claude Code also compacts automatically near the auto-compact window
+  (`/autocompact`, `autoCompactWindow`, `--autocompact`), and after an idle
+  period on long sessions; `/compact [instructions]` takes a focus; a
+  "Compact Instructions" section in CLAUDE.md steers the summary; the
+  project-root CLAUDE.md and unscoped rules are reloaded from disk, while
+  path-scoped rules and nested CLAUDE.md files reload on demand and
+  instructions given only in the chat can be lost. Items teach `/compact` and
+  add one line on today's behavior. — l-5A-01, q-5A-05, m-5A-01
+- **Med — docs add to the guide.** "By default, the Messages API is
+  stateless"; the beta message threads (`message-threads-2026-08-12`) store a
+  conversation for a short time (deleted at most an hour after last use) so a
+  request sends only new messages. The guide (5.1) says to pass the complete
+  history. One line in l-5A-01; no question depends on it. — l-5A-01
+- **Med — docs add to the guide.** The API has server-side compaction (beta,
+  on demand with `compact-2026-09-04` or at a token threshold) and context
+  editing (`clear_tool_uses_20250919`, beta `context-management-2025-06-27`)
+  that clears old tool results. The guide teaches trimming tool results and a
+  case-facts block yourself. Not in items; listed so a change is noticed.
+- **Med — docs add to the guide.** Long inputs: the guide (5.1) puts a key
+  findings summary first with section headers; the prompting docs put long
+  documents at the top and the question at the end ("up to 30 percent"
+  better) with `<document>` / `<source>` tags. Compatible; items use the
+  guide's wording. — l-5A-01, q-5A-03
+- **Low.** `/clear` starts an empty conversation; `/compact` continues the same
+  one with a summary. — q-5A-05
+- **Low.** SDK sessions: "Don't rely on session resume. Capture the results you
+  need … as application state and pass them into a fresh session's prompt"
+  — the same idea as the guide's manifest for crash recovery. — l-5A-01

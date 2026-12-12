@@ -1,7 +1,315 @@
 {
   "schemaVersion": 1,
   "domainId": "d5",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-5A-01",
+      "skillId": "5A",
+      "title": "Keep the facts, drop the noise",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A summary keeps the story and loses the numbers, like a friend retelling a phone call. Keep exact facts in a block that is never summarized, and keep bulky output out of the main conversation.",
+        "plainWords": "By default, the Messages API keeps no memory between requests: each request sends the whole conversation so far. Everything you keep costs tokens and attention on every turn, so choose what stays. (A newer beta, message threads, holds a conversation on the server for a short time so you send only the new messages.)\n\nLong conversations (5.1):\n• Summaries blur facts. When old turns are condensed, \"a $1,240 credit on invoice 5512 by June 3\" can become \"the customer is owed a credit\". Pull amounts, dates, order numbers, statuses and promises into a case-facts block, and send it with every request, outside the summarized history. When a session has several issues, keep one entry per issue.\n• Tool results pile up. A tool that returns dozens of fields when a handful matter fills the context with noise. Trim each result to the fields the task needs before it goes into the conversation.\n• Lost in the middle. Models use the start and end of a long input reliably and can miss things in the middle. When you combine many results, put a short summary of key findings first and give the details clear section headers.\n• If the next agent has a small context budget, ask the agent before it for structured data (key facts, citations, relevance scores, dates, where each fact came from), not long prose and reasoning.\n\nLarge codebases (5.4):\n• Context degradation: answers start to contradict earlier ones and talk about \"typical patterns\" instead of the specific classes found an hour ago.\n• Send specific questions (\"find all test files\", \"trace what calls the refund service\") to subagents. Their verbose output stays in their context; the main agent gets the answer and keeps the big picture.\n• Keep a scratchpad file of key findings (paths, class names, decisions) and read it for later questions.\n• Between phases, summarize what one phase found and put that summary in the next phase's subagent prompts.\n• For crash recovery, each agent saves its state to a known place and the coordinator keeps a manifest. On resume, it loads the manifest and passes each agent its saved state.\n• In Claude Code, `/compact` summarizes the conversation to free space when discovery output fills it.\n\nToday's Claude Code also compacts on its own as the context fills. `/compact focus on …` steers what the summary keeps, and the project-root CLAUDE.md is reloaded afterward, but instructions given only in the chat can be lost.",
+        "examples": [
+          {
+            "title": "QA: a facts table for a long triage session",
+            "body": "Situation: a test-automation engineer works through 48 failing end-to-end tests with an agent in one long session. By test 30, older turns have been summarized, and the agent's notes say \"several payment tests fail now and then\". It no longer knows which build each failure came from or which ticket was filed.\n\nGood move: keep a triage table outside the conversation, update it after each verdict, and send it with every request:\n```json\n{\"triage\": [\n  {\"test\": \"checkout_saved_card\", \"build\": \"2026.12.3-41\", \"verdict\": \"product bug\", \"ticket\": \"PAY-118\"},\n  {\"test\": \"login_sso_redirect\", \"build\": \"2026.12.3-41\", \"verdict\": \"flaky: timeout\", \"ticket\": null}\n]}\n```",
+            "why": "A summary keeps the story and drops the IDs. The table is never summarized, so every test name, build number and ticket stays exact however long the session runs."
+          },
+          {
+            "title": "Developer: trim a tool result before it piles up",
+            "body": "Situation: a developer's release agent calls `get_deployment` several times per conversation. Each call returns about 60 fields (container IDs, environment variables, every health-check event), and the agent needs five of them to answer \"Is version 4.2 live everywhere?\"\n\nGood move: trim the result in the tool code, before it reaches the conversation:\n```python\nKEEP = (\"service\", \"version\", \"region\", \"status\", \"error\")\n\ndef trim_deployment(raw: dict) -> dict:\n    return {key: raw.get(key) for key in KEEP}\n```",
+            "why": "Every field you pass along rides in the context for the rest of the conversation. Five relevant fields per call leave room for the conversation itself and give the agent less noise to read past."
+          },
+          {
+            "title": "Architect: an audit that survives a crash",
+            "body": "Situation: an architect's coordinator checks 120 repositories for code that breaks under a new logging library, one subagent per repository, over several hours. A crash at repository 70 used to mean starting over.\n\nGood move: each subagent writes its result to `state/<repo>.json`, and the coordinator keeps a manifest:\n```json\n{\"task\": \"logging-upgrade-audit\", \"repos\": [\n  {\"name\": \"billing-api\", \"status\": \"done\", \"output\": \"state/billing-api.json\"},\n  {\"name\": \"search-indexer\", \"status\": \"in_progress\", \"output\": \"state/search-indexer.json\"}\n]}\n```\nOn restart, the coordinator loads the manifest, skips finished repositories, and starts each unfinished one with its saved partial findings in the subagent's prompt.",
+            "why": "A new subagent remembers nothing, so whatever it needs has to come from saved state. The manifest tells the coordinator what is done and where each result lives."
+          }
+        ],
+        "ruleOfThumb": "Facts in a block that is never summarized, findings in a notes file, bulky searches in a subagent, and only trimmed tool results in the conversation.",
+        "commonTrap": "Trusting a summary because it reads well. It sounds complete, so nobody notices that an exact date or amount is gone until the agent states it wrong. Keep those facts where the summary can't touch them."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-5A-01",
+      "skillId": "5A",
+      "scenario": 1,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Customer Support Resolution Agent. To stay within its context window, your agent summarizes older turns once a conversation passes 30 turns. In long chats it now gets details wrong after the summary: it told one customer a replacement would ship \"soon\" after promising Thursday, and quoted $40 for a partial refund agreed earlier at $46.80. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep amounts, dates, order numbers and promises in a case-facts block sent with every request, so summaries never touch them.",
+          "correct": true,
+          "why": "Correct. Facts kept outside the summarized history survive every summary, so the agent still has Thursday and $46.80 word for word."
+        },
+        {
+          "id": "b",
+          "text": "Tell the summarizer to keep each summary short and to focus on the customer's overall goal, their mood and the main problem they raised.",
+          "correct": false,
+          "why": "A shorter, goal-level summary drops even more of the exact values. The trouble is what summaries leave out, not how long they are."
+        },
+        {
+          "id": "c",
+          "text": "Keep only the last 20 turns word for word and drop the older turns entirely, instead of summarizing them into a paragraph.",
+          "correct": false,
+          "why": "The Thursday promise and the agreed amount came early in the chat, so a sliding window loses them completely."
+        },
+        {
+          "id": "d",
+          "text": "Call `lookup_order` again before every reply, so the agent always works from current order data.",
+          "correct": false,
+          "why": "The order system doesn't hold what was promised or agreed in the chat, and extra lookups add more bulky results to the context."
+        }
+      ],
+      "takeaway": "Keep transactional facts (amounts, dates, IDs, statuses, promises) in a persistent block outside the summarized history.",
+      "difficulty": 1,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-02",
+      "skillId": "5A",
+      "scenario": 4,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer has spent two hours asking the agent about a legacy inventory system. Early on, the agent found that every stock change goes through `StockLedger.apply()`. Now its answers contradict earlier ones and talk about \"the usual repository pattern\" instead of the classes it found. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the agent keep key findings (class names, file paths, what each does) in a notes file and check it before later answers.",
+          "correct": true,
+          "why": "Correct. A scratchpad file keeps findings outside the context window, so later answers rest on what the agent actually found."
+        },
+        {
+          "id": "b",
+          "text": "Add to the system prompt: \"Always name the specific classes and files you found earlier; never describe generic or typical patterns.\"",
+          "correct": false,
+          "why": "The details have faded from the agent's context, and an instruction can't bring them back. It may just invent specific-sounding names."
+        },
+        {
+          "id": "c",
+          "text": "Have the agent re-read every file it opened earlier before it answers each new question.",
+          "correct": false,
+          "why": "That refills the context with the same verbose file contents that crowded it in the first place, at a much higher cost."
+        },
+        {
+          "id": "d",
+          "text": "Start a fresh session for each new question, so old output can't confuse the agent.",
+          "correct": false,
+          "why": "A fresh session also loses what the agent learned, so it has to explore again. A notes file carries findings across that boundary."
+        }
+      ],
+      "takeaway": "In long explorations, keep key findings in a scratchpad file and consult it, so answers stay tied to what was actually found.",
+      "difficulty": 1,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-03",
+      "skillId": "5A",
+      "scenario": 3,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Multi-Agent Research System. The synthesis subagent works from one long input: the outputs of 12 document analyses, pasted one after another. Two problems show up. Findings from the middle documents are often missing from its reports, and the web search subagent's long write-ups, full of step-by-step reasoning, crowd its limited context. Which TWO changes help? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start the combined input with a short summary of key findings, and put each document's details under its own section header.",
+          "correct": true,
+          "why": "Correct. Models attend best to the start and end of a long input. A summary up front and clear headers make the middle findings easy to find."
+        },
+        {
+          "id": "b",
+          "text": "Have the upstream subagents return structured findings (key fact, citation, relevance score, date) instead of prose.",
+          "correct": true,
+          "why": "Correct. Structured findings carry what synthesis needs in a fraction of the tokens, and keep the source and date with each fact."
+        },
+        {
+          "id": "c",
+          "text": "Order the 12 analyses from shortest to longest, so the short ones are read in full first.",
+          "correct": false,
+          "why": "Length order doesn't stop the middle being missed; it only changes which documents sit in the middle."
+        },
+        {
+          "id": "d",
+          "text": "Ask the synthesis subagent to read its whole input twice before it writes the report.",
+          "correct": false,
+          "why": "The position effect comes from how the input is laid out. A second read adds no structure and nothing that points to the middle findings."
+        },
+        {
+          "id": "e",
+          "text": "Have each subagent attach its full step-by-step reasoning to every finding, so the synthesis subagent can judge how each one was reached.",
+          "correct": false,
+          "why": "Full reasoning is the verbose content that crowds a small context budget. Pass key facts with their sources and method notes instead."
+        }
+      ],
+      "takeaway": "Put key findings first with clear section headers, and have upstream agents return structured facts, not long prose, when the next agent's context is tight.",
+      "difficulty": 2,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-04",
+      "skillId": "5A",
+      "scenario": 1,
+      "covers": [
+        "5.1"
+      ],
+      "stem": "Customer Support Resolution Agent. Each `lookup_order` call returns about 45 fields, such as warehouse codes, carrier scan events, tax lines and marketing flags. A return conversation often makes four to six lookups. Logs show order data filling most of the context by the end, when the agent starts missing details the customer gave. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Trim each lookup result to the few fields a return needs (items, dates, amount paid, eligibility) before it reaches the conversation.",
+          "correct": true,
+          "why": "Correct. Only relevant fields reach the context, so tool data stops crowding out what the customer said."
+        },
+        {
+          "id": "b",
+          "text": "Add to the system prompt: \"When you read an order, ignore the fields that don't matter for returns, such as warehouse codes and tax lines.\"",
+          "correct": false,
+          "why": "The ignored fields still sit in the context on every turn. The tokens and the noise stay; only the instruction is new."
+        },
+        {
+          "id": "c",
+          "text": "Summarize the whole conversation after every lookup so the context stays small and the newest order data always comes last.",
+          "correct": false,
+          "why": "Repeated summaries blur the exact values a return depends on, such as dates and amounts, and the next lookup refills the context anyway."
+        },
+        {
+          "id": "d",
+          "text": "Limit the agent to two `lookup_order` calls per conversation.",
+          "correct": false,
+          "why": "Customers with several orders need more lookups. The size of each result is the problem, not the number of calls."
+        }
+      ],
+      "takeaway": "Trim verbose tool results to the fields the task needs before they accumulate in context.",
+      "difficulty": 2,
+      "source": "Manage conversation context to preserve critical information across long interactions (5.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-05",
+      "skillId": "5A",
+      "scenario": 2,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Code Generation with Claude Code. A developer is tracking down why some API responses are slow in a large service. After an hour of searches, test runs and log output, the context is mostly discovery output, and Claude Code has started repeating searches it already ran. The developer wants to keep going in this session. Which TWO moves fit? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `/compact`, so the conversation is summarized and the verbose discovery output stops taking up space.",
+          "correct": true,
+          "why": "Correct. `/compact` frees space and keeps the thread of the investigation. Current Claude Code also takes a focus, such as `/compact focus on the slow endpoints`, and compacts on its own as the context fills."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to hand narrow questions, such as \"find every caller of the cache layer\", to subagents that report back only what they find.",
+          "correct": true,
+          "why": "Correct. The subagent's searches and file reads stay in its own context; the main conversation gets the answer and keeps the overview."
+        },
+        {
+          "id": "c",
+          "text": "Run `/clear` and continue with a fresh prompt, since the old output is what's crowding the context.",
+          "correct": false,
+          "why": "`/clear` empties the conversation, including what the hour of work found. The developer wants to keep going, so compacting fits better."
+        },
+        {
+          "id": "d",
+          "text": "Paste the full application and database log files into the conversation, so Claude has all the evidence from the last hour in one place.",
+          "correct": false,
+          "why": "That adds the most verbose output of all to a context that is already full."
+        },
+        {
+          "id": "e",
+          "text": "Use plan mode for the rest of the investigation; in plan mode, tool output is kept out of the context.",
+          "correct": false,
+          "why": "Plan mode holds back changes until you approve a plan. Its searches and file reads still land in the conversation."
+        }
+      ],
+      "takeaway": "In long explorations, `/compact` frees space taken by discovery output, and subagents keep verbose searches out of the main conversation.",
+      "difficulty": 3,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-5A-06",
+      "skillId": "5A",
+      "scenario": 4,
+      "covers": [
+        "5.4"
+      ],
+      "stem": "Developer Productivity with Claude. A coordinator maps an unfamiliar monolith in two phases. In phase 1, subagents list the modules and their entry points. In phase 2, new subagents trace each module's dependencies. Each phase 2 subagent gets only \"Trace the dependencies of the billing module\", and several spend most of their turns finding entry points that phase 1 already found. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "After phase 1, have the coordinator summarize the key findings and put the relevant part in each phase 2 prompt, so no subagent starts from zero.",
+          "correct": true,
+          "why": "Correct. Phase 2 starts from what phase 1 learned, without the verbose exploration behind it."
+        },
+        {
+          "id": "b",
+          "text": "Pass every phase 2 subagent the complete transcripts of all the phase 1 subagents, including their file listings and search results.",
+          "correct": false,
+          "why": "The facts get there, buried in hundreds of lines of exploration that crowd each subagent's context. A summary carries the findings without the noise."
+        },
+        {
+          "id": "c",
+          "text": "Tell the phase 2 subagents to look in the coordinator's conversation for what phase 1 found.",
+          "correct": false,
+          "why": "A subagent starts fresh and can't see the coordinator's conversation. Only its prompt reaches it."
+        },
+        {
+          "id": "d",
+          "text": "Let each phase 2 subagent message the phase 1 subagent that covered its module, since that one already knows the entry points.",
+          "correct": false,
+          "why": "Subagents don't talk to each other, and a finished subagent keeps no memory to ask. Findings flow through the coordinator."
+        }
+      ],
+      "takeaway": "Summarize one phase's key findings and inject them into the next phase's subagent prompts.",
+      "difficulty": 3,
+      "source": "Manage context effectively in large codebase exploration (5.4)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-5A-01",
+      "skillId": "5A",
+      "title": "Keep the facts through a summary",
+      "goal": "Write a case-facts block for a long made-up chat, trim a bulky tool result, see what a summary loses, and try a notes file and `/compact` in a long Claude Code session.",
+      "steps": [
+        "Pick your path. Path A (optional) needs an API key. Path B needs no key: on platform.claude.com read \"Multiple conversational turns\" in \"Using the Messages API\", and on code.claude.com read \"What survives compaction\" in \"Explore the context window\". Claude Code path (Pro plan): steps 5 and 6. Paper: steps 2–4 and 7 in a notebook.",
+        "Made-up chat with a bike-rental shop: a customer rents bike B-204 on May 2 for 3 days at $28 a day and is told a $15 late fee will be waived. Later they report a flat tire on May 3 and are promised a $10 credit by May 10. Write a case-facts block in JSON with one entry per issue (rental, late fee, flat-tire credit): IDs, amounts, dates, statuses and promises.",
+        "Write the one-sentence summary a summarizer might produce for that chat, then circle every fact from your block that it lost. Path A: send Claude a request with only your summary and the question \"How much credit did we promise, and by when?\", then the same request with your case-facts block added. Compare the two answers. Path B: from the docs page, write down what the API remembers between requests.",
+        "This made-up `lookup_rental` result has 12 fields:\n```json\n{\"rental_id\": \"R-7731\", \"bike_id\": \"B-204\", \"customer_id\": \"C-0192\", \"start\": \"2026-05-02\", \"due\": \"2026-05-05\", \"returned\": \"2026-05-06\", \"daily_rate\": 28, \"late_fee\": 15, \"late_fee_status\": \"waived\", \"helmet_size\": \"M\", \"store_code\": \"DT-03\", \"marketing_opt_in\": false}\n```\nWrite the trimmed result for a question about the late fee.",
+        "Claude Code path: in a new, empty practice folder, ask Claude to create a made-up project of about 15 small files for a library's book lending (books, members, loans, fines). Then ask several questions about it, such as where fines are calculated and what happens when a book is lost. Ask Claude to keep `NOTES.md` with key findings (file, function, what it does) as it goes.",
+        "Run `/context` and note how full the context is. Run `/compact focus on how fines are calculated`, then `/context` again. Ask a detail question from early in the session and check whether Claude answers from `NOTES.md`. Path B instead: list three things the docs say are reloaded after compaction and one thing that can be lost.",
+        "Check: your block keeps R-7731 or B-204, May 2, $28 a day, the waived $15 fee, the $10 credit and May 10; a summary such as \"The customer rented a bike and had a few issues, which were sorted out\" keeps none of them. For the late fee, keep `rental_id`, `due`, `returned`, `late_fee` and `late_fee_status`; the other 7 fields are noise. After compaction, the project-root CLAUDE.md is reloaded from disk; instructions given only in the chat may be lost."
+      ],
+      "checklist": [
+        "My case-facts block keeps every amount, date, ID and promise, one entry per issue",
+        "I marked what a one-sentence summary lost",
+        "I trimmed the tool result to the fields the question needs",
+        "I kept a notes file and tried `/compact` with a focus (or listed what survives compaction)"
+      ],
+      "safetyNote": "Use only the made-up chat, rental data and practice project. Don't paste real customer conversations or company code. On Path A, keep your API key out of shared files and keep `max_tokens` small; on the Claude Code path, work in a new, empty folder.",
+      "reviewed": false
+    }
+  ]
 }
