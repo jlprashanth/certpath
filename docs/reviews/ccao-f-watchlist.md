@@ -16,7 +16,7 @@ official exam guide; recheck them whenever a new guide version appears.
 
 ## Google Drive connector — [claude.com/docs/connectors/google/drive](https://claude.com/docs/connectors/google/drive)
 
-- **High — already inconsistent.** A Drive file picked into a chat is a copy made when you pick it, so later edits in Drive aren't in it (the docs say so); l-5.2-01 still says a Doc added to a chat "stays linked and keeps syncing". — l-5.2-01
+- **High — sources disagree.** The Help Center and the Drive docs disagree about files picked into a chat: the Drive docs say a picked file is a copy made when you pick it (later Drive edits aren't in it), while the Help Center describes Docs added to a chat as staying linked. l-5.2-01 therefore doesn't claim either; it says how a picked file behaves has changed between versions, and teaches exporting a fixed copy. Recheck both pages. — l-5.2-01
 - **High.** You can pick specific Drive files yourself (+ → Connectors → Add from Google Drive, or Plugins → Files) to attach to a chat, instead of letting Claude search; the picker lists Docs, Sheets and Slides only. — q-6.2-05
 - **High.** Drive files can be added only to a private Project's knowledge, and their content refreshes from Drive periodically. — l-5.2-01
 - **Med.** Once connected, Claude searches and reads Drive without asking; only changes can be set to need approval. — q-6.2-05
