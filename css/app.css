@@ -415,6 +415,35 @@ details[open] > summary::after { transform: rotate(-135deg); top: 12px; }
 }
 .lesson-section h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 6px; }
 .lesson-section p + p { margin-top: 10px; }
+/* The big idea: a highlighted card shown first. */
+.lesson-section.big-idea {
+  border: 1px solid var(--primary);
+  border-left-width: 6px;
+  background: var(--primary-soft);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.lesson-section.big-idea h2 { color: var(--link); }
+
+/* Examples: collapsible items, the first one open. */
+.lesson-section.examples { border-color: var(--link); }
+.example-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+}
+.example-item + .example-item { margin-top: 8px; }
+.example-item > summary { font-weight: 600; padding: 12px 32px 12px 0; min-height: var(--tap); }
+.example-item > summary::after { top: 18px; right: 6px; }
+.example-item[open] > summary::after { top: 22px; }
+.example-item[open] { padding-bottom: 12px; }
+.example-why { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.example-why h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); margin-bottom: 4px; }
+.example-item p + p { margin-top: 10px; }
+.summary .remember { margin: 4px 0; }
 .lesson-section.rule { border-color: var(--primary); background: var(--primary-soft); padding: 12px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-weight: 550; }
 .lesson-section.example { border-color: var(--link); }
 .lesson-section.trap { border-color: var(--warn); background: var(--warn-soft); padding: 12px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }

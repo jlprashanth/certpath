@@ -36,19 +36,34 @@ export default async function skillView({ params }) {
     focusEl(heading);
   }
 
+  // Each example is a collapsible item; the first starts open.
+  function examplesSection(examples) {
+    return h('section', { class: 'lesson-section examples' },
+      h('h2', {}, t('lessonExamples')),
+      examples.map((ex, i) => h('details', { class: 'example-item', open: i === 0 },
+        h('summary', {}, ex.title),
+        ex.body ? paragraphs(ex.body, 'example-body') : null,
+        ex.why ? h('div', { class: 'example-why' }, h('h3', {}, t('lessonWhyItWorks')), paragraphs(ex.why)) : null)));
+  }
+
   function lessonStep() {
     const s = lesson.sections;
     const heading = h('h1', {}, lesson.title);
     const section = (key, label, cls) => h('section', { class: `lesson-section ${cls}` }, h('h2', {}, label), paragraphs(s[key]));
+    // New format: "examples" (2–3 collapsible items). Old format: one "example" string, shown as before.
+    const examples = Array.isArray(s.examples) ? s.examples.filter((ex) => ex && (ex.title || ex.body)) : [];
+    const hasExamples = examples.length > 0;
     return {
       heading,
       node: h('article', { class: 'lesson stack' },
         h('p', { class: 'eyebrow' }, t('lessonEyebrow', { skill: skill.id, minutes: lesson.estimatedMinutes })),
         heading,
         lesson.reviewed === false ? h('p', { class: 'draft-note' }, t('lessonNotReviewed')) : null,
+        s.inShort ? h('section', { class: 'lesson-section big-idea' }, h('h2', {}, t('lessonInShort')), paragraphs(s.inShort)) : null,
         section('plainWords', t('lessonPlainWords'), 'plain'),
+        hasExamples ? examplesSection(examples) : null,
         section('ruleOfThumb', t('lessonRuleOfThumb'), 'rule'),
-        section('example', t('lessonExample'), 'example'),
+        !hasExamples && s.example ? section('example', t('lessonExample'), 'example') : null,
         section('commonTrap', t('lessonCommonTrap'), 'trap'),
         h('div', { class: 'actions' },
           h('button', {
@@ -97,6 +112,9 @@ export default async function skillView({ params }) {
           ? h('p', { class: 'score' }, t('summaryScore', { correct, total: results.length }))
           : h('p', {}, t('summaryNoQuestions')),
         missed ? h('p', { class: 'muted' }, t('summaryMissed', { n: missed })) : null,
+        lesson?.sections?.inShort
+          ? h('section', { class: 'lesson-section big-idea remember' }, h('h2', {}, t('summaryRemember')), paragraphs(lesson.sections.inShort))
+          : null,
         results.length ? [
           h('h2', {}, t('summaryTakeaways')),
           h('ul', { class: 'takeaway-list', role: 'list' }, results.map((r) =>
