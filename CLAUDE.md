@@ -47,7 +47,8 @@ fails otherwise. Content files are discovered automatically.
   optional `framework` (4Ds), `domains` `{id, title, weight}` (total 100),
   `skills` `{id, domainId, title, summary}`, `domainFiles`.
 - Domain file: `{ domainId, lessons, questions, missions }`.
-  - lesson: `id, skillId, title, estimatedMinutes (~2), sections {plainWords, ruleOfThumb, example, commonTrap}`
+  - lesson: `id, skillId, title, estimatedMinutes (~3), sections {inShort, plainWords, examples [{title, body, why}], ruleOfThumb, commonTrap}`
+    (the old single `example` string still displays, but new lessons use `examples`)
   - question: `id, skillId, stem, selectCount, options [{id, text, correct, why}], takeaway, difficulty 1–3, source, reviewed`
   - mission: `id, skillId, title, goal, steps[], checklist[], safetyNote`
 - Ids are unique per course and permanent (progress is keyed by id).
@@ -55,19 +56,39 @@ fails otherwise. Content files are discovered automatically.
 
 ## Content-writing rules
 
-- Plain English for beginners. Short sentences. One idea per screen.
-- **Paraphrase** the official exam guide; never copy its wording or its
-  sample questions.
-- **Never** use real exam questions or anything remembered from a sat exam.
+- **Teach, don't recite.** Explain why things work in plain, friendly words,
+  like teaching a beginner, with everyday comparisons. Paraphrase the official
+  guide; never copy its text or its sample questions; never use real exam
+  questions or anything remembered from a sat exam.
+- American English.
 - Every item is tagged to exactly one skill (`skillId`) and lives in that
   skill's domain file.
-- Every option has a `why` — for wrong options, say why it's tempting but wrong.
-- "Select N" in the stem matches `selectCount`; multi-select stems always say it.
-- No "all/none/both of the above" and no references to option letters (options are shuffled).
+- **Every lesson:** `inShort` (the big idea, 1–2 simple, memorable sentences),
+  `plainWords`, 3 `examples` from different job roles (HR, marketing,
+  operations, education, communications, project management) each with a
+  "why it works", `ruleOfThumb`, `commonTrap`. About 3 minutes with the
+  examples closed.
+- **Questions stay exam-style:** realistic work scenarios for non-technical
+  professionals using claude.ai. Simplicity belongs in lessons, not in easier
+  questions.
+- **6 questions per skill:** 2 easy, 2 medium, 2 hard; at least 2 "Select TWO"
+  with 5 options; single-answer items have 4 options. Every option has a
+  `why`; the `takeaway` states the rule in one line. "Select N" in the stem
+  matches `selectCount`. No "all/none/both of the above" and no references to
+  option letters (options are shuffled).
+- **Wrong options must be believable:** in every question, at least two wrong
+  options are reasonable moves a capable professional might make, with a
+  reason attached ("so that…", "since…"), wrong for a specific reason the
+  `why` explains. At most one stock trap per question (expert role, bigger
+  model, "be accurate/careful", regenerate). A stock trap can be the right
+  answer when the guide supports it (e.g. choosing a model in Domain 3, or a
+  role that sets a reviewing lens). Don't make the correct option the only one
+  that repeats details from the stem.
 - Missions use claude.ai on a personal account with made-up, non-sensitive
   sample data; always include a `safetyNote`.
-- New items start `"reviewed": false`; set `true` only after a human check.
-- 3–5 questions per skill is the target (the skill flow shows up to 5).
+- `reviewed: true` once an independent review session, or the owner's master
+  review, has checked the item against the official guide; leave doubtful
+  items `false`. New items start `false`.
 
 ## Release checklist
 

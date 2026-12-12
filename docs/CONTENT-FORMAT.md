@@ -104,20 +104,45 @@ that has shipped — progress is stored by id.
   "id": "l-1.1-01",
   "skillId": "1.1",
   "title": "What goes into a good prompt",
-  "estimatedMinutes": 2,
+  "estimatedMinutes": 3,
   "reviewed": false,
   "sections": {
+    "inShort": "A prompt is like a note to a new coworker: the more they know, the better the work.",
     "plainWords": "…",
+    "examples": [
+      {
+        "title": "HR: a welcome email",
+        "body": "Before: Write a welcome email.\n\nAfter: Write a friendly welcome email for a new analyst starting Monday. Keep it under 120 words.",
+        "why": "The second version tells Claude who it is for and how long it should be, so there is less to guess."
+      },
+      { "title": "…", "body": "…", "why": "…" },
+      { "title": "…", "body": "…", "why": "…" }
+    ],
     "ruleOfThumb": "…",
-    "example": "…",
     "commonTrap": "…"
   }
 }
 ```
 
+Sections appear on screen in this order:
+
+| Field | Shown as | Notes |
+|---|---|---|
+| `inShort` | **The big idea** — a highlighted card, first | 1–2 short sentences in very simple words, usually with an everyday comparison. Also shown as **Remember** on the skill summary, above the takeaways. |
+| `plainWords` | In plain words | The explanation. |
+| `examples` | **Examples** — collapsible items, the first open | An array of 2–3 items `{ title, body, why }`. `title` names the situation (e.g. "HR: a welcome email"). `body` is plain text, e.g. `"Before: …\n\nAfter: …"` or `"Situation: …\n\nGood move: …"`. `why` is 1–2 sentences, shown under a "Why it works" label. |
+| `ruleOfThumb` | Rule of thumb | One line to remember. |
+| `commonTrap` | Common trap | The mistake beginners make. |
+
+- **Old format still works.** A lesson with a single `example` string and no
+  `examples` shows that string under "Example" (after the rule of thumb, as
+  before). If a lesson has both, `examples` wins. `inShort` is optional in the
+  app.
+- Required: `plainWords`, `ruleOfThumb`, `commonTrap`, and either `examples`
+  or the old `example`.
 - Text is plain (no HTML/Markdown). A blank line (`\n\n`) starts a new
   paragraph; a single `\n` is a line break.
-- Aim for ~2 minutes (≈200–300 words in total). Over 4 minutes warns.
+- Aim for about 3 minutes with the examples closed. Over 4 minutes warns.
 - The skill flow shows the first lesson for a skill.
 - `reviewed` is optional for lessons; `false` shows a "draft" note.
 
@@ -153,9 +178,10 @@ that has shipped — progress is stored by id.
 | `reviewed` | `true` only after a human has checked accuracy and wording. `false` shows a "draft" note. |
 | `shuffleOptions` | Optional, default `true`. |
 
-A skill sitting shows up to 5 of the skill's questions: ones due for review
-first, then unseen ones, then the rest. Writing more than 5 per skill is fine;
-later sittings rotate through them.
+A skill sitting shows `max(5, number of unseen questions in the skill)`
+questions, at most 8: ones due for review first, then unseen ones, then the
+rest. So a first sitting shows all of a skill's questions (up to 8), and later
+sittings show at least 5, rotating through the skill's questions.
 
 ### Mission
 
@@ -189,9 +215,24 @@ options ≠ `selectCount` · option without a `why` · stem's "Select N" ≠
 from the service worker's `SHELL` list (or a `SHELL` entry that doesn't exist).
 
 **Warnings (pass):** a skill with no lesson · a domain with no skills · a
-lesson over 4 minutes · a JSON file in a course folder not listed in
-`domainFiles` · a domain where the correct answer is the longest option in
-more than 40% of questions.
+lesson over 4 minutes · a lesson with no `inShort`, with fewer than 2 or more
+than 3 `examples`, or with an example missing `title`, `body` or `why` (these
+will become errors) · a question with more than one stock-trap option (see
+below) · a JSON file in a course folder not listed in `domainFiles` · a domain
+where the correct answer is the longest option in more than 40% of questions.
+
+**Stock traps.** These are wrong answers that exam-prep content reuses so
+often that learners spot them without reading. A question should have at most
+one option matching any of these (a stock trap can still be the *right*
+answer when the official guide supports it). The check looks for:
+
+- an expert / world-class / award-winning role ("Tell Claude it is a world-class editor")
+- switching to a more capable / advanced / different model
+- telling Claude to be accurate / careful / thorough / creative
+- regenerating, or sending the same prompt again
+
+The patterns live in `STOCK_TRAPS` in `scripts/check-content.mjs`. They are
+word matches, so a warning means "take a look", not "this is wrong".
 
 It also prints, per domain, how often the correct answer is the longest
 option (ties count). Learners notice when the right answer is usually the

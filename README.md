@@ -8,8 +8,8 @@ and hands-on missions to try in claude.ai.
 It's a Progressive Web App (PWA): open it in Safari on an iPhone, tap
 **Share → Add to Home Screen**, and it runs full-screen and works offline.
 
-- **Course 1:** CCAO-F (Claude Certified Associate – Foundations) — currently
-  sample content only.
+- **Course 1:** CCAO-F (Claude Certified Associate – Foundations) — Domain 1
+  is available; the other domains are coming.
 - **Coming soon:** CCDV-F, CCAR-F — added later as content files, no code changes.
 
 > **Disclaimer.** CertPath is not affiliated with, endorsed by, or sponsored

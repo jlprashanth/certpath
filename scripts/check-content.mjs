@@ -24,6 +24,27 @@ const SELECT_N = /\bselect\s+(one|two|three|four|five|six|\d+)\b/gi;
 // candidates learn to pick the longest. Warn above this share, per domain.
 const LONGEST_CORRECT_WARN = 0.4;
 
+// "Stock traps": wrong answers that exam-prep content reuses so often that
+// learners learn to spot them without reading. A question may have at most one
+// option matching any of these patterns (more than one gives a warning). A stock
+// trap can still be the right answer when the guide supports it. Keep the list
+// small; each entry is a name plus a function over the option text.
+const has = (re) => (text) => re.test(text);
+const STOCK_TRAPS = [
+  // Give Claude an expert / world-class / award-winning role.
+  { name: 'expert role', test: (x) => /\b(expert|world-class|award-winning)\b/i.test(x) && /\b(role|persona|act(?:s|ing)? as|you are|pose|play(?:s|ing)?|assign\w*|tell(?:s|ing)? claude)\b/i.test(x) },
+  // Switch to a more capable / advanced / different model.
+  { name: 'bigger model', test: (x) => /\b(more capable|more powerful|more advanced|advanced|larger|bigger|different|newer|top[- ]tier)\s+(claude\s+)?model\b/i.test(x) || /\bswitch\w*\s+(?:to\s+)?(?:a\s+|another\s+)?(?:\w+\s+){0,3}model\b/i.test(x) },
+  // Tell Claude to be accurate / careful / thorough / creative.
+  { name: '"be accurate"', test: has(/\b(be|being|more|extra)\s+(very\s+)?(accurate|careful|thorough|creative)\b/i) },
+  // Regenerate, or send the same prompt again.
+  { name: 'regenerate / resend', test: has(/\b(regenerat\w*|re-?send\w*|re-?submit\w*|re-?run\w*|re-?ask\w*|try again|same prompt)\b/i) },
+];
+
+// Lesson format (M4). New fields only WARN for now; they become errors later.
+const EXAMPLES_MIN = 2;
+const EXAMPLES_MAX = 3;
+
 function readJson(path) {
   const file = rel(path);
   if (!existsSync(path)) {
@@ -181,6 +202,26 @@ function checkCourse(entry, coursePath) {
   coverageTables.push({ course, skills, lengthStats });
 }
 
+// Warnings for the new lesson format (inShort + 2–3 examples with title, body, why).
+function checkLessonFormat(file, where, sections) {
+  if (sections.inShort === undefined) warn(file, `${where}: no "inShort" (the big idea) yet`);
+  else if (!isStr(sections.inShort)) warn(file, `${where}: "inShort" should be a non-empty string`);
+  const ex = sections.examples;
+  if (ex === undefined) {
+    warn(file, `${where}: no "examples" yet (expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}, each with title, body and why)`);
+    return;
+  }
+  if (!Array.isArray(ex)) return err(file, `${where}: "examples" must be an array`);
+  if (ex.length < EXAMPLES_MIN || ex.length > EXAMPLES_MAX) {
+    warn(file, `${where}: ${ex.length} example(s); expected ${EXAMPLES_MIN}–${EXAMPLES_MAX}`);
+  }
+  ex.forEach((e, i) => {
+    for (const key of ['title', 'body', 'why']) {
+      if (!isObj(e) || !isStr(e[key])) warn(file, `${where}: examples[${i}] is missing "${key}"`);
+    }
+  });
+}
+
 function checkDomainFile(path, ctx) {
   const file = rel(path);
   const doc = readJson(path);
@@ -208,7 +249,13 @@ function checkDomainFile(path, ctx) {
     claimId(l.id, where);
     const s = checkSkill(l.skillId, where);
     if (s) s.lessons++;
-    requireFields(file, `${where}.sections`, l.sections, { plainWords: 'string', ruleOfThumb: 'string', example: 'string', commonTrap: 'string' });
+    // New format: inShort + examples[]. Old format: a single "example" string (still works).
+    const hasExamplesArray = isObj(l.sections) && l.sections.examples !== undefined;
+    requireFields(file, `${where}.sections`, l.sections, {
+      plainWords: 'string', ruleOfThumb: 'string', commonTrap: 'string',
+      ...(hasExamplesArray ? {} : { example: 'string' }),
+    });
+    if (isObj(l.sections)) checkLessonFormat(file, where, l.sections);
     if (l.estimatedMinutes > 4) warn(file, `${where}: estimatedMinutes is ${l.estimatedMinutes}; lessons should take about 2 minutes`);
     if (l.reviewed !== undefined && typeof l.reviewed !== 'boolean') err(file, `${where}: "reviewed" must be true or false`);
   });
@@ -244,6 +291,14 @@ function checkDomainFile(path, ctx) {
     });
     if (q.options.length < q.selectCount + 1) err(file, `${where}: needs more options than selectCount (${q.options.length} options, select ${q.selectCount})`);
     if (correct !== q.selectCount) err(file, `${where}: ${correct} option(s) marked correct but selectCount is ${q.selectCount}`);
+
+    // More than one stock-trap option makes the wrong answers easy to spot.
+    const stock = q.options.filter((o) => isObj(o) && isStr(o.text))
+      .map((o) => ({ id: o.id, names: STOCK_TRAPS.filter((s) => s.test(o.text)).map((s) => s.name) }))
+      .filter((o) => o.names.length > 0);
+    if (stock.length > 1) {
+      warn(file, `${where}: ${stock.length} stock-trap options (${stock.map((o) => `${o.id}: ${o.names.join(', ')}`).join('; ')}); use at most one per question`);
+    }
 
     // Is a correct option the longest one (ties count)?
     const sized = q.options.filter((o) => isObj(o) && isStr(o.text));

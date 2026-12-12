@@ -2,7 +2,7 @@
 import { h, focusEl } from '../dom.js';
 import { t } from '../i18n.js';
 import { courseProgress, updateCourse } from '../store.js';
-import { recordAnswer, reviewQueue } from '../learning.js';
+import { recordAnswer, answersLeftToClear, reviewQueue } from '../learning.js';
 import { withCourse, coursePath } from './common.js';
 import { questionView } from './question.js';
 
@@ -64,9 +64,13 @@ export default async function reviewView({ params }) {
         onSubmit: (isCorrect) => {
           results.push(isCorrect);
           let outcome = 'none';
-          updateCourse(course.id, (c) => { outcome = recordAnswer(c, q.id, isCorrect); });
+          let left = 0;
+          updateCourse(course.id, (c) => {
+            outcome = recordAnswer(c, q.id, isCorrect);
+            left = answersLeftToClear(c, q.id);
+          });
           outcomes.push(outcome);
-          return outcome;
+          return { outcome, left };
         },
         nextLabel: i === qids.length - 1 ? t('seeSummary') : t('nextQuestion'),
         onNext: () => step(i + 1),

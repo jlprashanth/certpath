@@ -2,10 +2,14 @@
 // Run: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordAnswer, reviewQueue, dueDate, pickSkillQuestions, CLEAR_AFTER } from '../js/learning.js';
+import {
+  recordAnswer, reviewQueue, dueDate, pickSkillQuestions, sittingSize, answersLeftToClear,
+  CLEAR_AFTER, PRACTICE_WINDOW_HOURS,
+} from '../js/learning.js';
+import en from '../js/strings/en.js';
 import { migrate, SCHEMA_VERSION, StoreError } from '../js/store.js';
 
-const day = (n, hour = 10) => new Date(2026, 11, 1 + n, hour);
+const day = (n, hour = 10, min = 0) => new Date(2026, 11, 1 + n, hour, min);
 const emptyCp = () => ({ lessonsSeen: {}, answers: {}, review: {}, missions: {}, lastSkillId: null });
 const course = { questionsById: new Map([['q1', {}], ['q2', {}]]) };
 
@@ -59,11 +63,65 @@ test('due items come before later ones; removed questions are skipped', () => {
 test('answers keep attempts and the latest result', () => {
   const cp = emptyCp();
   recordAnswer(cp, 'q1', false, day(0));
-  recordAnswer(cp, 'q1', true, day(0));
+  recordAnswer(cp, 'q1', true, day(1));
   assert.deepEqual([cp.answers.q1.attempts, cp.answers.q1.correct, cp.answers.q1.last], [2, 1, true]);
 });
 
-test('a skill sitting shows 5: due reviews first, then unseen, then the rest', () => {
+test('the review message counts the right answers still needed', () => {
+  const cp = emptyCp();
+  recordAnswer(cp, 'q1', false, day(0));
+  assert.equal(answersLeftToClear(cp, 'q1'), CLEAR_AFTER);
+  assert.equal(recordAnswer(cp, 'q1', true, day(1)), 'advanced');
+  assert.equal(answersLeftToClear(cp, 'q1'), 2);
+  assert.match(en.resultReviewStreak({ n: 2 }), /^Right again! 2 more right answers on later days clear it\.$/);
+  assert.equal(recordAnswer(cp, 'q1', true, day(4)), 'advanced');
+  assert.equal(answersLeftToClear(cp, 'q1'), 1);
+  assert.match(en.resultReviewStreak({ n: 1 }), /^Right again! 1 more right answer on a later day clears it\.$/);
+  assert.equal(recordAnswer(cp, 'q1', true, day(11)), 'cleared');
+  assert.equal(answersLeftToClear(cp, 'q1'), 0);
+});
+
+test('a retry within 12 hours is practice: attempts and review update, the score does not', () => {
+  assert.equal(PRACTICE_WINDOW_HOURS, 12);
+  const cp = emptyCp();
+  recordAnswer(cp, 'q1', false, day(0, 9));
+  const counted = cp.answers.q1.lastAt;
+  // "Redo this skill" right after seeing the answers: right, but only practice.
+  recordAnswer(cp, 'q1', true, day(0, 9, 30));
+  assert.deepEqual([cp.answers.q1.attempts, cp.answers.q1.correct], [2, 1]);
+  assert.equal(cp.answers.q1.last, false, 'score still shows the first answer');
+  assert.equal(cp.answers.q1.lastAt, counted);
+  assert.ok(cp.review.q1, 'still in the review list');
+  // A wrong practice answer still feeds the review list, but doesn't lower a counted right answer.
+  recordAnswer(cp, 'q2', true, day(0, 9));
+  assert.equal(recordAnswer(cp, 'q2', false, day(0, 10)), 'added');
+  assert.equal(cp.answers.q2.last, true);
+  assert.ok(cp.review.q2);
+  // 12 hours after the last COUNTED answer (not the last practice) it counts again.
+  recordAnswer(cp, 'q1', true, day(0, 20, 59));
+  assert.equal(cp.answers.q1.last, false, 'just under 12 hours after the counted answer');
+  recordAnswer(cp, 'q1', true, day(0, 21));
+  assert.equal(cp.answers.q1.last, true, 'exactly 12 hours later counts');
+  assert.equal(cp.answers.q1.lastAt, day(0, 21).toISOString());
+  // A clock that moved backwards must not freeze the score.
+  recordAnswer(cp, 'q1', false, day(-3));
+  assert.equal(cp.answers.q1.last, false);
+});
+
+test('a skill sitting is max(5, unseen) questions, capped at 8', () => {
+  const qs = (n) => Array.from({ length: n }, (_, i) => ({ id: `x${i + 1}` }));
+  const cp = emptyCp();
+  assert.equal(sittingSize(qs(3), cp), 5, 'small skills show everything they have');
+  assert.equal(sittingSize(qs(6), cp), 6, 'a first sitting shows all 6');
+  assert.equal(sittingSize(qs(12), cp), 8, 'capped at 8');
+  for (const id of ['x1', 'x2', 'x3', 'x4']) recordAnswer(cp, id, true, day(0));
+  assert.equal(sittingSize(qs(6), cp), 5, 'only 2 unseen, so the minimum of 5');
+  const c = { questionsBySkill: new Map([['1.1', qs(6)]]) };
+  assert.equal(pickSkillQuestions(c, emptyCp(), '1.1').length, 6);
+  assert.equal(pickSkillQuestions(c, cp, '1.1').length, 5);
+});
+
+test('a skill sitting picks due reviews first, then unseen, then the rest', () => {
   const ids = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
   const skillCourse = { questionsBySkill: new Map([['1.1', ids.map((id) => ({ id }))]]) };
   const cp = emptyCp();
