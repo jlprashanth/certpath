@@ -1,7 +1,929 @@
 {
   "schemaVersion": 1,
   "domainId": "d3",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-3A-01",
+      "skillId": "3A",
+      "title": "CLAUDE.md levels, imports and path-scoped rules",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Where you save an instruction decides who gets it: `~/.claude/CLAUDE.md` is just for you, the repository's CLAUDE.md is for the whole team. Rules that matter only for some files go in `.claude/rules/` with a `paths:` pattern, so they load only when Claude works on those files.",
+        "plainWords": "CLAUDE.md is a standing brief that Claude Code reads into every session. The exam expects three levels:\n\n• User: `~/.claude/CLAUDE.md`. Your own preferences, in all your projects. It lives in your home folder, not in the repository, so teammates never get it.\n• Project: `CLAUDE.md` or `.claude/CLAUDE.md` in the repository. It is committed, so everyone who clones or pulls gets it.\n• Directory: a `CLAUDE.md` inside a subfolder, for that part of the code.\nThe docs add two more: an organization-wide managed file, and `CLAUDE.local.md` next to the project file for your private notes on one project (add it to `.gitignore`).\n\nThe files don't replace each other; they are all added to context. Files in the folders above where you start load at launch, broadest first, so the one nearest your working folder is read last. A subfolder's CLAUDE.md loads later, the first time Claude reads or edits a file in that folder. If two files disagree, Claude may follow either one, so remove the conflict.\n\nTo check which memory files are in play, the exam names `/memory`. (Today `/memory` lists the files and opens them for editing; `/context all` shows the ones actually loaded.)\n\nKeep it modular:\n• `@path/to/file` inside a CLAUDE.md imports that file. The path is relative to the CLAUDE.md that holds it, so each package can import just the standards that apply to it. Imports organize; they don't save context, because imported files load too.\n• `.claude/rules/` holds one file per topic, such as `security.md` or `api-conventions.md`. A rule without frontmatter loads every session. A rule whose YAML frontmatter has a `paths:` list of glob patterns loads only when Claude works on a matching file (see the third example).\n\nA glob matches files by name wherever they sit. A subfolder CLAUDE.md can't do that: it covers only its own folder.",
+        "examples": [
+          {
+            "title": "QA: a fixture rule only one tester had",
+            "body": "Situation: a QA automation lead wrote \"Build test users with the `make_user()` fixture; never hard-code emails or passwords\" into `~/.claude/CLAUDE.md`. The lead's generated tests follow it. A contractor's tests, written with Claude Code in the same repository, are full of hard-coded logins.\n\nGood move: move the rule into the repository's `CLAUDE.md` (or a `.claude/rules/testing.md`) and commit it.",
+            "why": "A user-level file stays on one machine. Only files in the repository reach everyone who clones it, including the contractor and the CI runner."
+          },
+          {
+            "title": "Developer: each package imports only its own standards",
+            "body": "Situation: a monorepo keeps shared standards in `docs/standards/`. The billing package's maintainers say only money handling and API errors apply to them. Their `packages/billing/CLAUDE.md`:\n```markdown\nBilling service. Amounts are integer cents.\n- Money rules: @../../docs/standards/money.md\n- Error format: @../../docs/standards/api-errors.md\n```\nThe web package's CLAUDE.md imports `accessibility.md` instead.",
+            "why": "The maintainers, who know the package, choose what applies, so each package gets the right standards and nothing else. The paths are relative to the CLAUDE.md that holds them."
+          },
+          {
+            "title": "Architect: one rule for Dockerfiles in 14 services",
+            "body": "Situation: every service folder has its own `Dockerfile`, and the platform team has two rules for them. A CLAUDE.md in each of the 14 service folders would mean 14 copies to keep in step, and a 15th service would start with none.\n\nGood move: one file, `.claude/rules/dockerfiles.md`:\n```markdown\n---\npaths:\n  - \"**/Dockerfile\"\n---\n- Pin base images to a version tag, never latest.\n- Run the app as a non-root user.\n```",
+            "why": "The glob matches by file name in any folder, so new services are covered automatically, and the rule loads only when Claude works on a Dockerfile."
+          }
+        ],
+        "ruleOfThumb": "Team rules go in the repository, personal ones in your home folder, and a rule for one kind of file gets a `paths:` glob.",
+        "commonTrap": "Putting team conventions in `~/.claude/CLAUDE.md`. They work on your machine, so you never notice that nobody else has them. A close second: copying the same rules into many subfolder CLAUDE.md files when one glob rule would cover them all."
+      }
+    },
+    {
+      "id": "l-3B-01",
+      "skillId": "3B",
+      "title": "Commands, skills, and Claude Code in CI",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "A command or skill is a saved procedure you run by name: keep it in the repository to share it, or in your home folder to keep it to yourself. In CI, run Claude Code with `-p` so it does the job and exits, and ask for JSON that your script can read.",
+        "plainWords": "Commands and skills turn a procedure you would otherwise retype into a name you call.\n• `.claude/commands/<name>.md` in the repository is a project command: every teammate gets it on clone or pull. `~/.claude/commands/` holds your personal ones.\n• Skills live in folders: `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/<name>/SKILL.md` (personal). YAML frontmatter at the top controls how the skill runs.\n\nThree frontmatter keys the exam names:\n• `context: fork` runs the skill in its own subagent context. Long output, such as a codebase analysis or a brainstorm, stays out of your main conversation; only the result comes back.\n• `allowed-tools` limits which tools the skill can use while it runs.\n• `argument-hint` shows what to type after the name, such as `[table-name]`, so people supply the parameter the skill needs.\n\nTo change a team skill for yourself only, copy it to `~/.claude/skills/` under a new name. The team's version stays as it is.\n\nSkill or CLAUDE.md? CLAUDE.md loads in every session, so universal standards go there. A skill loads when it is invoked, so task-specific workflows go there.\n\nCurrent product: custom commands have been merged into skills. Files in `.claude/commands/` still work, and a skill wins if both share a name. `allowed-tools` now pre-approves the listed tools instead of blocking the rest; `disallowed-tools` removes tools.\n\nIn CI there is nobody to answer a prompt:\n• `claude -p \"…\"` (or `--print`) runs once, prints the result and exits.\n• `--output-format json` returns JSON. Add `--json-schema` and the checked result arrives in a `structured_output` field your script can post as inline comments.\n• `--allowedTools` lists tools the run may use without asking; `--max-turns` caps the agentic turns.\n• CI runs read the project CLAUDE.md, so put testing standards, fixtures and review criteria there.\n• Review with a fresh Claude Code instance, not the session that wrote the code: that session is anchored on its own reasoning.\n• When the review runs again after new commits, include the earlier findings and ask only for new or still-open issues.",
+        "examples": [
+          {
+            "title": "QA: CI test suggestions that stop repeating",
+            "body": "Situation: a nightly CI job asks Claude Code to suggest new test cases for changed checkout code. Half of the suggestions duplicate tests that already exist, and the rest invent their own test customers.\n\nGood move: the prompt names the existing test files for that module, so Claude reads them first. The project CLAUDE.md lists the shared fixtures (`make_customer()`, `make_cart()`) and what makes a test worth adding: a new branch, a past bug, a boundary value.",
+            "why": "Claude can skip only the duplicates it can see. Standards written in CLAUDE.md reach every CI run without anyone pasting them into a prompt."
+          },
+          {
+            "title": "Developer: a skill that says what it needs",
+            "body": "Situation: a team skill drafts a database migration, but people often call it without a table name and get a vague draft.\n\nGood move: `.claude/skills/new-migration/SKILL.md` becomes:\n```markdown\n---\nname: new-migration\ndescription: Drafts a reversible migration for one table.\nargument-hint: \"[table-name] [change]\"\nallowed-tools: Read, Grep, Glob, Write\n---\nDraft a reversible migration for $ARGUMENTS.\nNever edit a migration that already exists.\n```\nTyping `/new-migration` now shows `[table-name] [change]` as a hint.",
+            "why": "The hint tells people which parameters to give. In the exam's terms, the short tool list keeps the skill to reading and writing files."
+          },
+          {
+            "title": "Architect: a CI check a script can read",
+            "body": "Situation: an architect adds a pipeline step that lists breaking API changes and fails the build on any \"high\" one.\n```bash\nclaude -p \"List breaking changes between api/old.yaml and api/new.yaml\" \\\n  --output-format json \\\n  --json-schema '{\"type\":\"object\",\"properties\":{\"breaking\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"severity\":{\"type\":\"string\",\"enum\":[\"high\",\"low\"]}},\"required\":[\"path\",\"severity\"]}}},\"required\":[\"breaking\"]}'\n```\nThe script reads `structured_output.breaking` and fails on any high item.",
+            "why": "`-p` runs once and exits, so nothing waits for input. The schema fixes the shape of the answer, so the script reads fields instead of guessing at prose."
+          }
+        ],
+        "ruleOfThumb": "Share it by committing it (`.claude/commands/`, `.claude/skills/`); keep it personal in `~/.claude/`. In CI: `-p`, JSON with a schema, and a fresh reviewer.",
+        "commonTrap": "Reviewing code in the same session that wrote it. The session already believes its own reasoning, so it tends to approve its own mistakes. Run the review as a separate, independent Claude Code call."
+      }
+    },
+    {
+      "id": "l-3C-01",
+      "skillId": "3C",
+      "title": "Plan first or just do it, and how to steer the result",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Plan first when a change is big, uncertain or has more than one good design; just do it when it is small and clear. When the result misses, show examples, share failing tests or let Claude interview you, rather than explaining again in more words.",
+        "plainWords": "In plan mode, Claude explores the code and proposes a plan, and its file edits wait until you approve. Use it for:\n• large changes across many files, such as a library migration that touches 45 or more files\n• architectural decisions, or several valid approaches with different costs, such as two integration options with different infrastructure needs\n• code you don't know yet, where a dependency found late means redoing work.\nEnter it with Shift+Tab, by starting a prompt with `/plan`, or with `claude --permission-mode plan`.\n\nDirect execution fits small, well-scoped changes where the cause and the fix are clear: one validation check in one function, or a single-file fix with a clear stack trace. Planning those only adds steps.\n\nYou can combine them: plan the migration, approve the plan, then let Claude carry it out.\n\nDuring a long discovery phase, the built-in Explore subagent can do the searching in its own context and return a summary, so file listings don't fill your main context. Explore is read-only, and it starts without your CLAUDE.md.\n\nSteering the result:\n• Examples beat adjectives. When a description is read inconsistently, give 2–3 concrete input and output pairs.\n• Tests first. Write tests for expected behavior, edge cases and performance, then iterate by sharing the failures.\n• Exact edge cases. \"Handle nulls\" is vague; one input row with a null and the output you expect is not.\n• Interview pattern. In an unfamiliar area, ask Claude to question you first (failure modes, cache invalidation) before it builds anything.\n• Several problems at once. If their fixes interact, describe them together in one detailed message; if they are independent, fix them one at a time.",
+        "examples": [
+          {
+            "title": "QA: two examples instead of a longer description",
+            "body": "Situation: a QA engineer asks Claude Code to turn manual test steps into Given/When/Then scenarios. The description \"one Given, then When steps, then Then checks\" gives a different layout every run.\n\nGood move: show two pairs.\nInput: \"1. Log in as admin 2. Open Users 3. Disable a user 4. Check the status shows Disabled\"\nOutput: \"Given I am logged in as an admin / When I open Users / And I disable a user / Then the user's status is Disabled\"\nThe second pair covers a failed login.",
+            "why": "Concrete pairs show the exact shape that the prose left open. Two or three pairs cover the variations without making Claude copy one case."
+          },
+          {
+            "title": "Developer: one day, two modes",
+            "body": "Situation: two tasks land on the same day.\n1. Reject usernames longer than 30 characters in `validate_signup()`.\n2. Replace the in-house job queue with one of two managed queues. Each needs different infrastructure, and about 50 files call the old queue.\n\nGood move: direct execution for the first. For the second, enter plan mode, let Claude find the callers and compare the two options, approve a plan, then let it execute.",
+            "why": "The first is one clear change in one function. The second hides callers and needs a design choice; finding them after editing 20 files would mean redoing work."
+          },
+          {
+            "title": "Architect: let Claude ask the questions",
+            "body": "Situation: an architect has never designed offline sync for a mobile app.\n\nGood move:\n```text\nBefore writing any code, interview me about offline sync:\nconflicts, retries, storage limits and what happens on failure.\nKeep asking until you could write the spec, then write it to SPEC.md.\n```",
+            "why": "Claude raises questions the architect hadn't thought to ask, such as which edit wins in a conflict, before any answer is built into the code."
+          }
+        ],
+        "ruleOfThumb": "Big, uncertain or many files: plan first. Small and clear: just do it. Misread: show examples or tests, not more adjectives.",
+        "commonTrap": "Starting a large change in direct execution and hoping the design will sort itself out. The dependencies nobody explored turn up halfway through, and finished work has to be redone."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-3A-01",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Code Generation with Claude Code. For months, Claude Code has written logs in the team's structured format whenever Priya uses it on the orders service. A new hire's sessions on the same repository keep using plain `print()` calls. The repository has no CLAUDE.md; Priya wrote the logging rule into `~/.claude/CLAUDE.md` early on. What should the team do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the logging rule into a `CLAUDE.md` at the repository root and commit it.",
+          "correct": true,
+          "why": "Correct. The user-level file never leaves Priya's machine. A committed project CLAUDE.md reaches everyone who clones or pulls, including future hires and the CI runner."
+        },
+        {
+          "id": "b",
+          "text": "Send the new hire a copy of Priya's `~/.claude/CLAUDE.md` so both machines have the same rule.",
+          "correct": false,
+          "why": "It fixes one laptop for now. The next hire, the CI runner and any later change to the rule are all missed, because nothing is under version control."
+        },
+        {
+          "id": "c",
+          "text": "Put the rule in a `CLAUDE.local.md` at the repository root.",
+          "correct": false,
+          "why": "`CLAUDE.local.md` is for personal notes on one project and belongs in `.gitignore`, so it isn't shared either."
+        },
+        {
+          "id": "d",
+          "text": "Ask the new hire to paste the logging rule into the first prompt of each session, as the session will then follow it.",
+          "correct": false,
+          "why": "It works only while someone remembers to paste it, and only for that one person."
+        }
+      ],
+      "takeaway": "Instructions the whole team needs belong in the project CLAUDE.md under version control; `~/.claude/CLAUDE.md` is personal.",
+      "difficulty": 1,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-02",
+      "skillId": "3A",
+      "scenario": 4,
+      "covers": [
+        "3.3"
+      ],
+      "stem": "Developer Productivity with Claude. Your team builds the productivity agent in a monorepo and works on it with Claude Code. GraphQL schema files (`*.graphql`) sit in a dozen packages, and you have five conventions for them. You want those conventions in context only when Claude works on a schema file. Which setup does that?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "`.claude/rules/graphql.md` with frontmatter `paths: [\"**/*.graphql\"]`, so the conventions load only for schema files.",
+          "correct": true,
+          "why": "Correct. `paths` is the frontmatter key Claude Code reads in a rule file. The rule loads when Claude reads or edits a matching file, in any package."
+        },
+        {
+          "id": "b",
+          "text": "`.claude/rules/graphql.md` with YAML frontmatter `globs: [\"**/*.graphql\"]` above the conventions.",
+          "correct": false,
+          "why": "A rule file reads only the `paths` key and ignores other keys without an error. This rule would load in every session, like a rule with no frontmatter."
+        },
+        {
+          "id": "c",
+          "text": "A `CLAUDE.md` in each of the twelve packages that has schema files, holding the same five conventions so each package has them.",
+          "correct": false,
+          "why": "It works, but there are twelve copies to keep in step, and a new package starts without them. A glob covers the files wherever they are."
+        },
+        {
+          "id": "d",
+          "text": "A section in the root `CLAUDE.md` headed \"Only for .graphql files\".",
+          "correct": false,
+          "why": "The root CLAUDE.md loads in every session. The heading asks Claude to judge relevance; it doesn't keep the text out of context."
+        }
+      ],
+      "takeaway": "For conventions tied to a file type, use a `.claude/rules/` file with `paths:` globs; it loads only when Claude works on matching files.",
+      "difficulty": 1,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-03",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Code Generation with Claude Code. Two developers on the same branch get different results: Claude adds type hints to every new function for Sam, but never for Lee. Both say the type-hint rule \"is in CLAUDE.md\", and neither has changed anything this week. What is the best first step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In a session on each machine, run `/memory`, then open and compare the memory files each one lists.",
+          "correct": true,
+          "why": "Correct. `/memory` shows which memory files are in play, so you can see whether the rule sits in a shared file or in one person's user-level or local file. (In current Claude Code, `/context all` also lists the files actually loaded.)"
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude in each session to list all the instructions it is currently following, then compare the two answers.",
+          "correct": false,
+          "why": "That is Claude's own account, which can leave things out or reword them. The list of loaded files is the evidence."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the rule in capitals at the top of the root CLAUDE.md so it can't be missed.",
+          "correct": false,
+          "why": "It may change the symptom, but you still don't know why the two setups differ, and you may now have two copies of the rule in different files."
+        },
+        {
+          "id": "d",
+          "text": "Have both developers delete their `~/.claude` folders and start from the same state.",
+          "correct": false,
+          "why": "Destructive: it wipes personal settings, skills and memory, and still doesn't show where the rule lived."
+        }
+      ],
+      "takeaway": "When behavior differs between people or sessions, check which memory files are loaded (`/memory`) before rewriting instructions.",
+      "difficulty": 2,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-04",
+      "skillId": "3A",
+      "scenario": 5,
+      "covers": [
+        "3.3",
+        "3.1"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job runs Claude Code on every pull request. The root CLAUDE.md has grown to 600 lines: database migration rules, Terraform rules, frontend rules, and an 80-line release checklist used only when someone cuts a release. Even a pull request that fixes a typo in the docs loads all of it. Which TWO changes cut what a typical review loads, without losing any conventions? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move each area's conventions into its own `.claude/rules/` file with a `paths:` glob for that area's files.",
+          "correct": true,
+          "why": "Correct. Path-scoped rules load only when Claude works on matching files, so a docs-only review never pulls in the Terraform or migration rules."
+        },
+        {
+          "id": "b",
+          "text": "Turn the release checklist into a skill, so it loads only when someone invokes it.",
+          "correct": true,
+          "why": "Correct. A procedure used now and then belongs in a skill: its body loads when used, while CLAUDE.md loads every time."
+        },
+        {
+          "id": "c",
+          "text": "Split CLAUDE.md into one file per area and `@import` all of them from the root CLAUDE.md.",
+          "correct": false,
+          "why": "Tidier, but imported files load together with the CLAUDE.md that imports them, so every review still loads all 600 lines."
+        },
+        {
+          "id": "d",
+          "text": "Add a line at the top of CLAUDE.md telling Claude to skip any section that doesn't apply to the files in the diff.",
+          "correct": false,
+          "why": "The text still loads on every run; the line only asks Claude to look past it."
+        },
+        {
+          "id": "e",
+          "text": "Pass `--max-turns 2` to the review command to keep each run small.",
+          "correct": false,
+          "why": "`--max-turns` caps how many agentic turns a `-p` run takes. It doesn't change what loads, and it can cut a real review short."
+        }
+      ],
+      "takeaway": "Imports organize CLAUDE.md but don't shrink it; path-scoped rules and on-demand skills keep irrelevant instructions out of context.",
+      "difficulty": 2,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-05",
+      "skillId": "3A",
+      "scenario": 4,
+      "covers": [
+        "3.1"
+      ],
+      "stem": "Developer Productivity with Claude. Engineers start Claude Code in `services/search/` of your monorepo. The root `CLAUDE.md` says \"log with structlog\". `services/search/CLAUDE.md` says \"log with the standard logging module\". `services/search/indexer/CLAUDE.md` explains the indexer's job queue. The logging style flips between sessions, and answers about the queue stay vague until Claude opens an indexer file. Which TWO statements explain this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Both logging rules are in context together: the files are combined, not overridden, so Claude may follow either one.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md files from the working folder and the folders above it are all loaded and added together. Conflicting instructions make the choice arbitrary; remove one of them."
+        },
+        {
+          "id": "b",
+          "text": "The indexer's CLAUDE.md loads only once Claude reads or edits a file in `indexer/`.",
+          "correct": true,
+          "why": "Correct. A CLAUDE.md in a subfolder below the working folder loads on demand, not at launch."
+        },
+        {
+          "id": "c",
+          "text": "Only `services/search/CLAUDE.md` is loaded, as the file nearest the working folder replaces the ones above it entirely.",
+          "correct": false,
+          "why": "Nothing is replaced. The nearer file is read later, but the root file stays in context too, which is why the conflict shows up."
+        },
+        {
+          "id": "d",
+          "text": "The root CLAUDE.md is skipped: Claude Code reads only the CLAUDE.md in the folder where it starts.",
+          "correct": false,
+          "why": "Files in the folders above the working folder load at launch as well. If the root file were skipped, the logging style wouldn't flip."
+        },
+        {
+          "id": "e",
+          "text": "Every CLAUDE.md under the working folder loads at launch, so the vague answers point to a weak indexer file.",
+          "correct": false,
+          "why": "Subfolder files don't load at launch. The indexer file may be fine; it just isn't in context until Claude works in that folder."
+        }
+      ],
+      "takeaway": "CLAUDE.md files add up rather than override; files above the working folder load at launch, and subfolder files load when Claude works there.",
+      "difficulty": 3,
+      "source": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization (3.1)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3A-06",
+      "skillId": "3A",
+      "scenario": 2,
+      "covers": [
+        "3.3"
+      ],
+      "stem": "Code Generation with Claude Code. A team adds `.claude/rules/handlers.md`:\n```markdown\n---\npaths:\n  - \"src/api/*.py\"\n---\nEvery handler validates input with the shared schema helpers.\n```\nThe rule shows up when Claude edits `src/api/auth.py`, but not when it edits `src/api/v2/orders/create.py`. What is the cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In `src/api/*.py`, the `*` matches files directly in `src/api/` only; reaching subfolders needs `src/api/**/*.py`.",
+          "correct": true,
+          "why": "Correct. `**` matches any depth of folders, while a single `*` stays inside one folder, like the docs' `src/components/*.tsx` example."
+        },
+        {
+          "id": "b",
+          "text": "Path-scoped rules are read only at launch, so the session has to restart before the rule covers more files.",
+          "correct": false,
+          "why": "Path-scoped rules load during the session, when Claude reads or edits a matching file. A restart wouldn't change what the pattern matches."
+        },
+        {
+          "id": "c",
+          "text": "Rule files reach only files in the folder that holds `.claude`, so `src/api/v2/` needs its own CLAUDE.md.",
+          "correct": false,
+          "why": "Patterns are relative to the folder that holds `.claude`, and can reach any depth below it. A subfolder CLAUDE.md is the workaround the rule was meant to replace."
+        },
+        {
+          "id": "d",
+          "text": "Patterns with folders in them need the frontmatter key `globs:`; `paths:` is for single files.",
+          "correct": false,
+          "why": "`paths` is the only key Claude Code reads in a rule file, for any glob. A `globs` key would be ignored."
+        }
+      ],
+      "takeaway": "In `paths:` globs, `*` stays in one folder and `**` reaches every folder below; test a rule on a file deep in the tree.",
+      "difficulty": 3,
+      "source": "Apply path-specific rules for conditional convention loading (3.3)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-01",
+      "skillId": "3B",
+      "scenario": 2,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Code Generation with Claude Code. Your team has two kinds of guidance for Claude Code: (1) coding standards for naming and error handling that apply to every change, and (2) a 12-step procedure for preparing a hotfix release, used about twice a month. Where should each one go?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Standards in the project CLAUDE.md; the hotfix procedure in a project skill.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md loads in every session, which suits rules that always apply. A skill loads when it is invoked, which suits a procedure used now and then."
+        },
+        {
+          "id": "b",
+          "text": "Both in the project CLAUDE.md, under separate headings so Claude can find each one.",
+          "correct": false,
+          "why": "It works, but the 12 steps load into every session to serve two days a month, and long CLAUDE.md files are followed less reliably."
+        },
+        {
+          "id": "c",
+          "text": "Both as project skills, so neither one takes up context until someone needs it.",
+          "correct": false,
+          "why": "Standards that apply to every change must be present every time. A skill loads on demand, so on most tasks the standards wouldn't be there."
+        },
+        {
+          "id": "d",
+          "text": "The standards as a project skill, and the hotfix procedure in the project CLAUDE.md.",
+          "correct": false,
+          "why": "This is the wrong way round: the always-needed rules would load only on demand, and the rare procedure would load in every session."
+        }
+      ],
+      "takeaway": "Always-relevant standards go in CLAUDE.md; task-specific workflows go in skills that load on demand.",
+      "difficulty": 1,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-02",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. A pipeline step runs `claude -p` to review each pull request, and a script turns the review into inline comments. Claude replies in prose, and the script's regex sometimes attaches a comment to the wrong line. What should you change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add `--output-format json` with a `--json-schema` requiring file, line and message for each finding.",
+          "correct": true,
+          "why": "Correct. With a schema, the checked result arrives as fields in `structured_output`, so the script reads exact values instead of parsing prose."
+        },
+        {
+          "id": "b",
+          "text": "Add \"Reply only in JSON\" to the prompt and parse whatever comes back.",
+          "correct": false,
+          "why": "A request in the prompt usually works, but nothing checks it; one malformed reply still breaks the script."
+        },
+        {
+          "id": "c",
+          "text": "Switch to `--output-format stream-json` so the script sees each finding as it is written.",
+          "correct": false,
+          "why": "Streaming gives a series of events, not findings in a fixed shape. The script would still have to dig the comments out of text."
+        },
+        {
+          "id": "d",
+          "text": "Keep the prose, make the regex stricter, and ask Claude to start every finding with FILE: and LINE: labels.",
+          "correct": false,
+          "why": "Better than before, but it is still a text agreement that nothing enforces. One reworded finding slips past the regex."
+        }
+      ],
+      "takeaway": "For machine-read CI output, use `--output-format json` with `--json-schema`, not prose and a regex.",
+      "difficulty": 1,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-03",
+      "skillId": "3B",
+      "scenario": 4,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Developer Productivity with Claude. Engineers use a project skill, `/map-deps`, to map how an unfamiliar service depends on others. Each run fills the main conversation with hundreds of lines of file listings, and twice it has edited a config file while \"tidying up\". Which TWO frontmatter changes address this? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "`context: fork`, so the skill runs in its own subagent context and returns only a summary.",
+          "correct": true,
+          "why": "Correct. A forked skill does its noisy work in a separate context; the main conversation gets the result, not the listings."
+        },
+        {
+          "id": "b",
+          "text": "`allowed-tools: Read, Grep, Glob`, limiting the skill to read-only tools while it runs.",
+          "correct": true,
+          "why": "Correct for the exam: the guide teaches `allowed-tools` as the way to restrict a skill's tools. In current Claude Code it pre-approves the listed tools instead, and `disallowed-tools` is what removes Edit and Write."
+        },
+        {
+          "id": "c",
+          "text": "`argument-hint: \"[service-name]\"`, so engineers name one service instead of the whole repository.",
+          "correct": false,
+          "why": "The hint helps people pass the right parameter, but it neither isolates the output nor stops edits."
+        },
+        {
+          "id": "d",
+          "text": "`name: map-deps-personal`, with the skill moved to `~/.claude/skills/` so its output stays on each engineer's machine.",
+          "correct": false,
+          "why": "Scope decides who has the skill, not where its output goes or what it may touch. It also takes the skill away from the team."
+        },
+        {
+          "id": "e",
+          "text": "`description: Maps dependencies. Keep output brief and never edit files.`",
+          "correct": false,
+          "why": "Worth saying, but the description is text the model reads; it doesn't change how the skill runs or what it can do."
+        }
+      ],
+      "takeaway": "Use `context: fork` to keep a skill's verbose output out of the main session, and (on the exam) `allowed-tools` to restrict what it can do.",
+      "difficulty": 2,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-04",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. Your review job runs on every push to a pull request. After a developer pushes two fix-up commits, the bot posts a second full set of comments that repeats the issues from the first run, including ones already fixed. What is the best change?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give Claude the previous run's findings and ask it to report only new issues or ones still open.",
+          "correct": true,
+          "why": "Correct. With the earlier findings in context, Claude can tell what was fixed, what is still open and what is new, so comments aren't duplicated."
+        },
+        {
+          "id": "b",
+          "text": "Have the posting script skip any comment whose text exactly matches a comment the bot posted earlier.",
+          "correct": false,
+          "why": "Claude words the same issue differently from run to run, so exact matching misses most duplicates, and it can't spot issues that were fixed."
+        },
+        {
+          "id": "c",
+          "text": "Review only the files changed by the newest commit.",
+          "correct": false,
+          "why": "Issues still open in files the commit didn't touch drop out of view, and so do problems that span files."
+        },
+        {
+          "id": "d",
+          "text": "Delete the bot's earlier comments before it posts the new set, to keep the thread clean.",
+          "correct": false,
+          "why": "Developers lose the discussion attached to each comment, and the repeated issues still come back on every push."
+        }
+      ],
+      "takeaway": "When a review runs again on new commits, give it the earlier findings and ask only for new or still-open issues.",
+      "difficulty": 2,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-05",
+      "skillId": "3B",
+      "scenario": 5,
+      "covers": [
+        "3.6"
+      ],
+      "stem": "Claude Code for Continuous Integration. A pipeline step asks Claude Code to fix a failing test and then, in the same session, to review the fix before merge. The review approves nearly everything, and it never checks the team's rules on test fixtures and retry limits, which live on a wiki page. Which TWO changes help most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the review as a separate Claude Code call that gets only the diff and the criteria.",
+          "correct": true,
+          "why": "Correct. The writing session is anchored on its own reasoning. An independent instance reads the change fresh and is more likely to question it."
+        },
+        {
+          "id": "b",
+          "text": "Put the fixture rules, retry limits and review criteria in the project CLAUDE.md, so every CI run loads them.",
+          "correct": true,
+          "why": "Correct. CLAUDE.md is how CI-invoked Claude Code gets project context. A wiki page reaches no run unless someone pastes it in."
+        },
+        {
+          "id": "c",
+          "text": "Keep one session, but have the review prompt tell Claude to act as a strict reviewer who has never seen the code.",
+          "correct": false,
+          "why": "The prompt changes the tone, not the context: the session still holds every assumption it made while writing the fix."
+        },
+        {
+          "id": "d",
+          "text": "Raise `--max-turns` for the review step so it has room to look deeper.",
+          "correct": false,
+          "why": "More turns don't change what the reviewer knows or believes. The problems are the shared context and the missing criteria."
+        },
+        {
+          "id": "e",
+          "text": "Copy the wiki rules into each developer's `~/.claude/CLAUDE.md`.",
+          "correct": false,
+          "why": "The CI runner doesn't have any developer's home folder, so the pipeline still runs without the rules."
+        }
+      ],
+      "takeaway": "Review with an independent Claude Code instance, and give CI runs their standards through the project CLAUDE.md.",
+      "difficulty": 3,
+      "source": "Integrate Claude Code into CI/CD pipelines (3.6)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3B-06",
+      "skillId": "3B",
+      "scenario": 2,
+      "covers": [
+        "3.2"
+      ],
+      "stem": "Code Generation with Claude Code. The team's `/scaffold-endpoint` skill lives in `.claude/skills/scaffold-endpoint/`. One developer wants a version that also writes a load-test stub, for personal use only, and still wants to run the team's version. What should the developer do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy the skill to `~/.claude/skills/scaffold-endpoint-load/` and add the load-test step there.",
+          "correct": true,
+          "why": "Correct. A personal skill with its own name sits beside the team's. Nobody else is affected, and both versions stay available."
+        },
+        {
+          "id": "b",
+          "text": "Copy the skill to `~/.claude/skills/scaffold-endpoint/`, keeping the same name, and add the load-test step there.",
+          "correct": false,
+          "why": "Teammates aren't affected, but the names clash: current Claude Code runs the personal skill over the project one, so the developer loses the team's version and drifts from it unnoticed."
+        },
+        {
+          "id": "c",
+          "text": "Edit the team's SKILL.md locally and never commit the change.",
+          "correct": false,
+          "why": "An uncommitted edit to a shared file gets in the way of every pull, and it is one careless commit away from changing the skill for everyone."
+        },
+        {
+          "id": "d",
+          "text": "Add the load-test step to a `CLAUDE.local.md`, as the skill will read it each time it runs.",
+          "correct": false,
+          "why": "`CLAUDE.local.md` loads into every session, not with the skill, so the step would leak into unrelated work."
+        }
+      ],
+      "takeaway": "Make personal variants of team skills in `~/.claude/skills/` under a different name, so you neither change nor shadow the shared one.",
+      "difficulty": 3,
+      "source": "Create and configure custom slash commands and skills (3.2)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-01",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Code Generation with Claude Code. A crash report includes a stack trace that points to `format_invoice()` in `billing/invoices.py`: the function fails when an invoice has no line items. The fix belongs in that one function. How should you work with Claude Code?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use direct execution: describe the crash and the expected behavior, and let Claude make and test the fix.",
+          "correct": true,
+          "why": "Correct. The scope is one function and the cause is clear. Planning would add steps without reducing any risk."
+        },
+        {
+          "id": "b",
+          "text": "Enter plan mode and have Claude explore the billing package before it proposes any change.",
+          "correct": false,
+          "why": "Plan mode pays off for large or uncertain changes. Here the stack trace has already done the exploring."
+        },
+        {
+          "id": "c",
+          "text": "Have the Explore subagent map the whole codebase first, so no related caller is missed.",
+          "correct": false,
+          "why": "A full map costs time and tokens for a one-function fix whose callers aren't in question."
+        },
+        {
+          "id": "d",
+          "text": "Write a design note on empty-invoice handling and review it with the team before touching the code.",
+          "correct": false,
+          "why": "That suits a decision with real trade-offs. Handling an empty list in one function isn't one."
+        }
+      ],
+      "takeaway": "Well-scoped changes with a clear cause, such as a single-file fix with a stack trace, suit direct execution.",
+      "difficulty": 1,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-02",
+      "skillId": "3C",
+      "scenario": 4,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer who has never worked on payments must add automatic retries to the legacy job that captures card payments, and isn't sure what could go wrong. What is the best way to start with Claude Code?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to interview the engineer about the job (duplicate charges, timeouts, what happens on failure) before it writes any code.",
+          "correct": true,
+          "why": "Correct. The interview pattern surfaces design questions the engineer hasn't thought of, such as how to avoid charging a card twice, before they are built into the code."
+        },
+        {
+          "id": "b",
+          "text": "Ask for a full implementation now and catch any gaps in code review.",
+          "correct": false,
+          "why": "Gaps in an unfamiliar domain often don't show in a diff, and fixing a design mistake after it is built costs far more."
+        },
+        {
+          "id": "c",
+          "text": "Give Claude three examples of payment records before and after a retry, so it sees the target format.",
+          "correct": false,
+          "why": "Input and output examples clarify a transformation. The open questions here are about failure handling, which sample records don't answer."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude it is a world-class payments engineer, so it brings the domain's pitfalls to mind.",
+          "correct": false,
+          "why": "A role can set the tone, but it doesn't tell Claude this job's constraints. Questions to the engineer do."
+        }
+      ],
+      "takeaway": "In an unfamiliar domain, have Claude interview you to surface design considerations before it implements anything.",
+      "difficulty": 1,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-03",
+      "skillId": "3C",
+      "scenario": 4,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer wants to change how a legacy reporting system schedules its jobs. In an earlier attempt, Claude Code started editing right away, read about 200 files during discovery, ran short of context before the design was settled, and had to undo several edits. Which TWO changes fit this task best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start in plan mode, so Claude explores and proposes a design before it changes any file.",
+          "correct": true,
+          "why": "Correct. Plan mode suits multi-file work on unfamiliar code: exploring before editing avoids the undo-and-redo of the first attempt."
+        },
+        {
+          "id": "b",
+          "text": "Let the built-in Explore subagent handle the file-by-file discovery and report back a summary.",
+          "correct": true,
+          "why": "Correct. Explore reads in its own context and sends back a summary, so the main conversation keeps room for the design."
+        },
+        {
+          "id": "c",
+          "text": "Paste all 200 files into the first prompt so nothing is missed.",
+          "correct": false,
+          "why": "That fills the context before any thinking starts, which is the failure you are trying to avoid."
+        },
+        {
+          "id": "d",
+          "text": "Switch to a model with a larger context window and run the task the same way.",
+          "correct": false,
+          "why": "More room delays the problem but keeps its cause: editing before the design is clear, with discovery in the main context."
+        },
+        {
+          "id": "e",
+          "text": "Stay in direct execution, but ask Claude to commit after every file it edits.",
+          "correct": false,
+          "why": "Commits make undoing easier, but the edits still come before the design, so the rework is still likely."
+        }
+      ],
+      "takeaway": "For multi-file changes to unfamiliar code, plan before editing, and push verbose discovery into the Explore subagent.",
+      "difficulty": 2,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-04",
+      "skillId": "3C",
+      "scenario": 6,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Structured Data Extraction. You use Claude Code to write the function that normalizes extracted dates before they go downstream. You described the target format in a paragraph, and each attempt handles inputs like \"Q3 2025\" or \"03/04/25\" differently. Records with an empty date field crash the function. Which TWO steps help most? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give 2–3 concrete examples of raw inputs, each with the exact output you expect.",
+          "correct": true,
+          "why": "Correct. Concrete input and output pairs pin down a transformation that the paragraph left open to interpretation."
+        },
+        {
+          "id": "b",
+          "text": "Add a test with an empty-date record and its expected output, and share the failing result so Claude can check its fix.",
+          "correct": true,
+          "why": "Correct. A specific test case turns \"handle missing dates\" into a target Claude can run its fix against."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the paragraph so it is longer and spells out every date style you can think of.",
+          "correct": false,
+          "why": "More prose is still prose, and each reading can still differ. Examples remove the guesswork."
+        },
+        {
+          "id": "d",
+          "text": "Send the same request again a few times and keep the version that looks best.",
+          "correct": false,
+          "why": "You get several inconsistent versions and still no rule for the next odd date. Nothing in the request changed."
+        },
+        {
+          "id": "e",
+          "text": "Ask Claude to interview you about date formats before it writes the next version.",
+          "correct": false,
+          "why": "The interview pattern surfaces design questions in unfamiliar areas. You already know the outputs you want; the problem is showing them clearly."
+        }
+      ],
+      "takeaway": "When a description is read inconsistently, show 2–3 input/output examples; for edge cases, give a specific test with the expected output.",
+      "difficulty": 2,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-05",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.5"
+      ],
+      "stem": "Code Generation with Claude Code. Claude Code has added a rate limiter to an API. Testing shows three problems: (1) retried requests count as new requests; (2) the retry backoff resets the limit window, and you can't fix (1) without changing (2); (3) one log message misspells a header name. How should you give feedback? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Describe problems 1 and 2 together in one detailed message, since a fix for one changes the other.",
+          "correct": true,
+          "why": "Correct. Their fixes interact, so Claude needs both in view to design one consistent change."
+        },
+        {
+          "id": "b",
+          "text": "Raise problem 3 in its own short message, before or after the other fix.",
+          "correct": true,
+          "why": "Correct. It is independent of the others, so it can be fixed on its own without risk."
+        },
+        {
+          "id": "c",
+          "text": "Ask for a fix to problem 1, run the tests, then raise problem 2 in a later message.",
+          "correct": false,
+          "why": "Fixed one after the other, the first fix is made without the second in mind and then has to change again."
+        },
+        {
+          "id": "d",
+          "text": "Ask Claude to rewrite the rate limiter from scratch, with all three problems listed as requirements.",
+          "correct": false,
+          "why": "It throws away the parts that work and invites new bugs, when two targeted messages would do."
+        },
+        {
+          "id": "e",
+          "text": "Start a fresh session and describe the whole feature again, with the three problems added.",
+          "correct": false,
+          "why": "The new session loses the context of the existing code and decisions, and the interacting problems are still the hard part."
+        }
+      ],
+      "takeaway": "Send interacting problems together in one detailed message; fix independent ones separately.",
+      "difficulty": 3,
+      "source": "Apply iterative refinement techniques for progressive improvement (3.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-3C-06",
+      "skillId": "3C",
+      "scenario": 2,
+      "covers": [
+        "3.4"
+      ],
+      "stem": "Code Generation with Claude Code. The product needs search, and there are two valid designs: the database's built-in full-text search, or a separate search service that needs new infrastructure. Either way, about 30 files will change. Which approach fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use plan mode to explore the code and compare both designs, approve a plan, then let Claude carry it out.",
+          "correct": true,
+          "why": "Correct. A design choice with infrastructure trade-offs and 30 files calls for planning; once the plan is approved, executing it directly is efficient."
+        },
+        {
+          "id": "b",
+          "text": "Pick the database option up front and give Claude detailed step-by-step instructions in direct execution, to save planning time.",
+          "correct": false,
+          "why": "This decides before anyone has looked at how the code uses the data. If the choice is wrong, the detailed steps are wrong too."
+        },
+        {
+          "id": "c",
+          "text": "Have the Explore subagent make the changes, which keeps the main context clean.",
+          "correct": false,
+          "why": "Explore is read-only: it can't edit files. It helps with discovery, not with implementation."
+        },
+        {
+          "id": "d",
+          "text": "Have Claude build both designs on separate branches in direct execution, then keep whichever passes the tests.",
+          "correct": false,
+          "why": "That is twice the work on 30 files, and tests alone won't capture the infrastructure trade-off you need to decide."
+        }
+      ],
+      "takeaway": "Use plan mode to choose between valid approaches with different costs, then execute the approved plan.",
+      "difficulty": 3,
+      "source": "Determine when to use plan mode vs direct execution (3.4)",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-3A-01",
+      "skillId": "3A",
+      "title": "Watch CLAUDE.md files and rules load",
+      "goal": "Build a tiny practice project with a project CLAUDE.md, an import, a subfolder CLAUDE.md and a path-scoped rule, see when each one reaches Claude, then decide where five instructions belong.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: open \"How Claude remembers your project\" (the memory page) on code.claude.com and read \"Choose where to put CLAUDE.md files\", \"How CLAUDE.md files load\" and \"Path-specific rules\". Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `memory-lab`, create these made-up files with any text editor.\n`CLAUDE.md`:\n```markdown\n# Practice project\n- Write every date as YYYY-MM-DD.\n- Style notes: @docs/style.md\n```\n`docs/style.md`:\n```markdown\nEnd every summary with the line: (practice bot)\n```\n`.claude/rules/csv.md`:\n```markdown\n---\npaths:\n  - \"**/*.csv\"\n---\nWhen you read a CSV file, state its row count first.\n```\n`reports/CLAUDE.md`:\n```markdown\nIn this folder, amounts are in cents.\n```\n`reports/sales.csv`:\n```text\nday,amount\n2026-01-05,1250\n2026-01-06,980\n```",
+        "Claude Code path: start `claude` inside `memory-lab`. Run `/memory` and note the files it lists. Then run `/context all` and look under Memory files. Write down which of your files are loaded before you ask anything.",
+        "Claude Code path: ask \"Summarize reports/sales.csv.\" Watch for a line saying a file was loaded, then run `/context all` again. Does the answer give the row count first, treat amounts as cents, write dates as YYYY-MM-DD and end with (practice bot)? No-key path: from the docs, write down when a subfolder CLAUDE.md loads and when a rule with `paths:` loads.",
+        "Paper (everyone): decide where each instruction belongs: user (`~/.claude/CLAUDE.md`), project (`CLAUDE.md`), local (`CLAUDE.local.md`), a rule with `paths:`, or a subfolder CLAUDE.md.\n(1) \"I like short answers.\"\n(2) \"Run the tests with `make test`.\"\n(3) \"My local test database is on port 5433.\"\n(4) \"Every `.sql` file, in any service, uses snake_case table names.\"\n(5) \"The `legacy/` folder is frozen; don't refactor it.\"",
+        "Check your answers: (1) user; (2) project; (3) local, with `CLAUDE.local.md` in `.gitignore`; (4) a rule in `.claude/rules/` with `paths: [\"**/*.sql\"]`; (5) a CLAUDE.md inside `legacy/`, since it is one folder (a rule with `paths: [\"legacy/**/*\"]` also works). In step 3, the root CLAUDE.md and its import were loaded at launch; the subfolder CLAUDE.md and the CSV rule arrived only when Claude read the CSV file."
+      ],
+      "checklist": [
+        "I created (or read about) a project CLAUDE.md with an @import, a subfolder CLAUDE.md and a rule with `paths:`",
+        "I saw that the subfolder file and the path-scoped rule load only when Claude works on a matching file",
+        "I placed all five instructions and compared them with the key",
+        "I can say why `~/.claude/CLAUDE.md` never reaches teammates"
+      ],
+      "safetyNote": "Use a new, empty practice folder with only the made-up files above. Don't run this inside a real repository, and don't put real names, keys or customer data in any CLAUDE.md. Delete the folder when you are done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3B-01",
+      "skillId": "3B",
+      "title": "Build a skill, then run it like CI",
+      "goal": "Write a project skill with the exam's frontmatter keys, run Claude Code non-interactively with JSON output and a schema, and sort guidance into CLAUDE.md or a skill.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: on code.claude.com, open \"Extend Claude with skills\" (read \"Frontmatter reference\" and \"Run skills in a subagent\") and \"Run Claude Code programmatically\" (read \"Get structured output\"). Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `skills-lab`, create a made-up file `notes/meeting.txt` with three lines: \"Decision: move standup to 9:30\", \"Action: Sam books the room\", \"Action: Lee shares the agenda\". Then create `.claude/skills/action-items/SKILL.md`:\n```markdown\n---\nname: action-items\ndescription: Lists the action items in one notes file.\nargument-hint: \"[notes-file]\"\ncontext: fork\nallowed-tools: Read\n---\nRead $ARGUMENTS and list every action item with its owner, one per line.\n```",
+        "Claude Code path: start `claude` in the folder and type `/action-items` without pressing Enter: the hint `[notes-file]` should appear. Then run `/action-items notes/meeting.txt`. The work runs in a separate subagent, and only the list comes back to your conversation (it may arrive a moment later).",
+        "Claude Code path: exit, then run the same job the way a CI script would:\n```bash\nclaude -p \"List the action items in notes/meeting.txt\" --output-format json --json-schema '{\"type\":\"object\",\"properties\":{\"items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"owner\":{\"type\":\"string\"},\"task\":{\"type\":\"string\"}},\"required\":[\"owner\",\"task\"]}}},\"required\":[\"items\"]}'\n```\nFind the `structured_output` field in the reply. (On Windows, run it in Git Bash or WSL; other shells quote differently.) No-key path: from the docs, write down which field holds the schema-checked result, and what happens when a run ends without valid structured output.",
+        "Paper (everyone): sort each item into CLAUDE.md or a skill: (1) \"Use snake_case for Python names\"; (2) \"How to cut a release: 9 steps\"; (3) \"Run the tests with `make test`\"; (4) \"Draft a customer-facing changelog from merged pull requests\". Then write the frontmatter for a skill that brainstorms three alternative designs without cluttering the main conversation, and asks for a `[feature]`.",
+        "Check your answers: (1) and (3) go in CLAUDE.md; (2) and (4) are skills. Your frontmatter needs a `description`, `context: fork` and `argument-hint: \"[feature]\"`. When a run ends without valid structured output, the reply has no `structured_output` field, so a CI script must check for it. On the exam, `allowed-tools` restricts a skill's tools; in current Claude Code it pre-approves them, and `disallowed-tools` removes tools."
+      ],
+      "checklist": [
+        "I wrote SKILL.md frontmatter with `context: fork`, `allowed-tools` and `argument-hint`",
+        "I ran (or read about) `claude -p` with `--output-format json` and `--json-schema`, and found `structured_output`",
+        "I sorted the four items into CLAUDE.md or a skill",
+        "I can say why a team command or skill goes in the repository and a personal one in `~/.claude/`"
+      ],
+      "safetyNote": "Use a new, empty practice folder and only the made-up meeting notes. Don't point Claude Code or the `-p` command at a real repository or a real CI system, and don't put real names or work data in the notes. Delete the folder when you are done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-3C-01",
+      "skillId": "3C",
+      "title": "Plan, then steer",
+      "goal": "Use direct execution on a tiny fix and plan mode on a change with two valid designs, then practice three ways to steer: examples, a test and the interview pattern.",
+      "steps": [
+        "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: on code.claude.com, read \"Analyze before you edit with plan mode\" on the \"Choose a permission mode\" page, and \"Brainstorm with Claude first\" on the \"Best practices\" page. Paper: just a pen; skip to step 5.",
+        "Claude Code path: in a new, empty folder named `plan-lab`, create `shelf.py` with this made-up code:\n```python\nBOOKS = {\"B-1\": \"sample book\", \"B-2\": \"THE OTHER SAMPLE\"}\n\ndef title(book_id):\n    return BOOKS[book_id]\n```\nStart `claude` there and ask, without plan mode: \"Make title() return 'unknown' for an id that isn't in BOOKS.\" It is one small change in one function, so no plan is needed.",
+        "Claude Code path: press Shift+Tab until the status bar shows plan mode (or start your prompt with `/plan`) and ask: \"We want BOOKS saved between runs. Compare a JSON file with SQLite for this, then propose a plan.\" Read the plan and notice that no file has changed. Choose \"No, keep planning\" and ask one question about the plan, then approve it and let Claude carry it out.",
+        "Claude Code path: steer three ways. (a) Examples: \"Make title() format titles like this: 'sample book' → 'Sample Book', 'THE OTHER SAMPLE' → 'The Other Sample'.\" (b) A test: ask Claude to write and run a test that `'  sample book '` becomes `'Sample Book'`, and paste any failure back to it. (c) Interview: \"Before we add book loans, interview me about due dates and failure cases until you could write the spec.\" No-key path: from the docs, write down three ways to enter plan mode, and what the interview prompt on the Best practices page asks Claude to do.",
+        "Paper (everyone): mark each task \"plan\" or \"direct\": (1) fix a typo in an error message; (2) move 60 files from one logging library to another; (3) add the missing null check named in a stack trace; (4) choose between two payment providers with different setups. Then sort these follow-ups into \"one message together\" or \"separately\": a cache-key bug and a cache-expiry bug whose fixes interact; a typo in a docstring.",
+        "Check your answers: (1) direct; (2) plan, then execute the plan; (3) direct; (4) plan. The two cache bugs go together in one detailed message; the docstring typo goes on its own."
+      ],
+      "checklist": [
+        "I used direct execution for a one-function change and plan mode for a design choice",
+        "I saw (or read) that plan mode holds file edits until I approve the plan",
+        "I steered once with examples, once with a test and once with the interview pattern",
+        "I sorted the paper tasks and checked them against the key"
+      ],
+      "safetyNote": "Work only in a new, empty practice folder with the made-up `shelf.py`. Don't try this on a real codebase, and approve only plans that touch the practice folder. Delete the folder when you are done.",
+      "reviewed": false
+    }
+  ]
 }

@@ -103,3 +103,17 @@ Reason clause on 25% of right and 35% of wrong options (gap 10). Openers: "a"
    skills (fresh start with summary; targeted re-analysis of changes).
 5. **m-1B-01 / m-1C-01** were not run end to end here; their files follow the
    docs' formats exactly.
+
+## M14 Step 0 — fixes after the master review (2026-12-12)
+
+The owner's master review of Domain 1 is done. Changes:
+
+| Item | Change | Why |
+|---|---|---|
+| q-1A-02 | New situation: explain how an order moves through a 10-year-old warehouse system, with no up-to-date diagrams. Same principle (dynamic decomposition for open-ended work on unknown code) and the same kind of answer (map first, prioritize, adapt the plan); same three distractor types (fixed alphabetical chain, one huge request, hard-coded tool sequence). `reviewed: false`. | The old stem ("add tests to a legacy payroll service") repeated the lesson's own example almost word for word. The new one avoids adding tests and the lesson's HTTP-library migration. |
+| m-1B-01 step 3 | The learner no longer asks Claude to report the prompt it sent. They press `Ctrl+O` to open the transcript viewer, find the subagent's tool call (Agent, or Task in older versions) and read the prompt that was actually sent. First checklist line updated to match. | Claude's self-report of its own tool call can be wrong. `Ctrl+O` "Toggle transcript viewer … Shows detailed tool usage and execution": [Interactive mode](https://code.claude.com/docs/en/interactive-mode), checked 2026-12-12. |
+| m-1C-01 step 2 | Added: on Windows the hook command may need `python` or `py` instead of `python3`. | `python3` isn't always on the PATH on Windows. |
+| `css/app.css` | On screens under 700px, code in fenced blocks is `0.85em` of the block (13.6px, down from 14px; 85% of the 16px base size). Sideways scroll unchanged. | More of each line fits on a phone. |
+| All other D1 lessons, questions and missions | `reviewed: true`. | Master review done. |
+
+Doubts 1–5 above stay on the watch list; none needed a content change.

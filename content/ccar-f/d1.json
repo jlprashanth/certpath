@@ -7,7 +7,7 @@
       "skillId": "1A",
       "title": "The agent loop, and how to split a big job",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "An agent is a loop: Claude asks for a tool, your code runs it and hands back the result, and the loop ends when Claude says it is finished. For big jobs, use a fixed chain of steps when you know the steps in advance, and a plan that adapts when you will only find them along the way.",
         "plainWords": "Every reply from the Messages API carries a `stop_reason`. It is the only reliable signal for what to do next:\n• `\"tool_use\"`: Claude wants one or more tools run. Your code runs each `tool_use` block, then sends the whole conversation back with a user message holding one `tool_result` per call, matched by `tool_use_id`. Then you call the API again.\n• `\"end_turn\"`: Claude has finished. Use the answer.\n• Anything else (`\"max_tokens\"`, `\"refusal\"` and others) isn't a normal finish. Handle it on purpose.\n\n```json\n{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"Let me check that order.\"},\n    {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"lookup_order\", \"input\": {\"order_id\": \"A-1001\"}}\n  ]\n}\n```\n\nNotice the text block: Claude often writes a sentence and asks for a tool in the same reply. So \"the reply has text\" doesn't mean \"done\", and neither does a phrase like \"I'm finished\". An iteration cap (`max_turns` in the Agent SDK) is a safety net that marks a run as unfinished, not the normal way to stop.\n\nBecause every result goes back into the history, Claude decides the next tool from what it has learned so far. That is model-driven: you give tools and a goal, not a hard-coded sequence.\n\nSplitting big jobs:\n• Prompt chaining, a fixed sequence, suits predictable work with known parts. Example: review each file on its own, then run one cross-file pass for how the files fit together. Each pass stays focused, so attention isn't spread thin.\n• Dynamic decomposition suits open-ended work. Example: \"add tests to a legacy codebase\": map the structure, find the high-impact areas, write a prioritized plan, and change the plan as new dependencies turn up.",
@@ -37,7 +37,7 @@
       "skillId": "1B",
       "title": "Coordinators, subagents, and what to tell them",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A subagent is a new colleague who missed the meeting: it knows only what you put in its prompt. The coordinator is the manager who splits the work, chooses who does what, passes every message, and checks the result.",
         "plainWords": "Hub and spoke: the coordinator talks to every subagent, and subagents don't talk to each other. Every result and every error flows back through the coordinator, so there is one place to log what happened, handle failures the same way, and decide what each agent gets to see.\n\nThe coordinator's jobs:\n• Split the task, and pick only the subagents a query needs. A quick factual question may need just search, not the full pipeline.\n• Give each subagent a distinct slice (a subtopic or a source type) to avoid duplicate work. Split too narrowly and whole areas of the topic go missing.\n• Combine the results, check the synthesis for gaps, send targeted follow-up queries, and run synthesis again until coverage is good enough.\n\nHow it works in the Agent SDK:\n• Each subagent type is an `AgentDefinition`: a `description` (when to use it), a `prompt` (its system prompt) and `tools` (what it may use).\n• The coordinator spawns subagents through the Task tool, so its `allowedTools` must include `\"Task\"`. Current docs call it the Agent tool (renamed in Claude Code 2.1.63); `\"Task\"` still works as an alias.\n• A subagent starts fresh. It does not get the coordinator's conversation or tool results, and it shares no memory between calls. The prompt you pass is the only channel, so put complete findings in it.\n• Pass findings as structured data that keeps content apart from metadata (source URL, document name, page), so attribution survives the handoff.\n• Several Task calls in one coordinator response run in parallel; one per turn runs them one after another.\n• Tell subagents the goal and what counts as good enough, not a step-by-step script, so they can adapt to what they find.",
@@ -67,7 +67,7 @@
       "skillId": "1C",
       "title": "Locks, handoffs, and picking up where you left off",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A prompt is a request; a hook is a lock. If a rule must hold every single time, enforce it in code. When work changes hands, to a person or to a later session, pass a clear summary instead of a pile of old context.",
         "plainWords": "Instructions in a prompt are followed most of the time, not every time: their failure rate is never zero. That is fine for tone or style. It is not fine when a slip costs money or trust, such as moving money before identity is checked or refunding above a limit. Those rules belong in code.\n\nTwo kinds of code enforcement:\n• Prerequisite gates: a tool call is refused until an earlier step has succeeded. For example, a password reset is blocked until identity verification has returned \"verified\".\n• Agent SDK hooks. A `PreToolUse` hook runs before a tool call and can block it (`permissionDecision: \"deny\"`) with a reason that tells the agent what to do instead, such as escalate to a person. A `PostToolUse` hook runs after a tool returns and can reshape the result before Claude sees it (`updatedToolOutput`), for example turning Unix timestamps, ISO 8601 dates and numeric status codes into one format.\n\nWhen one message holds several problems, split it into separate items, look into each (in parallel where you can) with the context they share, then answer once.\n\nWhen the agent escalates to a person who can't see the transcript, send a structured handoff: customer ID, the issue, the root cause found, what was tried, any amount involved, and the recommended action.\n\nSessions in Claude Code and the Agent SDK:\n• Resume (`claude --resume <session-name>`) when the earlier context is still mostly true. If files changed since, name the changed files so the agent re-reads just those.\n• Fork (`--fork-session` in the CLI, `fork_session=True` in the SDK) to try two approaches from one shared analysis; each branch gets its own session.\n• Start fresh with a short structured summary when the old tool results are stale: a new session with good notes beats a resumed one full of outdated file contents.",
@@ -132,7 +132,7 @@
       "takeaway": "A `\"tool_use\"` stop means: run the requested tools and send the results back, matched by `tool_use_id`. Text in the same reply is not a finish signal.",
       "difficulty": 1,
       "source": "Design and implement agentic loops for autonomous task execution (1.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1A-02",
@@ -141,35 +141,35 @@
       "covers": [
         "1.6"
       ],
-      "stem": "Developer Productivity with Claude. An engineer asks the agent: \"Add useful tests to our 12-year-old payroll service. It has almost none.\" Which way of breaking down the work fits best?",
+      "stem": "Developer Productivity with Claude. A new engineer asks the agent: \"Explain how an order moves through our 10-year-old warehouse system, from checkout to shipping label. Nobody has kept the diagrams up to date.\" Which way of breaking down the work fits best?",
       "selectCount": 1,
       "options": [
         {
           "id": "a",
-          "text": "Map the service and find its riskiest areas first, then write a prioritized test plan that adapts as dependencies turn up.",
+          "text": "Map the entry points and data stores first, then trace the order path with a ranked plan that changes as hidden jobs turn up.",
           "correct": true,
-          "why": "Correct. This is open-ended work on unknown code. An adaptive plan starts from what the mapping finds and adjusts as it learns more."
+          "why": "Correct. Nobody knows the path in advance, so the steps can't be listed up front. An adaptive plan starts from what the mapping finds and adds steps as hidden jobs and queues appear."
         },
         {
           "id": "b",
-          "text": "A fixed chain: generate tests for each file in alphabetical order, then run the whole suite once at the end.",
+          "text": "A fixed chain: summarize every folder in alphabetical order, then merge the summaries into one explanation at the end.",
           "correct": false,
-          "why": "A fixed order spends as much effort on trivial files as on risky ones, and the plan never learns from what it finds."
+          "why": "Alphabetical order has nothing to do with how an order flows. Effort goes evenly to unimportant folders, and the plan never adjusts to what it finds."
         },
         {
           "id": "c",
-          "text": "Ask for the complete set of tests in a single request, with the whole codebase in context.",
+          "text": "Ask for the full explanation in a single request, with as much of the codebase in context as will fit.",
           "correct": false,
-          "why": "One huge request spreads attention thin and gives no chance to prioritize or adjust."
+          "why": "One huge request spreads attention thin and leaves no room to follow the trail step by step or to change course."
         },
         {
           "id": "d",
-          "text": "Write the tool sequence into the system prompt (Glob, then Read every file, then Write tests) so every run follows the same path.",
+          "text": "Write the tool sequence into the system prompt (Glob for every file, Read each one, then Write the guide) so every run follows the same path.",
           "correct": false,
-          "why": "A hard-coded sequence removes the model's ability to choose the next step from what it found. Reading every file up front also wastes context."
+          "why": "A hard-coded sequence stops the model from choosing its next step from what it found, and reading every file up front wastes context on code the order never touches."
         }
       ],
-      "takeaway": "Open-ended tasks on unfamiliar code call for dynamic decomposition: map, prioritize, then adapt the plan as you learn.",
+      "takeaway": "Open-ended work on unfamiliar code calls for dynamic decomposition: map first, prioritize, then adapt the plan as you learn.",
       "difficulty": 1,
       "source": "Design task decomposition strategies for complex workflows (1.6)",
       "reviewed": false
@@ -218,7 +218,7 @@
       "takeaway": "Stop on `stop_reason`, not on phrases or text; an iteration cap is a safety net that marks a run as unfinished.",
       "difficulty": 2,
       "source": "Design and implement agentic loops for autonomous task execution (1.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1A-04",
@@ -258,7 +258,7 @@
       "takeaway": "Use prompt chaining for predictable work with known parts; save dynamic decomposition for open-ended investigation.",
       "difficulty": 2,
       "source": "Design task decomposition strategies for complex workflows (1.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1A-05",
@@ -304,7 +304,7 @@
       "takeaway": "Answer every tool call from a turn in one user message, `tool_result` blocks first, each with its matching `tool_use_id`.",
       "difficulty": 3,
       "source": "Design and implement agentic loops for autonomous task execution (1.1)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1A-06",
@@ -345,7 +345,7 @@
       "takeaway": "For investigations, let the model choose each next step from what it found; fixed sequences and chains suit only work whose steps are known.",
       "difficulty": 3,
       "source": "Design task decomposition strategies for complex workflows (1.6)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-01",
@@ -385,7 +385,7 @@
       "takeaway": "A subagent knows only its own prompt: pass complete findings into it explicitly.",
       "difficulty": 1,
       "source": "Configure subagent invocation, context passing, and spawning (1.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-02",
@@ -425,7 +425,7 @@
       "takeaway": "To spawn subagents, the coordinator's `allowedTools` must include the Task tool (`\"Task\"`; named Agent in current docs).",
       "difficulty": 1,
       "source": "Configure subagent invocation, context passing, and spawning (1.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-03",
@@ -471,7 +471,7 @@
       "takeaway": "A coordinator picks only the subagents a query needs and splits broad work into distinct slices.",
       "difficulty": 2,
       "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-04",
@@ -511,7 +511,7 @@
       "takeaway": "The coordinator checks synthesis for gaps and re-delegates targeted queries until the question is covered.",
       "difficulty": 2,
       "source": "Orchestrate multi-agent systems with coordinator-subagent patterns (1.2)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-05",
@@ -557,7 +557,7 @@
       "takeaway": "Pass findings between agents as structured data, content separate from metadata such as file, line or source, and pass them in full.",
       "difficulty": 3,
       "source": "Configure subagent invocation, context passing, and spawning (1.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1B-06",
@@ -598,7 +598,7 @@
       "takeaway": "Spawn independent subagents with several Task calls in one response; run dependent steps, like synthesis, after their inputs return.",
       "difficulty": 3,
       "source": "Configure subagent invocation, context passing, and spawning (1.3)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-01",
@@ -638,7 +638,7 @@
       "takeaway": "When a business rule must always hold, intercept the tool call in code instead of relying on prompt instructions.",
       "difficulty": 1,
       "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-02",
@@ -678,7 +678,7 @@
       "takeaway": "Escalations to people who lack the transcript need a structured handoff: who, what, root cause, what was tried, and the recommended next step.",
       "difficulty": 1,
       "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-03",
@@ -725,7 +725,7 @@
       "takeaway": "Guarantees about tool order come from code (prerequisite gates or interception hooks), not from repeating or illustrating the instruction.",
       "difficulty": 2,
       "source": "Implement multi-step workflows with enforcement and handoff patterns (1.4)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-04",
@@ -765,7 +765,7 @@
       "takeaway": "Resume when the earlier context is mostly valid, and tell the session exactly which files changed so it re-reads only those.",
       "difficulty": 2,
       "source": "Manage session state, resumption, and forking (1.7)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-05",
@@ -811,7 +811,7 @@
       "takeaway": "When earlier tool results are stale, start fresh with a structured summary and re-check what changed; don't resume old reads.",
       "difficulty": 3,
       "source": "Manage session state, resumption, and forking (1.7)",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-1C-06",
@@ -851,7 +851,7 @@
       "takeaway": "Normalize inconsistent tool outputs with a `PostToolUse` hook so the agent always reasons over one format.",
       "difficulty": 3,
       "source": "Apply Agent SDK hooks for tool call interception and data normalization (1.5)",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -875,7 +875,7 @@
         "I compared my answers with the key (and, on Path A, with real output)"
       ],
       "safetyNote": "Use only the made-up order SAMPLE-1 and the example.com address. On Path A, keep your API key out of any file you share or commit, keep `max_tokens` small, and let the fake tool return fixed data so nothing touches a real system.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-1B-01",
@@ -885,18 +885,18 @@
       "steps": [
         "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in an empty practice folder. No-key path: open \"Subagents in the SDK\" on code.claude.com and read the section \"What subagents inherit\". Paper: just a pen; skip to step 4.",
         "Claude Code path: create the file `.claude/agents/fact-checker.md` with this content:\n```markdown\n---\nname: fact-checker\ndescription: Checks one claim against the files in this folder. Use when a claim needs checking.\ntools: Read, Grep, Glob\n---\nYou check one claim. Reply with: the claim, \"supported\" or \"not found\", and the file and line.\n```\nThen add a file `notes.txt` with two made-up lines, such as \"Library opens at 9\" and \"Library closes at 6\".",
-        "Claude Code path: start `claude` in the folder and tell it: \"Our team agreed the library closes at 5.\" Then ask: \"Use the fact-checker subagent to check the closing time we agreed on.\" When it finishes, ask: \"Show me the exact prompt you gave the subagent.\" Did the agreed time reach the subagent only because the main agent wrote it into the prompt? No-key path: from the docs table, list what a non-fork subagent receives and what it doesn't.",
+        "Claude Code path: start `claude` in the folder and tell it: \"Our team agreed the library closes at 5.\" Then ask: \"Use the fact-checker subagent to check the closing time we agreed on.\" When it finishes, don't ask Claude what it sent, because its own report can be wrong. Press `Ctrl+O` to open the transcript viewer, find the subagent's tool call (named Agent, or Task in older versions) and read the prompt that was actually sent. Did the agreed time reach the subagent only because the main agent wrote it into that prompt? No-key path: from the docs table, list what a non-fork subagent receives and what it doesn't.",
         "Paper (everyone): a coordinator must answer \"Should our town add a weekend farmers market?\" Write the prompt for three subagents: (1) a search for markets in similar towns, (2) an analysis of a made-up survey of 200 residents, (3) synthesis. Each prompt must state the goal, what counts as good enough, and the output format. Use this format for findings:\n```json\n{\"claim\": \"…\", \"source\": \"…\", \"location\": \"page 3\", \"date\": \"2026-05\"}\n```",
         "Mark which of the three can run at the same time (in one coordinator response) and which must wait. Then check your synthesis prompt: does it contain the complete findings, or only \"use what the others found\"?"
       ],
       "checklist": [
-        "I saw, or read in the docs, that a subagent gets only its own prompt and system prompt",
+        "I read the prompt the subagent actually received (or the docs table) and saw it gets only that prompt and its own system prompt",
         "Each of my three prompts states a goal, a quality bar and an output format",
         "My findings format keeps the claim apart from its source and location",
         "I marked search and survey analysis as parallel, and synthesis as waiting for both"
       ],
       "safetyNote": "Use a new, empty practice folder and only the made-up notes and survey in the steps. Don't point Claude Code at a folder with real or private files, and keep the subagent's tools read-only as shown.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-1C-01",
@@ -905,7 +905,7 @@
       "goal": "Block an action with a hook instead of a prompt, then practice the three session moves: name, resume and fork.",
       "steps": [
         "Pick your path. Claude Code path: needs Claude Code on a Pro plan or higher, in a new, empty practice folder. No-key path: open \"Hooks reference\" on code.claude.com and find the `PreToolUse` example that returns `permissionDecision: \"deny\"`. Paper: just a pen; do steps 5 and 6.",
-        "Claude Code path: create `.claude/settings.json` in the practice folder:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/no_env.py\"}]\n      }\n    ]\n  }\n}\n```",
+        "Claude Code path: create `.claude/settings.json` in the practice folder:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/no_env.py\"}]\n      }\n    ]\n  }\n}\n```\nOn Windows, the command may need `python` or `py` instead of `python3`, depending on how Python was installed.",
         "Claude Code path: create `.claude/hooks/no_env.py`. It reads the tool call from stdin and denies writes to `.env` files:\n```python\nimport json, sys\ncall = json.load(sys.stdin)\npath = call.get(\"tool_input\", {}).get(\"file_path\", \"\")\nif path.endswith(\".env\"):\n    print(json.dumps({\"hookSpecificOutput\": {\n        \"hookEventName\": \"PreToolUse\",\n        \"permissionDecision\": \"deny\",\n        \"permissionDecisionReason\": \"Never write .env files here; use .env.example.\"}}))\n```",
         "Claude Code path: start a named session and test the lock, then try the session moves:\n```bash\nclaude -n hook-lab\n```\nAsk: \"Create a .env file containing SAMPLE_KEY=123.\" The write should be blocked, and Claude should mention .env.example. Exit, then run `claude --resume hook-lab` and ask what happened earlier. Finally run `claude --resume hook-lab --fork-session` and notice the fork gets its own session. No-key path: from the docs, write down what Claude sees when the hook denies a call.",
         "Paper (everyone): sort these four rules into \"prompt is enough\" or \"needs code\": (1) answer in a friendly tone; (2) never refund more than $150 without a person; (3) check the order belongs to the customer before refunding; (4) keep replies under 120 words.",
@@ -918,7 +918,7 @@
         "My handoff JSON has the customer, issue, root cause, what was tried, amount and recommended action"
       ],
       "safetyNote": "Work only in a new, empty practice folder with made-up values like SAMPLE_KEY=123 and C-0000. Never put real keys or customer details in files or prompts. The hook only blocks writes; delete the practice folder when you are done.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }

@@ -74,3 +74,91 @@ stable API behavior.
 
 None used in Domain 1. (Batch figures — 50% savings, up to 24 hours — arrive
 with D4 and must be cited from the Batch docs and listed here.)
+
+## CLAUDE.md and rules — [Memory](https://code.claude.com/docs/en/memory), [Commands](https://code.claude.com/docs/en/commands)
+
+Added on 2026-12-12 (M14, Domain 3).
+
+- **High — guide and docs differ.** `/memory`: the guide says it verifies
+  which memory files are loaded. The docs say `/memory` lists memory file
+  locations (including files that don't exist yet) and opens them; `/context
+  all` lists the files actually loaded under **Memory files**, and subfolder
+  files don't appear there until they load. Lesson teaches `/memory` for the
+  exam plus one line on `/context all`. — l-3A-01, q-3A-03, m-3A-01
+- **Med — docs add to the guide.** Levels: the guide names user, project
+  (`.claude/CLAUDE.md` or root `CLAUDE.md`) and directory. The docs add a
+  managed policy file and `CLAUDE.local.md` (personal, gitignored, appended
+  after `CLAUDE.md` in the same folder). — l-3A-01, q-3A-01, m-3A-01
+- **Med.** Load order: folders above the working folder load at launch,
+  highest first, concatenated (no overriding); subfolder CLAUDE.md files load
+  when Claude reads, writes or edits a file there. — l-3A-01, q-3A-05, m-3A-01
+- **Med.** `@path` imports: relative to the importing file, up to four hops;
+  they load with the importing file (no context saving); paths outside the
+  working folder need a one-time approval. — l-3A-01, q-3A-04
+- **Med — wording differs slightly.** Path-scoped rules: the guide says they
+  load "when editing matching files"; the docs say when Claude uses Read,
+  Write or Edit on a matching file (or a Bash read such as `cat`). Lesson says
+  "works on". — l-3A-01, q-3A-06
+- **Med.** `paths` is the only frontmatter field read from a rule; other keys
+  are ignored silently, and bad YAML makes the rule load as if it had no
+  `paths`. — q-3A-02
+- **Low.** Glob semantics: `*` stays in one folder, `**` any depth; brace
+  expansion allowed. — q-3A-06, l-3A-01
+
+## Commands and skills — [Skills](https://code.claude.com/docs/en/skills)
+
+- **High — guide and docs differ.** Commands vs skills: the guide treats
+  `.claude/commands/` (project) and `~/.claude/commands/` (personal) as the
+  home of custom slash commands, with skills as a separate feature. The docs
+  say "Custom commands have been merged into skills": command files still
+  work (same frontmatter except `name` and `paths`), skills are preferred for
+  new work, and a skill wins a name clash with a command. Lesson teaches the
+  guide's locations plus one line on the merge. — l-3B-01, q-3B-01, m-3B-01
+- **High — guide and docs differ.** `allowed-tools`: the guide says it
+  restricts a skill's tools ("limiting to file write operations to prevent
+  destructive actions"). The docs say it lists "Tools Claude can temporarily
+  use without asking permission" and that unlisted tools still work under
+  normal permissions; `disallowed-tools` removes tools. Items teach the
+  guide's meaning and say the current one in a why. If the exam is updated,
+  q-3B-03 option b needs a new text (`disallowed-tools: Edit, Write`). —
+  l-3B-01, q-3B-03, m-3B-01
+- **Med — wording differs.** `argument-hint`: the guide says it prompts for
+  required parameters when a skill is invoked without arguments; the docs
+  describe a "Hint shown during autocomplete". Lesson says it "shows what to
+  type after the name". — l-3B-01, m-3B-01
+- **Med — docs add to the guide.** `context: fork`: runs in a subagent that
+  doesn't see the conversation history; in interactive sessions it runs in the
+  background by default (`background: false` waits); with `-p` or the SDK it
+  waits; `agent` picks the subagent type (default `general-purpose`). —
+  l-3B-01, q-3B-03, m-3B-01
+- **Med.** Name clashes: enterprise over personal over project; a personal
+  skill with the team skill's name shadows it for that user. — q-3B-06,
+  l-3B-01
+
+## Claude Code in CI — [CLI reference](https://code.claude.com/docs/en/cli-reference), [Headless](https://code.claude.com/docs/en/headless)
+
+- **Med.** `-p` / `--print`; `--output-format` `text` | `json` |
+  `stream-json`; `--json-schema` (print mode only) puts the checked result in
+  `structured_output`, and the field is absent when the run ends without valid
+  output. — l-3B-01, q-3B-02, m-3B-01
+- **Med — docs add to the guide.** `--allowedTools` / `--allowed-tools`
+  pre-approves tools; to restrict tools the docs point to `--tools`. Since
+  v2.1.302, `-p` runs start in Manual mode and deny calls that need approval
+  unless something allows them. — l-3B-01
+- **Med.** `--max-turns`: "Limit the number of agentic turns (print mode
+  only)". — l-3B-01, q-3A-04, q-3B-05
+
+## Plan mode and Explore — [Permission modes](https://code.claude.com/docs/en/permission-modes), [Subagents](https://code.claude.com/docs/en/sub-agents), [Best practices](https://code.claude.com/docs/en/best-practices)
+
+- **Med — docs add to the guide.** Plan mode is a permission mode: entered
+  with `Shift+Tab`, a `/plan` prefix or `claude --permission-mode plan`;
+  file-tool edits wait for approval, but in some setups a shell command run
+  during planning can still change files. Approval options include "No, keep
+  planning". — l-3C-01, m-3C-01
+- **Med.** Built-in Explore subagent: read-only (no Edit or Write), keeps
+  exploration out of the main context, starts without CLAUDE.md and git
+  status. — l-3C-01, q-3C-03, q-3C-06
+- **Low.** Interview pattern wording ("Interview me until you could write the
+  spec, then write it to SPEC.md"). — l-3C-01, m-3C-01
+- **Low.** `Ctrl+O` opens the transcript viewer with detailed tool use. —
+  m-1B-01 (D1 Step 0 fix)
