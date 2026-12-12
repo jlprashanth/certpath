@@ -291,3 +291,21 @@ Added on 2026-12-12 (M16, Domain 2).
 - **Low.** Resources are application-driven content (files, schemas); tools
   are model-controlled actions. Claude Code mentions resources as
   `@server:protocol://path`. — l-2B-01, q-2B-05
+
+## Built-in tools — [Tools reference](https://code.claude.com/docs/en/tools-reference), [CLI reference](https://code.claude.com/docs/en/cli-reference)
+
+- **High — guide and docs differ.** Edit with non-unique text: the guide's
+  fallback is Read + Write. The docs say `old_string` "must appear exactly
+  once" and that Claude then supplies a longer string with more context or
+  sets `replace_all: true`. Items teach the guide's fallback and name both. —
+  l-2C-01, q-2C-03, q-2C-06, m-2C-01
+- **High — docs differ from the guide's scenario.** On macOS, Linux and WSL,
+  Claude Code's default tool set leaves out Glob and Grep (Claude uses `find`
+  and `grep` through Bash); naming them in `--tools` / `--allowedTools` or the
+  SDK options restores them. — l-2C-01, m-2C-01
+- **Med.** Grep output modes (`files_with_matches` default, `content`,
+  `count`), `glob` / `type` filters, ripgrep syntax, skips gitignored files;
+  Glob doesn't respect `.gitignore` by default. — l-2C-01
+- **Med.** Read returns line numbers, reads long files in pages, doesn't read
+  folders; Write creates or overwrites; read-before-write and read-before-edit
+  depend on the model. — l-2C-01, q-2C-01, q-2C-06

@@ -43,9 +43,9 @@ uses their situations or wording:
 
 ### Skill 2A — Tool interfaces, distribution and tool_choice (2.1, 2.3)
 
-Lesson examples: QA `get_test_case` vs `get_test_run`; an incident assistant
-with 21 tools split into investigator and writer roles, with `run_query`
-narrowed to `get_error_counts`; a release bot forced to call
+Lesson examples: QA `get_test_case` vs `get_test_run`; tool sets for a new
+three-agent email-support pipeline, with a generic `http_get` narrowed to
+`get_kb_article`; a release bot forced to call
 `add_to_changelog` or `skip_commit` with `any`. Named in plainWords: the
 guide's `analyze_content` / `analyze_document`, `extract_web_results`, the
 three-way split of `analyze_document`, a keyword rule for `generate_report`,
@@ -68,13 +68,14 @@ three-way split of `analyze_document`, a keyword rule for `generate_report`,
 Lesson examples: QA `create_test_account` with a duplicate email (validation,
 not retryable) and staging outages (transient); a community Jira server plus a
 custom sign-off server in a committed `.mcp.json`; a database schema catalog
-exposed as a resource. Named in plainWords: an order-service timeout, a
+exposed as a resource (30 `describe_table` calls). Named in plainWords: an order-service timeout, a
 malformed date, a final-sale item, `${GITHUB_TOKEN}`, Jira, a built-in tool
 chosen over a better MCP tool, issue summaries / documentation trees / schemas.
 Questions use a design-system server moved from `~/.claude.json`, an archive
 search with no matches, ticket permissions and outages, a cross-repository
-`find_references` tool, a report-library catalog, and a review of five error
-designs instead.
+`find_references` tool, a choice of which report-library content to expose as
+resources (no exploratory-call situation), and a review of five error designs
+instead.
 
 | Item | Covers | Scenario | Product statements and where they were checked |
 |---|---|---|---|
@@ -83,6 +84,98 @@ designs instead.
 | q-2B-02 | 2.2 | 3 | Guide 2.2 (valid empty results vs access failures). Not sample Q8: nothing times out; the tool reports an error where it should report success. |
 | q-2B-03 | 2.2 | 4 | Guide 2.2 (uniform errors block recovery; transient vs permission; retryable vs non-retryable metadata). |
 | q-2B-04 | 2.4 | 4 | Guide 2.4 (enhance MCP tool descriptions so the agent doesn't prefer Grep over a more capable MCP tool). |
-| q-2B-05 | 2.4 | 3 | Guide 2.4 and appendix ("resources for content catalogs, tools for actions"). Option b (a catalog tool) is wrong by the guide's pattern; its why says so. |
+| q-2B-05 | 2.4 | 3 | Guide 2.4 and appendix ("resources for content catalogs, tools for actions"); MCP spec — Resources (resources share data such as files and schemas). Search, access requests and summaries are actions. |
 | q-2B-06 | 2.2 | 1 | Guide 2.2 (errorCategory transient / permission, isRetryable, retriable: false with customer-friendly explanations for business rules, valid empty results, uniform errors). Refund window is made up. |
 | m-2B-01 | 2.2, 2.4 | — | `tool_result` with `"is_error": true`: Handle tool calls. `.mcp.json` shape with `command`, `args`, `env`: SDK MCP, Claude Code MCP. `@modelcontextprotocol/server-filesystem` with an allowed directory: SDK MCP examples. Missing-variable warning in `claude mcp list`, approval of project servers, `/mcp`, `claude mcp add --scope user … -- <command>`, `claude mcp remove <name> --scope <scope>`: Claude Code MCP. Not run end to end in this session (no Claude Code login or API key here). |
+
+### Skill 2C — Built-in tools (2.5)
+
+Lesson examples: QA Grep for a button ID in test files (and why a Glob on
+file names misses tests); an Edit that matches twice in `settings.yaml`
+(`retries: 3` under two sections); Bash to check an installed version and run
+tests. Named in plainWords: Grep for function names, error messages and
+imports; `**/*.test.tsx`; Read + Write after a non-unique Edit;
+incremental exploration from entry points; wrapper modules that re-export a
+function under another name (stated as a principle, as the guide states it).
+Questions use migration files, an expired-session message, identical fixture
+records, a refund flow in a 2,000-file service, a deprecated function with two
+aliases found by a CI job, and a review of five tool choices instead.
+
+| Item | Covers | Scenario | Product statements and where they were checked |
+|---|---|---|---|
+| l-2C-01 | 2.5 | — | Tool roles: Guide 2.5 and [Tools reference](https://code.claude.com/docs/en/tools-reference) (table: Bash "Executes shell commands", Edit "Makes targeted edits", Glob "Finds files based on pattern matching", Grep "Searches for patterns in file contents", Read "Reads the contents of files", Write "Creates or overwrites files"). Grep output modes `files_with_matches` (default), `content`, `count`; `glob` and `type` filters: Tools reference, "Grep tool behavior". Glob patterns: Tools reference, "Glob patterns and results". Read returns line numbers and pages large files: "Read tool behavior". Edit `old_string` / `new_string`, "`old_string` must appear exactly once. When it appears more than once, Claude either supplies a longer string with enough surrounding context to pin down one occurrence, or sets `replace_all: true`": "Edit tool behavior". Read + Write fallback, incremental exploration, wrapper modules: Guide 2.5. Glob and Grep absent by default on macOS, Linux and WSL, restored by `--tools` / `--allowedTools` or SDK options: Tools reference, "Glob tool behavior"; [CLI reference](https://code.claude.com/docs/en/cli-reference) (`--tools`). Example 2's YAML and example 3's `pip show` are illustrative. |
+| q-2C-01 | 2.5 | 4 | Guide 2.5 (Glob for naming patterns). "Read only reads files, not directories": Tools reference. |
+| q-2C-02 | 2.5 | 2 | Guide 2.5 (Grep for locating error messages). |
+| q-2C-03 | 2.5 | 4 | Guide 2.5 (Read + Write when Edit can't find unique anchor text). Uniqueness rule and `replace_all`: Tools reference. The stem makes the surrounding lines repeat too, so the docs' "longer `old_string`" option can't help and doesn't compete with the guide's answer; the right option's why names it. |
+| q-2C-04 | 2.5 | 4 | Guide 2.5 (start with Grep for entry points, Read to follow imports, not all files up front). Large files are read in pages: Tools reference. |
+| q-2C-05 | 2.5 | 5 | Guide 2.5 (trace usage across wrapper modules by listing exported names, then searching each). |
+| q-2C-06 | 2.5 | 2 | Guide 2.5 (Read/Write for full files, Edit for targeted changes, Grep for content, Glob for paths). Write "creates a new file or overwrites an existing one": Tools reference. |
+| m-2C-01 | 2.5 | — | `claude --tools "Read,Write,Edit,Bash,Grep,Glob"`: CLI reference. Default tool set without Glob/Grep on macOS and Linux: Tools reference. `Ctrl+O` transcript viewer: checked for m-1B-01. Edit uniqueness and `replace_all`: Tools reference. SDK `tools` option: SDK custom tools ("Configure allowed tools"). Not run end to end in this session (no Claude Code login or API key here). |
+
+## Self-check against the lesson examples (M16)
+
+After drafting, three questions were too close to an example in their own
+skill, so the examples were replaced before commit:
+
+- l-2A-01 example 2 was a 21-tool incident assistant split by role, like
+  q-2A-05's 23-tool agent. It is now a three-agent email pipeline designed
+  from scratch.
+- l-2C-01 example 3 traced callers of `send_invoice` through a re-export, like
+  q-2C-05. It is now a Bash example; wrapper modules stay as a principle in
+  plainWords.
+- q-2B-05 asked how to stop exploratory `search_library` calls, like l-2B-01's
+  schema-catalog example. It now asks which content belongs in resources.
+
+## Coverage
+
+Task statement → questions: 2.1 → 4 (q-2A-01, 04, 05, 06) · 2.2 → 3 (q-2B-02,
+03, 06) · 2.3 → 4 (q-2A-02, 03, 05, 06) · 2.4 → 3 (q-2B-01, 04, 05) · 2.5 → 6
+(q-2C-01 to 06).
+
+Scenario → questions: 1 Customer Support Resolution Agent × 2 · 2 Code
+Generation with Claude Code × 3 · 3 Multi-Agent Research System × 3 · 4
+Developer Productivity with Claude × 7 · 5 Claude Code for Continuous
+Integration × 2 · 6 Structured Data Extraction × 1.
+
+Per skill: 2 easy, 2 medium, 2 hard. "Select TWO" items with 5 options: 2A × 2,
+2B × 4, 2C × 2; single-answer items have 4 options.
+
+## Answer cues (from `node scripts/check-content.mjs`)
+
+Correct answer is the longest option in 5 of 18 (28%). Odd one out 0 of 18.
+Reason clause on 23% of right and 33% of wrong options (gap 10). Openers: "add"
+0/7 right, "read" 2/7, "use" 1/6, "glob" 1/5, "grep" 1/5 against 33% overall
+(all within 40 points).
+
+## Where the guide and the current docs differ
+
+| Topic | Guide | Current docs | How the items handle it |
+|---|---|---|---|
+| Forced tool use | `any` and `{"type": "tool", …}` guarantee a call (2.3). | The newest models (Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1, Mythos 5.1) reject both with a 400 error; keep `auto` and say in the prompt when the tool applies, or use strict tools / structured outputs. | Same as l-4B-01: l-2A-01 teaches the guide's options plus one line on today's behavior; example 3's why and q-2A-03's right-option why say what to do on those models; q-2A-03's stem says the model supports forcing. |
+| Splitting vs consolidating tools | Split generic tools into purpose-specific ones (2.1). | Also "Consolidate related operations into fewer tools" with an `action` parameter. | One line in l-2A-01; both remove look-alike tools. No question makes consolidation wrong. |
+| MCP scopes | Project (`.mcp.json`) and user (`~/.claude.json`, personal/experimental). | Three scopes; local is the default for `claude mcp add` (also in `~/.claude.json`, one project only). | l-2B-01 teaches the two and adds local in one line; q-2B-01 starts from `~/.claude.json`, true for both local and user scope. |
+| Tool discovery | All servers' tools discovered at connection and available at once (2.4). | Tool search (on by default) loads only names and server instructions at start. | One parenthetical line in l-2B-01; no question depends on it. |
+| Error flag spelling and fields | `isError`; `errorCategory`, `isRetryable` / `retriable`. | MCP: `isError` only (plus content); API `tool_result` and the Python SDK: `is_error`. `errorCategory` and `isRetryable` are not spec fields. | l-2B-01 names both spellings and presents the guide's fields as what goes in the error's text. |
+| Edit with non-unique text | Fall back to Read + Write. | Claude first supplies a longer `old_string` or sets `replace_all: true`; reads again before retrying. | l-2C-01 teaches the guide's fallback and names both lighter options; q-2C-03 is built so neither lighter option works. |
+| Glob and Grep availability | Built-in tools (scenario 4 lists them). | On macOS, Linux and WSL, Claude Code's default tool set leaves them out and searches with `find` / `grep` through Bash; `--tools`, `--allowedTools` or SDK options restore them. | One paragraph in l-2C-01; m-2C-01 starts Claude Code with `--tools` and tells learners what they'll see without it. |
+
+## Doubts for the reviewer
+
+1. **q-2B-05 option c (search as a tool).** Firmly a tool by the guide
+   ("tools for actions"), but MCP also has resource templates (URIs with
+   parameters). No option is a by-ID read, which a template could serve.
+2. **q-2B-01 and l-2B-01 example 2.** Both end with a committed `.mcp.json`
+   and `${…}` tokens. The situations differ (moving a personal server to the
+   team vs choosing community and custom servers), but the right moves overlap.
+3. **q-2A-05 and l-2A-01 example 2.** Both split tools by role. The question
+   fixes one overloaded agent and adds a description fix; the example designs a
+   pipeline from scratch with a constrained tool.
+4. **Error categories.** The guide's skill line lists `errorCategory` values
+   transient / validation / permission, and its knowledge line names business
+   errors as a fourth kind. No item writes `errorCategory: "business"`; the
+   business-rule items use `isRetryable: false` plus a customer-friendly
+   explanation and mention `retriable: false`.
+5. **q-2C-05 vs plainWords.** plainWords states the wrapper-module rule as a
+   principle (the guide's wording, paraphrased); q-2C-05 is the only worked
+   case. Same handling as q-3C-01 in D3.
+6. Missions m-2A-01, m-2B-01 and m-2C-01 were not run end to end here.

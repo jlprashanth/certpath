@@ -18,9 +18,9 @@
             "why": "The description now says what comes back, what input it takes and when to use the other tool, so \"why did it fail\" points to run results."
           },
           {
-            "title": "Architect: one agent with every tool, split by role",
-            "body": "Situation: an incident assistant has 21 tools from four MCP servers (logs, metrics, tickets, deploys). It often picks the wrong log tool, and once called `rollback_deploy` while it was only meant to summarize an incident.\n\nGood move: three roles with small tool sets. The investigator gets the log and metric tools. The writer gets `get_incident` and `post_summary`. Rollbacks stay with a person. The investigator's generic `run_query` (any SQL) becomes `get_error_counts(service, hours)`, which can only read.",
-            "why": "Each agent chooses among a few tools that fit its job, and the risky tool isn't there to misuse. The narrow query tool does the one thing the role needs."
+            "title": "Architect: tool sets for a new support pipeline",
+            "body": "Situation: an architect designs three agents for email support: intake, research and reply writer. The first draft gives all three the same 16 tools, including a generic `http_get` that can fetch any URL.\n\nGood move: intake gets `classify_email` and `get_customer`; research gets `search_kb` and `get_order_history`; the writer gets `draft_reply` and `send_reply`. Research's `http_get` becomes `get_kb_article(article_id)`, which can only load knowledge-base articles.",
+            "why": "Each agent chooses among a few tools that fit its job, and none holds tools it could misuse outside its role. The narrow tool does the one thing research needs, and nothing else."
           },
           {
             "title": "Developer: a pipeline step that must end in a tool call",
@@ -60,6 +60,36 @@
         ],
         "ruleOfThumb": "Errors say what happened and whether to retry; secrets live in variables, never in `.mcp.json`.",
         "commonTrap": "Treating \"nothing found\" as an error, or hiding a real failure as an empty result. Both make the agent act on something false: it retries a search that worked, or tells a customer they have no orders when the database was down."
+      }
+    },
+    {
+      "id": "l-2C-01",
+      "skillId": "2C",
+      "title": "Pick the right built-in tool",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Grep looks inside files; Glob looks at file names. Read and Write work on whole files, and Edit changes one exact spot. When that spot isn't unique, read the file and write it back whole.",
+        "plainWords": "Six built-in tools, six jobs:\n• Grep searches file contents for a pattern: a function name, an error message, an import. By default it returns the paths of matching files; it can also show the matching lines or a count, and narrow the search to files like `**/*.py`.\n• Glob finds files by name or path pattern, such as `**/*.test.tsx` or `src/**/*.sql`. It never looks inside files.\n• Read returns a file's contents with line numbers (a long file comes in pages).\n• Write creates a file, or replaces one with the full content you give it.\n• Edit replaces one exact piece of text (`old_string`) with new text (`new_string`). The old text must appear exactly once.\n• Bash runs commands: tests, builds, git.\n\nWhen Edit fails because its text appears more than once, the guide's fallback is Read + Write: load the whole file, make the change, and write the complete new version. Today's docs describe two lighter options first: a longer `old_string` with enough surrounding lines to be unique, or `replace_all: true` when every copy should change. Read + Write is the reliable route when neither fits.\n\nBuild understanding a step at a time. Reading every file up front fills the context with code you don't need. Start with Grep to find the entry points (a route, a command name, an error message), Read those files, then follow their imports one by one.\n\nWrapper modules hide names. If a module re-exports a function under another name, a Grep for the original name misses every caller that uses the new one. First list the names the wrapper exports, then Grep for each.\n\nToday in Claude Code: on macOS, Linux and WSL, the default tool set leaves out Glob and Grep, and Claude searches with `find` and `grep` through Bash instead. Naming Glob or Grep in `--tools` or `--allowedTools` (or the Agent SDK's options) brings them back. The exam treats them as standard built-in tools, so learn when each one fits.",
+        "examples": [
+          {
+            "title": "QA: which automated tests use the Pay now button?",
+            "body": "Situation: next sprint the checkout page's Pay now button gets a new ID. A QA engineer asks Claude which automated tests will need updating.\n\nGood move: Grep for the old ID, `pay-now-btn`, in files matching `tests/**/*.py`, with the matching lines shown. That lists every test and line to update. A Glob for `tests/**/*checkout*` would find only files with \"checkout\" in their names, and miss a refund test that also clicks the button.",
+            "why": "The question is about what's inside the tests, so it's a content search. File names say nothing about which buttons a test clicks."
+          },
+          {
+            "title": "Developer: an Edit that matches twice",
+            "body": "Situation: in `settings.yaml`, the line `retries: 3` appears under both `payments:` and `emails:`. Only payments should change to 5. Edit with `old_string` `retries: 3` fails: the text matches 2 times.\n\nGood move (the guide's): Read the file, change the payments value, and Write the whole file back. Today Claude Code usually tries a longer `old_string` first, which matches once:\n```yaml\npayments:\n  retries: 3\n```\n`replace_all: true` would be wrong here: it changes both.",
+            "why": "Edit needs one unique match. Read + Write always works because you control the complete new content; a longer unique snippet is the lighter fix when one exists."
+          },
+          {
+            "title": "Developer: when only running something will tell you",
+            "body": "Situation: a developer asks, \"Do the payment tests pass with the library version we actually have installed?\" `requirements.txt` says `payments-sdk>=2.1`, a range, not the installed version, and reading the tests can't say whether they pass.\n\nGood move: Bash, to run `pip show payments-sdk` and then the test command.",
+            "why": "Read and Grep tell you what files say. Bash tells you what happens when commands run: installed versions, test results, git history."
+          }
+        ],
+        "ruleOfThumb": "Inside files: Grep. File names: Glob. One unique spot: Edit. Not unique: Read, then Write the whole file.",
+        "commonTrap": "Reading every file \"to understand the codebase\" before searching. The context fills with code that doesn't matter, and the answer gets vaguer, not better. Grep for an entry point and follow the imports from there."
       }
     }
   ],
@@ -497,35 +527,41 @@
       "covers": [
         "2.4"
       ],
-      "stem": "Multi-Agent Research System. The document analysis subagent works with the company's report library through an MCP server. Before each task it calls `search_library` 15–20 times with broad queries just to learn which reports, years and topics exist, and only then starts the real analysis. What change best cuts these exploratory calls?",
-      "selectCount": 1,
+      "stem": "Multi-Agent Research System. You are designing an MCP server for the company's report library, which the document analysis subagent will use. Which TWO should the server expose as resources rather than as tools? (Select TWO.)",
+      "selectCount": 2,
       "options": [
         {
           "id": "a",
-          "text": "Expose the library's catalog (titles, years, topics) as an MCP resource, and keep `search_library` as a tool.",
+          "text": "A catalog of every report with its title, year and topic, as the agent's map of what exists.",
           "correct": true,
-          "why": "Correct. Resources are for content the agent should be able to see, such as a catalog; tools are for actions. With the catalog visible, the subagent doesn't have to discover it by searching."
+          "why": "Correct. A catalog is content the agent should be able to see before it acts. As a resource, it shows what exists without exploratory searches."
         },
         {
           "id": "b",
-          "text": "Add a `list_all_reports` tool to the server that returns the whole catalog, with titles, years and topics, in one call.",
-          "correct": false,
-          "why": "Closer, but a catalog is content, not an action, and as a tool the subagent still has to decide to call it. The guide's pattern exposes catalogs as resources."
+          "text": "The library's topic taxonomy: the fixed list of categories that reports are filed under.",
+          "correct": true,
+          "why": "Correct. The taxonomy is reference content that helps the agent plan its queries, not an action, so it fits a resource."
         },
         {
           "id": "c",
-          "text": "Paste the full catalog into the subagent's system prompt each time the system is deployed.",
+          "text": "Full-text search across all reports, since agents need to find reports by what they say.",
           "correct": false,
-          "why": "The catalog goes stale as reports are added, and every task carries the whole list in its context whether it needs it or not."
+          "why": "Search takes a query and does work each time it's called. It is an action, so it stays a tool."
         },
         {
           "id": "d",
-          "text": "Raise the subagent's turn limit so the exploration no longer crowds out the analysis.",
+          "text": "Requesting access to a restricted report on the user's behalf.",
           "correct": false,
-          "why": "It accepts the wasted calls instead of removing them."
+          "why": "Requesting access changes something for the user. Actions are tools."
+        },
+        {
+          "id": "e",
+          "text": "Producing a summary of a chosen report at a length the agent asks for.",
+          "correct": false,
+          "why": "A summary made to order is work done on demand, so it belongs in a tool."
         }
       ],
-      "takeaway": "Expose content catalogs as MCP resources so agents can see what exists without exploratory tool calls; keep tools for actions.",
+      "takeaway": "Expose content catalogs, such as report lists and taxonomies, as MCP resources; keep actions, such as search or access requests, as tools.",
       "difficulty": 3,
       "source": "Integrate MCP servers into Claude Code and agent workflows (2.4)",
       "reviewed": false
@@ -575,6 +611,258 @@
       "difficulty": 3,
       "source": "Implement structured error responses for MCP tools (2.2)",
       "reviewed": false
+    },
+    {
+      "id": "q-2C-01",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks: \"List every database migration file in this repo.\" Migration files are named like `0042_add_index.sql` and sit in `migrations/` folders inside several services. Which tool call fits best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Glob with the pattern `**/migrations/*.sql`.",
+          "correct": true,
+          "why": "Correct. The request is about file names and locations, which is what Glob matches. It never needs to open a file."
+        },
+        {
+          "id": "b",
+          "text": "Grep for the word `migration` across the whole repository.",
+          "correct": false,
+          "why": "Grep searches contents, so it lists code and docs that mention migrations, and misses migration files that never use the word."
+        },
+        {
+          "id": "c",
+          "text": "Read the `migrations` folder to get the list of files in it.",
+          "correct": false,
+          "why": "Read opens files, not folders, and there are migration folders in several services."
+        },
+        {
+          "id": "d",
+          "text": "Grep for `CREATE TABLE`, with the output limited to file names.",
+          "correct": false,
+          "why": "That finds files whose contents create tables, test fixtures included, and misses migrations that only alter or drop tables."
+        }
+      ],
+      "takeaway": "Finding files by name or path pattern is Glob's job; Grep searches what's inside files.",
+      "difficulty": 1,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-02",
+      "skillId": "2C",
+      "scenario": 2,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Code Generation with Claude Code. Users report the message \"Your session has expired, please sign in again\" at odd times. A developer asks Claude Code to find where the app raises it, in a codebase of about 3,000 files. Which tool should it start with?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grep for a distinctive part of the message, such as `session has expired`.",
+          "correct": true,
+          "why": "Correct. Finding where a piece of text appears inside files is a content search, which is Grep's job."
+        },
+        {
+          "id": "b",
+          "text": "Glob for files with `session` or `auth` in their names, and Read each match.",
+          "correct": false,
+          "why": "File names are a guess. The message could be raised in a file with neither word in its name, and reading every match uses up context."
+        },
+        {
+          "id": "c",
+          "text": "Read the main entry file and follow its imports until the message turns up.",
+          "correct": false,
+          "why": "Following imports is how you trace a flow, not how you find one string. It could take dozens of reads to reach the right file."
+        },
+        {
+          "id": "d",
+          "text": "Use Bash to run the app and let a session expire to watch the message appear.",
+          "correct": false,
+          "why": "That shows the message, not where the code raises it."
+        }
+      ],
+      "takeaway": "To find where text such as an error message appears in code, start with Grep.",
+      "difficulty": 1,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-03",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. A test fixture file holds three identical customer records, one after another. The agent must set `\"status\": \"inactive\"` on the second record only. Its Edit call fails because the text to replace appears three times, and the lines around each record are identical too. What should it do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the whole file and Write back the complete new version, with only the second record changed.",
+          "correct": true,
+          "why": "Correct. When Edit can't find a unique anchor, Read + Write is the reliable fallback: you control the complete new content. (A longer `old_string` usually helps, but here the surrounding lines repeat as well.)"
+        },
+        {
+          "id": "b",
+          "text": "Run the Edit with `replace_all: true` so the change applies wherever the text matches.",
+          "correct": false,
+          "why": "It would mark all three records inactive. `replace_all` is for when every copy should change."
+        },
+        {
+          "id": "c",
+          "text": "Use Bash with `sed` to replace the first match of the record's status line.",
+          "correct": false,
+          "why": "The first match belongs to the first record, not the second, so the wrong customer changes."
+        },
+        {
+          "id": "d",
+          "text": "Shorten `old_string` to just the status line, which is shorter and easier to match.",
+          "correct": false,
+          "why": "A shorter snippet matches even more places. Uniqueness needs more context, not less."
+        }
+      ],
+      "takeaway": "When Edit's target text isn't unique, Read the file and Write the full new content.",
+      "difficulty": 3,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-04",
+      "skillId": "2C",
+      "scenario": 4,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Developer Productivity with Claude. An engineer asks how a refund request travels through an unfamiliar service of about 2,000 files. The agent starts by reading every file under `src/`, fills its context halfway through, and gives a vague answer. Which TWO changes to its approach fit best? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start with Grep for the refund route or handler name, since that shows where requests enter.",
+          "correct": true,
+          "why": "Correct. A content search finds the entry points quickly, without reading anything else."
+        },
+        {
+          "id": "b",
+          "text": "Read the entry-point file and follow its imports one at a time, reading only what the flow touches.",
+          "correct": true,
+          "why": "Correct. Following imports from the entry point builds understanding step by step and keeps the context for code the flow actually uses."
+        },
+        {
+          "id": "c",
+          "text": "Glob `src/**/*` to list the files, and Read them in alphabetical order until the flow becomes clear.",
+          "correct": false,
+          "why": "Alphabetical order has nothing to do with the flow, so the agent reads many unrelated files first."
+        },
+        {
+          "id": "d",
+          "text": "Read the 20 largest files first, as the core logic usually lives there.",
+          "correct": false,
+          "why": "Size is a weak hint. A refund flow often passes through small handlers and helpers that this skips."
+        },
+        {
+          "id": "e",
+          "text": "Use Bash to join all files into one and Read it in a single call to save turns.",
+          "correct": false,
+          "why": "It's the same overload in one piece: the context fills with code that has nothing to do with refunds, and a file that big is read in pages anyway."
+        }
+      ],
+      "takeaway": "Explore code incrementally: Grep for entry points, then Read and follow imports, instead of reading everything up front.",
+      "difficulty": 3,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-05",
+      "skillId": "2C",
+      "scenario": 5,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Claude Code for Continuous Integration. A CI job must flag every use of the deprecated function `legacy_hash` before it is removed. It Greps for `legacy_hash` and finds 6 uses. After the removal, 9 more call sites break: `crypto/compat.py` re-exports it as `digest_v1`, and `common/helpers.py` imports it as `old_digest`. How should the job find uses next time?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect every name `legacy_hash` is exported or imported under, and Grep for each of those names.",
+          "correct": true,
+          "why": "Correct. A text search finds only the spelling it's given. Listing the aliases first makes the search complete."
+        },
+        {
+          "id": "b",
+          "text": "Grep for `hash` across the repository to catch every variant of the name.",
+          "correct": false,
+          "why": "That matches hundreds of unrelated lines, and `digest_v1` doesn't contain \"hash\" at all."
+        },
+        {
+          "id": "c",
+          "text": "Glob for files with `compat` or `helpers` in their names, and flag every function in them.",
+          "correct": false,
+          "why": "File names don't tell you which functions are aliases, and flagging everything in those files adds noise."
+        },
+        {
+          "id": "d",
+          "text": "Read every Python file in the repository and list each call that looks like hashing.",
+          "correct": false,
+          "why": "It costs far more than a few targeted searches, and it relies on judgment where an exact list of names is possible."
+        }
+      ],
+      "takeaway": "To trace a function through wrapper modules, list every name it's exported under, then Grep for each name.",
+      "difficulty": 2,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
+    },
+    {
+      "id": "q-2C-06",
+      "skillId": "2C",
+      "scenario": 2,
+      "covers": [
+        "2.5"
+      ],
+      "stem": "Code Generation with Claude Code. A developer reviews the tools Claude Code used during a refactor. Which TWO tool choices were right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write, to create `docs/CHANGELOG.md`, a file that didn't exist yet.",
+          "correct": true,
+          "why": "Correct. Write creates a new file with the full content given."
+        },
+        {
+          "id": "b",
+          "text": "Edit, to change `MAX_RETRIES` from 3 to 5 on the one line in `config.py` that defines it.",
+          "correct": true,
+          "why": "Correct. A targeted change to text that appears once is exactly what Edit is for."
+        },
+        {
+          "id": "c",
+          "text": "Glob, to find the files that import `billing.tax`.",
+          "correct": false,
+          "why": "Imports are inside files. Finding them is a content search, which is Grep's job."
+        },
+        {
+          "id": "d",
+          "text": "Read and Write, to change one line in a 3,000-line file even though that line appears only once.",
+          "correct": false,
+          "why": "Edit fits a targeted change; rewriting the whole file risks changing other lines by accident. Read + Write is the fallback for when Edit can't find a unique match."
+        },
+        {
+          "id": "e",
+          "text": "Grep for `.md`, to list the Markdown files under `docs/`.",
+          "correct": false,
+          "why": "Grep would find lines that mention \".md\" inside files. Listing files by extension is Glob's job: `docs/**/*.md`."
+        }
+      ],
+      "takeaway": "Write creates files, Edit changes one unique spot, Grep searches contents and Glob matches file names.",
+      "difficulty": 2,
+      "source": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively (2.5)",
+      "reviewed": false
     }
   ],
   "missions": [
@@ -622,6 +910,28 @@
         "I know which scope writes to `.mcp.json` and which writes to `~/.claude.json`"
       ],
       "safetyNote": "Work in a new, empty practice folder with made-up data and a made-up token. The only server here is the reference file-system server limited to that folder; don't connect a real MCP server to a real account, and remove the user-scope server when you finish.",
+      "reviewed": false
+    },
+    {
+      "id": "m-2C-01",
+      "skillId": "2C",
+      "title": "Watch which built-in tool Claude picks",
+      "goal": "Predict which built-in tool fits each task in a tiny made-up project, then check what Claude uses, including what happens when Edit's target text isn't unique.",
+      "steps": [
+        "Pick your path. Claude Code path (Pro plan): steps 2–5. Path A (optional, needs an API key): run the same requests through the Agent SDK with the `tools` option set to Read, Write, Edit, Bash, Grep and Glob. Path B, no key: read the Edit, Glob, Grep, Read and Write sections of \"Tools reference\" on code.claude.com and predict. Paper: steps 2 and 6 in a notebook.",
+        "Make a new, empty practice folder with three made-up files:\n• `app/orders.py` with a function `place_order()` that contains `raise ValueError(\"Card declined\")`\n• `app/__init__.py` with the line `from .orders import place_order as submit_order`\n• `config.yaml` with two sections, `payments:` and `emails:`, each holding the line `  timeout: 30`\nWrite down which tool you expect for each request in steps 3–5.",
+        "Start Claude Code in the folder with `claude --tools \"Read,Write,Edit,Bash,Grep,Glob\"` and ask, one at a time: \"List every .py file\", \"Where is 'Card declined' raised?\", \"Find every caller of place_order, including aliases\". Press `Ctrl+O` to see each tool call. (Without `--tools`, on macOS or Linux you may see Bash `find` and `grep` instead: that is today's default.)",
+        "Ask: \"Change the payments timeout to 60 and leave the emails timeout alone.\" In the transcript, see how the Edit call pins down the right line: a longer `old_string` that includes `payments:`, or a Read followed by a Write. Then ask for both timeouts to become 45, and see whether it uses `replace_all`.",
+        "Ask: \"Create NOTES.md with one line: practice done.\" and check that it uses Write.",
+        "Check: listing .py files is Glob (names); finding \"Card declined\" is Grep (contents); the callers need two searches, `place_order` and its alias `submit_order`. A bare `timeout: 30` matches twice, so Edit needs more context, or Read + Write, the guide's fallback. Creating a file is Write."
+      ],
+      "checklist": [
+        "I predicted a tool for each request before watching",
+        "I can explain why Edit's `old_string` must match exactly once",
+        "I found the alias by listing exported names before searching",
+        "I can say when to use Grep and when to use Glob"
+      ],
+      "safetyNote": "Use only the made-up files above, in a new, empty practice folder. Don't point Claude Code at real code or real data for this mission. On Path A, keep your API key out of files and cap the run with `max_turns`.",
       "reviewed": false
     }
   ]
