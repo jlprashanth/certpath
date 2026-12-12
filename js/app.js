@@ -32,6 +32,8 @@ const topTitle = document.getElementById('topbar-title');
 const tabbar = document.getElementById('tabbar');
 let renderToken = 0;
 let firstRender = true;
+let pendingUpdate = null; // apply() for a ready service-worker update, or null
+let inFocusMode = false; // true while the current screen is a lesson, question or review
 
 function match(path) {
   for (const r of ROUTES) {
@@ -73,7 +75,9 @@ async function render() {
   topTitle.textContent = t('appName');
 
   // Bottom tabs: hidden while answering questions to keep the screen calm.
-  document.body.classList.toggle('focus-mode', Boolean(view.focusMode));
+  inFocusMode = Boolean(view.focusMode);
+  document.body.classList.toggle('focus-mode', inFocusMode);
+  syncUpdateBanner();
   const tab = found?.route.tab;
   for (const a of tabbar.querySelectorAll('a')) {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
@@ -107,6 +111,16 @@ function buildChrome() {
   })));
 }
 
+// The update banner stays out of the way while the user is answering (it would
+// cover Submit / Next, and tapping it reloads the app). It appears on the next
+// normal screen, with extra bottom padding so it never covers content.
+function syncUpdateBanner() {
+  const banner = document.getElementById('update-banner');
+  const visible = Boolean(pendingUpdate) && !inFocusMode;
+  banner.hidden = !visible;
+  document.body.classList.toggle('has-update-banner', visible);
+}
+
 function showUpdateBanner(apply) {
   const banner = document.getElementById('update-banner');
   const btn = banner.querySelector('button');
@@ -117,7 +131,8 @@ function showUpdateBanner(apply) {
     btn.disabled = true;
     apply();
   };
-  banner.hidden = false;
+  pendingUpdate = apply;
+  syncUpdateBanner();
 }
 
 function start() {

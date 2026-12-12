@@ -194,7 +194,8 @@ main {
   box-shadow: 0 6px 24px rgb(0 0 0 / 20%);
   border-radius: var(--radius);
 }
-.focus-mode .update-banner { bottom: calc(var(--safe-bottom) + 12px); }
+/* Extra room at the bottom of the page while the banner is showing (it can wrap to two lines). */
+.has-update-banner main { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 32px + 96px); }
 
 .toast {
   position: fixed;
