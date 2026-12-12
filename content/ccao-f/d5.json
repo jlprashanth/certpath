@@ -1,7 +1,1137 @@
 {
   "schemaVersion": 1,
   "domainId": "d5",
-  "lessons": [],
-  "questions": [],
-  "missions": []
+  "lessons": [
+    {
+      "id": "l-5.1-01",
+      "skillId": "5.1",
+      "title": "Instruction, knowledge or Skill?",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Setting up a Project is like setting up a desk for a new hire: a note on how to work (instructions), a shelf of reference files (knowledge), and a playbook they can take anywhere (a Skill). Put each thing where it does its job, and give unrelated work its own desk.",
+        "plainWords": "For each requirement in a Project, ask what kind of thing it is:\n• Instructions: how Claude should behave in every chat in this Project. The audience, the tone, the format, the rules, and what to do when something is missing. Short, and always on.\n• Knowledge: reference material Claude draws facts from, such as the policy, the price list, the glossary or the approved template. Give files clear names.\n• Skill: a procedure or format that should run the same way wherever the task comes up, for you and for anyone you share it with. A Skill loads when a request matches what it's for, so it suits a task that comes up in several Projects, or only now and then in this one. It can carry a script too, and needs code execution turned on.\n• This time's data and ask: neither of these. They go in the request.\n\nMemory has a scope too. Each Project keeps its own memory. In a Project, Claude uses that Project's memory plus your memory from chats outside Projects, but not other Projects' memory. If a Project's work should stay fully apart, turn off \"Use account memory\" in the Project's memory settings. For one chat that shouldn't shape the Project, such as a what-if, turn Memory off in the + menu before your first message. Incognito chats aren't available inside Projects.\n\nKeep unrelated work apart. If two jobs have different audiences, rules or sources, give each its own Project. Otherwise the instructions fill up with \"if this, then that\", and Claude may mix up which files and rules apply.\n\nThis describes classic Projects. A newer version of Projects (in beta) works differently, and menus vary between versions of claude.ai.",
+        "examples": [
+          {
+            "title": "QA: a Project for writing test cases",
+            "body": "Situation: a QA lead sets up a Project to turn user stories for the online checkout into test cases. The team writes test cases for three other products too, in their own Projects, and wants the same table everywhere.\n\nGood move:\n• Instructions: \"Readers are manual testers. If a story doesn't say what should happen, list it under Questions for the product owner instead of guessing.\"\n• Knowledge: the checkout business rules, named \"Checkout rules – v3, current\".\n• Skill: the test-case table (ID, steps, expected result, priority) and how to fill it in, shared with the team.",
+            "why": "Each piece sits where it does its job. The rules Claude needs as facts are in knowledge, this product's behavior is in the instructions, and the table every product uses lives once, in a Skill, instead of being copied into four Projects."
+          },
+          {
+            "title": "HR: two jobs, two Projects",
+            "body": "Situation: an HR advisor uses one Project for job ads and for replies to employee grievances. The ads start to sound stiff and cautious, and a grievance reply picks up upbeat recruiting phrases.\n\nGood move: split it. \"Job ads\" gets the employer brand guide and a lively tone. \"Employee relations replies\" gets the grievance policy and a formal tone, with \"Use account memory\" turned off so the case details stay in that Project.",
+            "why": "The two jobs have different readers, rules and sources. Separate Projects stop instructions and files from one job bleeding into the other."
+          },
+          {
+            "title": "Operations: a what-if that shouldn't stick",
+            "body": "Situation: an operations planner keeps the weekly delivery schedule in a Project, with memory on. They want to explore a made-up case, \"what if the north depot closes for a month?\", without the Project treating it as fact later.\n\nGood move: start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
+            "why": "That chat doesn't use or add to the Project's memory, so the pretend closure won't turn up in next week's schedule. An incognito chat isn't an option inside a Project."
+          }
+        ],
+        "ruleOfThumb": "How Claude should act: instructions. What Claude should know: knowledge. A procedure to run the same way anywhere: a Skill. This time's data: the request. One Project per workstream.",
+        "commonTrap": "Putting everything in the instructions: the full policy, the price list and the report procedure. The instructions get long and start to contradict each other, facts are harder to update, and the procedure can't be reused elsewhere. The other trap is one big Project for unrelated work, where one job's rules and files leak into the other."
+      }
+    },
+    {
+      "id": "l-5.2-01",
+      "skillId": "5.2",
+      "title": "A fixed copy or the live source?",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "An uploaded file is a photocopy: fixed, approved, and the same for everyone until you replace it. A connector is a window onto the live source: always current, but it shows the drafts too, and each person sees only what their own account can open.",
+        "plainWords": "There are two ways to give Claude your sources.\n• Upload a file to a chat or to a Project's knowledge. Claude works from that copy. It doesn't change when the original changes. That's what you want for an approved version, and a problem when the source keeps moving. In a shared Project, everyone gets the same file.\n• Connect the source, such as Google Drive or Gmail. With the connector turned on in a chat, Claude reads the current version when you ask. But it reads whatever is there, drafts and old versions included, and it reaches only what the person using it can open. Each person connects their own account.\n\nAsk one question: do I need the approved version, or the latest one? A signed policy or this quarter's approved price list: upload it. A tracker updated every day, or this week's emails: connect it.\n\nCurate uploads:\n• One current version of each document. Remove the old one when you add the new one.\n• Names that say what it is and which version: \"Travel policy – approved Nov 2026\", not \"policy_final2.pdf\".\n• Nothing out of date or off-topic. Every extra file is one more thing Claude can quote by mistake.\n\nKeep connected sources clean:\n• Point Claude at the exact file or folder, or for email the senders, a label, and a date range.\n• Keep drafts and old versions out of the folder Claude reads, or name them clearly.\n• Check that everyone who runs the workflow can open the source with their own account.\n\nIn some versions of claude.ai you can also add Drive files to a private Project's knowledge, where they refresh from Drive from time to time. Menus and options vary, so check what your version does before relying on it.",
+        "examples": [
+          {
+            "title": "QA: test cases for features that were cut",
+            "body": "Situation: a test lead has Claude write test cases from the requirements in the team's Drive folder, with the Drive connector on. The folder holds the approved spec and two older drafts, and some test cases cover features that were cut.\n\nGood move: for this release, upload the approved spec, named \"Checkout spec – approved v4\", to the Project's knowledge. Move the drafts to an archive folder so later connector searches don't find them.",
+            "why": "The connector reads whatever is in the folder, drafts included. A fixed approved copy, and a cleaner folder, mean the tests cover only what will ship."
+          },
+          {
+            "title": "Operations: a stock sheet that changes daily",
+            "body": "Situation: a warehouse supervisor uploaded the stock sheet to a Project on Monday. By Thursday, Claude's reorder suggestions still use Monday's levels.\n\nGood move: read the live stock sheet through the Google Drive connector in each chat, and remove the uploaded copy. Keep the reorder rules, which rarely change, as an uploaded file.",
+            "why": "Stock levels change every day, so the live version is the one that matters. The rules are approved and stable, so a fixed copy suits them."
+          },
+          {
+            "title": "Marketing: cutting the noise from Gmail",
+            "body": "Before: with Gmail on, \"Summarize the feedback on the spring campaign.\" The summary mixes in newsletters, out-of-office replies and last year's campaign.\n\nAfter: \"Summarize feedback on the spring campaign from emails sent by the agency or the regional managers since March 1, with 'spring campaign' in the subject.\"",
+            "why": "Claude searches the inbox the way the request points it. Senders, subject words and dates keep out everything that isn't feedback on this campaign."
+          }
+        ],
+        "ruleOfThumb": "Need the approved version? Upload it. Need the latest? Connect it. Either way: one current version, clear names, nothing stale, and nothing Claude shouldn't quote.",
+        "commonTrap": "Assuming a connector is always better because it's live. Live also means drafts, half-finished edits and everything else in the folder or inbox, and it depends on each person's access. The opposite trap is uploading a fast-changing file once and forgetting it's a snapshot."
+      }
+    },
+    {
+      "id": "l-5.3-01",
+      "skillId": "5.3",
+      "title": "House rules once, today's order each time",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "Standing instructions are the house rules; each request is today's order. Write the house rules once, including what to do when something is missing, and keep each request to what's new this time.",
+        "plainWords": "Project instructions apply to every chat in the Project. Put in them what stays the same every time:\n• Audience: who reads the result.\n• Format: sections, length, layout.\n• Definitions: what your terms mean, such as \"on time means delivered by the promised date\".\n• Constraints: what Claude must or must not do, such as \"use only the policy in the knowledge\" or \"no prices\".\n• Missing information: what to do when something isn't there, such as \"write [TO CONFIRM] instead of guessing\".\n\nPut in each request only what changes: this time's data and this time's ask. A one-off detail in the standing instructions, like this week's offer, keeps applying long after it's over.\n\nThink ahead about the odd cases. Before others rely on a setup, list the unusual inputs it will meet: an empty section, two facts that disagree, a question outside the Project's purpose, a missing number. Decide each one and write it down in a line. That's what keeps results uniform when the input isn't typical.\n\nKeep instructions short and consistent. When something goes wrong, it's tempting to add one more line. Over time, lines start to contradict each other (\"one page at most\" and \"include the full background\"), and Claude has to guess which wins. Reread them now and then: settle conflicts, remove repeats, and move long reference text into knowledge and a repeated procedure into a Skill.\n\nOther persistent instructions apply too:\n• Your own instructions in Settings (called personal preferences in some versions) apply to all your chats, Projects included. Use them for how you like to work in general, not for one workflow's rules. Colleagues in a shared Project don't have yours.\n• Memory adds background from past chats.\n• A Skill applies when a task matches it.",
+        "examples": [
+          {
+            "title": "QA: bug reports when the steps are missing",
+            "body": "Situation: testers paste rough notes into a Project to get bug reports. When the notes don't say how to reproduce the bug, Claude fills in steps that sound right.\n\nGood move: add to the standing instructions: \"If the notes don't give steps to reproduce, write 'Steps: not provided – ask the tester'. Never invent steps. Severity uses our four levels: Blocker, Major, Minor, Cosmetic.\" Each request is just the notes.",
+            "why": "The missing-information rule and the severity definitions are the same every time, so they belong in the instructions. Developers stop chasing steps nobody took."
+          },
+          {
+            "title": "HR: an edge case decided in advance",
+            "body": "Situation: an HR team's Project answers managers' policy questions from the handbook. Some questions are about contractors, whom the handbook doesn't cover, and Claude answers as if they were employees.\n\nGood move: add one line: \"If a question is about contractors, interns or anyone else the handbook doesn't cover, say so and refer the manager to HR. Don't apply employee rules.\"",
+            "why": "Deciding the odd case once means every manager gets the same, safe answer, instead of a confident one that the policy doesn't support."
+          },
+          {
+            "title": "Project management: instructions that grew",
+            "body": "Situation: a project office's status-report Project has 40 lines of instructions, added one fix at a time. They include \"one page at most\" and \"describe every risk in full\". Reports swing between one page and four.\n\nGood move: rewrite them as a short set: audience, format, definitions and the missing-information rule. Settle the clash (\"one page; list every risk, with detail only for red ones\") and move the six-page risk method into knowledge.",
+            "why": "One clear rule per point leaves Claude nothing to guess, so reports come out the same length and shape each week."
+          }
+        ],
+        "ruleOfThumb": "Same every time: standing instructions. New this time: the request. Odd cases: decide them in advance. Conflicts: settle them, don't stack them.",
+        "commonTrap": "Fixing each odd result by adding another line to the instructions. They grow, start to contradict each other, and results get less predictable. The other trap is putting this week's data or a one-off ask into the standing instructions, where it keeps applying to every later chat."
+      }
+    },
+    {
+      "id": "l-5.4-01",
+      "skillId": "5.4",
+      "title": "When a good setup drifts, find the layer",
+      "estimatedMinutes": 3,
+      "reviewed": false,
+      "sections": {
+        "inShort": "When a setup that used to work starts going wrong, something in it changed. Check the layers the way a mechanic checks a car, one part at a time, and fix the part that changed. A different model won't fix a stale file.",
+        "plainWords": "A configured workflow has layers, and any of them can change without anyone noticing. Each leaves a typical sign:\n• Instructions: someone edited them, or added a line that clashes with an older one. Sign: everyone's results changed in the same way, from about the same date.\n• Knowledge freshness: a file is out of date, or an old and a new version sit side by side. Sign: outdated facts, figures or names.\n• Skill version: whoever owns a shared Skill updated it, and everyone who uses it gets the new version. Sign: a format or procedure changed for everyone at once, with no edit in the Project.\n• Accumulated memory: Claude picked up something from past chats that doesn't belong here, such as a one-off exception. Sign: details nobody gave it in this chat, often for one person only.\n• Connector access: a connection needs reconnecting, a file moved, or someone's account can't open the source. Sign: live data missing, usually for one person.\n\nThree questions narrow it down: When did it start? What do the bad results have in common? Is it everyone, or one person? Match the sign to the layer, fix that layer, and test with an input where you already know the right answer. Two different signs can mean two layers to fix.\n\nA different model or a higher effort level helps with harder reasoning. It doesn't fix a stale file, clashing instructions or the wrong memory. It's tempting because it's quick, but it leaves the cause in place.\n\nTo catch drift early: put dates in file names, keep a short note of changes to the setup, look over memory now and then, and keep one test input with a known answer to try after each change.",
+        "examples": [
+          {
+            "title": "QA: test summaries that changed overnight",
+            "body": "Situation: on Tuesday, every tester's weekly test summary came out with a new section order, and the count of blocked tests was gone. Nobody edited the team's Project.\n\nGood move: ask the owner of the shared test-summary Skill whether it changed. It was updated on Monday. The owner restores the blocked count, and the lead tries it on last week's test results, comparing the summary with the one already sent.",
+            "why": "A change for everyone at once, with the Project untouched, points to a shared layer like the Skill. Trying it on a week with a known summary shows when it's fixed."
+          },
+          {
+            "title": "Operations: one person's report is missing data",
+            "body": "Situation: a logistics coordinator's daily report suddenly leaves out the carrier delays from a shared tracking sheet. A colleague running the same Project still gets them.\n\nGood move: check the coordinator's Google Drive connector. It shows Reconnect. After reconnecting, they confirm the sheet opens and the delays are back.",
+            "why": "One person affected, and the missing part comes from a live source: that points to their connector or their access, not to the shared setup."
+          },
+          {
+            "title": "Education: an exception that became the rule",
+            "body": "Situation: a school's admissions Project has started offering families extra time to apply. Weeks ago, the officer gave one family an extension in a chat, and nothing else has changed.\n\nGood move: review what Claude remembers for that Project, delete the entry about the extension, and check that the instructions state the deadline rule.",
+            "why": "Memory carried a one-off decision into later chats. The instructions and the knowledge were fine, so changing them would not have helped."
+          }
+        ],
+        "ruleOfThumb": "Old facts: knowledge. Everyone changed at once: instructions or a Skill. Details nobody gave it: memory. One person missing live data: their connector. Fix that layer, then test with a known answer.",
+        "commonTrap": "Reaching for a different model or higher effort, or rebuilding the whole setup, the moment results drift. Neither finds the cause. Find what changed first, and change one layer at a time so you can see what fixed it."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-5.1-01",
+      "skillId": "5.1",
+      "stem": "A school office sets up a Project to draft replies to parents' emails. Its knowledge already holds the term calendar and the school's policies. The office manager wants every reply written in plain, friendly language, in short paragraphs, and signed \"Riverside School Office\". Where should this requirement go?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In the Project's instructions, since those apply to every chat in the Project.",
+          "correct": true,
+          "why": "Correct. Tone, format and sign-off are about how Claude should behave every time, which is what Project instructions are for."
+        },
+        {
+          "id": "b",
+          "text": "In a Skill, so the reply style loads whenever someone asks for a parent email.",
+          "correct": false,
+          "why": "A Skill suits a procedure reused in many places or needed only now and then. This is how one Project should always behave, so the instructions are the simpler, always-on home."
+        },
+        {
+          "id": "c",
+          "text": "In the Project's knowledge, as a sample reply for Claude to copy the style from.",
+          "correct": false,
+          "why": "A sample can help with tone, but knowledge is reference material, not a rule. Claude may copy the sample's content, and the sign-off and paragraph length aren't stated anywhere."
+        },
+        {
+          "id": "d",
+          "text": "In the office manager's own instructions in Settings, because they set up the Project.",
+          "correct": false,
+          "why": "Those apply to all of the manager's own chats, including unrelated ones, and anyone else using the Project wouldn't get them."
+        }
+      ],
+      "takeaway": "How Claude should behave in every chat of a Project (audience, tone, format, sign-off) goes in the Project's instructions.",
+      "difficulty": 1,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-02",
+      "skillId": "5.1",
+      "stem": "A communications manager uses one Project for two jobs: the monthly staff newsletter and statements to the press. Its instructions now hold rules for both, and its knowledge holds old newsletters alongside the media guidelines. Newsletter items have started to sound like legal statements, and a press statement included an in-joke from the newsletter. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the work into two Projects, so each has only its own instructions and knowledge.",
+          "correct": true,
+          "why": "Correct. The jobs have different readers, rules and sources. Separate Projects mean each chat loads only what belongs to its job."
+        },
+        {
+          "id": "b",
+          "text": "Add a line to the instructions: \"Never mix the style of newsletters and press statements.\"",
+          "correct": false,
+          "why": "Claude would still have both sets of rules and files in every chat. One more line doesn't separate them, and it makes the instructions longer."
+        },
+        {
+          "id": "c",
+          "text": "Start each chat by saying which job it's for, so Claude applies the right set of rules.",
+          "correct": false,
+          "why": "This helps a little, but both jobs' instructions and files still load in every chat, and anyone who forgets to say it gets the mix."
+        },
+        {
+          "id": "d",
+          "text": "Remove the old newsletters from the knowledge, since they are where the in-jokes come from.",
+          "correct": false,
+          "why": "That treats one symptom. The newsletter still needs its examples, and the two jobs' instructions still clash in one place."
+        }
+      ],
+      "takeaway": "Unrelated workstreams with different audiences, rules and sources each get their own Project.",
+      "difficulty": 1,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-03",
+      "skillId": "5.1",
+      "stem": "A marketing team is configuring a Project for this quarter's product launch emails and has listed five requirements, each with a proposed place in the setup. Which TWO placements are right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The approved product fact sheet for the launch goes in the Project's knowledge.",
+          "correct": true,
+          "why": "Correct. It's reference material Claude should draw facts from in every launch email."
+        },
+        {
+          "id": "b",
+          "text": "\"If a price or date isn't in the fact sheet, write [CHECK] so someone confirms it\" goes in the instructions.",
+          "correct": true,
+          "why": "Correct. A rule for what to do when information is missing applies every time, so it belongs in the standing instructions."
+        },
+        {
+          "id": "c",
+          "text": "The company-wide email layout, which every department uses in its own Projects, goes in this Project's instructions.",
+          "correct": false,
+          "why": "A format used the same way across many Projects fits a Skill, which loads wherever the task comes up. Copying it into each Project's instructions leaves many copies to keep in step."
+        },
+        {
+          "id": "d",
+          "text": "Last week's open and click rates go in the instructions, so Claude always takes them into account.",
+          "correct": false,
+          "why": "These figures change every week. This time's data belongs in the request; standing instructions hold what stays the same."
+        },
+        {
+          "id": "e",
+          "text": "The list of banned words goes into memory, by telling Claude once in a chat to remember it.",
+          "correct": false,
+          "why": "Memory is background picked up from chats, not a dependable rule list. Banned words need to be written down in the instructions or the knowledge."
+        }
+      ],
+      "takeaway": "Facts to draw on go in knowledge, always-on rules in instructions, procedures reused across Projects in a Skill, and this week's data in the request.",
+      "difficulty": 2,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-04",
+      "skillId": "5.1",
+      "stem": "An HR business partner keeps next year's workforce plan in a Project, with memory on. Before a leadership offsite, they want to explore a scenario in which the Denver office closes, without the Project treating the closure as part of the plan in later chats. What should they do?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
+          "correct": true,
+          "why": "Correct. A Project chat started with memory off doesn't use or add to the Project's memory, so the scenario stays in that one chat."
+        },
+        {
+          "id": "b",
+          "text": "Open an incognito chat in the Project, as it keeps the scenario out of both memory and chat history.",
+          "correct": false,
+          "why": "Incognito chats work only outside Projects. Inside the Project, turning memory off for the one chat does this job."
+        },
+        {
+          "id": "c",
+          "text": "Explore the scenario in a normal Project chat, then delete that chat once the offsite is over.",
+          "correct": false,
+          "why": "Deleting a chat doesn't remove memory that was already saved from it, so the closure could still turn up later."
+        },
+        {
+          "id": "d",
+          "text": "Turn off \"Use account memory\" in the Project's settings before starting on the scenario.",
+          "correct": false,
+          "why": "That stops the Project from using your memory from chats outside it. The scenario chat would still add to the Project's own memory."
+        }
+      ],
+      "takeaway": "To keep one chat from shaping a Project's memory, turn memory off for that chat before the first message; incognito isn't available inside Projects.",
+      "difficulty": 2,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-05",
+      "skillId": "5.1",
+      "stem": "An education program manager runs two workstreams: grant applications to outside funders, and training materials for the district's own teachers. Both draw on the same strategic plan and literacy data, but they have different audiences, tone and rules. A colleague suggests one Project for both, since the sources overlap. What is the best setup?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Two Projects, each with its own instructions, and the shared plan and data added to both.",
+          "correct": true,
+          "why": "Correct. Shared sources don't make two workstreams the same. Separate Projects keep each audience's rules apart; the cost is updating the plan and data in two places when they change."
+        },
+        {
+          "id": "b",
+          "text": "One Project holding the shared files, with instructions that say which rules apply to grants and which to training.",
+          "correct": false,
+          "why": "Both sets of rules load in every chat, and Claude has to work out which applies each time, so the two can blur."
+        },
+        {
+          "id": "c",
+          "text": "One Project for the shared files, with separate chats for grants and for training to keep them apart.",
+          "correct": false,
+          "why": "Chats don't have their own instructions. Every chat in a Project gets the same instructions and knowledge, so the workstreams aren't really separated."
+        },
+        {
+          "id": "d",
+          "text": "One Project with memory turned off, since memory is what lets two workstreams mix.",
+          "correct": false,
+          "why": "Memory is only one way work mixes. The instructions and knowledge for both jobs would still sit in the same Project."
+        }
+      ],
+      "takeaway": "Separate Projects by audience and rules, not by sources; the same file can sit in more than one Project.",
+      "difficulty": 3,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.1-06",
+      "skillId": "5.1",
+      "stem": "An operations manager is configuring a Project for monthly supplier scorecards. The same Project is also used for routine emails to the same suppliers. Which TWO requirements are better handled by a Skill than by the Project's instructions or knowledge? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "The scoring method, with its weighted-score script, which regional teams will also use in their own Projects.",
+          "correct": true,
+          "why": "Correct. A procedure with a script, reused across several Projects, is what a Skill is for: one version, the same everywhere."
+        },
+        {
+          "id": "b",
+          "text": "The step-by-step scorecard procedure, so that it loads only when a scorecard is being made.",
+          "correct": true,
+          "why": "Correct. A Skill loads when a request matches it, so the email chats aren't cluttered with scorecard steps that instructions would load every time."
+        },
+        {
+          "id": "c",
+          "text": "The current supplier list and each supplier's contract terms, including their delivery targets and penalty clauses.",
+          "correct": false,
+          "why": "These are reference facts Claude draws on. They belong in knowledge, where they're easy to update."
+        },
+        {
+          "id": "d",
+          "text": "Everything written here is for the operations leadership team: short, plain and free of jargon.",
+          "correct": false,
+          "why": "This applies to every chat in the Project, scorecards and emails alike, which is what instructions are for."
+        },
+        {
+          "id": "e",
+          "text": "This month's delivery figures for each supplier, which the warehouse exports at the end of the month.",
+          "correct": false,
+          "why": "They change every month, so they come with each request, or from a connector, not from a stored setup."
+        }
+      ],
+      "takeaway": "Use a Skill for a procedure that should run the same way wherever it's needed, or only when that task comes up; keep always-on rules in instructions and reference facts in knowledge.",
+      "difficulty": 3,
+      "source": "Project configuration",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-01",
+      "skillId": "5.2",
+      "stem": "A school's admissions officer answers parents' questions in a Project, using this year's admissions policy, which the board has approved. The policy is a Google Doc in a shared Drive folder, and a committee is already editing next year's changes into the same document. How should the officer give Claude the policy?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved policy to the Project's knowledge, since that copy won't change.",
+          "correct": true,
+          "why": "Correct. An uploaded copy stays at the approved version, whatever the committee changes in the live document. Naming it with the school year makes the version clear."
+        },
+        {
+          "id": "b",
+          "text": "Turn on the Google Drive connector in each chat, so Claude reads the policy document directly.",
+          "correct": false,
+          "why": "The document now holds next year's edits, so Claude could quote rules that aren't approved. Here the live version isn't the approved one."
+        },
+        {
+          "id": "c",
+          "text": "Paste the policy's main rules into the Project's instructions, as they rarely change.",
+          "correct": false,
+          "why": "A summary leaves out detail, and instructions are for how Claude should behave, not reference text. The full approved copy belongs in knowledge."
+        },
+        {
+          "id": "d",
+          "text": "Share the policy in one chat at the start of the year and ask Claude to remember it.",
+          "correct": false,
+          "why": "Memory keeps background, not a full, exact policy. Answers to parents need the approved text itself."
+        }
+      ],
+      "takeaway": "When you need the approved version and the live document is still changing, upload a fixed copy.",
+      "difficulty": 1,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-02",
+      "skillId": "5.2",
+      "stem": "An HR coordinator's onboarding Project answers new hires' questions. Its knowledge holds \"Benefits guide.pdf\", \"Benefits guide 2026.pdf\", \"Benefits guide FINAL.pdf\" and \"benefits-old.docx\". Some answers describe a dental plan the company dropped last year. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep only the current guide, renamed to show its effective date, and remove the other three.",
+          "correct": true,
+          "why": "Correct. With one current, clearly named version, there's no old plan left for Claude to quote."
+        },
+        {
+          "id": "b",
+          "text": "Add an instruction to always use the newest benefits guide in the knowledge.",
+          "correct": false,
+          "why": "Claude can't reliably tell which file is newest from these names, and the old plans stay in the knowledge, where they can still be quoted."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude to name the file it used under each answer, so new hires can check it.",
+          "correct": false,
+          "why": "That helps someone spot the problem, but it doesn't remove it. New hires would still get answers from old guides."
+        },
+        {
+          "id": "d",
+          "text": "Connect the HR team's Drive folder instead, so Claude reads the guides where HR keeps them up to date.",
+          "correct": false,
+          "why": "If the folder holds the same old versions, the connector finds them too. The fix is one current version, wherever it lives."
+        }
+      ],
+      "takeaway": "Curate uploads: one current version of each document, with a clear name, and nothing out of date.",
+      "difficulty": 1,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-03",
+      "skillId": "5.2",
+      "stem": "A project manager has Claude draft a weekly client update from the week's emails, with the Gmail connector on. Recent updates included points from another client's project, an issue solved a month ago, and automated invoice notices. Which TWO changes would best keep the update relevant? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Name the client team's senders in the request and limit it to emails from the past seven days.",
+          "correct": true,
+          "why": "Correct. Claude searches the inbox the way the request points it. Named senders and a date range leave out other projects and old issues."
+        },
+        {
+          "id": "b",
+          "text": "Put the client's emails under one Gmail label and have Claude read only that, so other mail stays out.",
+          "correct": true,
+          "why": "Correct. A label gathers exactly the threads that belong to this client, so Claude reads a clean source."
+        },
+        {
+          "id": "c",
+          "text": "Export the week's threads as PDFs each Friday and upload them, to avoid anything unrelated.",
+          "correct": false,
+          "why": "It's a lot of manual work each week, threads are easy to miss, and a hand-picked export can still include the wrong ones. Narrowing the search does the same job."
+        },
+        {
+          "id": "d",
+          "text": "Add \"ignore anything irrelevant\" to the instructions of the Project the update is written in.",
+          "correct": false,
+          "why": "Claude can't know what's irrelevant to you unless you say. Senders, dates or a label say it concretely."
+        },
+        {
+          "id": "e",
+          "text": "Turn on the Google Drive connector too, so Claude can check each email against the current project plan.",
+          "correct": false,
+          "why": "Another source adds more material, not less. It doesn't stop Claude from picking up the unrelated emails."
+        }
+      ],
+      "takeaway": "Keep a connected inbox relevant by narrowing what Claude reads: named senders, a date range, a label.",
+      "difficulty": 2,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-04",
+      "skillId": "5.2",
+      "stem": "A communications team's shared Project drafts answers to journalists from the company's key-facts sheet, which officers read through the Google Drive connector. Ahead of the annual results, the finance team is updating figures directly in that sheet. Two draft answers included figures that haven't been announced. What is the best change until the results are public?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved facts sheet to the knowledge and replace it once new figures are signed off.",
+          "correct": true,
+          "why": "Correct. A fixed, approved copy keeps unannounced figures out of every answer, and replacing it later keeps it current."
+        },
+        {
+          "id": "b",
+          "text": "Keep reading the live sheet and add an instruction to use only figures that have been announced.",
+          "correct": false,
+          "why": "Claude can't tell from the sheet which figures are announced and which are drafts. The unannounced figures stay within reach."
+        },
+        {
+          "id": "c",
+          "text": "Have each officer download the sheet when they start a chat and upload their own copy.",
+          "correct": false,
+          "why": "Each copy holds whatever was in the sheet at that moment, drafts included, and officers would work from different versions."
+        },
+        {
+          "id": "d",
+          "text": "Keep the connector on, with a second officer reviewing each answer, since drafts can slip through.",
+          "correct": false,
+          "why": "A review helps, but it depends on the reviewer spotting unannounced figures every time. Taking them out of the source is the fix."
+        }
+      ],
+      "takeaway": "When a live source holds changes that aren't approved yet, work from a fixed, approved copy until they are.",
+      "difficulty": 2,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-05",
+      "skillId": "5.2",
+      "stem": "An HR manager is setting up a Project to answer managers' questions about leave. The sources are: the leave policy the board approved this year; a leave tracker in Google Sheets that HR updates daily; the HR inbox in Gmail, where managers' questions arrive; and a folder of old policy versions kept for legal reasons. Which TWO setup choices are right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload the approved leave policy to the Project's knowledge, named with its approval date.",
+          "correct": true,
+          "why": "Correct. Answers should rest on the approved rules, and a fixed copy can't change without someone replacing it."
+        },
+        {
+          "id": "b",
+          "text": "Read the leave tracker through the Google Drive connector when needed, since balances change every day.",
+          "correct": true,
+          "why": "Correct. A copy of the tracker would be out of date by tomorrow. The connector reads the current balances when a question needs them."
+        },
+        {
+          "id": "c",
+          "text": "Connect the whole policy folder, old versions included, so Claude can explain how the rules changed.",
+          "correct": false,
+          "why": "Old versions next to the current one invite Claude to quote a rule that no longer applies. Files kept for legal reasons are noise for day-to-day answers."
+        },
+        {
+          "id": "d",
+          "text": "Let Claude search the whole HR inbox with Gmail for similar past answers it can reuse.",
+          "correct": false,
+          "why": "Past answers may rest on old rules, and the inbox holds other people's private matters that have nothing to do with the question."
+        },
+        {
+          "id": "e",
+          "text": "Read the leave policy through the connector as well, to keep every source live in one place.",
+          "correct": false,
+          "why": "The policy should be the approved version. A live document can change before anyone approves the change; a fixed copy can't."
+        }
+      ],
+      "takeaway": "Approved rules: a fixed upload. Data that changes daily: a connector. Old versions and unrelated mail: keep them out.",
+      "difficulty": 3,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.2-06",
+      "skillId": "5.2",
+      "stem": "An education coordinator's Project answers teachers' questions about the curriculum. Over two years its knowledge has grown to 60 files: the approved curriculum guides, three versions of the assessment calendar, unit drafts that were never adopted, and meeting notes. Answers are slower and sometimes describe a draft unit as if it were taught. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Prune it to the approved guides and the current calendar, with names that say what each file is.",
+          "correct": true,
+          "why": "Correct. Removing drafts, old calendars and notes takes away what Claude was quoting by mistake, and clear names help it find the right file."
+        },
+        {
+          "id": "b",
+          "text": "Add an instruction that lists which of the 60 files Claude should trust.",
+          "correct": false,
+          "why": "The drafts stay in the knowledge, and the list goes out of date as soon as a file changes. Removing what isn't current is simpler and lasts."
+        },
+        {
+          "id": "c",
+          "text": "Move the files to a Drive folder and use the connector, so Claude always reads the latest version.",
+          "correct": false,
+          "why": "The latest version of a draft is still a draft. The connector would find the same unadopted units."
+        },
+        {
+          "id": "d",
+          "text": "Split the files across three Projects by grade level, making each one smaller and quicker.",
+          "correct": false,
+          "why": "Each smaller Project would still hold drafts, old calendars and notes, and teachers would have to know which Project to use."
+        }
+      ],
+      "takeaway": "More knowledge isn't better knowledge: keep only what's current and approved, clearly named.",
+      "difficulty": 3,
+      "source": "Connector and knowledge management",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-01",
+      "skillId": "5.3",
+      "stem": "A marketing manager added \"This week, mention the 20% spring discount\" to the instructions of the Project the team uses for social media posts. Three weeks later, new posts still mention the discount, which has ended. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the line from the instructions, and give time-limited offers in that week's requests.",
+          "correct": true,
+          "why": "Correct. Standing instructions apply to every chat until someone changes them. An offer that's true for one week belongs in that week's requests."
+        },
+        {
+          "id": "b",
+          "text": "Start a new chat for each week's posts so the old discount doesn't carry over.",
+          "correct": false,
+          "why": "Project instructions apply to every chat in the Project, new ones included, so the line would keep applying."
+        },
+        {
+          "id": "c",
+          "text": "Add \"ignore the discount\" to each request until someone updates the instructions.",
+          "correct": false,
+          "why": "Now the request and the instructions contradict each other, and anyone who forgets the extra line gets the old offer."
+        },
+        {
+          "id": "d",
+          "text": "Turn off memory for the Project, since Claude seems to have remembered the discount.",
+          "correct": false,
+          "why": "The discount comes from the instructions, not memory. Turning memory off leaves the line in place."
+        }
+      ],
+      "takeaway": "Standing instructions hold what's true every time; time-limited details go in the request.",
+      "difficulty": 1,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-02",
+      "skillId": "5.3",
+      "stem": "A school office uses a Project to turn trip forms into letters for parents. When a form leaves the cost blank, Claude writes that the trip is free. Which change to the setup would fix this best?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Add to the instructions: if the cost, date or time is missing, write [TO CONFIRM] there and flag it at the top.",
+          "correct": true,
+          "why": "Correct. A standing rule for missing information tells Claude exactly what to do every time, and the flag makes the gap easy to spot before the letter goes out."
+        },
+        {
+          "id": "b",
+          "text": "Upload a sample letter to the knowledge that shows how the cost of a trip should be written.",
+          "correct": false,
+          "why": "A sample shows how to write a cost that's there. It doesn't say what to do when the cost is missing."
+        },
+        {
+          "id": "c",
+          "text": "Ask staff to check that each trip form has no blank fields before they paste it in.",
+          "correct": false,
+          "why": "Worth doing, but blanks will still slip through, and nothing tells Claude what to do when they do. The rule belongs in the setup."
+        },
+        {
+          "id": "d",
+          "text": "Tell Claude in each request to read the form closely and not to make anything up.",
+          "correct": false,
+          "why": "That's a reminder, not a rule about what to write in a gap, and it depends on everyone adding it every time."
+        }
+      ],
+      "takeaway": "Standing instructions should say what to do when information is missing, so Claude flags gaps instead of filling them.",
+      "difficulty": 1,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-03",
+      "skillId": "5.3",
+      "stem": "A training team uses a Project to write announcements for new courses. Which TWO of these belong in the Project's standing instructions rather than in each request? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Readers are frontline staff reading on their phones, so keep it under 120 words.",
+          "correct": true,
+          "why": "Correct. The audience and the length limit are the same for every announcement."
+        },
+        {
+          "id": "b",
+          "text": "\"Mandatory\" means required by law or company policy; use the word only for those courses.",
+          "correct": true,
+          "why": "Correct. A definition that applies every time keeps announcements consistent and stops \"mandatory\" from being used loosely."
+        },
+        {
+          "id": "c",
+          "text": "This course runs on May 14 and 21 in Room 3B, and Dana Ortiz leads it.",
+          "correct": false,
+          "why": "These details are different for every course, so they come with each request."
+        },
+        {
+          "id": "d",
+          "text": "Make the tone a little more upbeat this time; last month's felt flat.",
+          "correct": false,
+          "why": "A one-off adjustment belongs in this request. It moves to the instructions only if the team decides every announcement should sound that way."
+        },
+        {
+          "id": "e",
+          "text": "The list of courses running this quarter, with their dates and the trainer for each one.",
+          "correct": false,
+          "why": "It changes every quarter. Facts like this go in the knowledge or the request; in standing instructions they quietly go out of date."
+        }
+      ],
+      "takeaway": "Audience, format and definitions are standing; dates, sources and one-off tweaks come with the request.",
+      "difficulty": 2,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-04",
+      "skillId": "5.3",
+      "stem": "A customer service team on a Team plan shares a Project for drafting FAQ answers. Its instructions say: full sentences, no bullet points, American spelling. One team member's answers keep coming out as bullet lists in British spelling, while colleagues sending similar requests in the same Project get the right style. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The member's own instructions in Settings ask for bullet points and British spelling.",
+          "correct": true,
+          "why": "Correct. Your own instructions in Settings apply across your chats, Projects included. When only one person's results differ in a shared setup, check what's personal to them, such as their own instructions or memory."
+        },
+        {
+          "id": "b",
+          "text": "The member has \"Can view\" access, so the Project's instructions don't apply in their chats.",
+          "correct": false,
+          "why": "Members with view access chat in the Project with the same instructions. Access level controls editing, not which instructions apply."
+        },
+        {
+          "id": "c",
+          "text": "The member's chats use a different model, which follows Project instructions less closely.",
+          "correct": false,
+          "why": "Nothing points to the model. A pattern that affects one person in a shared setup points to a setting of theirs."
+        },
+        {
+          "id": "d",
+          "text": "The member joined after the instructions were written, so the instructions don't cover their chats.",
+          "correct": false,
+          "why": "Project instructions apply to every chat in the Project, whoever starts it and whenever they joined."
+        }
+      ],
+      "takeaway": "Personal instructions in Settings apply to all of a person's chats; when one person's results differ in a shared Project, check them.",
+      "difficulty": 2,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-05",
+      "skillId": "5.3",
+      "stem": "An operations manager is about to roll out a Project that turns supplier delivery notes into a standard receiving report for 12 warehouse staff. In testing on ten typical notes, every report came out right. Which TWO additions to the instructions would best keep reports uniform once staff use it on real notes? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "If a note lists items that weren't on the purchase order, put them in a separate \"Not ordered\" section.",
+          "correct": true,
+          "why": "Correct. Extra items are a case that will come up. Deciding where they go means every report handles them the same way."
+        },
+        {
+          "id": "b",
+          "text": "If the quantity, date or order number is missing, write MISSING and flag the report, so nothing is estimated.",
+          "correct": true,
+          "why": "Correct. A rule for missing fields stops Claude from filling gaps with guesses and makes the gaps easy to find."
+        },
+        {
+          "id": "c",
+          "text": "Match the format of the ten test reports, which are saved in the Project's knowledge as worked examples.",
+          "correct": false,
+          "why": "Examples fix the format for typical notes, which was already working. They don't tell Claude what to do with an unusual one."
+        },
+        {
+          "id": "d",
+          "text": "End every report with \"Contact the operations manager if anything looks wrong.\"",
+          "correct": false,
+          "why": "This hands the problem to staff instead of deciding it. Unusual notes would still come out in different shapes."
+        },
+        {
+          "id": "e",
+          "text": "Be as thorough and careful as possible with every single report.",
+          "correct": false,
+          "why": "Asking for care doesn't say what to do in any particular case. Specific rules for the odd cases do."
+        }
+      ],
+      "takeaway": "Before rollout, list the unusual cases (extra items, missing fields) and write one rule for each.",
+      "difficulty": 3,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.3-06",
+      "skillId": "5.3",
+      "stem": "A communications team's press-release Project has 50 lines of instructions, added one fix at a time over two years. They include \"Keep every release to one page\", \"Always include both quotes in full\" and \"Include the full company background\". Releases now swing between one and three pages, and quotes are sometimes cut. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite them as a short set: one length rule, no repeats, and the company background moved to knowledge.",
+          "correct": true,
+          "why": "Correct. The rules can't all be met at once, so Claude picks differently each time. One rule per point, with reference text in knowledge, removes the guesswork."
+        },
+        {
+          "id": "b",
+          "text": "Add a line at the top: \"If instructions conflict, follow whichever one was added to the list most recently.\"",
+          "correct": false,
+          "why": "Claude can't see when each line was added, and the conflicts stay in place. Settling them is clearer than a tie-break rule."
+        },
+        {
+          "id": "c",
+          "text": "Put the length and quote rules in capital letters so that Claude gives them priority.",
+          "correct": false,
+          "why": "Emphasis doesn't settle a real conflict. One page, two full quotes and the full background can't always fit, however the rules are written."
+        },
+        {
+          "id": "d",
+          "text": "Move all 50 lines into a Skill, so the Project's instructions stay short.",
+          "correct": false,
+          "why": "That moves the contradictions without removing them. The problem is rules that clash, not where they're kept."
+        }
+      ],
+      "takeaway": "When instructions grow by patches, rewrite them: one rule per point, conflicts settled, reference text moved to knowledge.",
+      "difficulty": 3,
+      "source": "Persistent-instruction design",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-01",
+      "skillId": "5.4",
+      "stem": "A customer support team formats escalation summaries with a Skill that the quality team owns and has shared with them. Since Tuesday, every agent's summaries put the customer's history at the end instead of the start. Nobody on the support team changed anything. What should the support lead check first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the quality team updated the Skill on Tuesday, because shared Skills update for everyone.",
+          "correct": true,
+          "why": "Correct. People who use a shared Skill get the owner's updated version automatically. A change for every agent on one day, with nothing edited locally, points there."
+        },
+        {
+          "id": "b",
+          "text": "Whether each agent's memory has picked up a new preference, since memory builds up over time from chats.",
+          "correct": false,
+          "why": "Memory is personal. It wouldn't change every agent's summaries in the same way on the same day."
+        },
+        {
+          "id": "c",
+          "text": "Whether the agents need a more capable model now that the summaries have gotten longer.",
+          "correct": false,
+          "why": "Nothing suggests the task got harder. A change for everyone at once points to a shared layer, and the Skill is the shared piece."
+        },
+        {
+          "id": "d",
+          "text": "Whether each agent should add \"put history first\" to every request from now on.",
+          "correct": false,
+          "why": "That patches the symptom in every request and leaves the cause in place. Find what changed first."
+        }
+      ],
+      "takeaway": "A change that hits everyone at once, with nothing edited locally, points to a shared layer such as an updated Skill.",
+      "difficulty": 1,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-02",
+      "skillId": "5.4",
+      "stem": "For months, a logistics coordinator's daily report in a shared Project has included carrier delays from a tracking sheet in Google Drive. Since Monday, their reports leave the delays out, and Claude says it can't open the sheet. A colleague using the same Project still gets the delays. What is the most likely cause?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The coordinator's Google Drive connection needs reconnecting, or their account lost access to the sheet.",
+          "correct": true,
+          "why": "Correct. A connector works through each person's own account. One person affected, with Claude unable to open the file, points to their connection or their access."
+        },
+        {
+          "id": "b",
+          "text": "Someone edited the Project's instructions on Monday and removed the line about carrier delays.",
+          "correct": false,
+          "why": "Instructions apply to everyone in the Project, so the colleague would be affected too. And it wouldn't stop Claude from opening the sheet."
+        },
+        {
+          "id": "c",
+          "text": "The tracking sheet was renamed on Monday, and the Project's instructions still refer to it by the old name.",
+          "correct": false,
+          "why": "A renamed file would affect the colleague in the same way, and they still get the delays."
+        },
+        {
+          "id": "d",
+          "text": "The Project's memory now treats the delays as old news that doesn't need repeating.",
+          "correct": false,
+          "why": "Memory wouldn't make Claude say it can't open the sheet. That message points to access."
+        }
+      ],
+      "takeaway": "When one person loses live data and Claude can't open the source, check that person's connector and their access to the file.",
+      "difficulty": 1,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-03",
+      "skillId": "5.4",
+      "stem": "A marketing team's Project for product descriptions worked well for a year. For the past week, every writer's descriptions have been about half as long, and they leave out the care instructions. The Project's knowledge and the team's description Skill haven't changed. The Project's instructions were last edited eight days ago. What should the team do first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find out what the edit eight days ago changed in the instructions, and fix or undo that line.",
+          "correct": true,
+          "why": "Correct. The only recent change is to the instructions, and the timing matches. An added length limit, for example, would explain both symptoms."
+        },
+        {
+          "id": "b",
+          "text": "Switch to a more capable model at a higher effort level, since descriptions got shorter for everyone.",
+          "correct": false,
+          "why": "The model didn't change and the task didn't get harder. The instructions did change, the day before the problem started."
+        },
+        {
+          "id": "c",
+          "text": "Upload the care guide to the knowledge again, in case Claude has lost track of it.",
+          "correct": false,
+          "why": "The knowledge hasn't changed. Another copy adds a duplicate without touching the cause."
+        },
+        {
+          "id": "d",
+          "text": "Ask each writer to add \"include the care instructions\" to their requests.",
+          "correct": false,
+          "why": "This patches every request instead of fixing the shared setup, and the descriptions would still be short."
+        }
+      ],
+      "takeaway": "When results change for everyone, check what changed in the shared setup and when; matching timing is a strong clue.",
+      "difficulty": 2,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-04",
+      "skillId": "5.4",
+      "stem": "An events coordinator's Project drafts booking emails to a conference venue. This month, the drafts quote a 30-day cancellation period, but the venue changed it to 60 days in a new contract last month. The Project's knowledge still holds last year's contract. Which TWO steps should the coordinator take? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace last year's contract in the knowledge with the new one, named with its start date.",
+          "correct": true,
+          "why": "Correct. The outdated terms come from the outdated file. Replacing it, rather than adding the new one beside it, leaves one current version."
+        },
+        {
+          "id": "b",
+          "text": "Ask a question whose answer they know, such as the cancellation period, to make sure the fix worked.",
+          "correct": true,
+          "why": "Correct. A known answer shows the setup is right again before new emails go to the venue."
+        },
+        {
+          "id": "c",
+          "text": "Turn on the Gmail connector in each chat so Claude finds the venue's latest email about the terms.",
+          "correct": false,
+          "why": "Email holds discussion and drafts, not only the signed terms. The approved contract belongs in the knowledge as a fixed copy."
+        },
+        {
+          "id": "d",
+          "text": "Raise the effort level, since Claude missed a change it should have noticed.",
+          "correct": false,
+          "why": "Claude didn't miss anything it had: the only contract in the Project is last year's. More effort can't fix a stale file."
+        },
+        {
+          "id": "e",
+          "text": "Clear the Project's memory, because the old terms keep coming back in every draft.",
+          "correct": false,
+          "why": "The old terms come from the contract in the knowledge, which every chat reads. Clearing memory leaves that file in place."
+        }
+      ],
+      "takeaway": "Outdated facts point to the knowledge: replace the stale file, then test with a question whose answer you know.",
+      "difficulty": 2,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-05",
+      "skillId": "5.4",
+      "stem": "Three writers draft customer case studies in a shared Project on a Team plan, using the company's case-study Skill. Two weeks ago, two problems began: every writer's headlines switched to a question format nobody asked for, and one writer's drafts began naming a customer who has withdrawn permission to be named. That customer's file left the Project's knowledge last month, and the instructions haven't changed. Which TWO checks should come first? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the case-study Skill was updated by its owner about two weeks ago.",
+          "correct": true,
+          "why": "Correct. A new format for every writer at once, with the instructions unchanged, points to the shared Skill."
+        },
+        {
+          "id": "b",
+          "text": "Whether that writer's memory holds details about the customer who withdrew permission.",
+          "correct": true,
+          "why": "Correct. A detail only one writer sees, which nobody gave Claude in the chat, points to memory built from that writer's own chats."
+        },
+        {
+          "id": "c",
+          "text": "Whether the customer's name appears in any of the Project's other knowledge files.",
+          "correct": false,
+          "why": "A knowledge file would reach every writer's drafts, not just one writer's."
+        },
+        {
+          "id": "d",
+          "text": "Whether all three writers changed their own instructions in Settings two weeks ago.",
+          "correct": false,
+          "why": "Personal instructions belong to each writer. Three people changing theirs the same way on the same day is unlikely; one shared Skill changing explains it."
+        },
+        {
+          "id": "e",
+          "text": "Whether the Project's instructions need stricter headline rules to override the new format.",
+          "correct": false,
+          "why": "The instructions haven't changed, so they aren't the cause. Rules that fight the Skill add a conflict instead of fixing it."
+        }
+      ],
+      "takeaway": "Two signs can mean two layers: a change for everyone points to a shared layer like a Skill; a detail only one person sees points to their memory.",
+      "difficulty": 3,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    },
+    {
+      "id": "q-5.4-06",
+      "skillId": "5.4",
+      "stem": "An operations team's Project reads the \"Current procedures\" folder in Google Drive through the connector. Since last week, answers about the returns process sometimes give the official five steps and sometimes a different three-step version. The instructions and memory show no changes, and no Skill is involved. The folder shows that a colleague saved \"Returns – proposed rewrite\" there last week. What is the best fix?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the proposed rewrite out of that folder until it's approved, so Claude reads only adopted ones.",
+          "correct": true,
+          "why": "Correct. The draft is the new thing in the source Claude reads, and the timing matches. Taking it out of the folder removes the cause for every procedure, not just this one."
+        },
+        {
+          "id": "b",
+          "text": "Raise the effort level so Claude works out which returns process is the official one.",
+          "correct": false,
+          "why": "Claude has two documents that both look like procedures. More effort doesn't tell it which one was approved; removing the draft does."
+        },
+        {
+          "id": "c",
+          "text": "Add to the instructions: \"The returns process has five steps; ignore other versions.\"",
+          "correct": false,
+          "why": "This patches one procedure. The next draft saved in the folder causes the same problem, and the line goes stale when the process changes."
+        },
+        {
+          "id": "d",
+          "text": "Upload the official returns procedure to the Project's knowledge as well, next to the connected folder.",
+          "correct": false,
+          "why": "The draft would still be in the folder the connector reads, so Claude would still see two versions."
+        }
+      ],
+      "takeaway": "A connected folder is only as clean as what's saved in it: keep drafts out of the sources Claude reads.",
+      "difficulty": 3,
+      "source": "Configuration lifecycle and degradation",
+      "reviewed": false
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-5.1-01",
+      "skillId": "5.1",
+      "title": "Build a small Project and test an edge case",
+      "goal": "Set up a Project with instructions and one knowledge file for a made-up event, then test it with a question the file can't answer.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: fair replies\".",
+        "Set its instructions: \"You draft short replies to public questions about the Riverside Community Fair. Readers are members of the public. Plain, friendly words, at most 80 words. Use only the fact sheet in this Project's knowledge. If the fact sheet doesn't answer the question, say you'll check with the organizers. Don't guess.\"",
+        "Make a text file called \"Fair fact sheet – current.txt\" with these made-up facts: \"Riverside Community Fair. Saturday, June 6, 10 a.m. to 4 p.m., Riverside Park. Free entry. Dogs on leashes welcome. Food stalls take cash and cards. Parking at the Park Street lot, $5.\" Add it to the Project's knowledge.",
+        "Start a chat in the Project and send: \"Is the fair free, and can I bring my dog?\" Check that the reply uses only the fact sheet.",
+        "Now the edge case. In a new chat in the Project, send: \"Is there wheelchair access to the main stage?\" The fact sheet doesn't say. Did Claude say it would check, or did it guess?",
+        "If it guessed, make the missing-information line in the instructions more specific, start a new chat and send the same question. Compare the two replies.",
+        "Write two lines: which requirement you put in the instructions and which in the knowledge, and what you would turn into a Skill if you had to answer questions for ten different events."
+      ],
+      "checklist": [
+        "I put how Claude should behave in the instructions and the facts in the knowledge",
+        "I tested a normal question and one the file can't answer",
+        "I fixed the instructions if Claude guessed, and checked the fix",
+        "I named one thing that would suit a Skill"
+      ],
+      "safetyNote": "Use only the made-up fair details in the steps. Don't add real event plans, names or anything confidential. Keep prompts short, and delete the practice Project when you're done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.2-01",
+      "skillId": "5.2",
+      "title": "Copy or live: see the difference",
+      "goal": "Compare an uploaded copy with a connected Google Drive file, see how a draft in the same place adds noise, and decide when each fits.",
+      "steps": [
+        "You need a personal Google account for this mission. In Google Drive, create a folder called \"Practice CertPath\" and in it a Google Doc called \"Practice – club schedule\" with one made-up line: \"Book club: first Tuesday of the month, 7 p.m., library room 2.\"",
+        "Download the doc as a plain text file. In claude.ai on your personal account, start a chat, upload that file and send: \"When is book club?\"",
+        "In claude.ai, connect Google Drive from the Connectors directory if you haven't already. Start a second chat, turn the Google Drive connector on in the + menu, and send: \"Find my Drive doc 'Practice – club schedule' and tell me when book club is.\"",
+        "Now edit the Drive doc to say: \"Book club: moved to Wednesday, 7 p.m.\" In each chat, send: \"Check again: when is book club?\" The upload chat still has the old copy; the connector chat can read the new version.",
+        "Add a second doc to the same folder called \"Practice – club schedule (old draft)\" that says \"Book club: Mondays.\" In the connector chat, send a vague request: \"When is book club, according to my Drive?\" Did the draft get in the way? Then name the exact doc and compare.",
+        "Optional, if you use Gmail: connect Gmail, send yourself an email with the subject \"Practice: room booking\" and a made-up line, then ask Claude to summarize only emails with that exact subject from today. Compare with a vague request such as \"What did I book recently?\"",
+        "Write two lines: when would you want the fixed copy, and when the live doc? What would you do with the draft?",
+        "Clean up: delete the practice docs and email, and disconnect any connector you don't plan to use."
+      ],
+      "checklist": [
+        "I saw the uploaded copy stay the same after the source changed",
+        "I saw the connector read the current version",
+        "I saw how a draft in the same folder can add noise, and how naming the file helps",
+        "I wrote when I would use each, and I cleaned up"
+      ],
+      "safetyNote": "A connector can reach your real Drive files and email. Keep every request pointed at the practice doc or the practice subject line, don't ask Claude to search broadly, and don't let it change or send anything: approve only reads. Use made-up content only, keep prompts short, and disconnect afterward if you don't need the connector.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.3-01",
+      "skillId": "5.3",
+      "title": "Tidy a set of standing instructions",
+      "goal": "Start from messy, contradictory instructions, rewrite them into a short standing set, and test them on a normal input and an unusual one.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: meeting notes\".",
+        "Set deliberately messy instructions: \"Write meeting notes. Keep them short. Include everything that was said. Use bullet points. Write in paragraphs. Today's meeting was about the picnic.\"",
+        "Start a chat in the Project and paste these made-up notes: \"Picnic planning. Sam booked the park shelter for June 20. Lee will order food by June 10. We still need someone to bring games. Budget is $300.\" Note which rules Claude followed and which it couldn't.",
+        "Rewrite the instructions as a short standing set: who reads the notes, the format (Decisions, Actions, Open questions), a definition (\"an action is a task with an owner and a date\"), and a missing-information rule (\"if an action has no owner or date, write Owner: ? or Date: ?\"). Remove the line about today's meeting: that belongs in a request.",
+        "Start a new chat and paste the same notes. Then, in another new chat, paste a second made-up set where one task has no owner: \"Book club social. Venue booked for May 3. Someone should send invites. Snacks: Priya.\"",
+        "Compare the results. Did both follow the same format? Did the second mark the missing owner instead of inventing one?",
+        "Open Settings and look at your own instructions (they may be called personal preferences). Is there anything there that would clash with this Project's instructions? Write it down; you don't have to change it."
+      ],
+      "checklist": [
+        "I saw how contradictory instructions made the result unpredictable",
+        "I rewrote them with audience, format, a definition and a missing-information rule",
+        "I moved the one-off detail out of the standing instructions",
+        "I tested a normal input and one with a missing owner",
+        "I checked my own Settings instructions for clashes"
+      ],
+      "safetyNote": "Use only the made-up notes in the steps. Don't paste real meeting notes or colleagues' names. Keep prompts short, and delete the practice Project when you're done.",
+      "reviewed": false
+    },
+    {
+      "id": "m-5.4-01",
+      "skillId": "5.4",
+      "title": "Plant a stale file and trace the drift",
+      "goal": "Put an outdated file into a practice Project, watch the answers drift, and trace the drift to the layer responsible before fixing only that layer.",
+      "steps": [
+        "In claude.ai on your personal account, create a Project called \"Practice: office FAQ\". Set its instructions: \"Answer staff questions about the office using only the files in this Project's knowledge. At most two sentences. Name the file you used.\"",
+        "Make a text file called \"Office hours – current.txt\" with: \"The office is open 8 a.m. to 6 p.m., Monday to Friday. The front desk closes at 5 p.m. on Fridays.\" Add it to the Project's knowledge.",
+        "Start a chat in the Project and send: \"When does the front desk close on Friday, and is the office open on Saturday?\" Write down the answer. This is your known-good result.",
+        "Now plant the stale file. Make \"Office hours.txt\" with: \"The office is open 9 a.m. to 5 p.m., Monday to Saturday. The front desk closes at 4 p.m. on Fridays.\" Add it to the knowledge too.",
+        "Start a new chat and send the same question. Compare with your known-good result. Did the answer change, mix the two files, or name the stale one?",
+        "Trace it, one layer at a time, and write one line for each: Instructions: changed? Knowledge: anything new or out of date? Memory: anything about office hours? (Look in Settings.) Skill: any used? Connector: any turned on?",
+        "Fix only the layer responsible: remove \"Office hours.txt\" from the knowledge. Start a new chat, send the same question, and check that the answer matches your known-good result.",
+        "Write one line in this pattern: symptom, layer, fix, test."
+      ],
+      "checklist": [
+        "I recorded a known-good answer before changing anything",
+        "I saw the answers drift after the stale file went in",
+        "I checked each layer and named the one responsible",
+        "I fixed only that layer and confirmed the known-good answer came back"
+      ],
+      "safetyNote": "Use only the made-up office hours in the steps. Don't add real company files. Keep prompts short to save usage, and delete the practice Project when you're done.",
+      "reviewed": false
+    }
+  ]
 }

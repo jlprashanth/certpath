@@ -7,7 +7,7 @@
       "skillId": "4.1",
       "title": "From question to plan: check every handoff",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A deliverable workflow is a relay race: each step hands the baton to the next. Check the baton at every handoff, because a mistake passed on early gets carried all the way to the finish.",
         "plainWords": "Research, analysis and planning work usually runs through the same four steps:\n• Requirements: what must the final piece answer, for whom, and for which decision? Ask Claude to restate the request as a list of questions and the data each one needs, and fix that list before anything else.\n• Research with sources: gather facts with sources you can open, using research (on paid plans), web search, or documents you provide.\n• Analysis with code: when numbers must be exact, have Claude run code on the data instead of working them out in its head.\n• Synthesis: turn the checked findings into a plan people can act on: actions, owners, dates, and how you'll know it worked.\n\nEach step treats the one before it as true. A wrong figure in the research becomes a wrong chart, and then a confident recommendation built on it. Checking only at the end is harder: a polished plan hides where the mistake came in, and fixing it means redoing every step after it.\n\nSo check at each handoff, before the next step uses the output:\n• After requirements: does the list match what the person asking really needs?\n• After research: open the sources behind the facts you'll use.\n• After analysis: did it use all the data, and does one figure match when you work it out yourself?\n• After synthesis: does every action trace back to a checked finding?\n\nPass on only the checked result, such as a short list of findings, not the whole long chat. In newer versions of claude.ai, Claude can work through several steps on its own from one request. You can still ask it to stop after each step and show its sources and working, so you can check before it moves on.",
@@ -37,7 +37,7 @@
       "skillId": "4.2",
       "title": "Claude, Claude plus a check, or a person",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Hand out the steps of a process like jobs on a team: give Claude what it does well, check what matters, and keep the parts that need a person's judgment, care or signature.",
         "plainWords": "Go through the process one step at a time and ask four questions:\n• Can it be undone? A draft can be fixed. A payment, a message to 500 customers or a decision told to an employee can't easily be taken back.\n• What's at stake if it's wrong? Money, safety, someone's job, the company's name.\n• Does it need human judgment or empathy? Weighing someone's situation, a hard conversation, a relationship that matters.\n• Who is accountable? If a person must stand behind it (sign it, explain it, answer for it), a person decides it.\n\nThen put each step in one of three groups:\n• Claude does it: low stakes, easy to undo, mistakes easy to spot. Sorting, reformatting, first drafts for your own use, pulling details out of documents.\n• Claude does it, then a person checks: useful work where a mistake would matter. Anything that goes out, numbers someone will act on, summaries of rules.\n• A person keeps it: decisions about people (hiring, pay, discipline), confidential decisions, delivering hard news, key relationships, final sign-off. Claude can still help a person prepare, such as listing points to cover, but the decision and the conversation stay human.\n\nWatch for over-delegation: a step that needs a person handed to Claude, or a check dropped because the first results looked good. A warning sign is when Claude's output reaches customers or staff and nobody has looked at it.\n\nRedesign, don't bolt on. Adding Claude to each old step keeps the old shape of the work. Ask what the process is for, then rebuild it. When Claude drafts in minutes, the slow part becomes review, so plan for that: a checklist, who approves, what gets flagged to a person. Some steps disappear, such as copying details between forms, and new ones appear, such as a check before anything is sent.",
@@ -67,7 +67,7 @@
       "skillId": "4.3",
       "title": "Same result every time, for everyone",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "A repeatable workflow is like a good recipe card: anyone can pick it up and cook the same dish. Write the steps down, keep the ingredients in one shared place, and test it with someone who didn't write it.",
         "plainWords": "If a recurring task depends on whoever writes the prompt that day, the results will vary from week to week and from person to person. To make it repeatable:\n• Write the steps down: what goes in, the steps in order, where a person checks, what the result looks like, and what \"done\" means.\n• Put the fixed parts in a shared setup, not in anyone's head. A Project holds standing instructions and reference files, so everyone starts from the same base. A Skill holds a procedure or format Claude should follow the same way wherever it's used. A connector reads the current version of a live file instead of last month's copy. Code-run steps give the same numbers from the same data every time.\n• Keep each request short: only what changes this time, such as this week's file or this event's details.\n• Test it: have two people run it on the same data, or run it on two past weeks where you know the answer. If results differ, find what each person did differently and move that into the setup.\n\nHandoffs. When a colleague takes over, the workflow can't live in your head or your old chats. Chats in a shared Project stay private unless you share them, and Claude in a new chat doesn't see your past ones. So write decisions and quirks into the Project's instructions or knowledge. Check access: edit rights on the Project if they'll maintain it, their own connection to each connector (a connector uses each person's own account), and access to any Skill. Then do one run together and let them do the next while you watch.\n\nSharing Projects and Skills with colleagues is a Team and Enterprise feature, and admins decide what's turned on. Names and menus also differ between versions of claude.ai.",
@@ -97,7 +97,7 @@
       "skillId": "4.4",
       "title": "Tell people what Claude can really do",
       "estimatedMinutes": 3,
-      "reviewed": false,
+      "reviewed": true,
       "sections": {
         "inShort": "Describe Claude like a very fast new assistant who is sometimes confidently wrong: great at first drafts and sorting, needs a check on facts and figures, and never the one who signs off.",
         "plainWords": "Managers, colleagues and clients who rarely use AI will make decisions based on what you tell them. Give them an honest picture, in their terms, for the task they care about:\n• What Claude does well here: drafting, summarizing, reorganizing, comparing documents, spotting patterns, calculating with code, turning notes into plans.\n• Where it's unreliable: it can state wrong facts or quote sources incorrectly while sounding sure, miss things in long documents, and lack your organization's context unless you give it. Its knowledge may also be out of date unless it searches.\n• What a person still does: which checks stay, who reviews, who decides.\n• What to expect: realistic gains (\"first drafts in minutes, then a review\"), not promises (\"no mistakes\", \"no checking needed\").\n\nAvoid both extremes. Hype (\"it knows everything\", \"we can drop the review\") leads people to skip checks, and the first mistake destroys trust. Underselling (\"it's just autocomplete\", \"it's useless for real work\") throws away real time savings.\n\nBefore a rollout, set expectations in writing: what Claude will be used for, what it will do, what people will check, what success looks like, and how long the trial runs. Use results from a short trial on your own work rather than general claims.\n\nWhen someone trusts it too much, agree on what it's good at, then show a specific kind of mistake it can make and the check that catches it. When someone dismisses it, take the concern seriously, then show one concrete task it did well and the check you kept.",
@@ -158,7 +158,7 @@
       "takeaway": "Check a step's output before the next step uses it; a mistake that slips through early spreads into everything after it.",
       "difficulty": 1,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-02",
@@ -194,7 +194,7 @@
       "takeaway": "Start a deliverable workflow by agreeing on the questions it must answer; research and analysis follow from them.",
       "difficulty": 1,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-03",
@@ -236,7 +236,7 @@
       "takeaway": "Before an analysis feeds a plan, check that it covered all the data and that one figure matches your own calculation.",
       "difficulty": 2,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-04",
@@ -272,7 +272,7 @@
       "takeaway": "When an early step was wrong, fix it there and redo every step built on it; patching the final plan leaves the error underneath.",
       "difficulty": 2,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-05",
@@ -314,7 +314,7 @@
       "takeaway": "Fix a workflow at the step where errors enter, and check that step's output before later steps build on it.",
       "difficulty": 3,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.1-06",
@@ -350,7 +350,7 @@
       "takeaway": "A good plan follows from the checked findings: each action tied to a measured cause, with an owner, a date and a measure.",
       "difficulty": 3,
       "source": "End-to-end deliverable workflows",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-01",
@@ -386,7 +386,7 @@
       "takeaway": "Give Claude the steps that are easy to check and undo; keep a person on steps that can't be taken back.",
       "difficulty": 1,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-02",
@@ -422,7 +422,7 @@
       "takeaway": "Claude can help a person prepare for a hard conversation; decisions about people and the conversation itself stay human.",
       "difficulty": 1,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-03",
@@ -464,7 +464,7 @@
       "takeaway": "Let Claude do internal, easy-to-fix work; have a person check anything public; keep decisions about money with a person.",
       "difficulty": 2,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-04",
@@ -500,12 +500,12 @@
       "takeaway": "Redesign the process around what Claude does well and where people are needed, instead of adding Claude to each old step.",
       "difficulty": 2,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-05",
       "skillId": "4.2",
-      "stem": "A communications team prepares the CEO's monthly update to all staff: collect department highlights, draft the update, check names and figures, and the CEO approves and sends it. Claude has drafted the last three updates without a single error. A team member suggests some changes. Which TWO of them hand over too much? (Select TWO.)",
+      "stem": "A communications team prepares the CEO's monthly update to all staff: collect department highlights, draft the update, check names and figures, and the CEO approves and sends it. Claude has drafted the last three updates without a single error. A team member suggests some changes. Which TWO suggestions should the team turn down because they hand over too much? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
@@ -542,7 +542,7 @@
       "takeaway": "Good results are a reason to keep the check light, not to drop it; the accountable person's sign-off stays.",
       "difficulty": 3,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.2-06",
@@ -578,7 +578,7 @@
       "takeaway": "When a relationship is at stake, a person takes the step; Claude can help them prepare.",
       "difficulty": 3,
       "source": "Delegation and workflow redesign",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-01",
@@ -614,7 +614,7 @@
       "takeaway": "Put the parts that never change in one shared setup; each request adds only what's new.",
       "difficulty": 1,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-02",
@@ -650,7 +650,7 @@
       "takeaway": "For a clean handoff, write the decisions into the shared setup and give the new owner the access to maintain it.",
       "difficulty": 1,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-03",
@@ -692,7 +692,7 @@
       "takeaway": "Consistent results across people come from a shared structure and written definitions, with code for the numbers.",
       "difficulty": 2,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-04",
@@ -728,12 +728,12 @@
       "takeaway": "Runs stay comparable when the measures, their definitions and the layout are written into the setup, not left to each request.",
       "difficulty": 2,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-05",
       "skillId": "4.3",
-      "stem": "An education coordinator runs the term enrollment report in a Project on the school district's Team plan. The Project holds the instructions and the reporting guide, and the coordinator uses the Google Drive connector to read the live enrollment sheet. A colleague will take over the report and maintain it from next term. Which TWO steps does the handoff need? (Select TWO.)",
+      "stem": "An education coordinator runs the term enrollment report in a Project on the school district's Team plan. The Project holds the instructions and the reporting guide, and in each chat the coordinator turns on the Google Drive connector to read the live enrollment sheet. A colleague will take over the report and maintain it from next term. Which TWO steps does the handoff need? (Select TWO.)",
       "selectCount": 2,
       "options": [
         {
@@ -758,7 +758,7 @@
           "id": "d",
           "text": "Keep the coordinator's Google Drive connection in the Project, so the colleague can start next term without any setup.",
           "correct": false,
-          "why": "Connectors aren't part of the Project. Each person connects their own account, and Claude can reach only what that person can open."
+          "why": "The Drive connection belongs to the coordinator's account and is turned on chat by chat; it isn't stored in the Project. Each person connects their own account, and Claude can reach only what that person can open."
         },
         {
           "id": "e",
@@ -770,7 +770,7 @@
       "takeaway": "A handoff needs the new owner to have edit access to the setup and their own connection to every source it reads.",
       "difficulty": 3,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.3-06",
@@ -806,7 +806,7 @@
       "takeaway": "A workflow is repeatable only when the know-how is in the shared setup and someone other than its author has tested it.",
       "difficulty": 3,
       "source": "Repeatable workflow design",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-01",
@@ -842,7 +842,7 @@
       "takeaway": "Describe what Claude does well for the task, where it can slip, and who keeps the decision.",
       "difficulty": 1,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-02",
@@ -878,7 +878,7 @@
       "takeaway": "Set expectations from measured results on your own work, with the human check included, not from hopes.",
       "difficulty": 1,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-03",
@@ -920,7 +920,7 @@
       "takeaway": "An honest update reports both the measured gain and the measured weakness, with the check that handles it.",
       "difficulty": 2,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-04",
@@ -956,7 +956,7 @@
       "takeaway": "Answer over-trust by keeping what works, naming the specific weakness, and saying which check stays.",
       "difficulty": 2,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-05",
@@ -998,7 +998,7 @@
       "takeaway": "Answer a skeptic by agreeing with the real limit, showing the check, and offering evidence from a small trial.",
       "difficulty": 3,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "q-4.4-06",
@@ -1034,7 +1034,7 @@
       "takeaway": "Tell stakeholders exactly what Claude does, what people still do, and what the trial showed, without stretching or hiding either.",
       "difficulty": 3,
       "source": "Capability communication",
-      "reviewed": false
+      "reviewed": true
     }
   ],
   "missions": [
@@ -1060,7 +1060,7 @@
         "I wrote down how an early mistake would have spread"
       ],
       "safetyNote": "Use only the made-up figures in the steps. Don't paste real volunteer, staff or customer data. Keep prompts short: the whole mission needs only three requests.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-4.2-01",
@@ -1081,7 +1081,7 @@
         "I wrote how the process would change if Claude did step 3"
       ],
       "safetyNote": "Use only the made-up bookshop process. Don't paste real job applications, names or any personal details about candidates or staff.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-4.3-01",
@@ -1103,7 +1103,7 @@
         "I wrote a five-line handoff note"
       ],
       "safetyNote": "Use only the made-up notes in the steps. Don't paste real work updates, names or anything confidential. You can delete the practice Project afterward.",
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "m-4.4-01",
@@ -1124,7 +1124,7 @@
         "I answered both a skeptic and an over-enthusiast"
       ],
       "safetyNote": "Use a made-up use case and made-up details. Don't paste real member, customer or staff information, or your organization's internal documents.",
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }
