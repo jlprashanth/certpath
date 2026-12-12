@@ -66,13 +66,30 @@
       "id": "l-1.3-01",
       "skillId": "1.3",
       "title": "When the answer misses: find the gap",
-      "estimatedMinutes": 2,
-      "reviewed": true,
+      "estimatedMinutes": 3,
+      "reviewed": false,
       "sections": {
-        "plainWords": "A weak answer is usually a clue about the request, not a sign that Claude is broken. Before you change anything, work out what was missing. Most problems trace back to one of four gaps:\n• Missing context: Claude didn't know a fact, so it guessed.\n• Ambiguous instruction: your words could be read more than one way.\n• Missing constraint: you didn't say what to avoid or what must stay.\n• Wrong strategy: the task needed a different approach, such as stages or an example.\n\nThen choose your next move:\n• Iterate in the same chat when the answer is mostly right. Say exactly what to change and why.\n• Restart in a new chat with a better prompt, carrying over what is worth keeping, when the chat has drifted off track or keeps building on an early mistake.\n• Change approach when repeated tweaks don't help, because the task itself needs splitting up or different material.",
-        "ruleOfThumb": "Name the gap before you fix it. \"Make it better\" is not feedback; \"the readers are parents, not teachers\" is.",
-        "example": "Weak result: a training reminder that sounds stiff and is far too long.\n\nGap: the prompt never said it was a quick chat message to a friendly team (missing context).\n\nFix, in the same chat: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
-        "commonTrap": "Pressing regenerate, switching models or adding \"be more accurate\" without changing what you asked. If the gap is still in the request, the new answer will usually miss in the same way."
+        "inShort": "A weak answer is like a GPS taking you to the wrong street: usually the address you typed was off, not the GPS. Find what your request was missing, and fix that.",
+        "plainWords": "A weak answer is usually a clue about the request, not a sign that Claude is broken. So before you change anything, work out what was missing. Most problems trace back to one of four gaps:\n• Missing context: Claude didn't know a fact, so it guessed.\n• Ambiguous instruction: your words could be read more than one way.\n• Missing constraint: you didn't say what to avoid or what must stay.\n• Wrong strategy: the task needed a different approach, such as stages or an example.\n\nThen choose your next move:\n• Iterate: reply in the same chat when the answer is mostly right. Say exactly what to change and why.\n• Edit an earlier message: when the problem sits in one early message and little after it is worth keeping, fix that message. The chat carries on from that point, and the replies that came after it are no longer part of it. Depending on your version of claude.ai, you may be able to switch back to them, or they may be gone.\n• Restart: when the chat keeps building on an early mistake but a lot of later work must be kept, open a new chat with a better prompt that carries that work over.\n• Change approach: when repeated tweaks don't help, the task itself may need splitting up or different material.",
+        "examples": [
+          {
+            "title": "HR: a stiff training reminder",
+            "body": "Weak result: a training reminder that sounds stiff and is far too long.\n\nGap: the prompt never said it was a quick chat message to a friendly team (missing context).\n\nFix, by iterating in the same chat: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
+            "why": "The draft was mostly right, so one follow-up that names the missing context fixes it. Starting over would throw away the parts that already worked."
+          },
+          {
+            "title": "Marketing: the wrong product sheet",
+            "body": "Weak result: three drafts into a chat about a product email, every version describes last year's model.\n\nGap: the first message had last year's product sheet pasted in by mistake (missing context: the right source).\n\nFix, by editing the first message: swap in the correct sheet and send it again. Claude answers afresh from there, and the three old drafts drop out of the chat.",
+            "why": "The problem sat in one early message, and nothing after it was worth keeping. Fixing that message is quicker and cleaner than correcting each draft."
+          },
+          {
+            "title": "Project management: a launch plan that slips back",
+            "body": "Weak result: after an hour of planning a product launch, each new timeline goes back to a launch date that was moved early in the chat.\n\nGap: the old date is still in the conversation, so it keeps resurfacing despite corrections (wrong strategy: patching has stopped working).\n\nFix, by restarting: ask Claude to list the decisions made so far, check the list, then open a new chat with a prompt that holds those decisions and the correct date.",
+            "why": "Editing the early message would lose an hour of decisions. A fresh prompt keeps the good work and leaves the old date behind."
+          }
+        ],
+        "ruleOfThumb": "Name the gap before you fix it. \"Make it better\" isn't feedback; \"the readers are parents, not teachers\" is.",
+        "commonTrap": "Pressing regenerate, switching models or adding \"be more accurate\" without changing what you asked. If the gap is still in the request, the new answer will usually miss in the same way. A second trap: correcting a chat again and again when it keeps sliding back to an early mistake. Fix that message, or restart and carry over what's worth keeping."
       }
     }
   ],
@@ -85,7 +102,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Name the readers and their need: a non-technical board that has to make a decision.",
+          "text": "Name the readers and their need: a non-technical board that must reach a decision soon after reading.",
           "correct": true,
           "why": "Correct. The summary was accurate but aimed at the wrong reader. Naming the audience and the purpose fixes the real gap in the prompt."
         },
@@ -163,7 +180,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It leaves out facts only the advisor knows, such as the company, hours, pay and setting.",
+          "text": "It leaves out facts only the advisor knows, such as the company, the hours, the pay and the setting.",
           "correct": true,
           "why": "Correct. Claude can't know these facts, so it wrote a generic ad. Adding the missing context is what makes it specific."
         },
@@ -577,21 +594,21 @@
       "options": [
         {
           "id": "a",
-          "text": "Reply in the same chat saying the readers are close teammates and want a warm, casual tone.",
+          "text": "Reply in the same chat saying the readers are close teammates who would like a warm, casual tone.",
           "correct": true,
           "why": "Correct. The gap was missing context about the readers and tone. Saying it directly fixes the cause."
         },
         {
           "id": "b",
-          "text": "Keep pressing regenerate until a version finally comes back with a more relaxed, friendly tone.",
+          "text": "Ask Claude why it chose a formal style, so they understand the cause before changing the prompt.",
           "correct": false,
-          "why": "Regenerating without changing the request keeps the same gap, so the same style keeps coming back."
+          "why": "Understanding the cause is a good habit, but here it's already clear: the prompt never mentioned tone. Asking adds a round; saying who the readers are and what tone they want fixes it."
         },
         {
           "id": "c",
-          "text": "Start a brand-new chat and paste in exactly the same prompt that was used the first time.",
+          "text": "Add \"use a warm, casual tone\" to their Claude settings, so every future email comes out friendly.",
           "correct": false,
-          "why": "A fresh chat with an unchanged prompt has the same missing information, so it will likely give the same result."
+          "why": "It treats one email's need as a standing rule. Not every email should be casual, and the real gap is context about these readers, which belongs in this request."
         },
         {
           "id": "d",
@@ -603,7 +620,7 @@
       "takeaway": "If the request hasn't changed, the result won't change much either: fix the gap, don't just regenerate.",
       "difficulty": 1,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-02",
@@ -625,9 +642,9 @@
         },
         {
           "id": "c",
-          "text": "It didn't tell Claude to read every comment carefully and summarize them accurately.",
+          "text": "It didn't ask for quotes from the comments, so leadership could see what staff actually said.",
           "correct": false,
-          "why": "Tempting, but the summary wasn't inaccurate; it answered a different question. Asking for care doesn't add the missing goal or structure."
+          "why": "Quotes can make a summary more convincing, but they wouldn't change what it focused on. Without the goal and the split by department, the quotes would come from the same mixed, shift-light summary."
         },
         {
           "id": "d",
@@ -645,7 +662,7 @@
       "takeaway": "When an output answers a different question, look for a missing goal or a missing requirement in the prompt.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-03",
@@ -711,7 +728,7 @@
           "id": "d",
           "text": "Edit the early message that gave the wrong budget and carry on from that edited point.",
           "correct": false,
-          "why": "Tempting, because editing that message does remove the wrong figure. But it starts a new branch from that point, so the decisions made later in the chat are left behind. A fresh prompt can keep those decisions and drop the mistake."
+          "why": "Tempting, because editing that message does remove the wrong figure. But the chat then carries on from that point, so every decision made later is no longer part of it (and depending on the version of claude.ai, may be gone). A fresh prompt can keep those decisions and drop the mistake."
         }
       ],
       "takeaway": "When a chat keeps building on an early mistake, restart with a prompt that carries over what's worth keeping; iterate when the chat is on track.",
@@ -751,15 +768,15 @@
         },
         {
           "id": "e",
-          "text": "Tell Claude to be fully accurate and to avoid making any mistakes at all in the posts.",
+          "text": "Ask for the posts in a table with the discount in its own column, so a wrong figure is easy to spot.",
           "correct": false,
-          "why": "An instruction to be accurate gives Claude nothing to be accurate about. The facts and rules are what's missing."
+          "why": "This makes checking easier, but it doesn't fix the causes. Claude still doesn't know the real discount or the banned hashtags, so the table would show the same mistakes, just more clearly."
         }
       ],
       "takeaway": "Invented details and broken rules usually mean missing context and missing constraints, not a weak model.",
       "difficulty": 2,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "q-1.3-06",
@@ -781,9 +798,9 @@
         },
         {
           "id": "c",
-          "text": "Restart in a new chat and send the original prompt again for a completely fresh attempt.",
+          "text": "Move the work into a Project, so the feedback is kept as standing instructions for every reply.",
           "correct": false,
-          "why": "The same oversized prompt in a new chat will likely give the same thin result. The approach needs to change."
+          "why": "A Project keeps instructions and files handy, but the feedback was already in the chat. The problem is that a whole three-day course is being squeezed into one reply, and a Project doesn't change that."
         },
         {
           "id": "d",
@@ -795,7 +812,7 @@
       "takeaway": "When repeated tweaks don't help, change the approach, often by splitting the task, instead of tweaking again.",
       "difficulty": 3,
       "source": "Prompt diagnosis and iteration",
-      "reviewed": true
+      "reviewed": false
     }
   ],
   "missions": [
@@ -847,22 +864,25 @@
       "id": "m-1.3-01",
       "skillId": "1.3",
       "title": "Diagnose and fix a weak prompt",
-      "goal": "Name the gap behind a weak answer, fix it, and compare iterating with restarting.",
+      "goal": "Name the gap behind a weak answer, fix it, and compare three moves: iterating, editing an earlier message and restarting.",
       "steps": [
         "In claude.ai on your personal account, start a new chat and send this deliberately weak prompt: \"Write something about the team training day.\"",
         "Read the result. In one line, name the main gap: missing context, ambiguous instruction, missing constraint or wrong strategy.",
         "Iterate: reply in the same chat with only the missing information. Use made-up details, for example: it's an invitation for 12 colleagues, Thursday at 10am in Room 3, bring a laptop, friendly tone, under 100 words.",
-        "Restart: open a new chat and send one improved prompt that includes everything from the previous step.",
-        "Compare the three versions. Which gap mattered most? Did iterating or restarting work better this time, and why?"
+        "Edit: copy Claude's latest reply somewhere first, so you can compare it later. Then go back to your first message, use Edit on it, and rewrite it to include the same made-up details. Send it.",
+        "Look at what happened: Claude answered again from your edited message, and your follow-up and its reply are no longer part of the chat. If you see arrows by your message, use them to switch between the old and new versions. If you don't, the old messages were replaced.",
+        "Restart: open a new chat and send one improved prompt that includes the same made-up details.",
+        "Compare the versions. Which gap mattered most? When would you iterate, when would you edit an earlier message, and when would you restart?"
       ],
       "checklist": [
         "I named the gap before fixing it",
         "I improved the result by iterating in the same chat",
+        "I edited my first message and saw what happened to the messages after it",
         "I sent an improved prompt in a new chat",
-        "I can say when I'd iterate and when I'd restart"
+        "I can say when I'd iterate, edit or restart"
       ],
-      "safetyNote": "Use made-up details only. Don't include real colleagues' names, real company information or anything confidential.",
-      "reviewed": true
+      "safetyNote": "Use made-up details only. Don't include real colleagues' names, real company information or anything confidential. Try the editing step only in this practice chat, since editing a message can remove the messages after it.",
+      "reviewed": false
     }
   ]
 }
