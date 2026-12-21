@@ -262,6 +262,91 @@ async function run() {
     step('works offline after the first load (navigate + reload)');
     await context.setOffline(false);
 
+    // ---- Mock exam ----
+    const total = course.exam.items.total;
+    const answerCurrent = async () => {
+      const boxes = page.locator('.mock-question input[type=checkbox]');
+      const n = (await boxes.count()) > 0 ? 2 : 1;
+      const inputs = page.locator('.mock-question input');
+      for (let k = 0; k < n; k++) await inputs.nth(k).check();
+    };
+    const historyRows = async () => page.locator('.mock-history > li').count();
+    const startMock = async () => {
+      await page.goto(`${BASE}#/course/ccao-f/mock`);
+      await page.getByRole('button', { name: 'Start mock exam' }).click();
+      await page.getByRole('heading', { name: `Question 1 of ${total}` }).waitFor();
+    };
+    const reviewSize = () => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('certpath.progress')).courses['ccao-f'].review).length);
+
+    // Discard: Submit with nothing answered (and nothing in the history or review list changes).
+    await page.goto(`${BASE}#/course/ccao-f`);
+    await page.getByRole('link', { name: /Mock exam/ }).click();
+    await page.getByRole('heading', { name: 'Mock exam', level: 1 }).waitFor();
+    const reviewBefore = await reviewSize();
+    await page.getByRole('button', { name: 'Start mock exam' }).click();
+    await page.getByRole('heading', { name: `Question 1 of ${total}` }).waitFor();
+    assert.match(await page.locator('.mock-clock-time').textContent(), /^\d:\d\d:\d\d$/);
+    await page.getByRole('button', { name: 'All questions' }).click();
+    await page.getByRole('button', { name: 'Submit exam' }).click();
+    await page.getByText(/this attempt will be discarded/).waitFor();
+    await page.getByRole('button', { name: 'Discard this attempt' }).click();
+    await page.getByRole('button', { name: 'Start mock exam' }).waitFor();
+    await page.getByText(/Mock exam discarded/).waitFor();
+    assert.equal(await historyRows(), 0, 'a discarded attempt leaves no history row');
+    assert.equal(await reviewSize(), reviewBefore, 'a discarded attempt leaves the review list alone');
+
+    // Discard: End now from the intro, with nothing answered.
+    await page.getByRole('button', { name: 'Start mock exam' }).click();
+    await page.getByRole('heading', { name: `Question 1 of ${total}` }).waitFor();
+    await page.reload();
+    await page.getByRole('button', { name: 'End now and see results' }).click();
+    await page.getByRole('button', { name: 'Discard this attempt' }).click();
+    await page.getByRole('button', { name: 'Start mock exam' }).waitFor();
+    assert.equal(await historyRows(), 0);
+
+    // Discard: time runs out with nothing answered (deadline moved into the past, then reopened).
+    await startMock();
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('certpath.progress'));
+      const a = s.courses['ccao-f'].mocks.active;
+      a.startedAt = new Date(Date.now() - 121 * 60_000).toISOString();
+      a.deadline = new Date(Date.now() - 60_000).toISOString();
+      localStorage.setItem('certpath.progress', JSON.stringify(s));
+    });
+    await page.goto(`${BASE}#/course/ccao-f`);
+    await page.reload();
+    await page.goto(`${BASE}#/course/ccao-f/mock`);
+    await page.getByRole('button', { name: 'Start mock exam' }).waitFor();
+    assert.equal(await historyRows(), 0, 'an empty attempt that ran out of time is discarded too');
+    assert.equal(await reviewSize(), reviewBefore);
+    step('mock exam: an attempt with nothing answered is discarded (Submit, End now, time out)');
+
+    // Scored: answer 2, flag one, reload and resume, submit.
+    await startMock();
+    await answerCurrent();
+    await page.getByRole('button', { name: /Flag for review/ }).click();
+    await page.reload();
+    await page.getByRole('button', { name: 'Resume' }).click();
+    await page.getByRole('heading', { name: `Question 1 of ${total}` }).waitFor();
+    assert.ok(await page.locator('.mock-question input:checked').count() >= 1, 'the answer survived a reload');
+    await page.getByRole('button', { name: /^Next/ }).click();
+    await page.getByRole('heading', { name: `Question 2 of ${total}` }).waitFor();
+    await answerCurrent();
+    await page.getByRole('button', { name: 'All questions' }).click();
+    await page.getByText(new RegExp(`^2 answered · ${total - 2} unanswered · 1 flagged$`)).waitFor();
+    await page.getByRole('button', { name: 'Submit exam' }).click();
+    await page.getByRole('button', { name: 'Submit and see results' }).click();
+    await page.getByRole('heading', { name: 'Mock exam results' }).waitFor();
+    const addedText = await page.getByText(/added to your review list/).textContent().catch(() => '0');
+    const added = Number(addedText.match(/\d+/)?.[0] ?? 0);
+    assert.ok(added <= 2, `only answered questions can join the review list (got ${added})`);
+    assert.ok(await reviewSize() - reviewBefore <= 2, 'blank questions are not recorded');
+    assert.equal(await page.locator('.mock-domain').count(), course.domains.length, 'a result row for every domain');
+    assert.equal(await page.locator('.mock-review-list > li').count(), total);
+    await page.getByRole('button', { name: 'Take another mock' }).click();
+    assert.equal(await historyRows(), 1, 'the scored attempt is in the history');
+    step(`mock exam: answers survive a reload; 2 answered → ${added} added to review; results by domain with every question explained`);
+
     assert.deepEqual(errors, [], `page errors: ${errors.join('\n')}`);
     console.log('Smoke test passed.');
   } finally {

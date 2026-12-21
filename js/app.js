@@ -7,6 +7,7 @@ import home from './views/home.js';
 import courseView from './views/course.js';
 import skillView from './views/skill.js';
 import reviewView from './views/review.js';
+import mockView from './views/mock.js';
 import progressView from './views/progress.js';
 import { missionList, missionView } from './views/missions.js';
 import settingsView from './views/settings.js';
@@ -19,6 +20,7 @@ const ROUTES = [
   { re: /^course\/([\w-]+)$/, keys: ['courseId'], view: courseView, tab: 'courses' },
   { re: /^course\/([\w-]+)\/skill\/([\w.-]+)$/, keys: ['courseId', 'skillId'], view: skillView, tab: 'courses' },
   { re: /^course\/([\w-]+)\/review$/, keys: ['courseId'], view: reviewView, tab: 'courses' },
+  { re: /^course\/([\w-]+)\/mock$/, keys: ['courseId'], view: mockView, tab: 'courses' },
   { re: /^course\/([\w-]+)\/progress$/, keys: ['courseId'], view: progressView, tab: 'courses' },
   { re: /^course\/([\w-]+)\/missions$/, keys: ['courseId'], view: missionList, tab: 'courses' },
   { re: /^course\/([\w-]+)\/mission\/([\w.-]+)$/, keys: ['courseId', 'missionId'], view: missionView, tab: 'courses' },

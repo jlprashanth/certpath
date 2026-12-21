@@ -3,7 +3,7 @@
 // RELEASE: bump APP_VERSION for every deploy. The cache name comes from it,
 // so a new version installs a fresh cache, users see "New version available",
 // and old caches are deleted once they update.
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const CACHE = `certpath-${APP_VERSION}`;
 
 // The app shell. `node scripts/check-content.mjs` fails if a file in js/,
@@ -18,6 +18,7 @@ const SHELL = [
   './js/dom.js',
   './js/i18n.js',
   './js/learning.js',
+  './js/mock.js',
   './js/richtext.js',
   './js/store.js',
   './js/sw-client.js',
@@ -27,6 +28,7 @@ const SHELL = [
   './js/views/course.js',
   './js/views/home.js',
   './js/views/missions.js',
+  './js/views/mock.js',
   './js/views/progress.js',
   './js/views/question.js',
   './js/views/review.js',

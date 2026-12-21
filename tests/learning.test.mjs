@@ -143,7 +143,7 @@ test('a skill sitting picks due reviews first, then unseen, then the rest', () =
 
 test('migrate accepts current data, rejects junk and newer versions', () => {
   const ok = migrate({ schemaVersion: SCHEMA_VERSION, courses: { x: { answers: { q: {} } } } });
-  assert.deepEqual(Object.keys(ok.courses.x).sort(), ['answers', 'lastSkillId', 'lessonsSeen', 'missions', 'review']);
+  assert.deepEqual(Object.keys(ok.courses.x).sort(), ['answers', 'lastSkillId', 'lessonsSeen', 'missions', 'mocks', 'review']);
   assert.throws(() => migrate({ hello: 1 }), (e) => e instanceof StoreError && e.code === 'invalid');
   assert.throws(() => migrate({ schemaVersion: SCHEMA_VERSION + 1 }), (e) => e instanceof StoreError && e.code === 'newer');
 });

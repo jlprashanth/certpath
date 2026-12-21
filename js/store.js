@@ -1,8 +1,8 @@
 // Progress storage in localStorage, with a schema version for migrations.
 //
-// Shape (SCHEMA_VERSION 1):
+// Shape (SCHEMA_VERSION 2):
 // {
-//   schemaVersion: 1,
+//   schemaVersion: 2,
 //   createdAt: ISO string,
 //   updatedAt: ISO string,
 //   courses: {
@@ -11,19 +11,30 @@
 //       answers:     { "<questionId>": { attempts, correct, last: bool, lastAt: ISO } },
 //       review:      { "<questionId>": { step, streak, dueAt: ISO, addedAt: ISO } },
 //       missions:    { "<missionId>": { done: bool, doneAt: ISO|null, checked: [index…] } },
-//       lastSkillId: "1.1" | null
+//       lastSkillId: "1.1" | null,
+//       mocks: {                                   (added in SCHEMA_VERSION 2)
+//         active:  attempt | null,                 see js/mock.js buildMock()
+//         last:    { result, qids, optionOrder, answers } | null   (latest finished attempt, for review)
+//         history: [ { id, startedAt, finishedAt, minutes, usedMinutes, timedOut, correct, total, pct, byDomain } ]
+//       }
 //     }
 //   }
 // }
 
 export const STORAGE_KEY = 'certpath.progress';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 const EXPORT_PREFIX = 'CERTPATH1:';
 
 // Add a function here for each schema bump: migrations[n] turns a version-n
 // object into a version-(n+1) object. Never edit an old migration.
 const migrations = {
-  // 1: (data) => ({ ...data, schemaVersion: 2, newField: ... }),
+  // v2 adds mock exams to each course's progress.
+  1: (data) => ({
+    ...data,
+    schemaVersion: 2,
+    courses: Object.fromEntries(Object.entries(isObj(data.courses) ? data.courses : {})
+      .map(([id, c]) => [id, isObj(c) ? { ...c, mocks: emptyMocks() } : c])),
+  }),
 };
 
 export class StoreError extends Error {
@@ -41,8 +52,21 @@ function fresh() {
   return { schemaVersion: SCHEMA_VERSION, createdAt: t, updatedAt: t, courses: {} };
 }
 
+function emptyMocks() {
+  return { active: null, last: null, history: [] };
+}
+
 function emptyCourse() {
-  return { lessonsSeen: {}, answers: {}, review: {}, missions: {}, lastSkillId: null };
+  return { lessonsSeen: {}, answers: {}, review: {}, missions: {}, lastSkillId: null, mocks: emptyMocks() };
+}
+
+function normalizeMocks(m) {
+  const out = emptyMocks();
+  if (!isObj(m)) return out;
+  if (isObj(m.active) && Array.isArray(m.active.qids) && typeof m.active.deadline === 'string') out.active = m.active;
+  if (isObj(m.last) && Array.isArray(m.last.qids) && isObj(m.last.result)) out.last = m.last;
+  if (Array.isArray(m.history)) out.history = m.history.filter(isObj);
+  return out;
 }
 
 /** Bring any saved/imported object up to the current schema, or throw StoreError. */
@@ -74,6 +98,7 @@ function normalize(data) {
       base[key] = isObj(c[key]) ? c[key] : {};
     }
     base.lastSkillId = typeof c.lastSkillId === 'string' ? c.lastSkillId : null;
+    base.mocks = normalizeMocks(c.mocks);
     out.courses[id] = base;
   }
   return out;

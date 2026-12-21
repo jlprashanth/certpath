@@ -14,7 +14,9 @@ Users are beginners: plain English, short screens, fast.
 - No server, login, analytics or runtime network calls (only links the user taps).
 - **No gamification for now — games are on hold.** No XP, streaks, badges,
   leaderboards or timers. Keep the learning logic in `js/learning.js` clean so
-  it could be added later.
+  it could be added later. **One exception:** the mock exam's countdown
+  (`js/mock.js`, `js/views/mock.js`) is exam simulation, not a game: it
+  mirrors the real exam's time limit and never pauses.
 - Unofficial: never use Anthropic's logo or "Claude" as the app's brand. The
   About screen keeps the disclaimer and the official exam-guide link.
 - All UI text goes in `js/strings/en.js` and is read with `t('key')`. Never
@@ -32,13 +34,14 @@ Users are beginners: plain English, short screens, fast.
 - `js/richtext.js` parser for paragraphs, `inline code` and fenced code
   blocks (used by `js/dom.js` and the content check)
 - `js/data.js` content loading · `js/learning.js` review queue + stats ·
+  `js/mock.js` mock exam (weighted draw, scoring, clock; pure functions) ·
   `js/store.js` localStorage, `SCHEMA_VERSION`, migrations, export/import
 - `content/courses.json`, `content/<course>/course.json`, `content/<course>/dN.json`
 - `scripts/check-content.mjs`, `scripts/serve.mjs`, `scripts/make-icons.mjs`
 - `scripts/answer-cues.mjs` (answer-giveaway checks used by the content check)
 - `scripts/content-rules.mjs` (code fences, ```json parsing, scenario and
   task-statement coverage rules used by the content check)
-- `tests/learning.test.mjs`, `tests/answer-cues.test.mjs`,
+- `tests/learning.test.mjs`, `tests/mock.test.mjs`, `tests/answer-cues.test.mjs`,
   `tests/richtext.test.mjs`, `tests/content-rules.test.mjs` (node:test, all
   run by `npm test`), `tests/smoke.mjs` (Playwright)
 - Full format reference: `docs/CONTENT-FORMAT.md`

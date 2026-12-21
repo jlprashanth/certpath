@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { courseProgress } from '../store.js';
 import { courseStats, domainStats, skillStats, nextSkill } from '../learning.js';
 import { withCourse, coursePath } from './common.js';
+import { timeLeftMs, formatClock } from '../mock.js';
 
 // "2026-12-07" → "7 Dec 2026"; "2026-11" (a guide that names only a month) → "Nov 2026".
 function formatDate(iso) {
@@ -148,6 +149,11 @@ export default async function courseView({ params }) {
             h('span', { class: 'btn-sub' }, t(next ? 'continueNext' : 'continueRedo', { skill: `${target.id} ${target.title}` })))
           : null,
         !next && anyStarted ? h('p', { class: 'muted small' }, t('allSkillsDone')) : null,
+        h('a', { class: 'btn block mock-entry', href: coursePath(course, 'mock') },
+          h('span', {}, t('mockButton')),
+          h('span', { class: 'btn-sub' }, cp.mocks.active && timeLeftMs(cp.mocks.active) > 0
+            ? t('mockButtonResume', { left: formatClock(timeLeftMs(cp.mocks.active)) })
+            : t('mockButtonSub', { n: course.exam.items.total, minutes: course.exam.timeMinutes }))),
         h('a', { class: 'btn block', href: coursePath(course, 'review') },
           h('span', {}, t('reviewMistakes')),
           h('span', { class: `badge ${stats.reviewDue ? 'badge-warn' : 'badge-muted'}` },
