@@ -8,7 +8,7 @@ import { courseProgress, updateCourse } from '../store.js';
 import { recordAnswer } from '../learning.js';
 import {
   buildMock, scoreMock, timeLeftMs, isTimeUp, formatClock, attemptCounts,
-  domainPct, MOCK_TARGET_PCT, MOCK_HISTORY_MAX,
+  answersToRecord, shouldDiscard, domainPct, MOCK_TARGET_PCT, MOCK_HISTORY_MAX,
 } from '../mock.js';
 import { withCourse, coursePath, scenarioName } from './common.js';
 
@@ -74,7 +74,6 @@ export default async function mockView({ params }) {
       }
       if (left === 0) {
         stopTicker();
-        toast(t('mockTimeUp'), { assertive: true, ms: 8000 });
         finish();
       }
     }, 1000); };
@@ -139,9 +138,20 @@ export default async function mockView({ params }) {
   }
 
   // ---------- One question ----------
-  function questionStep(i) {
+  // `dir` is the way the user was moving, so a question removed from the
+  // content since the attempt started is skipped in that direction.
+  function questionStep(i, dir = 1) {
     const a = active();
     if (!a || isTimeUp(a)) return finishStep();
+    let idx = i;
+    while (idx >= 0 && idx < a.qids.length && !course.questionsById.has(a.qids[idx])) idx += dir;
+    if (idx < 0 || idx >= a.qids.length) {
+      // Nothing left that way: try the other way, else go to the answer list.
+      idx = i;
+      while (idx >= 0 && idx < a.qids.length && !course.questionsById.has(a.qids[idx])) idx -= dir;
+      if (idx < 0 || idx >= a.qids.length) return gridStep();
+    }
+    i = idx;
     const qid = a.qids[i];
     const q = course.questionsById.get(qid);
     save((m) => { m.active.current = i; });
@@ -208,7 +218,7 @@ export default async function mockView({ params }) {
         h('ol', { class: 'options', role: 'list' }, options)),
       counter,
       h('div', { class: 'mock-nav' },
-        h('button', { class: 'btn', type: 'button', disabled: i === 0, onclick: () => show(questionStep(i - 1)) }, `‹ ${t('mockPrev')}`),
+        h('button', { class: 'btn', type: 'button', disabled: i === 0, onclick: () => show(questionStep(i - 1, -1)) }, `‹ ${t('mockPrev')}`),
         h('button', { class: 'btn primary', type: 'button', onclick: () => show(last ? gridStep() : questionStep(i + 1)) },
           last ? t('mockToGrid') : `${t('mockNext')} ›`)),
       h('button', { class: 'btn block', type: 'button', onclick: () => show(gridStep()) }, t('mockAllQuestions')));
@@ -223,7 +233,8 @@ export default async function mockView({ params }) {
     const heading = h('h1', {}, t('mockGridTitle'));
     const cells = a.qids.map((qid, i) => {
       const q = course.questionsById.get(qid);
-      const answered = (a.answers[qid] ?? []).length === q?.selectCount;
+      if (!q) return h('li', {}, h('button', { type: 'button', class: 'mock-cell', disabled: true }, h('span', { class: 'mock-cell-n' }, String(i + 1))));
+      const answered = (a.answers[qid] ?? []).length === q.selectCount;
       const flagged = Boolean(a.flagged[qid]);
       return h('li', {}, h('button', {
         type: 'button',
@@ -258,23 +269,39 @@ export default async function mockView({ params }) {
         h('div', { class: 'mock-bar' }, clock()),
         heading,
         h('p', {}, t('mockGridSummary', counts)),
-        counts.unanswered ? h('p', { class: 'warn-text' }, t('mockConfirmUnanswered', { n: counts.unanswered })) : h('p', {}, t('mockConfirmAll')),
-        counts.flagged ? h('p', {}, t('mockConfirmFlagged', { n: counts.flagged })) : null,
-        h('button', { class: 'btn primary block', type: 'button', onclick: finish }, t('mockConfirmYes')),
+        counts.answered === 0
+          ? h('p', { class: 'warn-text' }, t('mockConfirmDiscard'))
+          : [
+            counts.unanswered ? h('p', { class: 'warn-text' }, t('mockConfirmUnanswered', { n: counts.unanswered })) : h('p', {}, t('mockConfirmAll')),
+            counts.flagged ? h('p', {}, t('mockConfirmFlagged', { n: counts.flagged })) : null,
+          ],
+        h('button', { class: 'btn primary block', type: 'button', onclick: finish },
+          counts.answered === 0 ? t('mockDiscardYes') : t('mockConfirmYes')),
         h('button', { class: 'btn block', type: 'button', onclick: () => show(gridStep()) }, t('mockBackToQuestions'))),
     };
   }
 
   // ---------- Finish and results ----------
+  // Ends the active attempt (Submit, End now, or time running out). An
+  // attempt with nothing answered is discarded: no score, no history row, no
+  // review changes. Otherwise it is scored, and only complete answers go into
+  // the learning record (see answersToRecord in js/mock.js).
   function finishStep() {
     const a = active();
     if (!a) return introStep();
+    const timedOut = isTimeUp(a);
+    if (shouldDiscard(a, course)) {
+      save((m) => { m.active = null; });
+      toast(t('mockDiscarded'), { assertive: timedOut });
+      return introStep();
+    }
+    if (timedOut) toast(t('mockTimeUp'), { assertive: true, ms: 8000 });
     const now = new Date(Math.min(Date.now(), new Date(a.deadline).getTime()));
-    const result = scoreMock(a, course, isTimeUp(a) ? new Date(a.deadline) : now);
+    const result = scoreMock(a, course, timedOut ? new Date(a.deadline) : now);
     let added = 0;
     save((m, c) => {
-      for (const [qid, ok] of Object.entries(result.perQuestion)) {
-        const outcome = recordAnswer(c, qid, ok);
+      for (const { qid, isCorrect } of answersToRecord(a, course)) {
+        const outcome = recordAnswer(c, qid, isCorrect);
         if (outcome === 'added' || outcome === 'reset') added += 1;
       }
       m.last = { result, qids: a.qids, optionOrder: a.optionOrder, answers: a.answers, scenarios: a.scenarios ?? null };

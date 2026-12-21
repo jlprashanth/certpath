@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   allocateByWeight, buildMock, scoreMock, timeLeftMs, isTimeUp, formatClock,
-  isAnswerCorrect, attemptCounts, domainPct,
+  isAnswerCorrect, attemptCounts, domainPct, answersToRecord, shouldDiscard, isCompleteAnswer,
 } from '../js/mock.js';
 import { migrate, SCHEMA_VERSION } from '../js/store.js';
 
@@ -157,4 +157,60 @@ test('v1 progress migrates to v2 with empty mocks and keeps answers', () => {
 test('broken mock data is dropped on load instead of breaking the app', () => {
   const v2 = migrate({ schemaVersion: 2, courses: { x: { mocks: { active: { nope: 1 }, last: 'junk', history: [1, { pct: 50 }] } } } });
   assert.deepEqual(v2.courses.x.mocks, { active: null, last: null, history: [{ pct: 50 }] });
+});
+
+// A tiny course for the recording rules: one single-answer and one Select TWO question.
+function tinyCourse() {
+  const qs = [
+    { id: 'one', skillId: 's', selectCount: 1, options: [{ id: 'a', correct: true }, { id: 'b', correct: false }] },
+    { id: 'two', skillId: 's', selectCount: 2, options: [{ id: 'a', correct: true }, { id: 'b', correct: true }, { id: 'c', correct: false }] },
+  ];
+  return {
+    domains: [{ id: 'd1', weight: 100 }],
+    skillsById: new Map([['s', { id: 's', domainId: 'd1' }]]),
+    questionsById: new Map(qs.map((q) => [q.id, q])),
+  };
+}
+const attemptWith = (answers) => ({ qids: ['one', 'two'], answers, flagged: {} });
+
+test('answersToRecord: blank is not recorded', () => {
+  assert.deepEqual(answersToRecord(attemptWith({}), tinyCourse()), []);
+  assert.deepEqual(answersToRecord(attemptWith({ one: [] }), tinyCourse()), []);
+});
+
+test('answersToRecord: Select TWO with one picked is not recorded', () => {
+  assert.equal(isCompleteAnswer(tinyCourse().questionsById.get('two'), ['a']), false);
+  assert.deepEqual(answersToRecord(attemptWith({ two: ['a'] }), tinyCourse()), []);
+});
+
+test('answersToRecord: answered wrong is recorded false', () => {
+  assert.deepEqual(answersToRecord(attemptWith({ one: ['b'], two: ['a', 'c'] }), tinyCourse()),
+    [{ qid: 'one', isCorrect: false }, { qid: 'two', isCorrect: false }]);
+});
+
+test('answersToRecord: answered right is recorded true', () => {
+  assert.deepEqual(answersToRecord(attemptWith({ one: ['a'], two: ['b', 'a'] }), tinyCourse()),
+    [{ qid: 'one', isCorrect: true }, { qid: 'two', isCorrect: true }]);
+});
+
+test('blank and partial answers still score as wrong in the mock itself', () => {
+  const course = tinyCourse();
+  const a = { ...attemptWith({ two: ['a'] }), startedAt: NOW.toISOString(), deadline: new Date(NOW.getTime() + 60_000).toISOString(), minutes: 1 };
+  const r = scoreMock(a, course, NOW);
+  assert.deepEqual(r.perQuestion, { one: false, two: false });
+  assert.equal(r.pct, 0);
+});
+
+test('shouldDiscard: only when no question has a complete answer', () => {
+  const course = tinyCourse();
+  assert.equal(shouldDiscard(attemptWith({}), course), true);
+  assert.equal(shouldDiscard(attemptWith({ two: ['a'] }), course), true);
+  assert.equal(shouldDiscard(attemptWith({ one: ['b'] }), course), false);
+});
+
+test('questions removed from the content are left out of counts and records', () => {
+  const course = tinyCourse();
+  const a = { qids: ['gone', 'one', 'two'], answers: { gone: ['a'], one: ['a'] }, flagged: { gone: true } };
+  assert.deepEqual(attemptCounts(a, course), { total: 2, answered: 1, unanswered: 1, flagged: 0 });
+  assert.deepEqual(answersToRecord(a, course), [{ qid: 'one', isCorrect: true }]);
 });

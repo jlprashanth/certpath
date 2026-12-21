@@ -141,17 +141,50 @@ export function isAnswerCorrect(question, selectedIds = []) {
   return question.options.every((o) => o.correct === chosen.has(o.id));
 }
 
-/** Counts for the question grid and the submit check. */
+/** True when exactly as many options are picked as the question asks for. */
+export function isCompleteAnswer(question, selectedIds = []) {
+  return Boolean(question) && selectedIds.length === question.selectCount;
+}
+
+/**
+ * Counts for the question grid and the submit check. Questions removed from
+ * the content since the attempt started are left out.
+ */
 export function attemptCounts(attempt, course) {
+  let total = 0;
   let answered = 0;
   let flagged = 0;
   for (const qid of attempt.qids) {
     const q = course.questionsById.get(qid);
-    const sel = attempt.answers[qid] ?? [];
-    if (q && sel.length === q.selectCount) answered += 1;
+    if (!q) continue;
+    total += 1;
+    if (isCompleteAnswer(q, attempt.answers[qid])) answered += 1;
     if (attempt.flagged[qid]) flagged += 1;
   }
-  return { total: attempt.qids.length, answered, unanswered: attempt.qids.length - answered, flagged };
+  return { total, answered, unanswered: total - answered, flagged };
+}
+
+/** An attempt with no complete answer is thrown away: no score, no history, no review changes. */
+export function shouldDiscard(attempt, course) {
+  return attemptCounts(attempt, course).answered === 0;
+}
+
+/**
+ * Which answers go into the learning record (answers + review list) when a
+ * mock is submitted. Only complete answers count: a blank question, or a
+ * "Select TWO" with one picked, still scores as wrong in the mock but is not
+ * recorded, so skipping a question never adds it to the review list.
+ * Returns [{ qid, isCorrect }] in paper order.
+ */
+export function answersToRecord(attempt, course) {
+  const out = [];
+  for (const qid of attempt.qids) {
+    const q = course.questionsById.get(qid);
+    const sel = attempt.answers[qid] ?? [];
+    if (!isCompleteAnswer(q, sel)) continue;
+    out.push({ qid, isCorrect: isAnswerCorrect(q, sel) });
+  }
+  return out;
 }
 
 /**
