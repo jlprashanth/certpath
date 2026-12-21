@@ -6,6 +6,7 @@
   "exam": {
     "items": { "total": 60 },
     "itemsNote": "Each exam shows 4 of the 6 scenarios below, picked at random. A scenario frames a group of questions.",
+  "scenariosPerExam": 4,
     "timeMinutes": 120,
     "format": "Multiple choice and multiple response. Each item tells you how many answers to select.",
     "itemTypes": ["multiple-choice", "multiple-response"],

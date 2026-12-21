@@ -3,7 +3,8 @@
 An unofficial, offline-capable study app for Claude certification exams.
 Short lessons, scenario questions that explain **every** option, a review
 list that brings mistakes back on later days, a progress report by domain,
-and hands-on missions to try in claude.ai.
+hands-on missions to try in claude.ai, and a timed, exam-length **mock exam**
+scored by domain like the real score report.
 
 It's a Progressive Web App (PWA): open it in Safari on an iPhone, tap
 **Share → Add to Home Screen**, and it runs full-screen and works offline.
@@ -36,6 +37,7 @@ js/
   app.js                router, app chrome, startup
   data.js               loads and indexes course content
   learning.js           review schedule, stats, "what's next"
+  mock.js               mock exam: weighted draw, scoring, clock
   store.js              localStorage, migrations, export/import
   sw-client.js          service worker registration + update banner
   i18n.js               t() helper

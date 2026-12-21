@@ -48,6 +48,7 @@ errors listed at the end of this page.
   "exam": {
     "items": { "total": 70, "scored": 60, "unscored": 10 },
     "itemsNote": "optional plain-English note",
+    "scenariosPerExam": 4,
     "timeMinutes": 120,
     "format": "Scenario-based multiple choice…",
     "passMark": { "score": 720, "scaleMin": 100, "scaleMax": 1000 },
@@ -69,6 +70,12 @@ errors listed at the end of this page.
   "domainFiles": ["d1.json", "d2.json"]
 }
 ```
+
+The **mock exam** reads `exam.items.total` (paper length), `exam.timeMinutes`
+and the domain `weight`s. Optional `exam.scenariosPerExam` (CCAR-F: 4) makes
+each mock draw that many random scenarios from `scenarios`, using only
+questions tagged with them. If the bank can't fill a full paper, the mock is
+shorter and its time is scaled to keep the same pace.
 
 - `exam.items.scored + unscored` must equal `total` (when both are given).
 - `guideEffectiveDate` is `YYYY-MM-DD`, or `YYYY-MM` when the guide names only

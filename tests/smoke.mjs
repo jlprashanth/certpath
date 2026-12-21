@@ -262,6 +262,27 @@ async function run() {
     step('works offline after the first load (navigate + reload)');
     await context.setOffline(false);
 
+    // ---- Mock exam: start, answer one, resume after reload, submit, results ----
+    await page.goto(`${BASE}#/course/ccao-f`);
+    await page.getByRole('link', { name: /Mock exam/ }).click();
+    await page.getByRole('button', { name: 'Start mock exam' }).click();
+    await page.getByRole('heading', { name: `Question 1 of ${course.exam.items.total}` }).waitFor();
+    assert.match(await page.locator('.mock-clock-time').textContent(), /^\d:\d\d:\d\d$/);
+    await page.locator('.mock-question input').first().check();
+    await page.getByRole('button', { name: /Flag for review/ }).click();
+    await page.reload();
+    await page.getByRole('button', { name: 'Resume' }).click();
+    await page.getByRole('heading', { name: `Question 1 of ${course.exam.items.total}` }).waitFor();
+    assert.equal(await page.locator('.mock-question input:checked').count(), 1, 'the answer survived a reload');
+    await page.getByRole('button', { name: 'All questions' }).click();
+    await page.getByText(/^\d+ answered · \d+ unanswered · 1 flagged$/).waitFor();
+    await page.getByRole('button', { name: 'Submit exam' }).click();
+    await page.getByRole('button', { name: 'Submit and see results' }).click();
+    await page.getByRole('heading', { name: 'Mock exam results' }).waitFor();
+    assert.equal(await page.locator('.mock-domain').count(), course.domains.length, 'a result row for every domain');
+    assert.equal(await page.locator('.mock-review-list > li').count(), course.exam.items.total);
+    step('mock exam: timed paper, answers survive a reload, results by domain with every question explained');
+
     assert.deepEqual(errors, [], `page errors: ${errors.join('\n')}`);
     console.log('Smoke test passed.');
   } finally {
