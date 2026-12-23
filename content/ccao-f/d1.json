@@ -10,7 +10,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Claude is like a brilliant helper on their first day: great at the work, but it only knows what you tell it. So tell it who it's for, what you need, and what to use.",
-        "plainWords": "Claude is good at the work itself, but it doesn't know your job, your organization or your readers unless you tell it. Anything you leave out, it has to guess, and guesses come out generic: polished, but not quite right for you.\n\nSo before you send a request, check that it covers the things that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Role or perspective: whose eyes Claude should use, when that changes the answer, such as \"review this as our compliance lead would.\"\n\nYou won't need every item every time. Ask yourself what a new colleague would need to know. When the answers are in your first message, your time goes into improving a good draft, not explaining what you meant.",
+        "plainWords": "Claude is good at the work itself, but it doesn't know your job, your organization or your readers unless you tell it. Anything you leave out, it has to guess, and guesses come out generic: polished, but not quite right for you.\n\nSo before you send a request, check that it covers the things that shape a good answer:\n• Goal: what the result is for and what should happen next.\n• Audience: who will read it and what they already know.\n• Task: the exact thing you want done.\n• Source material: the files or facts to use, and whether to stick to them.\n• Constraints: length, tone, deadline and anything to avoid.\n• Output format: an email, a table, bullet points, a one-page letter.\n• Examples: one to three past pieces you liked, when a style is easier to show than to describe. Say what to copy: the style, not the facts.\n• Role or perspective: whose eyes Claude should use, when that changes the answer, such as \"review this as our compliance lead would.\"\n\nYou won't need every item every time. Ask yourself what a new colleague would need to know. When the answers are in your first message, your time goes into improving a good draft, not explaining what you meant.",
         "examples": [
           {
             "title": "HR: a welcome email for new starters",
@@ -359,6 +359,42 @@
       "reviewed": true
     },
     {
+      "id": "q-1.1-08",
+      "skillId": "1.1",
+      "stem": "A museum's marketing officer asks Claude for short wall labels for a new exhibition. The prompt already names the audience (families), gives the facts about each object, and asks for 60 words in a warm, curious tone. The drafts are accurate and the right length, but they don't sound like the museum's own labels, whose style the staff find hard to describe. What should the officer add to the prompt?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Two or three of the museum's best existing labels, with a note to match their style but not their facts.",
+          "correct": true,
+          "why": "Correct. When a style is hard to put into words, showing it works better than describing it. A few good examples give Claude the rhythm and word choice to copy, and the note keeps old facts out."
+        },
+        {
+          "id": "b",
+          "text": "A fuller description of the tone, such as lively, human, playful and curious, so Claude has more to go on.",
+          "correct": false,
+          "why": "The prompt already describes the tone, and that hasn't captured the style. More adjectives still leave Claude guessing what the museum means by them."
+        },
+        {
+          "id": "c",
+          "text": "A request for five versions of each label, so the officer can pick the one that sounds closest.",
+          "correct": false,
+          "why": "Claude still hasn't seen the style, so this gives five guesses instead of one, and more to read."
+        },
+        {
+          "id": "d",
+          "text": "The museum's latest visitor survey, which shows who reads the labels and what those readers enjoy most.",
+          "correct": false,
+          "why": "The prompt already names the readers, and the drafts suit them. What's missing is the museum's own style, which a survey doesn't show."
+        }
+      ],
+      "takeaway": "When a style is easier to show than to describe, give Claude two or three good examples and say what to copy from them.",
+      "difficulty": 2,
+      "source": "Prompt construction",
+      "reviewed": true
+    },
+    {
       "id": "q-1.2-01",
       "skillId": "1.2",
       "stem": "A project manager sends one message asking Claude to research three project-tracking tools, compare them against the team's needs, write a recommendation for leadership and draft an email to the chosen supplier. Every part of the reply is thin. What is the best next approach?",
@@ -378,9 +414,9 @@
         },
         {
           "id": "c",
-          "text": "Rewrite it as one much longer message that explains every part of the request in more detail.",
+          "text": "Keep it as one message, but number the four parts and ask Claude to do them in that order.",
           "correct": false,
-          "why": "More detail in one message still asks for four deliverables at once, with no chance to check the research before it is used."
+          "why": "Numbering helps Claude cover every part, but it's still four jobs in one reply, with no chance to check the research before the comparison builds on it."
         },
         {
           "id": "d",

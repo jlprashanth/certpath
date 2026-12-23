@@ -103,9 +103,9 @@ async function run() {
     // (all unseen, so in course order).
     const lesson = d1.lessons[0];
     const skillQs = d1.questions.filter((q) => q.skillId === lesson.skillId);
-    assert.equal(skillQs.length, 7, 'skill 1.1 has 7 questions');
+    assert.equal(skillQs.length, 8, 'skill 1.1 has 8 questions');
     const sitting = skillQs.slice(0, Math.min(8, Math.max(5, skillQs.length)));
-    assert.equal(sitting.length, 7, 'a first sitting shows all 7 questions of skill 1.1');
+    assert.equal(sitting.length, 8, 'a first sitting shows all 8 questions of skill 1.1');
     await page.getByRole('link', { name: /Start/ }).click();
     await page.getByRole('heading', { name: lesson.title }).waitFor();
     // New lesson layout: the big idea first, then 2–3 examples with only the first one open.

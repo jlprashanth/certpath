@@ -82,7 +82,7 @@ test('a second mock prefers questions that were not in the last one', () => {
   cp.mocks.last = { qids: first.qids };
   const second = buildMock(course, cp, { now: NOW, random: seeded(2) });
   const overlap = second.qids.filter((q) => first.qids.includes(q)).length;
-  // 128 questions, 70 per paper: at least 58 must repeat but no more than needed (+ domain rounding).
+  // The bank holds fewer than two full papers, so some questions must repeat, but no more than needed (+ domain rounding).
   assert.ok(overlap <= 70 - (course.questions.length - 70) + 6, `overlap ${overlap}`);
 });
 

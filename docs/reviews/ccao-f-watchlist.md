@@ -37,7 +37,7 @@ official exam guide; recheck them whenever a new guide version appears.
 
 - **High.** A new version of Projects (beta) works as one conversation with parallel threads and can't be shared; every Project item describes classic Projects. — l-5.1-01 (says so); all sharing items below
 - **Med.** Only classic Projects can be shared, on Team and Enterprise only, with "Can view" or "Can edit"; admins can turn sharing off. — q-1.2-02, l-4.3-01, q-4.3-05, q-5.1-02, q-5.3-04, q-5.4-05, q-5.2-04
-- **Med.** "Use account memory" is a per-Project memory setting. — l-5.1-01, q-5.1-04
+- **Med.** "Use account memory" is a per-Project memory setting. By default Claude can also use a Project's memory in chats outside Projects; turning the setting off keeps the Project's memory separate. — l-3.3-01, l-5.1-01, q-3.3-06, q-5.1-04
 - **Low.** Sharing a Project shares its knowledge and instructions, not members' chats. — l-4.3-01, q-4.3-05
 - **Low.** Instructions apply to every chat in a Project; context isn't shared across chats unless it's in knowledge; each Project has its own memory. — l-3.1-01, q-3.1-03, l-5.1-01, q-5.1-05, l-5.3-01, q-5.3-01
 
@@ -45,6 +45,7 @@ official exam guide; recheck them whenever a new guide version appears.
 
 - **High.** Memory is reviewed in Settings → "Your Claude" → Manage (older layout: Settings → "Memory"). — m-3.3-01; generic "memory in Settings": l-3.3-01, q-3.3-03, q-3.3-05, q-3.3-06, m-5.4-01
 - **Med.** Memory can be turned off for one chat in the + menu before the first message; that chat stays in history, and in a Project it doesn't use or add to the Project's memory. — l-3.3-01, l-5.1-01, q-5.1-04, l-6.2-01, q-6.2-04, q-6.2-06, m-6.2-01
+- **Med.** A chat with memory off stays in history, and Claude can still find it when it searches past chats. — l-3.3-01, l-5.1-01, l-6.2-01
 - **Med.** Memory is on by default on Free, Pro, Max and Ultra; owners control it on Team and Enterprise. — l-3.3-01, q-3.1-04
 - **Med.** By default memory doesn't save sensitive topics such as health or religion. — l-6.2-01
 - **Low.** In a Project, Claude uses that Project's memory plus memory from chats outside Projects, not other Projects' memory. — q-3.3-05, l-5.1-01, q-5.4-05
@@ -67,7 +68,8 @@ official exam guide; recheck them whenever a new guide version appears.
 ## Connectors — [Connector verification (docs)](https://claude.com/docs/connectors/verification), [Use connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
 
 - **High.** Directory labels are Verified, Community and Custom; Verified isn't a security audit; Community means screened, not reviewed in depth. — l-6.1-01, q-6.1-03, m-6.1-01
-- **Med.** Connector tools can be set to Always allow, Always ask or Blocked (by owners at work). — q-6.1-03
+- **Med.** Connector tools can be set to Always allow, Always ask or Blocked (by owners at work). Labels differ ("Always ask" or "Needs approval"), so items don't name them. — l-6.1-01, q-6.1-03
+- **Med.** Connectors are under Customize → Connectors; menus vary between versions. — m-5.2-01
 - **Med.** On Team and Enterprise an owner adds a connector, and each member connects their own account. — l-5.2-01, q-4.3-05
 - **Low.** A connector acts with the connected account's permissions. — q-5.4-02, q-6.1-03, q-6.2-05
 
@@ -100,6 +102,10 @@ official exam guide; recheck them whenever a new guide version appears.
 - **Med.** A shared chat is a view-only snapshot that recipients generally can't continue. — q-4.3-02
 - **Low.** An artifact opens beside the chat and can be edited, revisited and shared, on every plan. — l-2.4-01, q-2.4-03, q-2.4-04, q-2.4-06, l-3.1-01, q-3.1-05, m-2.4-01, m-3.1-01
 
+## Training cutoff — [How up-to-date is Claude's training data?](https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data)
+
+- **Low.** Each model has a training cutoff and may not know about later changes; items name no model or date. — l-2.2-01, q-2.2-08
+
 ## Usage limits — [How usage limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
 
 - **Low.** Long chats get heavy; start a new chat from a checked summary. — l-1.3-01, l-3.3-01, q-3.3-01
@@ -107,8 +113,19 @@ official exam guide; recheck them whenever a new guide version appears.
 ## Usage Policy — [anthropic.com/legal/aup](https://www.anthropic.com/legal/aup) (effective Dec 8, 2026)
 
 - **Low.** High-risk uses (employment: screening, ranking, pay, performance, discipline; education: admitting, ranking applicants) need a qualified person to review the output with power to change it, and the person affected must be told AI was used; this covers internal recommendations about a specific person, but not general information or drafts that don't screen, rank, evaluate or decide. — l-6.1-01, q-6.1-04, q-6.1-05, q-6.3-03, m-6.1-01
+- **Low.** The disclosure that AI was used doesn't have to name Claude. — l-6.1-01
+- **Low.** No making or suggesting law enforcement or criminal justice decisions (such as who to investigate, arrest or sentence), whatever the safeguards. — l-6.1-01, q-6.1-07
+- **Low.** Chatbots that talk to customers must say they're AI. — l-6.1-01
 - **Low.** No inferring a person's emotions except for medical or safety reasons. — l-6.1-01
 - **Low.** No unmasking people from anonymous activity to surveil them. — q-6.1-04
 - **Low.** No fake reviews or fake personas. — q-6.1-01
 - **Low.** No impersonating real people to falsely attribute content. — l-6.1-01
 - **Low.** No scoring people's trustworthiness without notice or consent. — l-6.1-01
+
+## Suggested and not changed (Dec 23, 2026)
+
+Ideas from an outside audit that were checked and left out on purpose.
+
+- A "republish" step in q-2.4-04: not needed.
+- "Editing a message starts a new branch" in l-1.3-01 and q-1.3-04: branching isn't available in the new claude.ai.
+- Cutting "since..." reasons from right options only: reasons would then sit mostly on wrong options, the cue fixed in M7.

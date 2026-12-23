@@ -40,7 +40,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Claude can sound just as sure about something it made up, like a friend giving confident directions to a place they've never been. Before you rely on a specific claim, check it against a real source.",
-        "plainWords": "Claude uses the same confident voice whether a detail is solid or invented. Made-up content tends to turn up in a few familiar places:\n• Citations: a study, article or report that sounds real but doesn't exist, or exists but doesn't say what Claude claims.\n• Confident specifics: exact figures, dates, names, quotes and percentages, especially ones your sources don't contain.\n• Inconsistencies: a number that changes between paragraphs, or a summary that contradicts its own table.\n• Bias: one side of an issue presented as the whole picture, or unfair assumptions about a group of people.\n\nThree ways to check:\n• Source check: open the document you gave Claude and find the passage behind each key claim.\n• Citation review: open each cited link or reference. Does it exist, and does it say what Claude says it does?\n• Independent confirmation: for claims that aren't in your sources, check an authoritative source yourself, such as the official website or the original report.\n\nAsking Claude \"Is this accurate?\" is not verification. It may simply agree with itself, or fix one detail and add another. Checking means looking at something outside the answer.\n\nYou don't have to check every word. Focus on what someone will act on or repeat: numbers, names, quotes, dates and anything surprising. If you can't confirm a claim, remove it or mark it as unconfirmed.",
+        "plainWords": "Claude uses the same confident voice whether a detail is solid, invented or out of date. Problems tend to turn up in a few familiar places:\n• Citations: a study, article or report that sounds real but doesn't exist, or exists but doesn't say what Claude claims.\n• Confident specifics: exact figures, dates, names, quotes and percentages, especially ones your sources don't contain.\n• Outdated facts: Claude's training stops at a cutoff date, so prices, rules, job titles and product details may have changed since. Be extra careful when it didn't search the web.\n• Inconsistencies: a number that changes between paragraphs, or a summary that contradicts its own table.\n• Bias: one side of an issue presented as the whole picture, or unfair assumptions about a group of people.\n\nThree ways to check:\n• Source check: open the document you gave Claude and find the passage behind each key claim.\n• Citation review: open each cited link or reference. Does it exist, and does it say what Claude says it does?\n• Independent confirmation: for claims that aren't in your sources, check an authoritative source yourself, such as the official website or the original report.\n\nAsking Claude \"Is this accurate?\" is not verification. It may simply agree with itself, or fix one detail and add another. Checking means looking at something outside the answer.\n\nYou don't have to check every word. Focus on what someone will act on or repeat: numbers, names, quotes, dates and anything surprising. If you can't confirm a claim, remove it or mark it as unconfirmed.",
         "examples": [
           {
             "title": "Education: a reading list with a book that doesn't exist",
@@ -612,6 +612,48 @@
         }
       ],
       "takeaway": "Check an output for bias against the source itself: what does it leave out, and does it claim things about a group that the source doesn't support?",
+      "difficulty": 2,
+      "source": "Hallucination detection and verification",
+      "reviewed": true
+    },
+    {
+      "id": "q-2.2-08",
+      "skillId": "2.2",
+      "stem": "A marketing coordinator asks Claude for the current image sizes and text limits for ads on three social platforms, to brief a designer. Claude answered from what it already knew, without searching the web. The answer is specific and confident, and gives no sources. Which TWO steps best make sure the brief is right? (Select TWO.)",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check each size and limit on the platform's own help pages, since these rules change often.",
+          "correct": true,
+          "why": "Correct. Claude's training stops at a cutoff date, so a rule that changed later may be missing. The platform's own page shows what applies now."
+        },
+        {
+          "id": "b",
+          "text": "Ask Claude to search the web for them this time, then open the pages it cites to confirm each number.",
+          "correct": true,
+          "why": "Correct. A search lets Claude work from current pages instead of older knowledge, and opening those pages confirms the numbers."
+        },
+        {
+          "id": "c",
+          "text": "Ask Claude whether it's sure about each figure, and use the list once it confirms them.",
+          "correct": false,
+          "why": "Claude confirming its own answer isn't a check. It can sound just as sure about a figure that is out of date."
+        },
+        {
+          "id": "d",
+          "text": "Ask the same question in a new chat, since two matching answers show that the figures are right.",
+          "correct": false,
+          "why": "Both answers can come from the same training, so they can match and still both be out of date."
+        },
+        {
+          "id": "e",
+          "text": "Compare the figures with last year's campaign brief, since those ads ran without any problems.",
+          "correct": false,
+          "why": "Last year's brief is old too. It shows what worked then, not what the platforms accept now."
+        }
+      ],
+      "takeaway": "Claude's training has a cutoff date, so check anything that changes over time against a current source.",
       "difficulty": 2,
       "source": "Hallucination detection and verification",
       "reviewed": true

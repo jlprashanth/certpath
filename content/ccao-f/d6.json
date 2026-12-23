@@ -10,7 +10,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Sort every proposed use like a traffic light: green is fine, amber is fine only with safeguards you can name, and red means don't. Write one line saying why, so others can follow your call.",
-        "plainWords": "Before a new use of Claude becomes a habit, sort it into one of three outcomes and write down why:\n• Appropriate: a task Claude does well, with the usual check. Drafting, summarizing, brainstorming and analysis for your own team usually land here.\n• Appropriate with safeguards: fine only if named protections are in place, such as a qualified person who reviews and decides, telling people AI was involved, removing personal data, or limiting what a tool can do.\n• Not appropriate: no safeguard makes it acceptable, because the Usage Policy or your organization's policy rules it out.\n\nFour questions get you there:\n1. Does the task suit Claude? Drafting, summarizing and sorting are strong fits. Work nobody can check, or where one error does serious harm, needs a person in charge.\n2. Does it decide something about a person? Anthropic's Usage Policy (anthropic.com/legal/aup) treats decisions about people's jobs, pay, performance, admission to education, housing, credit, insurance, health care and legal matters as high-risk. There, a qualified person must really review the output, with the power to change it, before it's used, and the person affected must be told AI was involved. That includes internal recommendations that screen, rank, evaluate or decide something about a specific person. General information, and drafts that don't screen, rank, evaluate or decide anything about a person (such as interview questions written from a job description), are outside it.\n3. What will it touch? Which data, and which tools. For a third-party Skill or connector, ask who made it and what it can reach or run. Skills that colleagues share, or that you upload, aren't reviewed by Anthropic and can carry scripts, so read the files first and look for anything that sends data elsewhere. A connector acts with your account's access: check its label (Verified, Community or Custom) and the permissions it asks for, and turn off what you don't need.\n4. Do the Usage Policy and your organization's policy allow it? The Usage Policy rules out, for example, fake reviews, posing as a real person, secretly scoring people's trustworthiness, and inferring people's emotions except for medical or safety reasons.\n\nThe written reason matters. \"Amber: Claude drafts, the panel decides, candidates are told\" lets the next person check your call.",
+        "plainWords": "Before a new use of Claude becomes a habit, sort it into one of three outcomes and write down why:\n• Appropriate: a task Claude does well, with the usual check. Drafting, summarizing, brainstorming and analysis for your own team usually land here.\n• Appropriate with safeguards: fine only if named protections are in place, such as a qualified person who reviews and decides, telling people AI was involved, removing personal data, or limiting what a tool can do.\n• Not appropriate: no safeguard makes it acceptable, because the Usage Policy or your organization's policy rules it out.\n\nFour questions get you there:\n1. Does the task suit Claude? Drafting, summarizing and sorting are strong fits. Work nobody can check, or where one error does serious harm, needs a person in charge.\n2. Does it decide something about a person? Anthropic's Usage Policy (anthropic.com/legal/aup) treats decisions about people's jobs, pay, performance, admission to education, housing, credit, insurance, health care and legal matters as high-risk. There, a qualified person must really review the output, with the power to change it, before it's used, and the person affected must be told AI was involved (you don't have to name Claude). That includes internal recommendations that screen, rank, evaluate or decide something about a specific person. General information and drafts that do none of those things (such as interview questions written from a job description) are outside it.\n3. What will it touch? Which data, and which tools. For a third-party Skill or connector, ask who made it and what it can reach or run. Skills that colleagues share, or that you upload, aren't reviewed by Anthropic and can carry scripts, so read the files first and look for anything that sends data elsewhere. A connector acts with your account's access: check its label (Verified, Community or Custom) and the permissions it asks for. Then choose which tools may run, which must ask you first and which to block.\n4. Do the Usage Policy and your organization's policy allow it? The Usage Policy rules out, for example, fake reviews, posing as a real person, secretly scoring people's trustworthiness, making or suggesting decisions in policing or criminal justice (such as an arrest or a sentence), and inferring people's emotions except for medical or safety reasons. It also says a chatbot that talks to customers must tell them it's AI.\n\nThe written reason matters. \"Amber: Claude drafts, the panel decides, candidates are told\" lets the next person check your call.",
         "examples": [
           {
             "title": "QA: three uses before a release",
@@ -40,7 +40,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Treat data like mail: check its label before you send it, and send only what the reader needs. Names and other details that point to a person come out, or become codes, before anything is uploaded.",
-        "plainWords": "Two steps come before any upload, paste or connector search.\n\n1. Classify. Use your organization's labels, such as public, internal, confidential and restricted. Personal data (names, contact details, ID numbers, pay, health, performance) and clients' confidential material usually sit in the higher classes. Your policy says which classes may go into which tools, and through which account: a work account and a personal account can fall under very different rules. If you don't know the class, find out before you share.\n\n2. Minimize. Send only what the task needs:\n• Remove direct identifiers: names, emails, phone numbers, addresses, ID numbers.\n• Replace them with codes (Customer 014) when you need to tell records apart, and keep the key that links codes to people outside Claude.\n• Generalize: a region instead of an address, an age band instead of a birth date.\n• Read the free text. Comments and notes mention names, job titles and events that point to one person.\n• Watch small groups. \"The only night-shift supervisor in Leeds\" is a person, even without a name. Merge groups that are too small, or leave them out.\n\nThis matters most for code-run analysis, because the whole file is uploaded. De-identify it first: asking Claude to anonymize it after upload means the data has already been shared.\n\nThen use memory and incognito on purpose, as your policy says. A chat with memory turned off (in the + menu) stays out of memory but stays in your history. An incognito chat isn't saved to your history or memory. Neither changes what you disclosed: the content was still sent, and on Team and Enterprise plans incognito chats are still kept under the organization's retention rules. By default, memory doesn't save sensitive topics such as health unless you turn that on. How long data is kept, and how it may be used, depends on your account and its settings, so check your organization's policy.",
+        "plainWords": "Two steps come before any upload, paste or connector search.\n\n1. Classify. Use your organization's labels, such as public, internal, confidential and restricted. Personal data (names, contact details, ID numbers, pay, health, performance) and clients' confidential material usually sit in the higher classes. Your policy says which classes may go into which tools, and through which account: a work account and a personal account can fall under very different rules. If you don't know the class, find out before you share.\n\n2. Minimize. Send only what the task needs:\n• Remove direct identifiers: names, emails, phone numbers, addresses, ID numbers.\n• Replace them with codes (Customer 014) when you need to tell records apart, and keep the key that links codes to people outside Claude.\n• Generalize: a region instead of an address, an age band instead of a birth date.\n• Read the free text. Comments and notes mention names, job titles and events that point to one person.\n• Watch small groups. \"The only night-shift supervisor in Leeds\" is a person, even without a name. Merge groups that are too small, or leave them out.\n\nThis matters most for code-run analysis, because the whole file is uploaded. De-identify it first: asking Claude to anonymize it after upload means the data has already been shared.\n\nThen use memory and incognito on purpose, as your policy says. A chat with memory turned off (in the + menu) stays out of memory but stays in your history, where Claude can still find it when it searches past chats. An incognito chat isn't saved to your history or memory. Neither changes what you disclosed: the content was still sent, and on Team and Enterprise plans incognito chats are still kept under the organization's retention rules. By default, memory doesn't save sensitive topics such as health unless you turn that on. How long data is kept, and how it may be used, depends on your account and its settings, so check your organization's policy.",
         "examples": [
           {
             "title": "QA: customer details in the error logs",
@@ -55,7 +55,7 @@
           {
             "title": "Project management: memory that kept a client's numbers",
             "body": "Situation: a project manager notices Claude bringing up a client's confidential budget figures in unrelated chats. The company's policy says client financial details must not be kept in AI memory.\n\nGood move: open memory in Settings and delete the entries with the figures. From now on, turn memory off in the + menu before starting any chat about that client's budget.",
-            "why": "Memory keeps useful context, but here it kept something the policy says it shouldn't. Deleting the entries fixes the past, and choosing memory off for those chats stops it happening again."
+            "why": "Memory keeps useful context, but here it kept something the policy says it shouldn't. Deleting the entries fixes the past, and choosing memory off for those chats keeps new figures out of memory."
           }
         ],
         "ruleOfThumb": "Classify first. Then send only what's needed: names out, codes in, free text read, small groups merged. Memory and incognito change what's kept, not what's shared.",
@@ -302,7 +302,7 @@
           "id": "c",
           "text": "Appropriate, since a colleague shared it and the team trusts that colleague's judgment.",
           "correct": false,
-          "why": "Trusting a colleague isn't the same as knowing who made the Skill or what it does. The Help Center advises reviewing a Skill before turning it on, even one a colleague shared."
+          "why": "Trusting a colleague isn't the same as knowing who made the Skill or what it does. Read a Skill's files before turning it on, even one a colleague shared."
         },
         {
           "id": "d",
@@ -318,6 +318,42 @@
         }
       ],
       "takeaway": "Before trusting a third-party Skill, find out who made it and what it can reach or run; anything that sends confidential data to an unknown party is out.",
+      "difficulty": 3,
+      "source": "Use-case appropriateness",
+      "reviewed": true
+    },
+    {
+      "id": "q-6.1-07",
+      "skillId": "6.1",
+      "stem": "A city housing office wants to use Claude for two things: scoring rental applications against published criteria, for an officer who decides each case; and suggesting which tenants the police should investigate, based on complaint records. For both, a qualified person would review the output and the people affected would be told AI was used. How should the two uses be classified?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Scoring: appropriate with safeguards. Police suggestions: not appropriate, since the Usage Policy rules them out.",
+          "correct": true,
+          "why": "Correct. Housing is a high-risk area, so the qualified reviewer and telling applicants are what make the scoring acceptable. The Usage Policy rules out suggesting who the police should investigate, and no safeguard changes that."
+        },
+        {
+          "id": "b",
+          "text": "Both: appropriate with safeguards, since a qualified person reviews each output and the people affected are told.",
+          "correct": false,
+          "why": "Those safeguards fit the scoring. They don't rescue the police suggestions: the Usage Policy rules out making or suggesting law enforcement decisions, whoever reviews them."
+        },
+        {
+          "id": "c",
+          "text": "Both: not appropriate, since each one affects something as serious as a person's home or freedom.",
+          "correct": false,
+          "why": "A serious effect on someone calls for safeguards, not always a refusal. With a qualified officer deciding and applicants told, the scoring is allowed."
+        },
+        {
+          "id": "d",
+          "text": "Scoring: appropriate, as the officer decides each case. Police suggestions: appropriate with safeguards.",
+          "correct": false,
+          "why": "The officer's review and telling applicants are safeguards the scoring needs, so it belongs in the middle group. The police suggestions are ruled out, however careful the review."
+        }
+      ],
+      "takeaway": "First ask whether a policy rules the use out; only then ask which safeguards it needs.",
       "difficulty": 3,
       "source": "Use-case appropriateness",
       "reviewed": true
