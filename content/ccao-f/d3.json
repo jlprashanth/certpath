@@ -70,7 +70,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Context is like a desk: the more piles you leave on it, the harder it is to find what matters. Clear it with a fresh start and a summary, file what lasts in a Project, keep memory tidy, and use an incognito chat when nothing should be kept.",
-        "plainWords": "Everything in a chat stays in play. In a long chat, early mistakes, dropped ideas and old figures can creep back into new answers. Long chats also use more of your plan's usage, and claude.ai may condense older parts to make room, so details can blur.\n\nYour moves:\n• Restart: when a chat drifts, keeps repeating an old mistake, or you move on to a different task, start a new chat.\n• Summarize: before you restart, ask Claude for a short summary of the decisions and open questions, check it, and paste it into the new chat.\n• Persist to a Project: put what you'll need again and again (key files, standing instructions, a running list of decisions) into a Project. Chats in a Project don't see each other, so anything that must carry over goes into its knowledge or instructions.\n• Rely on memory: Claude can remember context about you and your work, such as your role, your team and ongoing work, and bring it into new chats. Each Project keeps its own memory, apart from other Projects. Memory is useful background, not a record of exact facts.\n\nKeep memory tidy. Every so often, look at what Claude remembers in Settings, fix what's wrong and delete what's out of date. You can also tell Claude in a chat to remember or forget something.\n\nWhen nothing should be kept, use an incognito chat. It isn't saved to your chat history or to memory, and it doesn't use your memory. It works only outside Projects, and it doesn't make it fine to share data your rules say to keep out. To skip memory but keep the chat, turn memory off for that one chat before your first message.",
+        "plainWords": "Everything in a chat stays in play. In a long chat, early mistakes, dropped ideas and old figures can creep back into new answers. Long chats also use more of your plan's usage, and claude.ai may condense older parts to make room, so details can blur.\n\nYour moves:\n• Restart: when a chat drifts, keeps repeating an old mistake, or you move on to a different task, start a new chat.\n• Summarize: before you restart, ask Claude for a short summary of the decisions and open questions, check it, and paste it into the new chat.\n• Persist to a Project: put what you'll need again and again (key files, standing instructions, a running list of decisions) into a Project. Chats in a Project don't see each other, so anything that must carry over goes into its knowledge or instructions.\n• Rely on memory: Claude can remember context about you and your work, such as your role, your team and ongoing work, and bring it into new chats. Each Project keeps its own memory, apart from other Projects, though by default Claude can also use it in chats outside Projects. To keep it separate, turn off \"Use account memory\" in the Project's memory settings. Memory is useful background, not a record of exact facts.\n\nKeep memory tidy. Every so often, look at what Claude remembers in Settings, fix what's wrong and delete what's out of date. You can also tell Claude in a chat to remember or forget something.\n\nWhen nothing should be kept, use an incognito chat. It isn't saved to your chat history or to memory, and it doesn't use your memory. It works only outside Projects, and it doesn't make it fine to share data your rules say to keep out. To skip memory but keep the chat, turn memory off for that one chat before your first message. Unlike an incognito chat, it stays in your history, and Claude can still find it when it searches your past chats.",
         "examples": [
           {
             "title": "QA: a triage chat that keeps reviving a fixed bug",
@@ -764,7 +764,7 @@
           "id": "c",
           "text": "Start each release in a new chat outside the Project, so the Project's memory isn't used.",
           "correct": false,
-          "why": "Outside the Project, Claude still uses account memory, which may hold the same figures, and the lead loses the Project's files and instructions."
+          "why": "Outside the Project, Claude still uses account memory and, by default, can use the Project's memory too, so the old figures can still turn up. The lead also loses the Project's files and instructions."
         },
         {
           "id": "d",
@@ -775,6 +775,42 @@
       ],
       "takeaway": "Keep facts that must be exact in a Project's knowledge, not in memory, and remove stale memories when the facts change.",
       "difficulty": 3,
+      "source": "Context and memory management",
+      "reviewed": true
+    },
+    {
+      "id": "q-3.3-07",
+      "skillId": "3.3",
+      "stem": "An event coordinator has planned a staff conference in one chat for three weeks. The budget cap, the date and a rule against evening sessions were all agreed in the first few days. Lately, Claude's suggestions go over the cap and include evening sessions, and each correction holds for only a few replies. There is still a lot to plan. What is the best next step?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude to summarize what's been agreed, correct that against their notes, and start a new chat with it.",
+          "correct": true,
+          "why": "Correct. In a long chat, early decisions get buried or condensed. A checked summary carries them forward and puts them at the top of a fresh chat, where Claude can use them again."
+        },
+        {
+          "id": "b",
+          "text": "Restate the budget cap and the evening rule in the same chat each time a suggestion breaks one of them.",
+          "correct": false,
+          "why": "That's already happening, and each correction fades after a few replies. The chat keeps growing, so the same rules get buried again."
+        },
+        {
+          "id": "c",
+          "text": "Start a new chat and ask for the rest of the plan there, since a clean start removes the confusion.",
+          "correct": false,
+          "why": "A clean start helps, but without a summary the new chat knows nothing about the cap, the date or anything else already agreed."
+        },
+        {
+          "id": "d",
+          "text": "Stay in the same chat, because it holds every decision made so far and a new chat would lose them.",
+          "correct": false,
+          "why": "The chat holds the decisions, but Claude no longer uses them reliably, and older parts may have been condensed. A checked summary keeps them without the clutter."
+        }
+      ],
+      "takeaway": "When a long chat starts losing early decisions, ask for a summary, check it, and carry on in a new chat.",
+      "difficulty": 2,
       "source": "Context and memory management",
       "reviewed": true
     }

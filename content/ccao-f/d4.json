@@ -10,7 +10,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "A deliverable workflow is a relay race: each step hands the baton to the next. Check the baton at every handoff, because a mistake passed on early gets carried all the way to the finish.",
-        "plainWords": "Research, analysis and planning work usually runs through the same four steps:\n• Requirements: what must the final piece answer, for whom, and for which decision? Ask Claude to restate the request as a list of questions and the data each one needs, and fix that list before anything else.\n• Research with sources: gather facts with sources you can open, using research (on paid plans), web search, or documents you provide.\n• Analysis with code: when numbers must be exact, have Claude run code on the data instead of working them out in its head.\n• Synthesis: turn the checked findings into a plan people can act on: actions, owners, dates, and how you'll know it worked.\n\nEach step treats the one before it as true. A wrong figure in the research becomes a wrong chart, and then a confident recommendation built on it. Checking only at the end is harder: a polished plan hides where the mistake came in, and fixing it means redoing every step after it.\n\nSo check at each handoff, before the next step uses the output:\n• After requirements: does the list match what the person asking really needs?\n• After research: open the sources behind the facts you'll use.\n• After analysis: did it use all the data, and does one figure match when you work it out yourself?\n• After synthesis: does every action trace back to a checked finding?\n\nPass on only the checked result, such as a short list of findings, not the whole long chat. In newer versions of claude.ai, Claude can work through several steps on its own from one request. You can still ask it to stop after each step and show its sources and working, so you can check before it moves on.",
+        "plainWords": "Research, analysis and planning work usually runs through the same four steps:\n• Requirements: what must the final piece answer, for whom, and for which decision? Ask Claude to restate the request as a list of questions and the data each one needs, and fix that list before anything else.\n• Research with sources: gather facts with sources you can open, using research (on paid plans), web search, or documents you provide.\n• Analysis with code: when numbers must be exact, have Claude run code on the data instead of working them out in its head.\n• Synthesis: turn the checked findings into a plan people can act on: actions, owners, dates, and how you'll know it worked.\n\nEach step treats the one before it as true. A wrong figure in the research becomes a wrong chart, and then a confident recommendation built on it. Checking only at the end is harder: a polished plan hides where the mistake came in, and fixing it means redoing every step after it.\n\nSo check at each handoff, before the next step uses the output:\n• After requirements: does the list match what the person asking really needs?\n• After research: open the sources behind the facts you'll use. Do they say it, and do they fit your case?\n• After analysis: did it use all the data, and does one figure match when you work it out yourself?\n• After synthesis: does every action trace back to a checked finding?\n\nPass on only the checked result, such as a short list of findings, not the whole long chat. In newer versions of claude.ai, Claude can work through several steps on its own from one request. You can still ask it to stop after each step and show its sources and working, so you can check before it moves on.",
         "examples": [
           {
             "title": "QA: a test plan that starts from the right requirements",
@@ -353,6 +353,42 @@
       "reviewed": true
     },
     {
+      "id": "q-4.1-07",
+      "skillId": "4.1",
+      "stem": "A marketing manager at a chain of six garden centers is preparing a recommendation on a loyalty app. In the research step, Claude returned eight findings with links. The manager opened every link: each source is real and says what Claude reports. But the only three findings on sign-up rates come from airlines and national coffee chains. Next, Claude will use the findings to forecast sign-ups. What should the manager do first?",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask Claude for sign-up rates from small retail chains, and check those sources before the forecast.",
+          "correct": true,
+          "why": "Correct. A source can be real and accurate and still not fit your case. Airlines and national chains have very different customers, so the forecast needs figures from businesses more like this one."
+        },
+        {
+          "id": "b",
+          "text": "Go ahead with all eight findings, since every source is real and says what Claude reported.",
+          "correct": false,
+          "why": "That check shows the findings are true, not that they fit. A forecast built on airline customers would look well sourced and still mislead."
+        },
+        {
+          "id": "c",
+          "text": "Go ahead, and have Claude scale the airline and coffee-chain rates down to six stores in the forecast.",
+          "correct": false,
+          "why": "Scaling changes the size, not the kind of customer. It hides the weak input inside the forecast, where it's harder to spot."
+        },
+        {
+          "id": "d",
+          "text": "Drop those three findings and run the forecast on the other five, which come from small retailers.",
+          "correct": false,
+          "why": "Leaving them out is safer than using them, but the other five say nothing about sign-ups, so the forecast would have nothing to rest on."
+        }
+      ],
+      "takeaway": "After the research step, check two things before moving on: each source says what's claimed, and it fits your case.",
+      "difficulty": 3,
+      "source": "End-to-end deliverable workflows",
+      "reviewed": true
+    },
+    {
       "id": "q-4.2-01",
       "skillId": "4.2",
       "stem": "An operations coordinator processes supplier invoices in three steps: pull the invoice number, amount and due date from each PDF into a spreadsheet; match each invoice to a purchase order; approve the payment. They want to use Claude. Which split of the work fits best?",
@@ -360,7 +396,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Claude pulls out the details and matches each invoice; the coordinator checks mismatches and approves every payment.",
+          "text": "Claude pulls out the details and matches each invoice; the coordinator checks the matches and approves every payment.",
           "correct": true,
           "why": "Correct. Pulling out details and matching are easy to check and to redo. A payment is hard to take back and someone must answer for it, so a person approves it."
         },

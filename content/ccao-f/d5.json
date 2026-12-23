@@ -10,7 +10,7 @@
       "reviewed": true,
       "sections": {
         "inShort": "Setting up a Project is like setting up a desk for a new hire: a note on how to work (instructions), a shelf of reference files (knowledge), and a playbook they can take anywhere (a Skill). Put each thing where it does its job, and give unrelated work its own desk.",
-        "plainWords": "For each requirement in a Project, ask what kind of thing it is:\n• Instructions: how Claude should behave in every chat in this Project. The audience, the tone, the format, the rules, and what to do when something is missing. Short, and always on.\n• Knowledge: reference material Claude draws facts from, such as the policy, the price list, the glossary or the approved template. Give files clear names.\n• Skill: a procedure or format that should run the same way wherever the task comes up, for you and for anyone you share it with. A Skill loads when a request matches what it's for, so it suits a task that comes up in several Projects, or only now and then in this one. It can carry a script too, and needs code execution turned on.\n• This time's data and ask: neither of these. They go in the request.\n\nMemory has a scope too. Each Project keeps its own memory. In a Project, Claude uses that Project's memory plus your memory from chats outside Projects, but not other Projects' memory. If a Project's work should stay fully apart, turn off \"Use account memory\" in the Project's memory settings. For one chat that shouldn't shape the Project, such as a what-if, turn Memory off in the + menu before your first message. Incognito chats aren't available inside Projects.\n\nKeep unrelated work apart. If two jobs have different audiences, rules or sources, give each its own Project. Otherwise the instructions fill up with \"if this, then that\", and Claude may mix up which files and rules apply.\n\nThis describes classic Projects. A newer version of Projects (in beta) works differently, and menus vary between versions of claude.ai.",
+        "plainWords": "For each requirement in a Project, ask what kind of thing it is:\n• Instructions: how Claude should behave in every chat in this Project. The audience, the tone, the format, the rules, and what to do when something is missing. Short, and always on.\n• Knowledge: reference material Claude draws facts from, such as the policy, the price list, the glossary or the approved template. Give files clear names.\n• Skill: a procedure or format that should run the same way wherever the task comes up, for you and for anyone you share it with. A Skill loads when a request matches what it's for, so it suits a task that comes up in several Projects, or only now and then in this one. It can carry a script too, and needs code execution turned on.\n• This time's data and ask: neither of these. They go in the request.\n\nMemory has a scope too. Each Project keeps its own memory. In a Project, Claude uses that Project's memory plus your memory from chats outside Projects, but not other Projects' memory. It works the other way too: by default, Claude can use a Project's memory in your chats outside Projects. If a Project's work should stay fully apart, turn off \"Use account memory\" in the Project's memory settings. For one chat that shouldn't shape the Project, such as a what-if, turn Memory off in the + menu before your first message. That chat stays in your history, so a search of past chats can still find it. Incognito chats aren't available inside Projects.\n\nKeep unrelated work apart. If two jobs have different audiences, rules or sources, give each its own Project. Otherwise the instructions fill up with \"if this, then that\", and Claude may mix up which files and rules apply.\n\nThis describes classic Projects. A newer version of Projects (in beta) works differently, and menus vary between versions of claude.ai.",
         "examples": [
           {
             "title": "QA: a Project for writing test cases",
@@ -25,7 +25,7 @@
           {
             "title": "Operations: a what-if that shouldn't stick",
             "body": "Situation: an operations planner keeps the weekly delivery schedule in a Project, with memory on. They want to explore a made-up case, \"what if the north depot closes for a month?\", without the Project treating it as fact later.\n\nGood move: start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
-            "why": "That chat doesn't use or add to the Project's memory, so the pretend closure won't turn up in next week's schedule. An incognito chat isn't an option inside a Project."
+            "why": "That chat doesn't use or add to the Project's memory, so Claude won't remember the pretend closure as fact. The chat is still in the history, where a search of past chats could find it, so give it a clear name such as \"What-if: depot closed\". An incognito chat isn't an option inside a Project."
           }
         ],
         "ruleOfThumb": "How Claude should act: instructions. What Claude should know: knowledge. A procedure to run the same way anywhere: a Skill. This time's data: the request. One Project per workstream.",
@@ -248,7 +248,7 @@
           "id": "a",
           "text": "Start a new chat in the Project and turn Memory off in the + menu before sending the first message.",
           "correct": true,
-          "why": "Correct. A Project chat started with memory off doesn't use or add to the Project's memory, so the flawed plan stays in that one chat."
+          "why": "Correct. A Project chat started with memory off doesn't use or add to the Project's memory, so the deliberate mistakes aren't remembered as the way the coach likes plans written."
         },
         {
           "id": "b",
@@ -266,7 +266,7 @@
           "id": "d",
           "text": "Turn off \"Use account memory\" in the Project's settings before starting on the workshop plan.",
           "correct": false,
-          "why": "That stops the Project from using your memory from chats outside it. The workshop chat would still add to the Project's own memory."
+          "why": "That keeps the Project's memory and your account memory apart. The workshop chat would still add to the Project's own memory."
         }
       ],
       "takeaway": "To keep one chat from shaping a Project's memory, turn memory off for that chat before the first message; incognito isn't available inside Projects.",
@@ -336,7 +336,7 @@
         },
         {
           "id": "d",
-          "text": "Everything written here is for the operations leadership team: short, plain and free of jargon.",
+          "text": "Everything written here uses plain language, short paragraphs and no internal jargon.",
           "correct": false,
           "why": "This applies to every chat in the Project, scorecards and emails alike, which is what instructions are for."
         },
@@ -704,7 +704,7 @@
           "id": "a",
           "text": "The member's own instructions in Settings ask for bullet points and British spelling.",
           "correct": true,
-          "why": "Correct. Your own instructions in Settings apply across your chats, Projects included. When only one person's results differ in a shared setup, check what's personal to them, such as their own instructions or memory."
+          "why": "Correct. Your own instructions in Settings apply across your chats, Projects included. When only one person's results differ in a shared setup, check what's personal to them, such as their own instructions or memory. Keep personal instructions general, so they don't clash with a shared Project's rules."
         },
         {
           "id": "b",
@@ -1069,7 +1069,7 @@
       "steps": [
         "You need a personal Google account for this mission. In Google Drive, create a folder called \"Practice CertPath\" and in it a Google Doc called \"Practice – club schedule\" with one made-up line: \"Book club: first Tuesday of the month, 7 p.m., library room 2.\"",
         "Download the doc as a plain text file. In claude.ai on your personal account, start a chat, upload that file and send: \"When is book club?\"",
-        "In claude.ai, connect Google Drive from the Connectors directory if you haven't already. Start a second chat, turn the Google Drive connector on in the + menu, and send: \"Find my Drive doc 'Practice – club schedule' and tell me when book club is.\"",
+        "In claude.ai, connect Google Drive if you haven't already: open Customize, then Connectors (menus vary between versions). Start a second chat, turn the Google Drive connector on in the + menu, and send: \"Find my Drive doc 'Practice – club schedule' and tell me when book club is.\"",
         "Now edit the Drive doc to say: \"Book club: moved to Wednesday, 7 p.m.\" In each chat, send: \"Check again: when is book club?\" The upload chat still has the old copy; the connector chat can read the new version.",
         "Add a second doc to the same folder called \"Practice – club schedule (old draft)\" that says \"Book club: Mondays.\" In the connector chat, send a vague request: \"When is book club, according to my Drive?\" Did the draft get in the way? Then name the exact doc and compare.",
         "Optional, if you use Gmail: connect Gmail, send yourself an email with the subject \"Practice: room booking\" and a made-up line, then ask Claude to summarize only emails with that exact subject from today. Compare with a vague request such as \"What did I book recently?\"",
