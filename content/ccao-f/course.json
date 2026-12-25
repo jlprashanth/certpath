@@ -64,5 +64,5 @@
     { "id": "6.3", "domainId": "d6", "title": "Policy, ethics, and diligence", "summary": "Spot compliance gaps, bias and missing transparency; tell a policy gap from a training gap; and choose the right fix." }
   ],
   "domainFiles": ["d1.json", "d2.json", "d3.json", "d4.json", "d5.json", "d6.json"],
-  "translations": { "te": ["d1.json"], "ta": ["d1.json"] }
+  "translations": { "te": ["d1.json", "d2.json", "d3.json", "d4.json", "d5.json", "d6.json"], "ta": ["d1.json", "d2.json", "d3.json", "d4.json", "d5.json", "d6.json"] }
 }

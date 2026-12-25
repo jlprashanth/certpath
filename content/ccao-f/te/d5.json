@@ -1,0 +1,392 @@
+{
+  "lang": "te",
+  "domainId": "d5",
+  "lessons": {
+    "l-5.1-01": {
+      "sourceHash": "bb0e1876bd31",
+      "reviewed": false,
+      "title": "Instruction aa, knowledge aa, Skill aa?",
+      "sections": {
+        "inShort": "Project set up cheyyadam kotha ga join ayina vaallaki desk set up cheyyadam laantidi: ela pani cheyyalo note (instructions), reference files unna shelf (knowledge), ekkadikaina teesukellagalige playbook (Skill). Prathi daanni adi pani chese chota pettu, sambandham leni pani ki separate desk ivvu.",
+        "plainWords": "Project lo prathi requirement ki, adi ye rakam vishayamo adugu:\n• Instructions: ee Project lo prathi chat lo Claude ela behave avvali. Audience, tone, format, rules, edaina miss ayithe em cheyyali. Short ga, eppudu on lo.\n• Knowledge: Claude facts teesukune reference material, policy, price list, glossary leda approved template laantivi. Files ki clear perlu pettu.\n• Skill: task ekkada vachina oke laaga run avvalsina procedure leda format, neeku, nuvvu share chesina vaallaki. Request daaniki match ayinappudu Skill load avutundi, so chaala Projects lo vachche task ki, leda ee Project lo appudappudu maatrame vachche task ki adi set avutundi. Adi script kooda teesukellagaladu, daaniki code execution on lo undali.\n• This time's data and ask: ee rendu kaadu. Avi request lo velthayi.\n\nMemory ki kooda scope undi. Prathi Project ki sontha memory untundi. Project lo Claude aa Project memory ni, Projects bayata chats nunchi vachina nee memory ni use chestundi, kaani vere Projects memory ni kaadu. Reverse lo kooda pani chestundi: default ga, Projects bayata unna nee chats lo Claude Project memory ni use cheyyochu. Project pani poorthiga separate ga undali ante, Project memory settings lo \"Use account memory\" ni off cheyyi. Project ni maarchakoodani oka chat ki, what-if laantidi, first message ki mundu + menu lo Memory ni off cheyyi. Aa chat nee history lo untundi, so paatha chats search lo adi inka dorakochu. Incognito chats Projects lopala undavu.\n\nSambandham leni pani ni separate ga unchu. Rendu panulaki vere audiences, rules leda sources unte, okkodaaniki sontha Project ivvu. Lekapothe instructions \"if this, then that\" tho nindipotayi, ye files, rules apply avutayo Claude mix cheyyochu.\n\nIdi classic Projects gurinchi. Projects kotha version (beta lo) vere ga pani chestundi, menus claude.ai versions batti maarutayi.",
+        "examples": [
+          {
+            "title": "QA: test cases raayadaniki Project",
+            "body": "Situation: online checkout user stories ni test cases ga maarchadaniki oka QA lead Project set up chestunnaru. Team inko moodu products ki kooda, vaati sontha Projects lo test cases raastundi, anni chotla ade table kaavali.\n\nGood move:\n• Instructions: \"Readers are manual testers. If a story doesn't say what should happen, list it under Questions for the product owner instead of guessing.\"\n• Knowledge: checkout business rules, peru \"Checkout rules – v3, current\".\n• Skill: test-case table (ID, steps, expected result, priority), daanni ela nimpalo, team tho share chesi.",
+            "why": "Prathi piece adi pani chese chota undi. Claude ki facts ga kaavalsina rules knowledge lo, ee product behavior instructions lo, prathi product use chese table naalugu Projects loki copy avvakunda Skill lo okka chota undi."
+          },
+          {
+            "title": "HR: rendu panulu, rendu Projects",
+            "body": "Situation: oka HR advisor job ads ki, employee grievances ki replies ki oke Project use chestunnaru. Ads stiff ga, bhayapaduthunnattu vinipinchadam start ayyayi, oka grievance reply lo upbeat recruiting phrases vachayi.\n\nGood move: daanni split cheyyi. \"Job ads\" ki employer brand guide, lively tone. \"Employee relations replies\" ki grievance policy, formal tone, case details aa Project lone undadaniki \"Use account memory\" off chesi.",
+            "why": "Rendu panulaki readers, rules, sources vere. Separate Projects valla oka pani instructions, files inko daaniloki leak avvavu."
+          },
+          {
+            "title": "Operations: gurthu undakoodani what-if",
+            "body": "Situation: oka operations planner weekly delivery schedule ni Project lo unchutaru, memory on lo. \"what if the north depot closes for a month?\" ane made-up case ni explore cheyyali, kaani Project tarvatha daanni fact ga teesukokoodadu.\n\nGood move: Project lo kotha chat start chesi, first message pampe mundu + menu lo Memory off cheyyi.",
+            "why": "Aa chat Project memory ni use cheyyadu, daaniki add kooda cheyyadu, so aa pretend closure ni Claude fact ga gurthu pettukodu. Chat inka history lo untundi, paatha chats search lo dorakochu, so \"What-if: depot closed\" laanti clear peru pettu. Project lopala incognito chat option ledu."
+          }
+        ],
+        "ruleOfThumb": "Claude ela act cheyyali: instructions. Claude ki em teliyali: knowledge. Ekkadaina oke laaga run avvalsina procedure: Skill. Ee sari data: request. Prathi workstream ki oke Project.",
+        "commonTrap": "Annitini instructions lo pettadam: full policy, price list, report procedure. Instructions pedda ga ayyi okadaanitho okati contradict avutayi, facts update cheyyadam kashtam, procedure ni vere chota malli use cheyyalem. Inko trap: sambandham leni pani ki oke pedda Project, akkada oka pani rules, files inko daaniloki leak avutayi."
+      }
+    },
+    "l-5.2-01": {
+      "sourceHash": "ffa4fdaeafbe",
+      "reviewed": false,
+      "title": "Fixed copy aa, live source aa?",
+      "sections": {
+        "inShort": "Upload chesina file photocopy laantidi: fixed, approved, nuvvu maarche varaku andariki ade. Connector live source meeda window laantidi: eppudu current, kaani drafts kooda choopistundi, paiga prathi okkaru vaalla sontha account open cheyyagaligindi maatrame choostaru.",
+        "plainWords": "Nee sources ni Claude ki ivvadaniki rendu ways unnayi.\n• Upload a file: chat ki leda Project knowledge ki. Claude aa copy nunchi pani chestundi. Original maarinappudu adi maaradu. Approved version ki neeku kaavalsindi ade, source maarutu unte maatram adi problem. Shared Project lo andariki ade file untundi.\n• Connect the source: Google Drive leda Gmail laantidi. Chat lo connector on lo unte, nuvvu adiginappudu Claude current version ni chaduvutundi. Kaani akkada unnadantha chaduvutundi, drafts, paatha versions tho saha, paiga use chese vaallu open cheyyagaligindi maatrame choodagaladu. Prathi okkaru vaalla account ni connect chestaru.\n\nOka prashna adugu: naaku approved version kaavala, latest di kaavala? Sign chesina policy leda ee quarter approved price list: upload cheyyi. Roju update ayye tracker, leda ee week emails: connect cheyyi.\n\nUploads ni curate cheyyi:\n• Prathi document ki oke current version. Kotha daanni add chesinappudu paatha daanni teesey.\n• Adi ento, ye version o cheppe perlu: \"Travel policy – approved Nov 2026\", \"policy_final2.pdf\" kaadu.\n• Paathavi leda topic ki sambandham lenivi em vaddu. Prathi extra file Claude tappuga quote cheyyagalige inko daanni add chestundi.\n\nConnect chesina sources ni clean ga unchu:\n• Claude ki exact file leda folder choopinchu, email ayithe senders, subject words, date range cheppu.\n• Drafts ni, paatha versions ni Claude chadive folder bayata unchu, leda vaatiki clear perlu pettu.\n• Workflow run chese prathi okkaru vaalla sontha account tho source open cheyyagalaro ledo check cheyyi.\n\nDrive nunchi add chesina Google Docs tho jagratta: avi nammakamaina fixed copy kaadu. Private Project lo avi appudappudu original nunchi refresh avutayi, chat loki pick chesina file ela behave avutundo versions madhya maarindi. Fixed copy kaavali ante, approved version ni file ga (udaharanaki PDF) export chesi daanni upload cheyyi. Menus, options maarutayi, so depend ayye mundu nee version em chestundo check cheyyi.",
+        "examples": [
+          {
+            "title": "QA: teesesina features ki test cases",
+            "body": "Situation: oka test lead Drive connector on chesi, team Drive folder lo unna requirements nunchi Claude tho test cases raayistunnaru. Folder lo approved spec, rendu paatha drafts unnayi, konni test cases teesesina features ni cover chestunnayi.\n\nGood move: ee release ki, approved spec ni PDF ga export chesi, \"Checkout spec – approved v4\" ani peru petti, Project knowledge ki upload cheyyi. Tarvathi connector searches ki dorakakunda drafts ni archive folder loki maarchu.",
+            "why": "Connector folder lo em unte adi chaduvutundi, drafts tho saha. Fixed approved copy, clean folder unte, release ayyedi maatrame tests cover chestayi."
+          },
+          {
+            "title": "Operations: roju maare stock sheet",
+            "body": "Situation: oka warehouse supervisor Monday stock sheet ni Project ki upload chesaru. Thursday ki kooda Claude reorder suggestions Monday levels ne use chestunnayi.\n\nGood move: prathi chat lo live stock sheet ni Google Drive connector tho chaduvu, upload chesina copy ni teesey. Arudaina maare reorder rules ni maatram uploaded file ga unchu.",
+            "why": "Stock levels roju maarutayi, so live version e important. Rules approve ayyi stable ga unnayi, so vaatiki fixed copy set avutundi."
+          },
+          {
+            "title": "Marketing: Gmail lo noise tagginchadam",
+            "body": "Before: Gmail on lo, \"Summarize the feedback on the spring campaign.\" Summary lo newsletters, out-of-office replies, last year campaign anni mix ayyayi.\n\nAfter: \"Summarize feedback on the spring campaign from emails sent by the agency or the regional managers since March 1, with 'spring campaign' in the subject.\"",
+            "why": "Request ela choopisthe Claude inbox ni ala search chestundi. Senders, subject words, dates ee campaign feedback kaani daannantha bayata unchutayi."
+          }
+        ],
+        "ruleOfThumb": "Approved version kaavala? Upload cheyyi. Latest di kaavala? Connect cheyyi. Ela ayina: oke current version, clear perlu, paathavi em undakoodadu, Claude quote cheyyakoodanidi em undakoodadu.",
+        "commonTrap": "Live kabatti connector eppudu better ani anukovadam. Live ante drafts, sagam edits, folder lo leda inbox lo unna migathavi anni kooda, paiga prathi okkari access meeda depend avutundi. Opposite trap: twaraga maare file ni okasari upload chesi adi snapshot ani marchipovadam."
+      }
+    },
+    "l-5.3-01": {
+      "sourceHash": "e6e1dc0fd42a",
+      "reviewed": false,
+      "title": "House rules okasari, ee roju order prathi sari",
+      "sections": {
+        "inShort": "Standing instructions house rules laantivi; prathi request ee roju order. House rules ni okasari raayi, edaina miss ayithe em cheyyalo tho saha, prathi request lo ee sari kotha ga unnadi maatrame unchu.",
+        "plainWords": "Project instructions aa Project lo prathi chat ki apply avutayi. Prathi sari maaranidi vaatilo pettu:\n• Audience: result ni evaru chaduvutaru.\n• Format: sections, length, layout.\n• Definitions: nee terms ki artham ento, \"on time means delivered by the promised date\" laantivi.\n• Constraints: Claude em cheyyali, em cheyyakoodadu, \"use only the policy in the knowledge\" leda \"no prices\" laantivi.\n• Missing information: edaina lekapothe em cheyyali, \"write [TO CONFIRM] instead of guessing\" laantidi.\n\nPrathi request lo maaredi maatrame pettu: ee sari data, ee sari ask. Ee week offer laanti one-off detail standing instructions lo pedithe, adi ayipoyaaka kooda chaala kaalam apply avutune untundi.\n\nVere rakam cases gurinchi munde aalochinchu. Vere vaallu setup meeda depend ayye mundu, daaniki vachche asaadhaaranamaina inputs list cheyyi: khaali section, okadaanitho okati match avvani rendu facts, Project pani ki bayata unna question, miss ayina number. Okkodaanni decide chesi oka line lo raasi pettu. Input normal ga lenappudu results ni oke laaga unchedi ade.\n\nInstructions ni short ga, consistent ga unchu. Edaina tappu jariginappudu inko line add cheyyalani anipistundi. Kaalam gadiche koddi lines okadaanitho okati contradict avutayi (\"one page at most\", \"include the full background\"), edi gelustundo Claude guess cheyyali. Appudappudu malli chaduvu: conflicts settle cheyyi, repeats teesey, pedda reference text ni knowledge loki, malli malli vachche procedure ni Skill loki maarchu.\n\nVere persistent instructions kooda apply avutayi:\n• Settings lo nee sontha instructions (konni versions lo personal preferences antaru) nee anni chats ki apply avutayi, Projects tho saha. Neeku general ga ela pani cheyyadam ishtamo daaniki vaatini use cheyyi, oka workflow rules ki kaadu. Shared Project lo colleagues ki nee vi undavu.\n• Memory paatha chats nunchi background add chestundi.\n• Task match ayinappudu Skill apply avutundi.",
+        "examples": [
+          {
+            "title": "QA: steps miss ayinappudu bug reports",
+            "body": "Situation: bug reports kosam testers rough notes ni Project lo paste chestaru. Bug ni ela reproduce cheyyalo notes lo lekapothe, correct ga anipinche steps ni Claude tane nimpestundi.\n\nGood move: standing instructions ki idi add cheyyi: \"If the notes don't give steps to reproduce, write 'Steps: not provided – ask the tester'. Never invent steps. Severity uses our four levels: Blocker, Major, Minor, Cosmetic.\" Prathi request lo notes maatrame.",
+            "why": "Missing-information rule, severity definitions prathi sari ade, so avi instructions lo undali. Evaru cheyyani steps venta developers padadam aagipotundi."
+          },
+          {
+            "title": "HR: munde decide chesina edge case",
+            "body": "Situation: oka HR team Project handbook nunchi managers policy questions ki answer istundi. Konni questions handbook cover cheyyani contractors gurinchi, Claude vaallu employees annattu answer istondi.\n\nGood move: oka line add cheyyi: \"If a question is about contractors, interns or anyone else the handbook doesn't cover, say so and refer the manager to HR. Don't apply employee rules.\"",
+            "why": "Aa odd case ni okasari decide chesthe, policy support cheyyani confident answer badulu, prathi manager ki ade safe answer vastundi."
+          },
+          {
+            "title": "Project management: perigipoyina instructions",
+            "body": "Situation: oka project office status-report Project lo 40 lines instructions unnayi, oka fix tarvatha oka fix add chesaru. Vaatilo \"one page at most\", \"describe every risk in full\" rendu unnayi. Reports oka page nunchi naalugu pages varaku maarutunnayi.\n\nGood move: vaatini short set ga malli raayi: audience, format, definitions, missing-information rule. Clash ni settle cheyyi (\"one page; list every risk, with detail only for red ones\"), aaru pages risk method ni knowledge loki maarchu.",
+            "why": "Prathi point ki oke clear rule unte Claude guess cheyyalsindi em undadu, so reports prathi week ade length lo, ade shape lo vastayi."
+          }
+        ],
+        "ruleOfThumb": "Prathi sari ade: standing instructions. Ee sari kothadi: request. Vere rakam cases: munde decide cheyyi. Conflicts: settle cheyyi, okadaani meeda okati pettaku.",
+        "commonTrap": "Prathi odd result ni instructions lo inko line add chesi fix cheyyadam. Avi perigipotayi, okadaanitho okati contradict avutayi, results inka predict cheyyalem. Inko trap: ee week data ni leda one-off ask ni standing instructions lo pettadam, akkada adi tarvathi prathi chat ki apply avutune untundi."
+      }
+    },
+    "l-5.4-01": {
+      "sourceHash": "9aa55cb81fb2",
+      "reviewed": false,
+      "title": "Manchi setup daari tappinappudu, layer ni kanukko",
+      "sections": {
+        "inShort": "Mundu pani chesina setup tappu cheyyadam start chesthe, daanilo edo maarindi. Mechanic car check chesinattu layers ni okkokkati check cheyyi, maarina part ni fix cheyyi. Paatha file ni vere model fix cheyyadu.",
+        "plainWords": "Configure chesina workflow lo layers untayi, evaru gamaninchakunda edaina maarochu. Prathi daaniki oka typical sign untundi:\n• Instructions: evaro edit chesaru, leda paatha daanitho clash ayye line add chesaru. Sign: andari results oke laaga maarayi, almost oke date nunchi.\n• Knowledge freshness: file paathadi, leda paatha, kotha versions pakka pakkana unnayi. Sign: paatha facts, numbers leda perlu.\n• Skill version: shared Skill owner daanni update chesaru, use chese andariki kotha version vastundi. Sign: Project lo edit em lekunda, andariki okesari format leda procedure maarindi.\n• Accumulated memory: Claude paatha chats nunchi ikkada undakoodanidi teesukundi, one-off exception laantidi. Sign: ee chat lo evaru ivvani details, tarachu okkariki maatrame.\n• Connector access: connection ni reconnect cheyyali, file maarindi, leda okari account source ni open cheyyaledu. Sign: live data miss avutundi, mostly okkariki.\n\nMoodu prashnalu daanni narrow chestayi: Eppudu start ayindi? Tappu results lo common ento? Andariki aa, okkarika? Sign ni layer tho match cheyyi, aa layer fix cheyyi, correct answer neeku already telisina input tho test cheyyi. Rendu vere signs ante fix cheyyalsina rendu layers undochu.\n\nVere model leda ekkuva effort kashtamaina reasoning ki help avutundi. Paatha file ni, clash ayye instructions ni, wrong memory ni adi fix cheyyadu. Quick kabatti tempting ga untundi, kaani cause ni alaage vadilestundi.\n\nDrift ni twaraga pattukovadaniki: file perlalo dates pettu, setup lo maarpula short note unchu, memory ni appudappudu choodu, prathi maarpu tarvatha try cheyyadaniki answer telisina oka test input unchu.",
+        "examples": [
+          {
+            "title": "QA: raathriki raathri maarina test summaries",
+            "body": "Situation: Tuesday, prathi tester weekly test summary kotha section order lo vachindi, blocked tests count ledu. Team Project ni evaru edit cheyyaledu.\n\nGood move: shared test-summary Skill owner ni adi maarinda ani adugu. Monday update ayindi. Owner blocked count ni malli pettaaru, lead last week test results meeda try chesi, already pampina summary tho compare chestaru.",
+            "why": "Project ni evaru muttukokunda andariki okesari maarpu vachindante, Skill laanti shared layer vaipu choopistundi. Summary telisina week meeda try chesthe eppudu fix ayindo telustundi."
+          },
+          {
+            "title": "Operations: okari report lo data miss",
+            "body": "Situation: oka logistics coordinator daily report lo shared tracking sheet nunchi vachche carrier delays sudden ga raavatledu. Ade Project run chese colleague ki inka vastunnayi.\n\nGood move: coordinator Google Drive connector ni check cheyyi. Reconnect ani choopistondi. Reconnect chesaka, sheet open avutondani, delays malli vachayani confirm chestaru.",
+            "why": "Okkariki maatrame affect ayindi, miss ayina part live source nunchi vastundi: adi vaalla connector leda access vaipu choopistundi, shared setup vaipu kaadu."
+          },
+          {
+            "title": "Education: rule ayipoyina exception",
+            "body": "Situation: oka school admissions Project families ki apply cheyyadaniki extra time offer cheyyadam start chesindi. Konni weeks kindata, officer oka chat lo oka family ki extension icharu, inkem maaraledu.\n\nGood move: aa Project ki Claude em gurthu pettukundo review chesi, extension gurinchi entry ni delete cheyyi, instructions lo deadline rule undo ledo check cheyyi.",
+            "why": "One-off decision ni memory tarvathi chats loki teesukellindi. Instructions, knowledge baagane unnayi, so vaatini maarchina help ayyedi kaadu."
+          }
+        ],
+        "ruleOfThumb": "Paatha facts: knowledge. Andariki okesari maarindi: instructions leda Skill. Evaru ivvani details: memory. Okkariki live data miss: vaalla connector. Aa layer fix chesi, answer telisina daanitho test cheyyi.",
+        "commonTrap": "Results drift ayina ventane vere model ki leda ekkuva effort ki vellipovadam, leda setup antha malli kattadam. Rendu cause ni kanukkovu. Mundu em maarindo kanukko, okasari oke layer maarchu, appudu edi fix chesindo kanipistundi."
+      }
+    }
+  },
+  "questions": {
+    "q-5.1-01": {
+      "sourceHash": "1fb148fb2c7f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Tone, format, sign-off ante Claude prathi sari ela behave avvali anedi, Project instructions unnade daani kosam.",
+        "b": "Chaala chotla malli use chese leda appudappudu maatrame kaavalsina procedure ki Skill set avutundi. Idi oka Project eppudu ela behave avvalo, so instructions e simple, eppudu on lo unde place.",
+        "c": "Sample tone ki help cheyyochu, kaani knowledge reference material, rule kaadu. Claude sample content ni copy cheyyochu, sign-off gaani paragraph length gaani ekkada cheppi undadu.",
+        "d": "Avi manager sontha anni chats ki apply avutayi, sambandham lenivaatiki kooda. Project use chese migatha vaallaki avi raavu."
+      },
+      "takeaway": "Project lo prathi chat lo Claude ela behave avvali (audience, tone, format, sign-off) anedi Project instructions loki velthundi."
+    },
+    "q-5.1-02": {
+      "sourceHash": "572170620f90",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu clients ki files, rules, manushulu vere. Separate Projects unte prathi chat oka client material ne load chestundi, prathi Project ni aa client meeda pani chese vaallatho maatrame share cheyyochu.",
+        "b": "Instructions Claude replies ni shape chestayi; Project files evaru open cheyyagalaro control cheyyavu. Contractor ki Client A contract access inka untundi.",
+        "c": "Client peru cheppadam style ki help cheyyochu, kaani rendu clients files, instructions prathi chat lo inka load avutayi, contractor ki Client A pani access inka untundi.",
+        "d": "Pani mix ayye ways lo memory okati maatrame, access problem adi kaadu: contractor rendu clients files, instructions inka choostaru."
+      },
+      "takeaway": "Vere manushulu, files, rules unna workstreams ki okkodaaniki sontha Project; evaru em choostaro instructions control cheyyalevu."
+    },
+    "q-5.1-03": {
+      "sourceHash": "990c6d7f6b9f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Prathi launch email lo Claude facts teesukovalsina reference material idi.",
+        "b": "Correct. Information miss ayinappudu em cheyyalo cheppe rule prathi sari apply avutundi, so adi standing instructions lo undali.",
+        "c": "Chaala Projects lo oke laaga use chese format ki Skill set avutundi, task ekkada vachina adi load avutundi. Prathi Project instructions loki copy chesthe match chestu undalsina copies chaala avutayi.",
+        "d": "Ee numbers prathi week maarutayi. Ee sari data request lo undali; standing instructions maaranivi unchutayi.",
+        "e": "Memory chats nunchi vachina background, nammakamaina rules list kaadu. Banned words ni instructions lo leda knowledge lo raayali."
+      },
+      "takeaway": "Teesukovalsina facts knowledge lo, eppudu on lo unde rules instructions lo, chaala Projects lo use chese procedures Skill lo, ee week data request lo."
+    },
+    "q-5.1-04": {
+      "sourceHash": "a3979aac620c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory off tho start chesina Project chat, Project memory ni use cheyyadu, daaniki add kooda cheyyadu, so kaavalani pettina mistakes ni coach ki ishtamaina plan style ga gurthu pettukodu.",
+        "b": "Incognito chats Projects bayata maatrame pani chestayi. Project lopala, aa oka chat ki memory off cheyyadam ee pani chestundi.",
+        "c": "Chat delete chesina daani nunchi already save ayina memory podu, so aa mistakes tarvathi plans ni inka maarchochu.",
+        "d": "Adi Project memory ni, nee account memory ni separate ga unchutundi. Workshop chat Project sontha memory ki inka add chestundi."
+      },
+      "takeaway": "Oka chat Project memory ni maarchakoodadu ante, first message ki mundu aa chat ki memory off cheyyi; incognito Projects lopala undadu."
+    },
+    "q-5.1-05": {
+      "sourceHash": "6387d10cc0d1",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Sources common ayinantha maatrana rendu workstreams okati avvavu. Separate Projects prathi audience rules ni separate ga unchutayi; nashtam ante, plan, data maarinappudu rendu chotla update cheyyali.",
+        "b": "Rendu sets rules prathi chat lo load avutayi, prathi sari edi apply avutundo Claude telusukovali, so rendu blur avvochu.",
+        "c": "Chats ki sontha instructions undavu. Project lo prathi chat ki ave instructions, knowledge vastayi, so workstreams nijanga separate avvavu.",
+        "d": "Pani mix ayye ways lo memory okati maatrame. Rendu panula instructions, knowledge inka oke Project lo untayi."
+      },
+      "takeaway": "Projects ni audience, rules batti separate cheyyi, sources batti kaadu; ade file okati kanna ekkuva Projects lo undochu."
+    },
+    "q-5.1-06": {
+      "sourceHash": "82dbf890ec25",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Chaala Projects lo malli use chese, script unna procedure kosame Skill undi: oke version, anni chotla ade.",
+        "b": "Correct. Request match ayinappudu Skill load avutundi, so instructions laaga prathi sari scorecard steps load avvakunda email chats clean ga untayi.",
+        "c": "Ivi Claude teesukune reference facts. Update cheyyadam easy ga unde knowledge lo undali.",
+        "d": "Idi Project lo prathi chat ki apply avutundi, scorecards ki, emails ki rendu, instructions unnade daani kosam.",
+        "e": "Ivi prathi month maarutayi, so prathi request tho leda connector nunchi raavali, store chesina setup nunchi kaadu."
+      },
+      "takeaway": "Ekkada kaavalsina oke laaga run avvalsina, leda aa task vachinappude kaavalsina procedure ki Skill use cheyyi; eppudu on lo unde rules instructions lo, reference facts knowledge lo unchu."
+    },
+    "q-5.2-01": {
+      "sourceHash": "44b6a43b2094",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Approved version nunchi export chesina file, live document lo committee em maarchina alaage untundi. Drive nunchi Google Doc ne add chesthe adi live version tho link ayi untundi. File peruki school year pedithe version clear ga untundi.",
+        "b": "Document lo ippudu next year edits unnayi, so approve kaani rules ni Claude quote cheyyochu. Ikkada live version approved version kaadu.",
+        "c": "Summary lo details miss avutayi, paiga instructions Claude ela behave avvalo daaniki, reference text ki kaadu. Full approved copy knowledge lo undali.",
+        "d": "Memory background unchutundi, full, exact policy kaadu. Parents ki answers ki approved text ne kaavali."
+      },
+      "takeaway": "Approved version kaavali, live document inka maarutu undi ante, export chesina fixed copy upload cheyyi."
+    },
+    "q-5.2-02": {
+      "sourceHash": "c0159f3c7e0b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Clear peru unna oke current version unte, Claude quote cheyyadaniki paatha plan em undadu.",
+        "b": "Ee perla nunchi edi kothado Claude reliable ga cheppaledu, paiga paatha plans knowledge lone untayi, akkada inka quote avvochu.",
+        "c": "Adi evaraina problem ni gamaninchadaniki help avutundi, kaani daanni teeseyyadu. Kotha ga join ayina vaallaki inka paatha guides nunchi answers vastayi.",
+        "d": "Folder lo ave paatha versions unte connector vaatini kooda kanukkuntundi. Fix ante oke current version, adi ekkada unna."
+      },
+      "takeaway": "Uploads ni curate cheyyi: prathi document ki oke current version, clear peru tho, paathavi em lekunda."
+    },
+    "q-5.2-03": {
+      "sourceHash": "3076379455fe",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Request choopinchinattu Claude inbox search chestundi. Peru cheppina senders, date range vere projects ni, paatha issues ni bayata unchutayi.",
+        "b": "Correct. Em raayaka munde Claude em kanukkundo list choopistundi, so vere client thread, paatha issue leda invoice notice ni munde teeseyyochu. Appudu draft manager check chesina threads meeda maatrame nilabadutundi.",
+        "c": "Idi prathi week chaala manual pani, threads miss avvadam easy, chetitho select chesina export lo kooda wrong vi undochu. Search ni narrow chesthe ade pani avutundi.",
+        "d": "Neeku em sambandham ledo nuvvu cheppakapothe Claude ki teliyadu. Senders, dates leda subject words daanni clear ga cheptayi.",
+        "e": "Inko source ekkuva material add chestundi, takkuva kaadu. Sambandham leni emails ni Claude teesukokunda adi aapadu."
+      },
+      "takeaway": "Connect chesina inbox ni relevant ga unchu: search ni peru cheppina senders, subject words, date range vaipu choopinchu, draft mundu Claude em kanukkundo check cheyyi."
+    },
+    "q-5.2-04": {
+      "sourceHash": "ca713973b0fa",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Approved version nunchi export chesina file, live sheet tarvathi edits daaniki raavu kabatti, announce cheyyani numbers ni prathi answer bayata unchutundi. Results public ayyaka daanni replace chesthe current ga untundi.",
+        "b": "Sheet choosi ye numbers announce ayyayo, evi drafts o Claude cheppaledu. Announce cheyyani numbers inka daaniki andutune untayi.",
+        "c": "Prathi copy lo aa kshanam sheet lo unnadantha untundi, drafts tho saha, paiga officers vere vere versions nunchi pani chestaru.",
+        "d": "Review help avutundi, kaani reviewer prathi sari announce cheyyani numbers ni gamaninchali. Vaatini source nunche teeseyyadam fix."
+      },
+      "takeaway": "Live source lo inka approve kaani changes unnappudu, avi approve ayye varaku fixed, approved copy nunchi pani cheyyi."
+    },
+    "q-5.2-05": {
+      "sourceHash": "742fef1e025f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Answers approved rules meeda nilabadali, evaraina replace cheyyakunda fixed copy maaradu.",
+        "b": "Correct. Tracker copy repatiki paathadi avutundi. Question ki kaavalsinappudu connector current balances ni chaduvutundi.",
+        "c": "Current daani pakkana paatha versions unte, ippudu apply avvani rule ni Claude quote cheyyadaniki chance ichinatte. Legal reasons kosam unchina files daily answers ki noise.",
+        "d": "Paatha answers paatha rules meeda undochu, paiga inbox lo question ki sambandham leni vere vaalla private vishayalu unnayi.",
+        "e": "Policy approved version undali. Evaraina maarpu approve chese mundu live document maarochu; fixed copy maaradu."
+      },
+      "takeaway": "Approved rules: fixed upload. Roju maare data: connector. Paatha versions, sambandham leni mail: bayata unchu."
+    },
+    "q-5.2-06": {
+      "sourceHash": "1f19b155a8c2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Drafts, paatha calendars, notes teesesthe Claude tappuga quote chestunnavi potayi, clear perlu correct file kanukkovadaniki help avutayi.",
+        "b": "Drafts knowledge lone untayi, file maaragane list paathadi avutundi. Current kaani vaatini teeseyyadam simple, ekkuva kaalam pani chestundi.",
+        "c": "Draft latest version inka draft e. Connector kooda ave adopt cheyyani units ni kanukkuntundi.",
+        "d": "Prathi chinna Project lo inka drafts, paatha calendars, notes untayi, paiga ye Project use cheyyalo teachers ki teliyali."
+      },
+      "takeaway": "Ekkuva knowledge ante better knowledge kaadu: current, approved unnavi maatrame unchu, clear perlatho."
+    },
+    "q-5.3-01": {
+      "sourceHash": "9da035bd7f46",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Evaraina maarche varaku standing instructions prathi chat ki apply avutayi. Oka week ki maatrame nijamaina offer aa week requests lo undali.",
+        "b": "Project instructions Project lo prathi chat ki apply avutayi, kothavaatiki kooda, so aa line apply avutune untundi.",
+        "c": "Ippudu request, instructions okadaanitho okati contradict avutayi, extra line marchipoyina vaallaki paatha offer vastundi.",
+        "d": "Discount instructions nunchi vastondi, memory nunchi kaadu. Memory off chesina aa line akkade untundi."
+      },
+      "takeaway": "Standing instructions prathi sari nijamaina vaatini unchutayi; konni rojulu maatrame unde details request loki velthayi."
+    },
+    "q-5.3-02": {
+      "sourceHash": "47c9e946bca5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Missing information ki standing rule, prathi sari em cheyyalo Claude ki exact ga cheptundi, letter bayataki velle mundu flag valla gap easy ga kanipistundi.",
+        "b": "Unna cost ni ela raayalo sample choopistundi. Cost miss ayinappudu em cheyyalo adi cheppadu.",
+        "c": "Idi cheyyadam manchide, kaani blanks inka vastayi, appudu em cheyyalo Claude ki em cheppadu. Rule setup lo undali.",
+        "d": "Adi reminder, gap lo em raayalo cheppe rule kaadu, paiga andaru prathi sari daanni add cheyyali."
+      },
+      "takeaway": "Information miss ayinappudu em cheyyalo standing instructions cheppali, appudu Claude gaps ni nimpakunda flag chestundi."
+    },
+    "q-5.3-03": {
+      "sourceHash": "54e083788d7d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Audience, length limit prathi announcement ki ade.",
+        "b": "Correct. Prathi sari apply ayye definition announcements ni consistent ga unchutundi, \"mandatory\" ni ela padithe ala use cheyyakunda aaputundi.",
+        "c": "Ee details prathi course ki vere, so avi prathi request tho vastayi.",
+        "d": "One-off adjustment ee request lo undali. Prathi announcement alaage vinipinchali ani team decide chesthene adi instructions loki velthundi.",
+        "e": "Idi prathi quarter maarutundi. Ilaanti facts knowledge lo leda request lo undali; standing instructions lo avi silent ga paathavi avutayi."
+      },
+      "takeaway": "Audience, format, definitions standing; dates, sources, one-off tweaks request tho vastayi."
+    },
+    "q-5.3-04": {
+      "sourceHash": "54d5c15be53a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Settings lo nee sontha instructions nee anni chats ki apply avutayi, Projects tho saha. Shared setup lo okkari results maatrame vere ga unte, vaallaki personal ayinavi check cheyyi, vaalla sontha instructions leda memory laantivi. Shared Project rules tho clash avvakunda personal instructions ni general ga unchu.",
+        "b": "View access unna members Project lo ave instructions tho chat chestaru. Access level editing ni control chestundi, ye instructions apply avutayo kaadu.",
+        "c": "Model vaipu em choopinchatledu. Shared setup lo okkarini maatrame affect chese pattern vaalla setting vaipu choopistundi.",
+        "d": "Project instructions Project lo prathi chat ki apply avutayi, evaru start chesina, eppudu join ayina."
+      },
+      "takeaway": "Settings lo personal instructions aa manishi anni chats ki apply avutayi; shared Project lo okkari results vere ga unte, vaatini check cheyyi."
+    },
+    "q-5.3-05": {
+      "sourceHash": "a31807600742",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Extra items kachchithanga vachche case. Avi ekkadiki vellalo decide chesthe prathi report vaatini oke laaga handle chestundi.",
+        "b": "Correct. Missing fields ki rule unte Claude gaps ni guess tho nimpadu, gaps kanukkovadam kooda easy.",
+        "c": "Examples typical notes ki format fix chestayi, adi already pani chestondi. Vere rakam note tho em cheyyalo Claude ki cheppavu.",
+        "d": "Idi decide cheyyakunda problem ni staff ki appagistundi. Vere rakam notes inka vere vere shapes lo vastayi.",
+        "e": "Jagratta ga undamani adigithe ye particular case lo em cheyyalo cheppinattu kaadu. Odd cases ki specific rules cheptayi."
+      },
+      "takeaway": "Rollout mundu, vere rakam cases (extra items, missing fields) list chesi, okkodaaniki oke rule raayi."
+    },
+    "q-5.3-06": {
+      "sourceHash": "001b1fc23dc3",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu rules okesari follow avvalem, so Claude prathi sari vere daanni select chestundi. Agree ayina oke rule, legal statement ki maatrame formal wording, migathaki warm voice laantidi, guesswork ni teesestundi.",
+        "b": "Tie-break clash ni alaage unchi, talent lead rule ni anni chotla silent ga vadilestundi. Prathi voice denikosam o settle cheyyadam ranking kanna clear.",
+        "c": "Capital letters nijamaina conflict ni settle cheyyavu, paiga ad lo prathi line ki formal wording kaavalani clear kaadu. Iddaru owners oke rule meeda agree avvali.",
+        "d": "Prathi ad ki talent lead, legal adviser iddari input kaavali, so ye Project kooda okkate correct avvadu. Clash ni settle cheyyali, separate cheyyadam kaadu."
+      },
+      "takeaway": "Standing instructions conflict ayinappudu, conflict ni settle chesi oke rule raayi; emphasis, tie-break lines daanni alaage unchutayi."
+    },
+    "q-5.4-01": {
+      "sourceHash": "337fd111b1d0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Shared Skill use chese andariki owner update chesina version automatic ga vastundi. Oke roju prathi rep ki ade maarpu, sales vaipu em edit cheyyakunda vachindante, adi akkadike choopistundi.",
+        "b": "Memory okkokkari sontha chats nunchi vastundi. Oke roju prathi rep quotes ni oke laaga adi maarchadu.",
+        "c": "Task raathriki raathri kashtam avvaledu. Andariki okesari maarpu ante shared layer, vaallandaru share chesukunedi Skill.",
+        "d": "Adi prathi request ni patch chestundi, cause ni alaage vadilestundi, aa line marchipoyina vaallaki wrong prices vastayi. Mundu em maarindo kanukko."
+      },
+      "takeaway": "Nee vaipu em edit cheyyakunda andariki okesari vachina maarpu, update ayina Skill laanti shared layer vaipu choopistundi."
+    },
+    "q-5.4-02": {
+      "sourceHash": "da3f6c5f6323",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Connector prathi okkari sontha account, permissions tho chaduvutundi. Sharing maarina ventane okkariki affect ayindi, Claude sheet open cheyyalekapotondi, adi aa manishi access vaipu choopistundi.",
+        "b": "File evaru open cheyyagalaro instructions control cheyyavu, avi Project lo andariki okate. Migatha iddaru ave instructions tho inka correct answers pondutunnaru.",
+        "c": "Claude file open cheyyagalada ledaa memory decide cheyyadu. \"Can't open the sheet\" ante access problem, Claude gurthu pettukunnadi kaadu.",
+        "d": "File lo problem unte mugguru staff ki affect ayyedi, migatha iddaru ade sheet nunchi inka correct answers pondutunnaru."
+      },
+      "takeaway": "Okkariki maatrame live source poyinappudu, shared setup maarche mundu aa manishi connection, access check cheyyi."
+    },
+    "q-5.4-03": {
+      "sourceHash": "848974993cb3",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Recent ga maarindi instructions maatrame, timing kooda match avutondi. Udaharanaki, add chesina length limit rendu signs ni explain chestundi.",
+        "b": "Model maaraledu, task kashtam avvaledu. Instructions maatram maarayi, problem start ayye mundu roju.",
+        "c": "Knowledge maaraledu. Inko copy cause ni muttukokunda duplicate ne add chestundi.",
+        "d": "Idi shared setup fix cheyyakunda prathi request ni patch chestundi, descriptions inka short ga ne untayi."
+      },
+      "takeaway": "Andariki results maarinappudu, shared setup lo em maarindo, eppudu maarindo check cheyyi; timing match avvadam strong clue."
+    },
+    "q-5.4-04": {
+      "sourceHash": "457ee1cb19ea",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Paatha terms paatha file nunchi vastunnayi. Kotha daanni pakkana pettakunda replace chesthe oke current version untundi.",
+        "b": "Correct. Venue ki kotha emails velle mundu, setup malli correct ga undani telisina answer choopistundi.",
+        "c": "Email lo discussion, drafts kooda untayi, sign chesina terms maatrame kaadu. Approved contract knowledge lo fixed copy ga undali.",
+        "d": "Daani daggara unnadi Claude em miss cheyyaledu: Project lo unna oke contract last year di. Ekkuva effort paatha file ni fix cheyyaledu.",
+        "e": "Paatha terms prathi chat chadive knowledge lo unna contract nunchi vastunnayi. Memory clear chesina aa file akkade untundi."
+      },
+      "takeaway": "Paatha facts knowledge vaipu choopistayi: paatha file ni replace cheyyi, tarvatha answer telisina question tho test cheyyi."
+    },
+    "q-5.4-05": {
+      "sourceHash": "fcedadd42183",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Instructions maarakunda, prathi writer ki okesari kotha format vachindante shared Skill vaipu choopistundi.",
+        "b": "Correct. Chat lo evaru ivvani detail okka writer ki maatrame kanipisthe, aa writer sontha chats nunchi vachina memory vaipu choopistundi.",
+        "c": "Knowledge file ayithe prathi writer drafts ki cherutundi, okkaridi maatrame kaadu.",
+        "d": "Personal instructions okkokka writer vi. Mugguru oke roju oke laaga maarchadam jarigedi kaadu; share chesina oke Skill maarindante explain avutundi.",
+        "e": "Instructions maaraledu, so avi cause kaadu. Skill tho poraade rules conflict ni add chestayi, fix cheyyavu."
+      },
+      "takeaway": "Rendu signs ante rendu layers undochu: andariki maarpu Skill laanti shared layer vaipu choopistundi; okkare choose detail vaalla memory vaipu choopistundi."
+    },
+    "q-5.4-06": {
+      "sourceHash": "5651b716fafb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude chadive source lo kothadi draft e, timing kooda match avutondi. Folder nunchi daanni teesesthe ee okkadaanike kaadu, prathi procedure ki cause potundi.",
+        "b": "Claude daggara procedures laaga kanipinche rendu documents unnayi. Edi approve ayindo ekkuva effort cheppadu; draft teeseyyadam cheptundi.",
+        "c": "Idi oke procedure ni patch chestundi. Folder lo save chesina next draft ade problem teestundi, process maarinappudu aa line paathadi avutundi.",
+        "d": "Connector chadive folder lo draft inka untundi, so Claude inka rendu versions choostundi."
+      },
+      "takeaway": "Connect chesina folder, daanilo save chesinantha clean ga ne untundi: Claude chadive sources nunchi drafts ni bayata unchu."
+    }
+  }
+}

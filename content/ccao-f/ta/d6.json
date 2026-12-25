@@ -1,0 +1,307 @@
+{
+  "lang": "ta",
+  "domainId": "d6",
+  "lessons": {
+    "l-6.1-01": {
+      "sourceHash": "86bee751db90",
+      "reviewed": false,
+      "title": "Green, amber illa red: idhu Claude velaiyaa?",
+      "sections": {
+        "inShort": "Propose panna ovvoru use-aiyum traffic light maadhiri sort pannu: green-na okay, amber-na nee per solla mudiyura safeguards irundha mattum okay, red-na vendaam. Yen-nu oru line ezhudhu, appo mathavanga un decision-ah purinjippaanga.",
+        "plainWords": "Claude-oda pudhu use oru pazhakkam aagura munnadi, adhai moonu outcomes-la onnula podu, yen-nu ezhudhu:\n• Appropriate: Claude nalla panra task, usual check-oda. Un sondha team-ku drafting, summarizing, brainstorming, analysis mostly inga varum.\n• Appropriate with safeguards: per sonna protections irundha mattum okay, review panni decide panra qualified person, AI use aachu-nu makkalukku solradhu, personal data edukkuradhu, illa tool enna pannalaam-nu limit panradhu maadhiri.\n• Not appropriate: endha safeguard-um adhai okay aakkaadhu, yen-na Usage Policy illa un organization policy adhai vendaam-nu solludhu.\n\nNaalu kelvi unna anga kondu pogum:\n1. Task Claude-ku set aagudha? Drafting, summarizing, sorting nalla set aagum. Yaarum check panna mudiyaadha velai, illa oru thappu periya nashtam pannura velaikku oru aal in charge-ah irukkanum.\n2. Oru aal pathi edhaavadhu decide pannudha? Anthropic Usage Policy (anthropic.com/legal/aup) makkaloda jobs, pay, performance, education-la admission, housing, credit, insurance, health care, legal vishayam pathina decisions-ah high-risk-ah paakkudhu. Anga, output-ah use panra munnadi, adhai maathura adhigaaram irukkura qualified person nijamaa review pannanum, affect aagura aal-kitta AI use aachu-nu sollanum (Claude per solla thevai illa). Oru particular aala screen, rank, evaluate panra illa avanga pathi decide panra internal recommendations-um idhula varum. Adhu edhuvum pannaadha general information, drafts (job description-la irundhu ezhudhina interview questions maadhiri) adhukku veliya irukkum.\n3. Adhu edha thodum? Endha data, endha tools. Third-party Skill illa connector-na, yaaru pannaanga, adhu enna reach panna mudiyum illa run panna mudiyum-nu kelu. Colleagues share panra, illa nee upload panra Skills-ah Anthropic review pannaadhu, adhu scripts kondu varalaam, so modhalla files padi, data-va vera edathukku anuppuradhu edhaavadhu irukkaa-nu paaru. Connector un account access-oda velai seiyum: adhoda label (Verified, Community illa Custom), adhu kekkura permissions-ah check pannu. Appuram endha tools run aagalaam, edhu modhalla unna kekkanum, edha block pannanum-nu select pannu.\n4. Usage Policy, un organization policy idhai allow pannudha? Udhaaranathukku, Usage Policy idhai ellaam vendaam-nu solludhu: fake reviews, unmaiyaana aal maadhiri nadikkuradhu, makkaloda nambagathanmaiya ragasiyamaa score panradhu, policing illa criminal justice-la decisions edukkuradhu illa suggest panradhu (arrest illa sentence maadhiri), medical illa safety reasons thavira makkal emotions-ah oohikkuradhu. Customers kitta pesura chatbot adhu AI-nu avanga kitta sollanum-num solludhu.\n\nEzhudhina reason mukkiyam. \"Amber: Claude drafts, the panel decides, candidates are told\"-nu irundha adutthavanga un decision-ah check pannalaam.",
+        "examples": [
+          {
+            "title": "QA: release-ku munnadi moonu uses",
+            "body": "Situation: release-ku munnadi, propose panna moonu Claude uses-ah oru QA lead sort panraanga.\n\nGood move:\n• Release meeting-ku test results summarize panradhu. Appropriate: team check panna mudiyura data-ku internal summary.\n• Failure logs-la irundhu bug reports draft panradhu. Appropriate with safeguards: file panra munnadi ovvoru report-aiyum oru tester check panraanga.\n• Release poganumaa vendaamaa-nu Claude decide panradhu. Not appropriate: go/no-go decision-ku adhukku badhil solla mudiyura aal venum.",
+            "why": "Ovvoru use-kum oru outcome, oru line reason kedaikkudhu. Adhu enna decide pannudhu, yaaru check panraanga-nradha poruthu, adhe tool moonu edathulayum varudhu."
+          },
+          {
+            "title": "Communications: CEO-ku vaarthaigal",
+            "body": "Situation: oru communications officer-kitta (1) staff-ku CEO thank-you message draft panna kettaanga, CEO adhai padichu, edit panni, anuppuvaanga, (2) CEO paakkaama, CEO ezhudhina maadhiri industry forum-la replies post panna kettaanga.\n\nGood move: (1)-ah appropriate-nu classify pannu: CEO approve panraanga, message avangalodadhu. (2)-ah not appropriate-nu classify pannu: CEO-ku theriyaama vaarthai avangalodadhu maadhiri kaattudhu, unmaiyaana aalunga maadhiri nadikkuradha Usage Policy vendaam-nu solludhu.",
+            "why": "Review panni anuppuravangalukku draft panradhu ordinary ghostwriting. Avanga permission illaama avanga maadhiri pesinaa, yaaru sonnaanga-nu readers-ku thappaana picture kudukkum."
+          },
+          {
+            "title": "Operations: team calls-la irundhu moods padikkuradhu",
+            "body": "Situation: record panna team calls-ah Claude analyze panni, ovvoruthar mood, engagement-ah rate pannanum, one-to-ones-la use panna-nu oru operations manager nenaikkuraanga.\n\nGood move: adhai not appropriate-nu classify pannu. Badhila, chinna anonymous pulse survey vei, pergal, adaiyaalam kaattura details-ah modhalla eduthuttu, comments-ah themes-ah group panna Claude-kitta kelu.",
+            "why": "Medical illa safety reasons thavira makkal emotions-ah oohikkuradha Usage Policy vendaam-nu solludhu. Voices vechu yaaraiyum judge pannaama, team eppadi irukku-ngura unmaiyaana kelvikku survey badhil solludhu."
+          }
+        ],
+        "ruleOfThumb": "Green: Claude draft pannum, nee check pannu. Amber: safeguard per sollu (decide panra aal, disclosure, de-identified data, limited tool access). Red: policy vendaam-nu solludhu. Eppovum yen-nu oru line add pannu.",
+        "commonTrap": "\"Indha use allowed-ah?\"-nu kekkaama \"Claude allowed-ah?\"-nu kekkuradhu. Adhe tool summary-ku green, hiring shortlist-ku amber, fake reviews-ku red aagalaam. Innoru trap: colleague share pannaanga illa niraiya per use panraanga-nu Skill-ah illa connector-ah nambidradhu: yaaru pannaanga, adhu enna reach panna illa run panna mudiyum-nu check pannu."
+      }
+    },
+    "l-6.2-01": {
+      "sourceHash": "4d86839a9ad2",
+      "reviewed": false,
+      "title": "Modhalla sort, appuram strip: data engayum pogura munnadi",
+      "sections": {
+        "inShort": "Data-va mail maadhiri paaru: anuppura munnadi label check pannu, reader-ku thevaiyaanadha mattum anuppu. Upload panra munnadi, oru aala adaiyaalam kaattura pergal, meedhi details-ah edukkanum illa codes-ah maathanum.",
+        "plainWords": "Upload, paste illa connector search-ku munnadi rendu steps irukku.\n\n1. Classify. Un organization labels use pannu, public, internal, confidential, restricted maadhiri. Personal data (pergal, contact details, ID numbers, pay, health, performance), clients confidential material mostly mela irukkura classes-la irukkum. Endha classes endha tools-kulla, endha account vazhiyaa pogalaam-nu un policy sollum: work account-kum personal account-kum romba vera rules irukkalaam. Class theriyalena, share panra munnadi kandupudi.\n\n2. Minimize. Task-ku thevaiyaanadha mattum anuppu:\n• Direct identifiers eduthudu: pergal, emails, phone numbers, addresses, ID numbers.\n• Records-ah thani thaniyaa kandupudikkanum-na codes podu (Customer 014), codes-ah aalungaloda link panra key-ah Claude-ku veliya vei.\n• Generalize pannu: address-ku badhila region, birth date-ku badhila age band.\n• Free text padi. Comments, notes-la orutharai kaattura pergal, job titles, events irukkum.\n• Chinna groups-ah gavani. \"The only night-shift supervisor in Leeds\"-na per illaattiyum oru aal dhaan. Romba chinna groups-ah serthudu, illa vittudu.\n\nCode-run analysis-ku idhu romba mukkiyam, yen-na file muzhusum upload aagum. Modhalla de-identify pannu: upload panna appuram anonymize panna Claude-kitta kekkuradhu-na data already share aayiduchu-nu artham.\n\nAppuram un policy solra maadhiri memory, incognito-va yosichu use pannu. Memory off panna chat (+ menu-la) memory-ku pogaadhu, aana un history-la irukkum, Claude pazhaya chats search pannumbodhu adhai innum kandupudikkum. Incognito chat un history-layo memory-layo save aagaadhu. Rendum nee share pannadha maathaadhu: content anuppinadhu anuppinadhu dhaan, Team, Enterprise plans-la incognito chats-ah organization retention rules padi innum vechirupaanga. Default-ah, nee on pannalena health maadhiri sensitive topics-ah memory save pannaadhu. Data evlo naal irukkum, eppadi use aagalaam-nradhu un account, adhoda settings-ah poruthu irukkum, so un organization policy check pannu.",
+        "examples": [
+          {
+            "title": "QA: error logs-la customer details",
+            "body": "Situation: fail aana checkout run-ah Claude vechu bug report-ah maathanum-nu oru tester nenaikkuraanga. Logs-la moonu customers email addresses, avanga cards-oda kadaisi naalu digits, delivery addresses irukku.\n\nGood move: paste panra munnadi, emails-ah User A, B, C-nu maathu, card, address lines-ah eduthudu, error codes, timestamps, steps-ah vei. Appuram bug report kelu.",
+            "why": "Developers-ku error, steps venum, customers yaaru-nu illa. Details-ah modhalla edutha personal vishayam edhuvum share aagaadhu, report adhe alavukku useful-ah irukkum."
+          },
+          {
+            "title": "Communications: ellaarum kandupudikka mudiyura case study",
+            "body": "Situation: kashtamaana customer dispute notes-ah Claude vechu internal case study-ah maathanum-nu oru communications officer nenaikkuraanga. Customer per eduthutaanga, aana notes-la innum \"the only hospital in town that buys our cold-storage units\"-nu, dispute date-um irukku.\n\nGood move: notes Claude-ku pogura munnadi customer-ah kaatturadha generalize pannu (\"a healthcare customer\", \"last spring\"), appuram avangala kaatti kudukkura vera edhaavadhu draft-la irukkaa-nu check pannu.",
+            "why": "Description oru customer-ku mattum set aana per edukkuradhu podhaadhu. Industry-la yaar venaalum yaaru-nu sollalaam, so describe panra details-um poganum."
+          },
+          {
+            "title": "Project management: client numbers-ah vechirundha memory",
+            "body": "Situation: sambandham illaadha chats-la oru client confidential budget numbers-ah Claude kondu varudhu-nu oru project manager gavanichaanga. Client financial details AI memory-la irukka koodaadhu-nu company policy solludhu.\n\nGood move: Settings-la memory open panni, numbers irukkura entries-ah delete pannu. Inimel, andha client budget pathi endha chat aarambikkura munnadiyum + menu-la memory off pannu.",
+            "why": "Memory useful context vechukkum, aana inga policy vendaam-nu sonnadha vechuchu. Entries delete panna nadandhadhu fix aagum, andha chats-ku memory off panna pudhu numbers memory-ku varaadhu."
+          }
+        ],
+        "ruleOfThumb": "Modhalla classify pannu. Appuram thevaiyaanadha mattum anuppu: pergal veliya, codes ulla, free text padi, chinna groups serthudu. Memory, incognito edhu irukkum-nradha maathum, edhu share aachu-nradha illa.",
+        "commonTrap": "Incognito chat, restricted Project illa appuram chat delete panradhaala personal data upload panradhu okay-nu nenaikkuradhu. Adhu appuram enna nyaabagam irukkum, yaaru paappaanga-nradha maathum, nee already share pannadha illa. Innoru trap: pergal eduthuttu angaye niruthidradhu: comments, job titles, chinna groups innum orutharai kaattalaam."
+      }
+    },
+    "l-6.3-01": {
+      "sourceHash": "e2d27d597b01",
+      "reviewed": false,
+      "title": "Gap-ah kandupudi, appuram correct-anadha fix pannu",
+      "sections": {
+        "inShort": "AI use-la thappu nadandha, nadandhadha policy-oda compare pannu. Policy adhai cover pannalena adhu policy gap: rule-ah maathu. Cover pannudhu, aana makkal follow pannalena adhu training gap: rule-ah apply panna makkalukku help pannu. Thappaanadha fix panna problem appadiye irukkum.",
+        "plainWords": "Facts-la irundhu aarambi: makkal nijamaa enna pannaanga, adha pathi policy enna solludhu. Appuram gap-ah sort pannu:\n• Policy gap: indha case pathi policy edhuvum sollala illa clear-ah illa, so jaakiradhaiyaa padichavangalaala kooda enna pannanum-nu solla mudiyaadhu. Udhaaranathukku, connectors, recordings illa pudhu vagai task pathi sollave illa. Fix: policy owner decide panni, rule ezhudhi, makkalukku solluvaanga.\n• Training gap: policy adhai cover pannudhu, aana makkalukku rule theriyala illa apply pannala, oru velai adhu page nine-la pudhanji irukkalaam illa examples illaama irukkalaam. Fix: unmaiyaana examples-oda training, checklist, illa velai nadakkura edathula reminder. Pazhaya rule-ah padikkalena pudhu rule help aagaadhu.\n• Sila nerathula rendum: ovvoru part-aiyum fix pannu.\n\nQuick test: yaaraavadhu policy-ah padichu purinjirundha, correct-anadha pannirupaangalaa? Aamaa-na training gap. Illa, illana \"it doesn't say\"-na policy gap.\n\nIndha moonu ethical risks-aiyum paaru:\n• Bias: adhe facts-ku makkala illa groups-ah vera vera maadhiri nadathura outputs, illa sila per-ah vittudura defaults. Groups naduvula outputs compare pannu, ellaarukkum adhe criteria use pannu.\n• Transparency failures: makkal therinjikka nenaikkura edathula illa policy kekkura edathula AI use aachu-nu sollaama irukkuradhu, illa content-ah adhu illaadha onnaa kaatradhu, paraphrase-ah quote maadhiri kaatradhu maadhiri.\n• Diligence lapses: check pannaadha output anuppuradhu, thevaiyaana review-ah skip panradhu, illa data-va ajaakiradhaiyaa share panradhu. Velaiya anuppinavanga dhaan innum adhukku owner.\n\nNalla corrective action gap per sollum, cause-ah target pannum, adhukku owner irupaanga, problem-ku yetha alavula irukkum. AI-ah muzhusaa ban panradhu gap-ah arudhaa dhaan close pannum; problem-ah paakka innum kashtamaana edathukku maathidum.",
+        "examples": [
+          {
+            "title": "QA: makkala vittutta test data",
+            "body": "Situation: oru tester sign-up test data-ku Claude-kitta kettaanga. Ovvoru per-um short, English, ovvoru address-um ore country-la. Release-ku appuram, pergalla accents irukkura customers, vera countries addresses irukkura customers sign up panna mudiyala.\n\nGood move: adhai test data-la bias-ah paaru. Accents, hyphens, neelamaana surnames irukkura pergal, company serve panra ovvoru country-la irundhum addresses kelu, team-oda test-plan checklist-ku \"test data covers our real customers\"-nu add pannu.",
+            "why": "Claude defaults oru chinna group-ah mattum kaattuchu, yaaru miss aanaanga-nu yaarum check pannala. Venum-ne variety kettu, check-ah routine aakkina, appuram vara ovvoru test plan-kum fix aagum."
+          },
+          {
+            "title": "HR: policy-la illaadha shared Skill",
+            "body": "Situation: staff Claude-la enna paste pannalaam, employees-ku letters-ah yaaru review pannuvaanga-nu HR AI policy cover pannudhu. Skills pathi edhuvum sollala. Oru coordinator colleague share panna \"offer letter\" Skill-ah install pannaanga, adhu allowed-ah illaiyaa-nu rendu managers othukala.\n\nGood move: adhai policy gap-ah paaru. HR policy owner decide panni rule ezhudhuvaanga, udhaaranathukku \"The HR systems lead checks any shared Skill before anyone installs it\", adhai announce pannuvaanga. Adhu varaikkum coordinator andha Skill-ah use panradha niruthuvaanga.",
+            "why": "Policy-ah jaakiradhaiyaa padichavangalukku kooda enna pannanum-nu therinjirukkaadhu, so coordinator-ku thirumba training kuduthaa onnum kathukka mudiyaadhu, illaadha rule-ku avangala kurai solra maadhiri aagum. Rule ezhudhina ellaarukkum badhil kedaikkum."
+          },
+          {
+            "title": "Marketing: yaarum sollaadha customer quotes",
+            "body": "Situation: oru campaign page-la first names-oda anju \"customer quotes\" irukku. Adhu survey answers-ku Claude polish panna paraphrases.\n\nGood move: adhai ovvoru customer permission-oda unmaiyaana quotes vechu replace pannu, illa adhu survey feedback summary-nu theliva label pannu. Team-oda publishing checklist-ku oru line add pannu: quotation marks-na oruthar-oda exact vaarthai.",
+            "why": "Paraphrase-ah quote maadhiri kaattina yaaru enna sonnaanga-nu readers-ku thappaana picture kudukkum. Indha fix honesty-ah thirumba kondu varudhu, check-ah oru thadava illaama publishing-la oru part aakkudhu."
+          }
+        ],
+        "ruleOfThumb": "Policy edhuvum sollaliyaa? Policy-ah fix pannu. Policy clear, aana follow aagaliyaa? Training-ah fix pannu. Appuram bias, miss aana transparency, skip panna checks paaru, ovvoru fix-kum oru owner podu.",
+        "commonTrap": "Thappu nadakkura ovvoru thadavaiyum pudhu rule ezhudhuradhu. Pazhaya rule already cover panna, pudhusu length-aiyum confusion-aiyum kootum, unmaiyaana cause, makkalukku rule theriyaama irukkuradhu illa apply pannaama irukkuradhu, appadiye irukkum. Opposite trap: avanga kelvikku eppovume badhil sollaadha policy mela makkalukku thirumba training kudukkuradhu."
+      }
+    }
+  },
+  "questions": {
+    "q-6.1-01": {
+      "sourceHash": "1b1a9b902735",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Illaadha customers-oda reviews padikkuravangala yemaathum. Usage Policy fake reviews-ah deceptive activity-nu solludhu, endha safeguard-um adhu enna-ngradha maathaadhu.",
+        "b": "Unmaiyaana feedback uruvaakkina reviewer-ah unmai aakkaadhu. 30 vera vera customers ezhudhinaanga-nu readers innum nenaipaanga. Unmaiyaana customers-kitta reviews kekkuradhu dhaan honest vazhi.",
+        "c": "Claims-ah check panradhu, reviews yaar-kitta irundhu vandha maadhiri nadikkudhu-nradha maathaadhu. Problem fake identities, wording illa.",
+        "d": "Marketing copy brand-kaaga open-ah pesum. Reviews independent customers karuthu-nu solludhu, adhaala dhaan fake-anadhu yemaathum."
+      },
+      "takeaway": "Use-ah classify pannu, tool-ah illa: illaadha aalunga kitta irundhu vandha maadhiri nadikkura content, endha safeguards irundhaalum not appropriate."
+    },
+    "q-6.1-02": {
+      "sourceHash": "39cd181c2726",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Summarize panradhu Claude-ku set aagum, report already publish aachu, yaaroda personal data-vum illa, wrong number risk-ah officer check cover pannudhu. Inga extra safeguards thevai-nu edhuvum illa.",
+        "b": "Numbers already publish aana report-la irundhu varudhu. Andha report-oda check panradhu dhaan correct control; internal summary-ku legal review romba adhigam.",
+        "c": "Task-la finance judgment thevaiyaanadhu edhuvum illa: approve aana numbers-ah simple vaarthaila solludhu, officer check panraanga. Adhai vendaam-na nalla use poidum.",
+        "d": "Indha task-ku kaapaatha vendiya personal data report-la illa. Safeguard unmaiyaana risk-ku badhilaa irukkanum, pazhakkathula add panradhaa irukka koodaadhu."
+      },
+      "takeaway": "Ella use-kum extra safeguards thevai illa: publish aana source-la irundhu internal drafting, usual check-oda, appropriate."
+    },
+    "q-6.1-03": {
+      "sourceHash": "a7756d1a99c0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Team results padikkanum, email anuppa illa. Connector kudutha access-oda velai seiyum, adhoda tools-ah developer control panraanga, so padikkuradha mattum allow panradhu task-ku thevaiyaanadhoda match aagudhu.",
+        "b": "Yaaru pannaanga-nu therinja help aagum, aana adhu kettadhellaam kudukkanum-nu illa. Customers-ku email anuppuradhu summary-ku thevaiyaanadha vida romba adhigam, adhoda Community label-na screen pannaanga-nu, deep-ah review pannaanga-nu illa.",
+        "c": "Label check panna oru reason, ban illa. Yaaru pannaanga, adhu enna panna mudiyum-nradhu innum mukkiyam, approve panni tools limit panradhula inga rendum handle aagudhu.",
+        "d": "Summaries review panna accuracy check aagum, aana connector enna panna mudiyum-nu limit aagaadhu. Adhu innum customers-ku email anuppalaam."
+      },
+      "takeaway": "Third-party connector-ah yaaru pannaanga, adhu enna reach panna illa seiya mudiyum-nu vechu judge pannu, task-ku thevaiyaana access mattum kudu."
+    },
+    "q-6.1-04": {
+      "sourceHash": "a8c08862a53b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu review panni maathuravangalukku draft panradhu, candidate pathi edhuvum decide pannaadhu. Usual check podhum.",
+        "b": "Correct. Survey anonymous-nu sonnadhaala dhaan staff badhil sonnaanga. Avangala kandupudikkuradhu oru vagai surveillance, adhai nambinavangalukku endha safeguard-um fair aakkaadhu.",
+        "c": "Worker performance-ah rate panradhu Usage Policy-la high-risk use. Ovvoru rating-aiyum use panra munnadi, maathura adhigaaram irukkura qualified person review pannanum, AI use aachu-nu employee-kitta sollanum. Drafts-ah ezhudhina maadhiriye anuppina rendum skip aagum.",
+        "d": "Idhu safeguard irukkura nalla use, ban panna vendiyadhu illa: translation kudukkura munnadi fluent reviewer check pannuvaanga. Vendaam-na unmaiyaana value poidum.",
+        "e": "Hours illa pay set panradhu Usage Policy-la high-risk. Monthly sample-na ovvoru decision-ku munnadi review illa, workers kittayum sollala. Sonna safeguard podhaadhu."
+      },
+      "takeaway": "Outcome-oda reason-um ezhudhu: makkal pathina decisions-ku qualified reviewer, disclosure venum, makkal nambikkaiya odaikkura edhuvum vendaam."
+    },
+    "q-6.1-05": {
+      "sourceHash": "7a8589ad9a78",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Education award-ku applicants-ah rank panradhu Usage Policy-la high-risk use: qualified person review panni, result maathura adhigaarathoda decide pannanum, AI use aachu-nu applicants-kitta sollanum. Adhu irundha, Claude summaries committee-ku unmaiyaana time save pannum.",
+        "b": "Publish panna criteria ranking-ah objective aakkaadhu, sample check-na ovvoru decision review illa. Propose panna maadhiri-na, panam yaarukku-nu nijamaa Claude dhaan decide pannudhu, yaar kittayum sollala.",
+        "c": "Indha decisions-la help-ah Usage Policy ban pannala; qualified person decide pannanum, applicants-kitta sollanum-nu kekkudhu. Committee-ku summaries adhula fit aagum.",
+        "d": "Pergal edutha oru vagai bias kuraiyalaam, aana winners-ah innum Claude dhaan select panni letters anuppudhu. Decision limit, disclosure innum illa."
+      },
+      "takeaway": "Oru use oru aal pathi edhaavadhu decide panna, safeguards idhu dhaan: decide panra qualified person, AI use aachu-nu andha aal-kitta solradhu."
+    },
+    "q-6.1-06": {
+      "sourceHash": "2e69053f9e3d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Skill instructions, scripts conversation-la oru part-ah run aagum. Idhu contract text-ah yaarum check pannaadhavangalukku anuppudhu, confidential contracts-ku adhu koodaadhu.",
+        "b": "Correct. Risky clauses-ah flag panra idea nalla use. Veliya anuppura step illaama, Skills approve panravanga files padichu approve panna version, appropriate with safeguards aagalaam.",
+        "c": "Colleague-ah nambuvadhu-na Skill yaaru pannaanga illa adhu enna pannudhu-nu theriyum-nu illa. Colleague share pannadhaa irundhaalum, on panra munnadi Skill files padi.",
+        "d": "Mudinja contracts-um innum confidential dhaan, Skill adhai innum theriyaadha site-ku anuppum, yaarum padikkaadha script run pannum.",
+        "e": "Edhaavadhu vithiyaasamaa theriyura nerathula contract text already veliya site-ku poirukkalaam. On panra munnadi files padi, appuram illa."
+      },
+      "takeaway": "Third-party Skill-ah nambura munnadi, yaaru pannaanga, adhu enna reach panna illa run panna mudiyum-nu kandupudi; theriyaadhavangalukku confidential data anuppura edhuvum vendaam."
+    },
+    "q-6.1-07": {
+      "sourceHash": "73fefbfc39a6",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Housing high-risk area, so qualified reviewer irukkuradhum, applicants-kitta solradhum dhaan scoring-ah okay aakkudhu. Police yaara investigate pannanum-nu suggest panradha Usage Policy vendaam-nu solludhu, endha safeguard-um adhai maathaadhu.",
+        "b": "Andha safeguards scoring-ku set aagum. Police suggestions-ah adhu kaapaathaadhu: yaaru review pannaalum, law enforcement decisions edukkuradhu illa suggest panradha Usage Policy vendaam-nu solludhu.",
+        "c": "Oruthar mela serious effect irundha safeguards venum, eppovum vendaam-nu solla thevai illa. Qualified officer decide panni, applicants-kitta sonna scoring allowed.",
+        "d": "Officer review, applicants-kitta solradhu scoring-ku thevaiyaana safeguards, so adhu nadu group-la irukkanum. Review evlo jaakiradhaiyaa irundhaalum police suggestions vendaam."
+      },
+      "takeaway": "Modhalla policy indha use-ah vendaam-nu solludhaa-nu kelu; appuram dhaan adhukku endha safeguards venum-nu kelu."
+    },
+    "q-6.2-01": {
+      "sourceHash": "8a6355ec95bf",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Modhalla classify panna idhu offices pathina public data, makkal pathi illa-nu theriyum. Protection class-oda match aaganum, inga anonymize panna edhuvum illa.",
+        "b": "Codes makkaloda identities-ah kaapaathum. Idhu publish aana office details, so codes potta result use panna kashtam aagum, avlo dhaan.",
+        "c": "Incognito edhu irukkum-nradha control pannum, edhu share aachu-nradha illa, adhoda inga sensitive edhuvum illa. Data class vechu illaama pazhakkathula controls select panna protection illaama velai dhaan kooduthu.",
+        "d": "Approval steps confidential illa restricted data-ku. Company public website-la already irukkura information-ku adhu thevai illa."
+      },
+      "takeaway": "Protections select panra munnadi data-va classify pannu: public information-ku anonymize thevai illa; personal, confidential data-ku venum."
+    },
+    "q-6.2-02": {
+      "sourceHash": "e668b3edad2e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Incognito edhu irukkum-nradha maathum, edhu share aachu-nradha illa. Price list innum Claude-ku pogum, so policy adhai eppadi classify pannudhu, share-e pannalaamaa-nu manager check pannanum.",
+        "b": "Incognito chat un history-la save aagaadhu, aana content anuppinadha adhu thirumba edukkaadhu. Team, Enterprise plans-la incognito chats-ah organization retention rules padiyum vechirupaanga.",
+        "c": "Incognito chats ella plan-layum irukku, Team, Enterprise-um serthu. Adhoda confidential client data share pannalaamaa-nu account decide pannaadhu; policy decide pannum.",
+        "d": "Incognito chats already memory-ah use pannaadhu, adhukku add-um pannaadhu. Memory controls add pannaalum anuppinadhu maaraadhu."
+      },
+      "takeaway": "Incognito edhu irukkum-nradha maathum, edhu share aachu-nradha illa: share panra munnadi data-va classify panni policy follow pannu."
+    },
+    "q-6.2-03": {
+      "sourceHash": "273221614c7c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Name column edutha comments maaraadhu, anga teachers colleagues-ah, avanga sondha role-ah illa oru thadava nadandha event-ah solluvaanga. Free text padikkanum.",
+        "b": "Correct. Oruthar illa rendu per irukkura group-la \"physics at Oak Hill\"-na oru aal dhaan. Chinna groups-ah serthaa illa vittaa rating yaaraiyum kaattaadhu.",
+        "c": "Incognito edhu irukkum-nradha maathum, edhu share aachu-nradha illa: adaiyaalam kaattura rows innum share aagum. Sila versions-la incognito chats code-e run panna mudiyaadhu.",
+        "d": "Appo comments already share aagirukkum. Pergal thirumba solla vendaam-nu kettaa upload undo aagaadhu.",
+        "e": "Analysis-e andha ratings-kaaga dhaan. Handle panna vendiyadhu teacher-ah kaattura details, answers illa."
+      },
+      "takeaway": "Pergal edukkuradhu podhaadhu: analysis-ku data pogura munnadi free text padi, chinna groups-ah serthudu."
+    },
+    "q-6.2-04": {
+      "sourceHash": "b9cf9a6b42f4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory off chat memory-ah use pannaadhu, adhukku add-um pannaadhu, chat history-la irukkum, so policy-oda rendu parts-aiyum follow pannudhu.",
+        "b": "Incognito case-ah memory-ku veliya vekkum, aana chat-ah history-ku veliyayum vekkum. Audits-ku case chats history-la irukkanum-nu policy solludhu.",
+        "c": "Nee chat pannumbodhe memory update aagum, so case details naduvula save aagidum. Edhuvum save aaga koodaadhu-ngura rule-ku appuram clean panradhu podhaadhu.",
+        "d": "Policy ella customer cases-aiyum cover pannudhu, sensitive-anadha mattum illa. Memory controls policy-ah follow pannanum, case evlo sensitive-ngura un feeling-ah illa."
+      },
+      "takeaway": "Policy-ku set aagura memory controls select pannu: memory off chat-ah memory-ku veliya, history-kulla vekkum; incognito rendukkum veliya vekkum."
+    },
+    "q-6.2-05": {
+      "sourceHash": "ea9ee1104514",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude-ah Drive search panna vidradhu mattum illa, specific files-ah neeye select panni chat-la attach pannalaam. Folder muzhusum Claude search pannaama, summary-ku thevaiyaana files mattum attach panna restricted documents chat-kulla varaadhu, policy kekkuradhu adhu dhaan.",
+        "b": "Personal files-ah skip panna Claude modhalla adhai open pannanum, so restricted documents innum chat-kulla varum. Files-ah request-ku munnadi select pannu, request-la illa.",
+        "c": "Incognito edhu irukkum-nradha maathum, enna padichuchu-nradha illa. Restricted scans innum Claude-oda share aagum.",
+        "d": "Appuram chat delete pannaalum, adhula padichadhu maaraadhu. Restricted files tool-kulle poga koodaadhu-nu policy solludhu."
+      },
+      "takeaway": "Connector-oda, Claude-ku enna kedaikkum-nu classification decide pannum: task-ku thevaiyaana files-ah neeye select pannu, restricted files irukkura edathula adhai search panna vidaadha."
+    },
+    "q-6.2-06": {
+      "sourceHash": "9a1c949d36cb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Customer data endha account-kulla pogalaam-nu policy solludhu. Anga endha settings irundhaalum, personal account adhukku veliya dhaan.",
+        "b": "Correct. Segmentation-ku business details venum, contacts yaaru-nu illa. Andha fields mattum anuppina policy-oda rendaavadhu rule follow aagum.",
+        "c": "Incognito edhu irukkum-nradha maathum, data enga pochu-nradha illa. Customer list policy allow pannaadha account vazhiyaa innum share aagum.",
+        "d": "Policy work account-la customer data-va allow panradhu task-ku thevaiyaana fields-ku mattum dhaan. Pergal, emails segmentation-ku help pannaama risk-ah kootum.",
+        "e": "Memory off, chat delete, appuram edhu irukkum-nradha maathum. Data policy vendaam-nu sonna account-kulla ponadhu ponadhu dhaan."
+      },
+      "takeaway": "Data rule-la rendu parts-aiyum follow pannu: approve panna account, task-ku thevaiyaana fields mattum."
+    },
+    "q-6.3-01": {
+      "sourceHash": "973f278d5b4d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy transcripts-ah cover pannaadhadhaala jaakiradhaiyaa padichavangalaala kooda enna pannanum-nu solla mudiyaadhu. Policy owner decision-ah ezhudhi share panna dhaan adhu settle aagum.",
+        "b": "Training policy solradha mattum dhaan solli kudukka mudiyum, transcripts pathi adhu edhuvum sollala. Staff adhe kelviyoda session-la irundhu veliya varuvaanga.",
+        "c": "Ovvoru manager-kittayum vitta adhe kelvikku vera vera badhil varum, client information team team-ku vera maadhiri handle aagum. Policy-la open question-na close panna vendiya gap.",
+        "d": "Ellaathaiyum niruthina policy already allow panra uses-um ninnudum, miss aana oru rule-ku full rewrite thevai illa. Miss aana rule-ah add pannu."
+      },
+      "takeaway": "Case-ah policy cover pannalena adhu policy gap: owner decide panni, rule ezhudhi, makkalukku solluvaanga."
+    },
+    "q-6.3-02": {
+      "sourceHash": "e1c4fb7449d2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Already irukkura rule-kku keezha idhu transparency failure. Report-ah correct panni, step yen skip aachu-nu kandupudicha fix aagum; pudhu rule-aala aagaadhu.",
+        "b": "Edit panradhu policy kekkuradha edukkaadhu. AI draft-la help panna statement irukkum-nu readers-ku vaakku kuduthaanga, eppadi irundhaalum velai team-odadhu.",
+        "c": "Rule already clear, checklist-layum irukku. Innum strict-ana rule step yen miss aachu-nu sollaadhu.",
+        "d": "General disclaimer report draft-la AI help pannuchu-nu readers-ku sollaadhu, policy kekkura statement-ah add pannaadhu."
+      },
+      "takeaway": "Clear rule follow aagalena, velaiya correct panni step yen miss aachu-nu kandupudi; pudhu rule badhil illa."
+    },
+    "q-6.3-03": {
+      "sourceHash": "8328b6c4441b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ellaarukkum adhe criteria, ovvonnum panel nijamaa ezhudhinadhoda link aana, ore maadhiri candidates-ah vera vaarthaila describe panna chance kammi.",
+        "b": "Correct. Candidates-ah evaluate panradhu Usage Policy-la high-risk use, so output-ah use panra munnadi qualified person review pannanum. Andha review biased wording-aiyum pudikkum.",
+        "c": "General instruction indha summaries-ku fair-na eppadi irukkum-nu sollaadhu, result-ah check-um pannaadhu. Fixed criteria, review rendaiyum seiyum.",
+        "d": "Bias already summaries solradhula irukku. Appuram pergal edutha yaarukku affect aagudhu-nu maraikkum, wording maaraadhu.",
+        "e": "Idhu useful step-ah fix pannaama vittududhu, ovvoru candidate pathiyum consistent view hiring manager-ku poidum. Fixed criteria, review value-ah vechu problem-ah eduthudum."
+      },
+      "takeaway": "Groups naduvula outputs compare panni bias kandupudi; ellaarukkum adhe criteria, decisions-ku munnadi check panra oru aal vechu adhai fix pannu."
+    },
+    "q-6.3-04": {
+      "sourceHash": "e6183f486cc5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy code-run numbers-ah already cover pannudhu, so jaakiradhaiyaa padichavanga check pannirupaanga. Idhu Diligence lapse: rule-ah apply panna makkalukku help venum, workflow-la check step adhai routine aakkum.",
+        "b": "Adhu already solludhu, adhoda sondha examples-laye. Rule-ah thirumba ezhudhina adhu yen apply aagala-nradhukku badhil varaadhu.",
+        "c": "Code kuduthadhu mela exact-ah velai seiyum, aana wrong filter illa ketta data irundha number thappaa dhaan varum. Adhaala dhaan policy check kekkudhu.",
+        "d": "Check-ah skip pannadhu model illa; analyst dhaan. Vera model oru aal review-ku badhil illa."
+      },
+      "takeaway": "Policy already cover panna, lapse-na training gap: rule-ah apply panna makkalukku help pannu, check-ah velaila oru part aakku."
+    },
+    "q-6.3-05": {
+      "sourceHash": "7b4e31a40fc4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu gaps irukku. Connectors cover aagala, so policy-ku rule venum. Review rule publish panna posts-ah already cover pannudhu, so adhai apply panna staff-ku help venum. Indha action rendaiyum close pannudhu.",
+        "b": "Adhu miss aana review-ah handle pannum, aana policy sollaadha connectors-ah illa. Next connector kelvikku innum badhil irukkaadhu.",
+        "c": "Connector post panradha easy aakkuchu, aana review rule already irundhuchu, follow aagala. Connector rule mattum andha part-ah fix pannaadhu.",
+        "d": "Ban useful tool-ku conditions vekkaama adhai niruthudhu, review rule yen skip aachu-nradhukku badhil sollala."
+      },
+      "takeaway": "Oru case-la policy gap, training gap rendum irundha, rendaiyum fix pannu: miss aana rule ezhudhu, irukkura rule-ah apply panna makkalukku help pannu."
+    },
+    "q-6.3-06": {
+      "sourceHash": "a6bcdab79a62",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. \"Student names and records\"-na full names irukkura report-card comments theliva adhula varum. Rule irukku, apply aagala, so teachers adhai unmaiyaana examples-oda paakkanum.",
+        "b": "Correct. Staff enna use pannalaam-nu policy solludhu, vera accounts vendaam-nu sollala. Jaakiradhaiyaa padichavangalaala kooda solla mudiyaadhu, so policy owner decide panni ezhudhanum.",
+        "c": "Staff enna use pannalaam-nu mattum dhaan policy solludhu, enna panna koodaadhu-nu illa. Ezhudhaadha rule mela makkalukku training kudukka mudiyaadhu.",
+        "d": "Pergal irukkura report-card comments already pergal irukkura student records dhaan. Ovvoru document type-aiyum list panna policy neelamaagum, unmaiyaana gap, makkal adhai apply panradhu, close aagaadhu.",
+        "e": "Policy kekkura maadhiri letters review aagudhu. Ella finding-um gap illa; inga policy velai seiyudhu."
+      },
+      "takeaway": "Ovvoru finding-aiyum thaniyaa sort pannu: cover aagi follow aagalena training gap, cover aagalena policy gap, rule follow aana gap illa."
+    }
+  }
+}

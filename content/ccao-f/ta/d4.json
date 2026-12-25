@@ -1,0 +1,403 @@
+{
+  "lang": "ta",
+  "domainId": "d4",
+  "lessons": {
+    "l-4.1-01": {
+      "sourceHash": "1be1161d5b13",
+      "reviewed": false,
+      "title": "Question-la irundhu plan varaikkum: ovvoru handoff-aiyum check pannu",
+      "sections": {
+        "inShort": "Deliverable workflow relay race maadhiri: ovvoru step-um next-ku baton kudukkum. Ovvoru handoff-layum baton-ah check pannu, yen-na aarambathula thaandi pona mistake finish varaikkum pogum.",
+        "plainWords": "Research, analysis, planning velai mostly indha naalu steps-la dhaan pogum:\n• Requirements: final piece edhukku badhil sollanum, yaarukku, endha decision-ku? Request-ah questions list-ah, ovvonnukkum thevaiyaana data-oda, thirumba solla Claude-kitta kelu. Vera edhuvum panra munnadi andha list-ah fix pannu.\n• Research with sources: nee open panna mudiyura sources-oda facts collect pannu, research (paid plans-la), web search, illa nee kudutha documents vechu.\n• Analysis with code: numbers exact-ah irukkanum-na, Claude manasula kanakku podaama data mela code run panna vei.\n• Synthesis: check panna findings-ah makkal act panna mudiyura plan-ah maathu: actions, owners, dates, adhu velai senjidhuchu-nu eppadi theriyum.\n\nOvvoru step-um adhukku munnadi step unmai-nu eduthukkum. Research-la oru wrong number, wrong chart aagum, appuram adhu mela confident recommendation varum. Kadaisila mattum check panradhu innum kashtam: polished plan mistake enga vandhuchu-nu maraichidum, adhai fix panradhu-na adhukku appuram ovvoru step-aiyum thirumba panradhu dhaan.\n\nSo ovvoru handoff-layum, next step andha output-ah use panra munnadi check pannu:\n• After requirements: list, kettavangalukku nijamaa thevaiyaanadhoda match aagudha?\n• After research: nee use panna pora facts pinnadi irukkura sources-ah open pannu. Adhu adhaiye solludha, un case-ku set aagudha?\n• After analysis: ella data-vaiyum use pannucha, oru number-ah neeye kanakku potta match aagudha?\n• After synthesis: ovvoru action-um check panna finding-ku trace aagudha?\n\nCheck panna result-ah mattum munnadi anuppu, findings short list maadhiri, neelamaana chat muzhusum illa. claude.ai pudhu versions-la, ore request-la irundhu Claude pala steps-ah thaanaa pannum. Irundhaalum ovvoru step-kum appuram niruthi, adhoda sources, working kaatta sollalaam, appo adhu munnadi pogura munnadi nee check pannalaam.",
+        "examples": [
+          {
+            "title": "QA: correct requirements-la aarambikkura test plan",
+            "body": "Situation: oru QA analyst user story-la irundhu test cases-ku, appuram release meeting-ku test summary-ku poga Claude use panraanga.\n\nGood move: modhalla, story-la paakkura ovvoru requirement-aiyum list panna Claude-kitta kelu. Analyst list-ah story-oda compare panna \"orders over $500 need a manager's approval\" vittu pochu-nu theriyudhu. Adhai add panni, appuram dhaan correct panna list-la irundhu test cases kekkuraanga.",
+            "why": "Andha rule aarambathulaye miss aagirundha, endha test-um adhai cover pannirukkaadhu. Test pannaadha rule irukkura release-ku summary \"all tests passed\"-nu sollirukkum."
+          },
+          {
+            "title": "Operations: holiday rush-ku staffing plan",
+            "body": "Situation: last year hourly sales-ah code vechu analyze panni, ovvoru store-kum staffing levels suggest panna oru operations manager Claude-kitta kettaanga.\n\nGood move: plan kekkura munnadi, analysis-ah already nambura number-oda compare panraanga. Claude-oda December total, finance report-ah vida $40,000 kammi. Store name blank-ah irundha rows-ah code skip pannidhuchu. Munnadi pogura munnadi data-va fix panni, analysis-ah thirumba panraanga.",
+            "why": "Nambagamaana total-oda oru comparison andha gap-ah pudichidhuchu. Adhu illana, plan busy stores-la kammi staff pottirukkum, finished plan-la yen-nu edhuvum theriyaadhu."
+          },
+          {
+            "title": "HR: research mela kattina hybrid-work proposal",
+            "body": "Situation: idhe maadhiri companies hybrid work-ah eppadi handle panraanga-nu oru HR advisor research panni, appuram findings-ah leadership-ku proposal-ah maatha Claude-kitta kekkuraanga.\n\nGood move: rendu steps naduvula, use panna nenaikkura anju findings pinnadi irukkura sources-ah open panraanga. Onnu vera country law pathi, avangalukku adhu apply aagaadhu. Adhai eduthuttu, check panna naalu findings-ah mattum next step-ku anuppuraanga.",
+            "why": "Ippo proposal company-ku apply aagura findings mela mattum dhaan nikkudhu. Andha foreign rule poirundha, proposal-ah maathirukkum, meedhi maadhiriye nalla sourced-ah theriyum."
+          }
+        ],
+        "ruleOfThumb": "Oru step output next step-ku pogura munnadi check pannu: brief thevaiyoda match aagudhu, sources solradhu adhu dhaan, numbers correct-ah irukku, ovvoru action-um oru finding-ku trace aagudhu.",
+        "commonTrap": "Finished plan-ah mattum check panradhu. Appo first step mistake adhukku appuram ovvoru step-kullayum poirukkum, polished result adhu enga vandhuchu-nu maraichidum. Innoru trap: check panna findings short list-ku badhila neelamaana chat muzhusaiyum next step-ku kudukkuradhu."
+      }
+    },
+    "l-4.2-01": {
+      "sourceHash": "62af06fc3574",
+      "reviewed": false,
+      "title": "Claude, Claude plus check, illa oru aal",
+      "sections": {
+        "inShort": "Process steps-ah team-la velai pirichu kudukkura maadhiri kudu: Claude nalla panradha adhukku kudu, mukkiyamaanadha check pannu, manushan judgment, akkarai illa signature thevaiyaana parts-ah manushangakitte vei.",
+        "plainWords": "Process-ah ovvoru step-ah paathu naalu kelvi kelu:\n• Can it be undone? Draft-ah fix pannalaam. Payment, 500 customers-ku message, illa employee-kitta sonna decision-ah easy-ah thirumba edukka mudiyaadhu.\n• Thappaa pona enna pogum? Panam, safety, oruthar job, company per.\n• Human judgment illa empathy thevaiya? Oruthar nilamaiya purinjikkuradhu, kashtamaana conversation, mukkiyamaana relationship.\n• Yaaru accountable? Oru aal adhukku pinnadi nikkanum-na (sign pannanum, explain pannanum, badhil sollanum), andha aal dhaan decide pannanum.\n\nAppuram ovvoru step-aiyum indha moonu groups-la onnula podu:\n• Claude does it: low stakes, undo panna easy, mistakes easy-ah theriyum. Sorting, reformatting, un sondha use-ku first drafts, documents-la irundhu details edukkuradhu.\n• Claude does it, then a person checks: mistake nadandha mukkiyamaagura useful velai. Veliya pora edhuvum, yaaraavadhu act panna pora numbers, rules summaries.\n• A person keeps it: makkal pathi decisions (hiring, pay, discipline), confidential decisions, ketta news solradhu, key relationships, final sign-off. Oru aal prepare aaga Claude innum help pannum, cover panna vendiya points list maadhiri, aana decision, conversation rendum manushangaloda dhaan.\n\nOver-delegation-ah gavani: oru aal thevaiyaana step-ah Claude-kitta kudukkuradhu, illa first results nalla irundhuchu-nu check-ah niruthuradhu. Claude output yaarum paakkaama customers-kitta illa staff-kitta pona adhu warning sign.\n\nRedesign, don't bolt on. Ovvoru pazhaya step-kum Claude-ah add panna velai pazhaya shape-laye irukkum. Process edhukku-nu kelu, appuram adhai thirumba kattu. Claude sila minutes-la draft panna, slow part review aagidum, so adhukku plan pannu: checklist, yaaru approve pannuvaanga, oru aalukku enna flag aagum. Forms naduvula details copy panradhu maadhiri sila steps poidum, anuppura munnadi check maadhiri pudhu steps varum.",
+        "examples": [
+          {
+            "title": "QA: nethu raathiri fail aana tests-ah sort panradhu",
+            "body": "Situation: nightly test run-la 60 tests fail aachu. Idhu varaikkum oru tester ovvoru failure log-aiyum kaiyaala padichaanga.\n\nGood move: failure messages paste panni, possible cause vechu group panni, ovvoru group-kum oru bug report draft panna Claude-kitta sollu (Claude does it). Oru tester ovvoru group-aiyum confirm panni, file panra munnadi reports-ah edit panraanga (Claude, appuram oru aal). Release block aaganumaa-nu QA lead decide panraanga (a person keeps it).",
+            "why": "Grouping-ah quick-ah check pannalaam, thirumba pannavum easy. Wrong bug report developers time-ah waste pannum, so adhukku check irukku. Release decision-la accountability irukku, so adhu lead-kitte irukkum."
+          },
+          {
+            "title": "HR: open role-ku applications screening",
+            "body": "Situation: coordinator role-ku oru HR advisor-ku 120 applications vandhuchu, Claude help venum.\n\nGood move: publish panna requirements-oda compare panni ovvoru application-kum Claude short summary draft pannum, advisor andha summaries-ah applications-oda check panraanga. Yaara interview pannanum, yaarukku offer-nu hiring panel decide pannum, finalists-ku oru aal dhaan call pannuvaanga.",
+            "why": "Summaries padikkura time-ah save pannum, check pannavum easy. Aalungala select panradhu-na yaaraavadhu explain panni badhil solla mudiyura judgment, so adhu panel-kitte irukkum."
+          },
+          {
+            "title": "Project management: weekly status cycle-ah thirumba kattradhu",
+            "body": "Situation: oru project manager ettu team leads-kitta irundhu email-la updates collect panni, template-ku copy panni, sponsor-ku summary ezhudhuraanga. Kadaisila summary ezhudha Claude-kitta kekka oru colleague suggest pannaanga.\n\nGood move: adhukku badhila redesign pannu. Team leads ovvoru week-um adhe short form fill panraanga. Claude summary draft panni, miss aana updates, pudhu risks-ah list pannum. Project manager adhai check panni, sponsor-kitta enna pesanum-nu decide panni, andha conversation-ah panraanga.",
+            "why": "Slow part updates pinnadi oduradhum copy panradhum dhaan, ezhudhuradhu illa. Redesign adhai eduthuttu, manager time-ah judgment calls-ku maathudhu."
+          }
+        ],
+        "ruleOfThumb": "Undo pannavum check pannavum easy: Claude. Thappaa pona mukkiyam: Claude, appuram oru aal check. Judgment, akkarai illa oruthar signature venum: oru aal.",
+        "commonTrap": "First results nalla irundhuchu-nu adhigamaa kudukkuradhu: Claude output-ah direct-ah customers-kitta illa staff-kitta poga vidradhu, illa oru aal pathi decision-ah adhu edukka vidradhu. Nalla results check-ah light-ah vekka reason, niruthuradhukku illa. Accountable person dhaan innum result-ku owner."
+      }
+    },
+    "l-4.3-01": {
+      "sourceHash": "d69a107b425a",
+      "reviewed": false,
+      "title": "Ovvoru thadavaiyum, ellaarukkum adhe result",
+      "sections": {
+        "inShort": "Repeatable workflow nalla recipe card maadhiri: yaaru eduthaalum adhe dish samaikkalaam. Steps-ah ezhudhi vei, ingredients-ah ore shared place-la vei, adhai ezhudhaadha oruthar kitta test pannu.",
+        "plainWords": "Thirumba thirumba vara task anniku prompt yaaru ezhudhuraangalo adha poruthu irundha, results week week-ku, aal aalukku maarum. Adhai repeatable aakka:\n• Write the steps down: enna ulla pogudhu, steps order-la, oru aal enga check pannuvaanga, result eppadi irukkum, \"done\"-na enna.\n• Maaraadha parts-ah yaaroda thalaila-yum illaama shared setup-la podu. Project standing instructions, reference files vechukkum, so ellaarum ore base-la irundhu aarambipaanga. Skill oru procedure illa format-ah vechukkum, enga use pannaalum Claude adhai ore maadhiri follow pannum. Connector last month copy-ku badhila live file-oda current version-ah padikkum. Code-run steps adhe data-la irundhu ovvoru thadavaiyum adhe numbers kudukkum.\n• Ovvoru request-aiyum short-ah vei: indha thadava maaruradhu mattum, indha week file illa indha event details maadhiri.\n• Test it: rendu per adhe data mela run pannattum, illa answer unakku therinja rendu past weeks mela run pannu. Results vera maadhiri irundha, ovvoruthar enna vera maadhiri pannaanga-nu kandupudichu adhai setup-kulla maathu.\n\nHandoffs. Colleague eduthukkumbodhu, workflow un thalaila-yo un pazhaya chats-layo irukka koodaadhu. Shared Project-la chats nee share pannaadha varaikkum private dhaan, pudhu chat-la Claude un pazhasa paakkaadhu. So decisions, chinna chinna special vishayam ellaam Project instructions-la illa knowledge-la ezhudhu. Access check pannu: avanga maintain pannuvaanga-na Project mela edit rights, ovvoru connector-kum avanga sondha connection (connector ovvoruthar sondha account-ah use pannum), edhaavadhu Skill-ku access. Appuram oru thadava serndhu run pannu, next-ah avanga pannattum, nee paaru.\n\nProjects, Skills-ah colleagues-oda share panradhu Team, Enterprise feature, edhu on-la irukkanum-nu admins decide pannuvaanga. Pergal, menus-um claude.ai versions-ku yetha maadhiri maarum.",
+        "examples": [
+          {
+            "title": "QA: team-la yaar venaalum ezhudha mudiyura weekly test summary",
+            "body": "Situation: ovvoru tester-um weekly test summary-ah vera vera maadhiri ezhudhuraanga. Oruthar pass rates kudukkuraanga, innoruthar bugs list panraanga, moonaavadhu aal blocked tests-ah marandhuduraanga.\n\nGood move: QA lead steps-aiyum five-section format-aiyum team use panra Skill-la ezhudhi, release scope, severity definitions-ah team Project-la pottu, pass rates-ah code vechu calculate panna vekkuraanga. Appuram rendu testers adhe test export mela adhai run panni compare panraanga.",
+            "why": "Format, numbers ini summary yaaru ezhudhuraanga-nradha poruthu irukkaadhu. Adhe data mela rendu runs-ah compare panna, innum luck-ku vittadhu edhaavadhu irundha theriyum."
+          },
+          {
+            "title": "Operations: appappo podra prompts-la irundhu ezhudhina routine-ku",
+            "body": "Situation: ovvoru week-um, oru store manager staff roster-ah Claude-la paste panni konjam vera maadhiri kekkuraanga, sila nerathula first-aider illaadha shift miss aagidudhu.\n\nGood move: Project instructions-la moonu fixed checks ezhudhu: ovvoru shift-layum first-aider irukkanum, yaarum 40 hours-ku mela velai seiya koodaadhu, gaps edhaavadhu irundha list pannanum. Hours-ah code add pannum. Problems already therinja rendu pazhaya rosters mela test pannu.",
+            "why": "Fixed checks ovvoru week-um ore maadhiri run aagum. Answers therinja rosters mela test panna, yaarum adhai nambura munnadiye, routine pudikka vendiyadha pudikkudhu-nu theriyum."
+          },
+          {
+            "title": "Education: term attendance report-ah oppadaikkuradhu",
+            "body": "Situation: oru school administrator term attendance report-ah colleague-kitta oppadaikkuraanga. Naal poga poga, \"leave out the week of the school trip\" maadhiri therinja vishayam ellaam avanga chats-laye irundhudhuchu.\n\nGood move: steps-aiyum indha decisions-aiyum Project instructions-layum knowledge-layum ezhudhi, oru thadava report-ah serndhu run pannu. Next term, administrator paakkumbodhu colleague run panraanga.",
+            "why": "Colleague administrator chats-ah paakka mudiyaadhu, so anga vittadhu poidum. Ezhudhina steps-um, pakkathula irundhu paatha run-um therinja vishayatha kondu pogum."
+          }
+        ],
+        "ruleOfThumb": "Maaraadha parts shared setup-la, maarura parts request-la, steps ezhudhi irukkanum, repeatable-nu solra munnadi vera oruthar test run pannanum.",
+        "commonTrap": "Unakku nalla velai seiyudhu-nu workflow-ah repeatable-nu solradhu. Adhu un sondha prompt wording, un pazhaya chats, un pathi Claude nyaabagam vechirukkuradhu illa un sondha access-ah nambi irundha, vera oruthar run pannumbodhu break aagidum."
+      }
+    },
+    "l-4.4-01": {
+      "sourceHash": "ae91e4de51fd",
+      "reviewed": false,
+      "title": "Claude nijamaa enna pannum-nu sollu",
+      "sections": {
+        "inShort": "Claude-ah romba fast-ana pudhu assistant maadhiri describe pannu, sila nerathula confident-ah thappaa sollum: first drafts, sorting-la super, facts, numbers mela check venum, sign off panradhu mattum eppovum adhu illa.",
+        "plainWords": "AI-ah adhigamaa use pannaadha managers, colleagues, clients nee solradha vechu decisions edupaanga. Avangalukku mukkiyamaana task pathi, avangalukku puriyura vaarthaila unmaiyaana picture kudu:\n• What Claude does well here: draft panradhu, summarize panradhu, reorganize panradhu, documents compare panradhu, patterns kandupudikkuradhu, code vechu calculate panradhu, notes-ah plans-ah maathuradhu.\n• Where it's unreliable: confident-ah sollitte wrong facts sollalaam, sources-ah thappaa quote pannalaam, periya documents-la sila vishayam miss pannalaam, nee kudukkalena un organization context adhukku theriyaadhu. Search pannalena adhoda knowledge-um pazhasaa irukkalaam.\n• What a person still does: endha checks irukkum, yaaru review pannuvaanga, yaaru decide pannuvaanga.\n• What to expect: realistic gains (\"first drafts in minutes, then a review\"), promises illa (\"no mistakes\", \"no checking needed\").\n\nRendu extremes-aiyum avoid pannu. Hype (\"it knows everything\", \"we can drop the review\")-aala makkal checks-ah skip pannuvaanga, first mistake-laye nambikkai poidum. Underselling (\"it's just autocomplete\", \"it's useless for real work\") unmaiyaana time savings-ah thooki podudhu.\n\nRollout-ku munnadi, expectations-ah ezhudhi vei: Claude-ah edhukku use pannuvaanga, adhu enna pannum, makkal enna check pannuvaanga, success-na eppadi irukkum, trial evlo naal. General claims-ku badhila un sondha velai mela panna short trial results use pannu.\n\nYaaraavadhu adhai romba nambina, adhu nalla panradha othuko, appuram adhu panna mudiyura oru specific mistake-aiyum, adhai pudikkura check-aiyum kaattu. Yaaraavadhu adhai othukki thallina, avanga concern-ah serious-ah eduthuko, appuram adhu nalla panna oru task-aiyum, nee vecha check-aiyum kaattu.",
+        "examples": [
+          {
+            "title": "QA: ippo test design-ah skip pannalaama?",
+            "body": "Situation: Claude \"write all our test cases now, so we can skip test design\" panna mudiyumaa-nu oru delivery manager kekkuraanga.\n\nGood answer: \"It drafts test cases from a user story quickly and often suggests edge cases we'd miss. But it can miss business rules that aren't written down, or expect behavior the story never describes. So a tester still reviews each set against the requirements and decides what's covered. In our two-week trial, drafting got much faster, and the reviews still caught some wrong expected results.\"",
+            "why": "Idhu unmaiyaana benefit-aiyum, unmaiyaana limit-aiyum solludhu, yaaru check pannitte irupaanga-nu solludhu, general claim-ku badhila team-oda sondha trial mela nikkudhu."
+          },
+          {
+            "title": "Project management: rollout-ku munnadi expectations set panradhu",
+            "body": "Situation: 30 per irukkura department-la meeting summaries-ku oru project manager Claude-ah rollout panraanga.\n\nGood move: rollout-ku munnadi one-page note anuppu. Claude edhukku (notes-la irundhu internal meetings summaries), enna gavanikkanum (pergal, decisions, numbers, action owners thappaa irukkalaam), yaaru check pannuvaanga (anuppura munnadi meeting owner), oru month-ku appuram success eppadi irukkum (save aana time, kammi missed actions), problems-ah eppadi report panradhu-nu adhula irukkum.",
+            "why": "Enna expect pannanum, innum avanga velai enna-nu makkalukku theriyum, so mistake shock-ah varaadhu, yaarum summary-ah check pannaama anuppa maattaanga."
+          },
+          {
+            "title": "HR: adhu useless-nu nenaikkura manager",
+            "body": "Situation: oru meeting-la HR manager ippadi sonnaanga: \"AI just makes things up. It's no use for policy work.\"\n\nGood answer: \"You're right that it can make things up, so we wouldn't use it unchecked. Where it helped in our trial was drafting FAQ answers from our own handbook: HR checked each one against the policy, and the drafts saved about half the writing time.\"",
+            "why": "Vaadhaadaama unmaiyaana limit-ah othukudhu, appuram oru specific task, vecha check, team-oda sondha velaila vandha result vechu badhil solludhu."
+          }
+        ],
+        "ruleOfThumb": "Andha task-ku Claude enna nalla pannum, enga thappu pannum, yaaru check pannuvaanga, enna expect pannalaam-nu simple vaarthaila sollu, promises illaama.",
+        "commonTrap": "Support vaanga Claude-ah oversell panradhu, illa jaakiradhaiyaa irukkura maadhiri kaatta adhai othukki thalluradhu. Hype-aala makkal checks-ah skip pannuvaanga; underselling-aala unmaiyaana gains-ah use panna maattaanga. Eppadi irundhaalum, sonnadhoda reality match aagaadha first time-laye nambikkai kuraiyum."
+      }
+    }
+  },
+  "questions": {
+    "q-4.1-01": {
+      "sourceHash": "442dbfa4ff15",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Customers answer pannitaanga-na, clear-ah illaadha illa sambandham illaadha question-ah fix panna mudiyaadhu. Ippove survey-ah check panna gap analysis-kulla, appuram recommendation-kulla pogaama nikkum.",
+        "b": "Kadaisila ore thadava check panradhu efficient-ah theriyum, aana appo customers clear-ah illaadha questions-ku already answer pannirupaanga. Innoru survey illaama andha answers-ah thirumba vaanga mudiyaadhu.",
+        "c": "Extra topics survey-ah neelamaakkum, opening-hours questions velai seiyudhaa-nu check pannaadhu. Kammiyaana, check panna questions decision-ku better.",
+        "d": "Code answers-ah exact-ah count pannum, aana thappaana vishayam ketta question-ah fix panna mudiyaadhu. Clear-ah illaadha question-la irundhu vandha exact numbers-um clear-ah irukkaadhu."
+      },
+      "takeaway": "Oru step output-ah next step use panra munnadi check pannu; aarambathula thaandi pona mistake adhukku appuram ellaathukkum paravum."
+    },
+    "q-4.1-02": {
+      "sourceHash": "bf5f2f146ca6",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Requirements modhalla. Confirm panna questions list, leadership decide panna vendiyadhu pakkam research-aiyum analysis-aiyum vechirukkum.",
+        "b": "Sources mukkiyam dhaan, aana questions agree aagaama research leadership-ku thevai illaadha topics pinnadi pogalaam, adhukku appuram ovvoru step-kum adhe varum.",
+        "c": "Question illaama analysis panna interesting numbers varum, aana request-ku badhil kudukkaadhu. Modhalla unakku enna theriyanum-nu decide pannu.",
+        "d": "Idhu reverse-la velai seiyudhu: conclusions modhalla varudhu, evidence-ah appuram adhukku fit panraanga, so weak points maranje irukkum."
+      },
+      "takeaway": "Deliverable workflow-ah, adhu badhil solla vendiya questions-ah agree panni aarambi; research, analysis adhula irundhu varum."
+    },
+    "q-4.1-03": {
+      "sourceHash": "c6e2766c5f4c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Files-ah join pannumbodhu students miss aanaalum illa rendu thadava count aanaalum, counts match aagaadhu. Adhukku appuram ovvoru number-um adha nambura munnadi idha pudikkura quick check.",
+        "b": "Correct. Rendu files-layum irukkura sila students-ah trace panna, merge aalungala correct-ah match pannucha-nu theriyum, udhaaranathukku oru per rendu files-la vera spelling-la irukkura edathula.",
+        "c": "Claude thannoda sondha code pathi solradhu independent check illa. Pergal illa IDs ezhudhina vidhathula mismatch ulla irundhu paatha nalla irukkura maadhiri theriyalaam.",
+        "d": "Code sonnadha appadiye pannum, risk-e adhu dhaan: rendu spellings irukkura per mela join run aagum, aana sollaamaye students-ah vittudum illa double aakkidum.",
+        "e": "Chart adhe combined data-va pudhu maadhiri kaattum avlo dhaan. Students miss aanaalum illa double aanaalum, chart-um thappu, adhu mela edhuvum adhai sollaadhu."
+      },
+      "takeaway": "Prepare panna dataset analysis-ku pogura munnadi, ellaarum oru thadava mattum irukkaangala-nu check pannu: counts compare pannu, sila records trace pannu."
+    },
+    "q-4.1-04": {
+      "sourceHash": "31c2a7a0e5b9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Error data-la vandhuchu, so adhu mela kattina ellaame doubt dhaan. Anga irundhu steps-ah thirumba pannu, correct panna numbers plan-kulla pogura munnadi check pannu.",
+        "b": "North-ah rendaa split pannadhu meedhi regions ranking-aiyum maathidhuchu, so meedhi plan-um adhe wrong numbers mela dhaan nikkudhu.",
+        "c": "Claude calculation-ah thirumba pannaama text-ah mattum maathalaam, pudhu plan pinnadi check panna numbers irukkaadhu. Modhalla data-va fix panni, analysis-ah thirumba pannu.",
+        "d": "Caveat readers-ah warn pannum, aana mistake mela kattinadhu-nu manager-ku already therinja recommendation appadiye irukkum."
+      },
+      "takeaway": "Aaramba step thappaa irundha, angaye fix panni, adhu mela kattina ovvoru step-aiyum thirumba pannu; final plan-ah patch panna error keezha appadiye irukkum."
+    },
+    "q-4.1-05": {
+      "sourceHash": "aa4cfc300f10",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. \"closed\"-na enna-nu Claude guess pannappo dhaan mistake aarambichuchu. Define panna words, theriyaadha words-ku flag, andha guess-ah aarambathulaye niruthum.",
+        "b": "Correct. Error thaandi pona handoff idhu dhaan. Inga check panna calculation, recommendations adhu mela kattura munnadiye kedaikkum.",
+        "c": "Idhu safety net maadhiri theriyum, aana andha step on-time rates-ah mattum dhaan paakkum, original reports-ah illa. Thappaa padicha status-kum unmaiyaana drop-kum vithiyaasam adhukku solla mudiyaadhu.",
+        "d": "Ore request aakkina oru aal check panna mudiyura handoffs poidum, \"closed\"-na enna-nu Claude innum guess dhaan pannum.",
+        "e": "Final review help aagum, aana numbers-e thappu. Committee-ku unmai maadhiri theriyura 40% rate dhaan theriyum."
+      },
+      "takeaway": "Errors enga varudho andha step-la workflow-ah fix pannu, appuram vara steps adhu mela kattura munnadi andha step output-ah check pannu."
+    },
+    "q-4.1-06": {
+      "sourceHash": "22e265b65bdb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Synthesis findings-ah action-ah maathum. Ovvoru action-aiyum measure panna cause-oda link panni, director confirm panna owner, date, measure kuduthaa, plan indha company-ku set aagum, use-um aagum.",
+        "b": "Actions-ku already sources irukku. Gap enna-na, company-oda sondha data kaatradha plan kandukkala, adhu mela act panna mudiyaadhu.",
+        "c": "Strong sources action engayo velai seiyudhu-nu kaattum, indha company-oda main causes-ah fix pannum-nu illa. Andha anjula sila arudhaana problems-ah target pannalaam.",
+        "d": "Citations actions-ah namba vekkum, aana plan innum analysis-la irundhu varala, yaaru enna eppo pannuvaanga-nu sollala."
+      },
+      "takeaway": "Nalla plan check panna findings-la irundhu varum: ovvoru action-um measure panna cause-oda link aagi, owner, date, measure-oda."
+    },
+    "q-4.1-07": {
+      "sourceHash": "43eca92c0f20",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Source unmaiyaanadhaa, accurate-ah irundhum un case-ku set aagaama irukkalaam. Airlines, national chains customers romba vera, so forecast-ku idhe maadhiri business-la irundhu numbers venum.",
+        "b": "Andha check findings unmai-nu kaattum, set aagum-nu illa. Airline customers mela kattina forecast nalla sourced-ah therinjum thappaana vazhi kaattum.",
+        "c": "Scale panna size maarum, customer vagai maaraadhu. Weak input-ah forecast-kulla maraichidum, anga kandupudikka innum kashtam.",
+        "d": "Adhai use panradha vida vidradhu safe, aana meedhi anju sign-ups pathi edhuvum sollala, so forecast-ku base-e irukkaadhu."
+      },
+      "takeaway": "Research step-ku appuram, munnadi pogura munnadi rendu check pannu: ovvoru source-um solradhu adhu dhaana, un case-ku set aagudha."
+    },
+    "q-4.2-01": {
+      "sourceHash": "77dd017fe28b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Details edukkuradhu, match panradhu check pannavum thirumba pannavum easy. Payment-ah thirumba edukka kashtam, adhukku yaaraavadhu badhil sollanum, so oru aal approve pannuvaanga.",
+        "b": "Limit vekkuradhu nalla irukkura maadhiri theriyum, aana yaarum check pannaadha match mela panam veliya pogum. Amount evlo-naalum payment approve panradhula accountability irukku.",
+        "c": "Idhu romba kammiyaa kudukkudhu. PDFs-la irundhu details edukkuradhu Claude nalla panra velai dhaan, coordinator check adhoda mistakes-ah pudikkum.",
+        "d": "Monthly review panam pona appuram dhaan mistakes-ah kandupudikkum. Undo panna mudiyaadha step-ku, adhu nadakkura munnadiye oru aal venum."
+      },
+      "takeaway": "Check pannavum undo pannavum easy-ana steps-ah Claude-kitta kudu; thirumba edukka mudiyaadha steps-la oru aala vei."
+    },
+    "q-4.2-02": {
+      "sourceHash": "c178d2912c5e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. General checklist-la personal details irukkaadhu, check panna easy, manager prepare aaga help aagum. Decision, conversation manushangakitte irukkum.",
+        "b": "Indha maadhiri letter-ku legal, personal weight irukku, anuppina thirumba edukka mudiyaadhu. Pogura munnadi oru aal review, approval venum.",
+        "c": "Idhu makkaloda jobs pathina decision. Adhukku human judgment, accountable-ah oruthar venum, so adhu manager, HR-kitte irukkum.",
+        "d": "Indha replies oruthar vaazhkaiya affect pannum, so akkarai, accountability venum. Claude draft-la help pannalaam, aana badhil solradhu oru aal dhaan."
+      },
+      "takeaway": "Kashtamaana conversation-ku oru aal prepare aaga Claude help pannalaam; makkal pathina decisions-um andha conversation-um manushangaloda dhaan."
+    },
+    "q-4.2-03": {
+      "sourceHash": "e74acc553573",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Internal report-ku sorting low stakes, correct panna easy, so Claude adhai thaanaave pannalaam.",
+        "b": "Correct. Draft panradhu time save pannum. Brand per-la pora public replies-ah oru thadava paatha appuram thirumba edukka mudiyaadhu, so adhukku oru aal check irukku.",
+        "c": "Public replies-ah unsend panna mudiyaadhu, sila complaints-ku judgment venum. Weekly sample customers paatha appuram dhaan problems-ah kandupudikkum.",
+        "d": "Idhu romba kammiyaa kudukkudhu. Tagging Claude nalla panra velai, mistakes easy-ah theriyum, appuram fix pannalaam.",
+        "e": "Panam offer panradhu yaaraavadhu pinnadi nikka vendiya decision, ovvoru case-kum judgment venum. Claude cases-ah flag pannalaam; oru aal decide pannuvaanga."
+      },
+      "takeaway": "Internal, easy-ah fix aagura velaiya Claude-kitta kudu; public-anadha oru aal check pannanum; panam pathina decisions-ah oru aal-kitte vei."
+    },
+    "q-4.2-04": {
+      "sourceHash": "4ffc65011a60",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude draft panradhu, makkal check panradhu suthi velaiya thirumba kattirukkaanga. Staff time, avanga thevaiyaana vithiyaasamaana illa sensitive emails-ku pogudhu.",
+        "b": "Idhu pazhaya process kadaisila Claude-ah otta vekkuradhu. Slow part, padikkuradhu, thedradhu, appadiye irukku.",
+        "c": "Idhu romba adhigamaa kudukkudhu. Replies check illaama families-ku pogum, FAQ-la illaadha emails-ku oru aalukku badhila guess pogum.",
+        "d": "Idhu oru step-ah fast aakkum, aana pazhaya shape appadiye irukku: staff innum ovvoru reply-aiyum padichu type panraanga. Idhu bolt-on, redesign illa."
+      },
+      "takeaway": "Ovvoru pazhaya step-kum Claude-ah add panradhukku badhila, Claude nalla panradhu, makkal thevaiyaana edam rendaiyum suthi process-ah redesign pannu."
+    },
+    "q-4.2-05": {
+      "sourceHash": "52f0f4cb43de",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Moonu clean drafts irundhuchu-na next-um clean-nu artham illa. Check-ah edutha CEO per-la wrong number ella employee-kum pogalaam.",
+        "b": "Correct. Update CEO sarbula pesudhu, adhukku CEO accountable. Avanga approval illaama anuppuradhu sign-off step-ah edukkura maadhiri.",
+        "c": "Idhu nalla idea. Collect panradhu, list panradhu check panna easy, gaps list team-ku adhu pinnadi poga help aagum.",
+        "d": "Idhu nalla idea. Manushan check appadiye irukku, adhoda fast aagudhu.",
+        "e": "Idhu nalla idea. Content already approve aachu, veliya pora munnadi pudhu version-ah oru aal check panraanga."
+      },
+      "takeaway": "Nalla results check-ah light-ah vekka reason, niruthuradhukku illa; accountable person-oda sign-off appadiye irukkum."
+    },
+    "q-4.2-06": {
+      "sourceHash": "c5a6eb8ad0f0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Risk-la irukkura relationship-ku oru aal judgment, akkarai venum, edhaavadhu offer-na manager badhil solla vendiya decision. Prepare aaga Claude help pannudhu.",
+        "b": "Usual check accuracy-ah paakkum, aana indha case relationship-ah kaapaathuradhu pathi. Queue-la irundhu vara written reply, romba kashtamaana nerathula form letter maadhiri theriyalaam.",
+        "c": "Compensation decide panradhu panam irukkura judgment call, adhoda client-ku oru aalukku badhila innum form maadhiri reply dhaan kedaikkudhu.",
+        "d": "Manager per-la warm-ana draft personal maadhiri theriyum, aana personal illa. Client-ku thevai manager-oda attention, better template illa."
+      },
+      "takeaway": "Relationship risk-la irukkumbodhu oru aal dhaan andha step-ah edukkanum; prepare aaga Claude help pannalaam."
+    },
+    "q-4.3-01": {
+      "sourceHash": "008e87002698",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Eppovum maaraadha parts ore shared setup-la irukkum, so ovvoru officer-um ore base-la irundhu aarambipaanga. Ovvoru request-um pudhusa mattum add pannum.",
+        "b": "Ovvoru officer-kum steady results kedaikkum, aana save panna anju prompts innum anju styles dhaan kudukkum. Team-ku ore shared setup venum.",
+        "c": "Idhu output-ah ovvoru thadavaiyum kaiyaala fix pannudhu, oruthara nambi irukku. Workflow mattum inconsistent-ah dhaan irukkum.",
+        "d": "Ezhudhi kudukkalena team-oda usual format Claude-ku theriyaadhu. Ovvoru chat-um vera maadhiri guess pannum."
+      },
+      "takeaway": "Eppovum maaraadha parts-ah ore shared setup-la podu; ovvoru request-um pudhusa mattum add pannum."
+    },
+    "q-4.3-02": {
+      "sourceHash": "158f86f6403f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Shared setup-la fixed fields list irundha, next step-ku thevaiyaanadhu ovvoru brief-layum irukkum. \"Not given\"-nu mark panna field gap-ah maraikkaama kekka vendiyadha kaattum.",
+        "b": "Shared chat-na oru conversation-oda view-only snapshot. Venue team adhukulla thedanum, brief mattum incomplete-ah dhaan irukkum.",
+        "c": "Idhu andha delay-ah appadiye vekkudhu: ovvoru gap-um innoru round questions aagum. Fix-na next step-ku thevaiyaanadhu irukkura brief.",
+        "d": "Idhu velaiya double aakkum, call-ah brief-ah maathura step-ah eduthudum. Brief-ah fix panna handoff better aagum, adhai skip panna illa."
+      },
+      "takeaway": "Steps naduvula clean handoff-ku, next step-ku thevaiyaana ella field-um irukkura fixed format venum, gaps-ah maraikkaama mark pannanum."
+    },
+    "q-4.3-03": {
+      "sourceHash": "5732cde04d54",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Structure Project instructions illa Skill maadhiri shared setup-la irundha, request yaaru ezhudhuraanga-nradha ini depend pannaadhu.",
+        "b": "Correct. Adhe maadhiri order-ku vera vera answers-na mostly rules pathi vera vera assumptions-nu artham. Ezhudhina ore source yaaru kettaalum adhe badhil kudukkum.",
+        "c": "Idhu aalunga naduvula irukkura vithiyaasatha edukkala, maraikkudhu. Refund decisions innum yaaru draft panraanga-nradha poruthu dhaan irukkum.",
+        "d": "Claude meedhi agents chats-ah paakkaadhu, \"match\"-na endha structure illa rules use pannanum-nu sollaadhu.",
+        "e": "Cause model illa. Agents vera vera structures, assumptions vechu velai seiyuraanga, endha model-um kuduthadha follow pannum."
+      },
+      "takeaway": "Ellaarkittayum consistent results shared setup-la irukkura shared structure, ezhudhina rules-la irundhu varum, ovvoruthar sondha prompt-la irundhu illa."
+    },
+    "q-4.3-04": {
+      "sourceHash": "bd3ee0f324f0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Fixed measures, fixed layout-aala ovvoru month-aiyum compare pannalaam, code adhe data-la irundhu ovvoru thadavaiyum adhe result kudukkum.",
+        "b": "Idhu help aagum, aana last month choices-aiyum mistakes-aiyum copy pannudhu, yaaraavadhu nyaabagam vechukkanum, ovvoru measure-um eppadi calculate aagudhu-nu define-e pannala.",
+        "c": "Changes-ah highlight panradhu useful-ah irukkalaam, aana measures ovvoru month-um maarina compare panna trend irukkaadhu. Core measures-ah fixed-ah vei.",
+        "d": "Memory un pathi background, exact definitions-ku reliable record illa. Measures ezhudhina instructions-la irukkanum."
+      },
+      "takeaway": "Measures, adhoda definitions, layout-ah ovvoru request-kum vidaama setup-la ezhudhina runs-ah compare pannalaam."
+    },
+    "q-4.3-05": {
+      "sourceHash": "fe438938f6d4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Report-ah colleague maintain pannuvaanga, so adhoda instructions, guide-ah maatha mudiyanum. View-only access-la Project-ah use pannalaam aana update panna mudiyaadhu.",
+        "b": "Correct. Connector ovvoruthar sondha account, permissions vazhiyaa velai seiyum, so coordinator connection avangalukku varaadhu.",
+        "c": "Setup-ah kaapaathuradhu jaakiradhai maadhiri theriyum, aana report colleague-odadhu aagum. Edit access illana edhaavadhu maarumbodhu instructions illa guide-ah update panna mudiyaadhu.",
+        "d": "Drive connection coordinator account-odadhu, ovvoru chat-layum on pannuvaanga; adhu Project-la store aagaadhu. Ovvoruthar-um avanga account-ah connect pannanum, avanga open panna mudiyuradha mattum dhaan Claude paakkum.",
+        "e": "Memory chats-la irundhu vandha background, ellaarum paakkura steps illa. Steps-ah Project instructions-la ezhudhu."
+      },
+      "takeaway": "Handoff-la pudhu owner-ku setup mela edit access, adhu padikkura ovvoru source-kum avanga sondha connection venum."
+    },
+    "q-4.3-06": {
+      "sourceHash": "ea4599e0ad9c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Know-how oruthar prompt-la irundhu shared setup-ku pogudhu. Adhe data mela vera aalunga kitta test panna, innum luck-ku vittadhu edhaavadhu irukka-nu theriyum.",
+        "b": "Lead illaadhappo idhu ninnudum. Goal yaar venaalum run panna mudiyura workflow, idhu innum oruthara dhaan nambi irukku.",
+        "c": "Moonu detailed prompts innum moonu report versions dhaan kudukkum. Steps ore shared setup-la irukkanum.",
+        "d": "Memory ovvoruthar sondha chats-la irundhu varum, exact steps illa. Lead-oda tips-ah colleagues-ku adhu reliable-ah kudukkaadhu."
+      },
+      "takeaway": "Know-how shared setup-la irundhu, ezhudhinavanga illaama vera oruthar test pannina dhaan workflow repeatable."
+    },
+    "q-4.4-01": {
+      "sourceHash": "68072697834d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Inga Claude enna nalla pannum, enga thappu pannalaam, assistant innum enna pannanum-nu ellaam solludhu, adhigamaavum illa, kammiyaavum illa.",
+        "b": "Handbook irukku-nu ovvoru answer-um adhoda match aagum-nu illa. Claude oru rule-ah thappaa padikkalaam illa gap-ah guess vechu nirappalaam, employees sonnadha vechu act pannuvaanga.",
+        "c": "Idhu undersell pannudhu. Yaaraavadhu check panra varaikkum, handbook-la irundhu vara drafts nijamaa time save pannum.",
+        "d": "Strong model kammi mistakes pannalaam, aana innum konjam pannum. Pay, cover pathi routine questions-kum check venum."
+      },
+      "takeaway": "Andha task-ku Claude enna nalla pannum, enga thappu pannalaam, decision yaar-kitta irukkum-nu sollu."
+    },
+    "q-4.4-02": {
+      "sourceHash": "5b250afa8d66",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu team-oda sondha evidence-la irundhu expectations set pannudhu, check-ah plan-la vechukkudhu, yaarum measure pannaadha number-ah promise pannala.",
+        "b": "Measure pannaadha target-ku othukuradhu overpromise. Gain kammiyaa irundha, team target-ah miss pannum illa checks-la shortcut edukkum.",
+        "c": "Idhu undersell pannudhu. Draft panradhu mostly time save pannum; evlo-nu check-oda serthu measure panradhu dhaan point.",
+        "d": "Check-ah maraicha team target-ah miss pannum, Claude enna pannudhu-nu manager-ku thappaana picture irukkum."
+      },
+      "takeaway": "Un sondha velai mela, manushan check-oda serthu measure panna results-la irundhu expectations set pannu, aasaila irundhu illa."
+    },
+    "q-4.4-03": {
+      "sourceHash": "154690931c2e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Time saving unmai, measure pannaanga. Adhai sollalena pilot kaattinadhu undersell aagum.",
+        "b": "Correct. Measure panna weakness-aiyum, adhai handle panra check-aiyum solludhu. Decide panna leadership-ku rendum venum.",
+        "c": "Errors kuraiyum-nu pilot-la edhuvum kaattala. Wrong answer key learners-ku thappaa solli kudukkum, adhu chinna vishayam illa.",
+        "d": "Idhu undersell pannudhu. Reviewers errors-ah pudichaanga, save aana time unmai. Check-oda Claude use panradha pilot support pannudhu.",
+        "e": "Better prompt errors-ah kuraikkalaam, aana adhu muzhusaa pogum-nu edhuvum kaattala. Thirumba measure panra munnadi review-ah light aakkuradhu overpromise."
+      },
+      "takeaway": "Honest update-la measure panna gain, measure panna weakness rendum irukkum, adhai handle panra check-oda."
+    },
+    "q-4.4-04": {
+      "sourceHash": "686a98279068",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Velai seiyuradha vechukkudhu, specific weakness-ah explain pannudhu (citation proof illa), check enna-nu solludhu. Tool-ah othukkaama andha nambikkaiya correct pannudhu.",
+        "b": "Idhu undersell pakkam pogudhu. Summaries useful; fix-na mukkiyamaana details mela targeted check.",
+        "c": "Sollaama check panna indha plan fix aagum, aana citation accuracy-ku proof-nu team innum nambum, next time mistake thirumba varum.",
+        "d": "Plan nambi irukkura dates-ku \"Most of the time\" podhaadhu, \"now and then\"-na edhu check aagum-nu luck-ku vidradhu dhaan."
+      },
+      "takeaway": "Romba nambikkaikku badhil: velai seiyuradha vechuko, specific weakness-ah sollu, endha check irukkum-nu sollu."
+    },
+    "q-4.4-05": {
+      "sourceHash": "a9b1090db219",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Concern-ah serious-ah edukkudhu, tool enga podhaadhu-nu lead-ku theriyum-nu kaattudhu, so meedhi solradhum innum nambagamaa irukkum.",
+        "b": "Correct. Team-oda sondha tasks mela fix panra time-ah measure panna, rendu pakka opinions-ku badhila evidence varum, result eppadi vandhaalum.",
+        "c": "Idhu overstate pannudhu. Pudhu tools-kum check, fix venum, general claim-ah nambaama irukkuradhu finance manager pakkam correct dhaan.",
+        "d": "Practical badhil irukkura concern-ah idhu vittududhu: measure pannu. Team-oda sondha velaila irundhu evidence adhai settle pannum.",
+        "e": "Vendor kudutha vera company results, indha tasks-ku indha checks-oda Claude enna pannum-nu kaattaadhu. Concern-ku badhil illa."
+      },
+      "takeaway": "Skeptic-ku badhil: unmaiyaana limit-ah othukittu, un sondha velaila irundhu fair-ah measure panna evidence kudu."
+    },
+    "q-4.4-06": {
+      "sourceHash": "bcf4338f3177",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Yaaru enna pannuvaanga, manushan check enga irukku, enna maarichu enna maarala-nu solludhu, trial-oda match aagudhu.",
+        "b": "Kitta vandhuchu, aana result-ah izhukkudhu. Drafting mattum dhaan moonu madangu fast aachu; editing munnadi maadhiriye time eduthuchu, so overall gain kammi.",
+        "c": "Trial-la factual errors kedaichuchu. Fact check-ah edutha risk-ah kammiyaa kaattura maadhiri; editor rendaiyum check pannanum.",
+        "d": "Idhu Claude part-ah kammiyaa solli client-ku thappaana picture kudukkudhu. Velai eppadi nadakkudhu-nu open-ah solradhu honest expectations-la oru part."
+      },
+      "takeaway": "Claude enna pannudhu, makkal innum enna panraanga, trial enna kaattuchu-nu stakeholders-kitta exact-ah sollu, izhukkaama, maraikkaama."
+    }
+  }
+}

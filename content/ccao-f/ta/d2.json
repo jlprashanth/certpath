@@ -1,0 +1,415 @@
+{
+  "lang": "ta",
+  "domainId": "d2",
+  "lessons": {
+    "l-2.1-01": {
+      "sourceHash": "9e6515e179e8",
+      "reviewed": false,
+      "title": "Ready-ah, revise pannanuma, illa oru aal-kitta kudukkanuma",
+      "sections": {
+        "inShort": "Draft-ah judge panradhu, teacher rubric paathu mark podura maadhiri, handwriting neat-ah irukku-nu illa. Nee ketta vishayathoda compare pannu, appuram sort pannu: use panna ready, innoru pass venum, illa oru aal venum.",
+        "plainWords": "Oru fact miss aanaalum, requirement skip aanaalum, reader-ah thappaa purinjukittaalum Claude smooth-ah dhaan ezhudhum. So \"padikka nalla irukku\"-na adhu perusa edhuvum sollala. Output-ah indha moonoda compare panni judge pannu:\n• The brief: nee kettadha seiyudha, correct reader-ku, correct length-la, correct format-la?\n• The sources: nee kudutha material-oda match aagudha, facts-ah add pannaama, vidaama?\n• Professional standards: un field-oda normal rules-ah pass aagudha, style guide, policies, illa thevaiyaana legal wording maadhiri?\n\nCheck pannumbodhu indha naalu qualities paaru: accurate (facts correct), complete (thevaiyaanadhu edhuvum miss aagala), relevant (padding illa topic-ku sambandham illaadha parts illa), fit for purpose (indha reader-ku adhu velai seiyum).\n\nAppuram adhai indha moonu piles-la onnula podu:\n• Ready to use: brief-ku yetha maadhiri irukku, sources-oda match aagudhu. Maximum chinna edits.\n• Needs revision: problem enna-nu nee sonna Claude fix panna mudiyum, tone, length, miss aana section, illa nee kaatta mudiyura wrong fact maadhiri.\n• Needs a person: fix-ku Claude-kitta illaadha decision, knowledge illa authority venum, policy decision, nee kudutha endha source-layum illaadha fact, illa yaaraavadhu sign off panna vendiya wording maadhiri.\n\nEndha pile-nu therinja next step-um theriyum: use pannu, specific feedback kudu, illa andha part-ah neeye eduthuko (illa adhoda owner-kitta kudu).",
+        "examples": [
+          {
+            "title": "HR: parental-leave FAQ",
+            "body": "Situation: attach panna leave policy-la irundhu Claude oru FAQ draft pannuchu. Padikka nalla irukku. Aana oru answer-la leave-ah moonu blocks-ah split pannalaam-nu irukku, policy-la rendu-nu irukku. Innoru answer part-time staff-ku rules eppadi velai seiyum-nu explain pannudhu, policy-la adha pathi edhuvume illa.\n\nVerdict: wrong number-ku revision venum: Claude-ku policy clause-ah kaattu. Part-time answer-ku oru aal venum: rule enna-nu policy owner decide pannanum.",
+            "why": "Source-oda compare panna wrong number kedaikkum, sonna Claude adhai fix pannidum. Part-time answer endha source-layum illa, so adhukku better prompt illa, decision venum."
+          },
+          {
+            "title": "QA: release meeting-ku test summary",
+            "body": "Situation: oru tester indha week test results-ah paste panni, release meeting-ku one-page summary kettaanga. Summary correct length-la irukku, padikkavum easy. Aana \"all 48 test cases passed\"-nu irukku. Results-la 46 pass, 2 blocked.\n\nVerdict: needs revision. Tester andha rendu blocked cases per-ah solli, ovvonnum yen block aachu-nu reason-oda list panna Claude-kitta kekkuraanga. Release pannalaama vendaama-ngradhu team-oda decision dhaan.",
+            "why": "Summary-ah results-oda compare panna, meeting romba depend panra claim-laye thappu kedaikkudhu. Problem nee kaatta mudiyura fact, so oru specific follow-up-la seekiram fix aagum."
+          },
+          {
+            "title": "Operations: canteen notice",
+            "body": "Situation: Friday canteen seekiram close aagum-nu staff-ku moonu line notice venum. Operations coordinator facilities email-ah vechu kettaanga. Draft-la date, time, alternative ellaam correct, short-ah irukku, simple words-la irukku.\n\nVerdict: oru quick read-ku appuram use pannalaam. Innum rounds thevai illa.",
+            "why": "Brief-odayum source-odayum match aagura short, low-risk notice-na velai mudinjidhuchu. Enga niruthanum-nu theriyuradhum output-ah judge panradhula oru part dhaan."
+          }
+        ],
+        "ruleOfThumb": "Draft-ku mark poda vendiyadhu brief, sources, un field standards vechu, padikka evlo nalla irukku-nu vechu illa.",
+        "commonTrap": "Smooth writing-ah quality-ku proof-nu nenaikkuradhu. Innoru trap: ellaathaiyum thirumba Claude-kitte anuppuradhu. Fix-ku decision, miss aana fact, illa oru aal mattum dhaan kudukka mudiyura sign-off venum-na, innoru prompt ezhudhinaalum adhu varaadhu."
+      }
+    },
+    "l-2.2-01": {
+      "sourceHash": "08ede723b147",
+      "reviewed": false,
+      "title": "Claim-ah check pannu, confidence-ah illa",
+      "sections": {
+        "inShort": "Claude thaanaa uruvaakkina vishayathaiyum adhe confidence-oda sollum, ponadhe illaadha edathukku confident-ah vazhi solra friend maadhiri. Oru specific claim-ah nambura munnadi, unmaiyaana source-la check pannu.",
+        "plainWords": "Detail solid-ah irundhaalum, invent pannadhaa irundhaalum, pazhasaa irundhaalum Claude adhe confident voice-la sollum. Problems mostly indha sila edathula varum:\n• Citations: nijam maadhiri theriyura study, article illa report, aana adhu illave illa, illa irundhaalum Claude solradhu adhula illa.\n• Confident specifics: exact numbers, dates, pergal, quotes, percentages, mukkiyamaa un sources-la illaadhadhu.\n• Outdated facts: Claude training oru cutoff date-la ninnudum, so prices, rules, job titles, product details appuram maari irukkalaam. Web search pannaadhappo innum jaakiradhaiyaa iru.\n• Inconsistencies: paragraphs naduvula maarura number, illa sondha table-kke opposite-ah irukkura summary.\n• Bias: oru vishayathula oru side-ah mattum full picture maadhiri kaatradhu, illa oru group pathi unfair assumptions.\n\nCheck panna moonu ways:\n• Source check: nee Claude-ku kudutha document-ah open panni, ovvoru key claim-ku pinnadi irukkura passage-ah kandupudi.\n• Citation review: ovvoru cited link illa reference-aiyum open pannu. Adhu nijamaa irukka, Claude solradhu adhula irukka?\n• Independent confirmation: un sources-la illaadha claims-ku, authoritative source-ah neeye check pannu, official website illa original report maadhiri.\n\nClaude-kitta \"Is this accurate?\"-nu kekkuradhu verification illa. Adhu thannoda thaane agree aagalaam, illa oru detail-ah fix panni innonna add pannalaam. Check panradhu-na answer-ku veliya irukkuradha paakkuradhu.\n\nOvvoru word-aiyum check panna thevai illa. Yaaraavadhu follow panra illa thirumba solra vishayathula focus pannu: numbers, pergal, quotes, dates, aachariyamaa irukkura edhuvum. Oru claim-ah confirm panna mudiyalena, adhai eduthudu illa unconfirmed-nu mark pannu.",
+        "examples": [
+          {
+            "title": "Education: illave illaadha book irukkura reading list",
+            "body": "Situation: teenagers-kaaga climate change pathi aaru books, authors-oda, ovvonnukkum one-line summary-oda venum-nu oru teacher Claude-kitta kettaanga.\n\nCheck: teacher ovvoru title-aiyum library catalog-la search pannaanga. Anju unmaiyaanadhu. Oru title-author pair engayume illa.\n\nGood move: adhai eduthuttu, Claude-kitta replacement kettu, adhaiyum search panni paakkanum.",
+            "why": "Titles, authors-na invent aaga chance irukkura confident specifics-ku perfect example. Students theda aarambikkuradhukku munnadiye oru quick catalog search fake-ah pudichidum."
+          },
+          {
+            "title": "QA: invent panna error code irukkura bug report",
+            "body": "Situation: fail aana login test pathi rough notes paste panni, bug report ezhudha oru tester Claude-kitta kettaanga. Report padikka nalla irukku, aana adhula \"error code AUTH-401\", \"fails in about 30% of attempts\"-nu irukku. Notes-la screen-la \"Login failed\"-nu mattum dhaan vandhuchu, tester moonu thadava try pannaanga, ovvoru thadavaiyum fail aachu-nu irukku.\n\nGood move: report-ah notes-oda line by line compare pannu, error code-ah eduthudu, percentage-ku badhila nijamaa paathadha podu: \"failed 3 out of 3 tries\".",
+            "why": "Developers exact details vechu velai seivaanga, so invent panna error code avangala thappaana edathula theda vekkum. Ovvoru specific-aiyum tester-oda sondha notes-oda check panna, report-la nijamaa nadandhadhu mattum irukkum."
+          },
+          {
+            "title": "Communications: speech-la oru number",
+            "body": "Situation: hospital volunteer evening-kaaga Claude ezhudhina draft speech-la \"Our volunteers gave 14,000 hours last year.\"-nu irukku. Communications officer kudutha notes-la andha number illa.\n\nGood move: hospital records-la irundhu unmaiyaana number-ah volunteer coordinator-kitta kelu, adhaiye use pannu. Claude-oda number-ah Claude-kitte confirm panna sollaadha.",
+            "why": "Andha number enga irundhu vandhuchu-nu officer-aala kaatta mudiyaadhu, so veliya irukkura source mattum dhaan adhai confirm panna mudiyum. Claude thannoda thaane agree aaguradhu proof illa."
+          }
+        ],
+        "ruleOfThumb": "Claim evlo specific-ah, evlo mukkiyamaa irukko, nee neeye open panni paatha source adhukku avlo thevai.",
+        "commonTrap": "Citation irukku, precise number irukku, illa confident tone irukku-nu claim-ah nambidradhu. Invented details olinjirukkuradhe anga dhaan. Opposite trap: safe-ah irukka ella specific-aiyum delete panradhu. Adhai check pannu, confirm aanadha vechuko, meedhiya eduthudu illa flag pannu."
+      }
+    },
+    "l-2.3-01": {
+      "sourceHash": "0787b34cdb7e",
+      "reviewed": false,
+      "title": "Risk adhigam-na, check-um adhigam",
+      "sections": {
+        "inShort": "AI output-ah review panradhu proofreading maadhiri: unakku nee ezhudhina sticky note-ku oru glance podhum, sign panra contract-ku ovvoru line-um padikkanum. Thappaa pona enna aagum-nradhukku yetha maadhiri check pannu, adhula un per irukku-nu nyaabagam vechuko.",
+        "plainWords": "Ella output-kum ore alavu review thevai illa. Brainstorm-ah oru mani neram check panradhu waste; customer contract-ah quick-ah skim panradhu trouble-ah koopidura maadhiri. Evlo deep-ah review pannanum-nu decide panna indha moonu kelvi kelu:\n• Thappaa pona enna aagum? Team note-la typo-na onnum aagaadhu. Price quote-la wrong number, safety step, illa formal letter-la thappu-na panam, nambikkai, illa adha vida perusa pogalaam.\n• Yaaru paappaanga? Colleagues discuss panra internal draft rough-ah irukkalaam. Team-ku veliya pora edhuvum, customers, public, regulators, illa senior leaders-ku-na, full standard-la irukkanum.\n• Yaaru accountable? Yaaru anuppuraangalo avangaloda poruppu. \"Claude ezhudhuchu\"-nu sonnaa responsibility maaraadhu.\n\nAppuram ovvoru part-kum enna venum-nu decide pannu:\n• Verify independently: facts, numbers, quotes, pergal, dates, legal, medical illa financial vishayam, ellaathaiyum answer-ku veliya irukkura source-oda check pannu.\n• Correct: tone, gaps, neeye illa follow-up-aala fix panna mudiyura errors.\n• Escalate: unkitta illaadha expertise illa authority thevaiyaanadhu, legal view, policy exception, illa organization sarbula kudukkura promise maadhiri. Veliya pora munnadi correct person-ah review panna vei.\n\nLow-stakes, internal, easy-ah fix aagura velaikku light review podhum. Output team-ku veliya ponaalum, makkaloda panam, health, jobs illa rights-ah affect pannaalum, illa anuppina appuram thirumba edukka kashtam-naalum, stakes yerum.",
+        "examples": [
+          {
+            "title": "Marketing: workshop ideas, oru ad claim",
+            "body": "Situation: oru marketing lead rendu velaikku Claude use panraanga: (1) internal workshop-ku iruvadhu tagline ideas, (2) oru heater \"cuts energy bills by 30%\"-nu solra print ad.\n\nGood move: taglines-ah skim panni workshop-ku eduthuttu po. Ad-ku-na, 30%-ah company-oda sondha test results-oda check pannu, print-ku pora munnadi andha claim-ah advertising claims sign off panravangalukku anuppu.",
+            "why": "Taglines mela eppadiyum discussion nadakkum, so rough list podhum. Public performance claim-aala complaints illa legal trouble varalaam, so adhukku evidence, correct sign-off venum."
+          },
+          {
+            "title": "QA: button-kum refunds-kum test cases",
+            "body": "Situation: oru tester rendu vishayathukku test cases draft panna Claude use panraanga: (1) settings page-la button color, (2) checkout-la refunds eppadi calculate aagudhu.\n\nGood move: button cases-ah skim panni run pannu. Refund cases-ku, business rules-la irundhu ovvoru expected amount-aiyum kaiyaala calculate pannu. Partial refunds pathi user story clear-ah illa, so Claude guess-ah use pannaama, andha rule-ah confirm panna product owner-kitta kelu.",
+            "why": "Refund test-la expected amount thappaa irundha unmaiyaana money bug customers varaikkum pogalaam, so andha cases-ku full checks. Clear-ah illaadha rule adhoda owner-kitta pogum."
+          },
+          {
+            "title": "HR: talking points, oru employee letter",
+            "body": "Situation: oru HR advisor rendu vishayathukku Claude use panraanga: (1) flexible hours pathi team discussion-ku talking points, (2) fixed-term contract renew aagaadhu-nu oru employee-ku solra letter.\n\nGood move: talking points-ah light-ah edit pannu. Letter-ku-na, ovvoru date, clause-aiyum contract-odayum policy-odayum check pannu, appuram anuppura munnadi HR manager-ah review panna vei, policy-la irundha legal advice-um eduthuko.",
+            "why": "Talking points internal, adhu mela discussion irukkum, so rough-ah irundhaalum okay. Letter oruthangaloda job-ah affect pannum, adhai challenge-um pannalaam, so adhukku full checks, innoruthar kannum venum. Anuppinadhukku badhil solla vendiyadhu advisor dhaan."
+          }
+        ],
+        "ruleOfThumb": "Thappaa pona evlo nashtam-nradhukku yetha maadhiri review pannu, unnaala guarantee kudukka mudiyaadhadha escalate pannu.",
+        "commonTrap": "Claude drafts mostly nalla dhaan irukku-nu ellaathukkum adhe quick look kudukkuradhu. High-stakes velaila errors easy-ah miss aaga kaaranam andha polished output dhaan. Opposite trap: thooki poda pora brainstorm-ah contract maadhiri review panradhu."
+      }
+    },
+    "l-2.4-01": {
+      "sourceHash": "1d0f4a6f4b93",
+      "reviewed": false,
+      "title": "Reader-kum channel-kum yetha shape",
+      "sections": {
+        "inShort": "Nalla content-um thappaana shape-la irundha fail aagum, unakku shopping list venum-bodhu phone-la recipe padikkura maadhiri. Yaaru, enga use pannuvaanga-nradhukku yetha maadhiri output-ah shape pannu, numbers exact-ah irukkanum-na code use pannu.",
+        "plainWords": "Claude-oda first answer raw material dhaan. Use panra munnadi, yaaru padippaanga, enga, appuram enna pannuvaanga-nu kelu. Adhe finding team chat-la moonu bullet points-ah irukkalaam, board-ku one-page brief-ah irukkalaam, illa spreadsheet-la rows-ah irukkalaam.\n\nAdapt panradhu-na summa chinnadhaakkuradhu illa. Reading level maathuradhu, jargon edukkuradhu, action-ah munnadi podradhu, illa un organization template-ku fit panradhu-um irukkalaam.\n\nAppuram form select pannu:\n• Inline answer: chat-la reply. Quick answers-kum, vera edathula paste panra short text-kum nalladhu.\n• Artifact: chat pakkathula open aagura document, table, diagram illa chinna tool. Adhai edit pannalaam, thirumba adhukku varalaam, share pannalaam.\n• Structured data: fixed columns irukkura table illa list, spreadsheet-ku illa tracker-ku ready-ah.\n• Code-run calculation: numbers exact-ah irukkanum-na, data file-la irundhu totals, averages illa percentages maadhiri, written reply-la illaama code vechu calculate panna Claude-kitta kelu. Code ovvoru row-aiyum ore maadhiri process pannum, so manasula kanakku podumbodhu vara slips varaadhu.\n• A document made with a Skill: unakku unmaiyaana file venum-na, Word document, slide deck illa spreadsheet maadhiri, illa adhu ovvoru thadavaiyum un organization template-ah follow pannanum-na, Skill andha rules-ah Claude-ku kudukkum, so ovvoru thadavaiyum ore maadhiri build aagum.\n\nUn claude.ai version-la feature pergal, menus vera maadhiri irukkalaam, aana idea adhe dhaan.",
+        "examples": [
+          {
+            "title": "Project management: oru update, moonu edathukku",
+            "body": "Situation: project ippo enga irukku-nu Claude panna detailed analysis oru project manager-kitta irukku.\n\nGood move: moonu versions kelu: (1) team chat channel-ku moonu line message, (2) sponsor-ku artifact-ah one-page summary, (3) tracker-la paste panna tasks, owners, due dates irukkura table.",
+            "why": "Facts adhe dhaan, aana ovvoru reader-um adhai vera vera maadhiri use pannuvaanga. Shape-ah channel-ku match panna yaarum thirumba ezhudha thevai illa."
+          },
+          {
+            "title": "QA: test summary-ku exact pass rates",
+            "body": "Before: \"What's the pass rate for each feature in this file?\"\n\nAfter: \"Use code to calculate the pass rate for each feature from this spreadsheet of 640 test results. Show the passed and total counts behind each rate, and give me the results as a table.\"\n\nAppuram tester spreadsheet-ah oru feature-ku filter panni, adhoda counts match aagudha-nu check panraanga.",
+            "why": "Pass rates vechu release decision edukkuraanga, so adhu exact-ah irukkanum. Code ovvoru row-aiyum count pannum, counts-ah kaatradhaala tester oru number-ah sila seconds-la check pannalaam."
+          },
+          {
+            "title": "Operations: company template-la procedure",
+            "body": "Situation: Claude chat-la draft panna pudhu returns procedure oru operations manager-kitta irukku. Adhai company procedure template-la, standard headings, version box-oda, Word document-ah publish pannanum.\n\nGood move: team-oda procedure-template Skill-ah use panni document create panna Claude-kitta kelu, publish panra munnadi content-ah review pannu. Innum Skill illana, Word file create panna solli template-ah describe pannu, idhu adikkadi vandha Skill suggest pannu.",
+            "why": "Skill-la template rules irukkum, so ovvoru thadavaiyum explain pannaamaye ovvoru procedure-um ore layout-la varum. Procedure-la enna irukku-nu manager innum check pannuvaanga."
+          }
+        ],
+        "ruleOfThumb": "Yaaru use pannuvaanga, enga, appuram enna pannuvaanga-nu kelu; appo form-ah select pannu. Number exact-ah irukkanum-na, code vechu calculate panna sollu.",
+        "commonTrap": "Content correct-ah irukku-nu Claude first answer-ah direct-ah email, slide illa report-la paste panradhu. Innoru trap: Claude written reply-la potta totals-ah nambidradhu. Exact-ah irukka vendiya numbers-ku code-run calculation kelu, appuram spot-check pannu."
+      }
+    }
+  },
+  "questions": {
+    "q-2.1-01": {
+      "sourceHash": "843868f0fd79",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu problems-um brief-kum source-kum irukkura gaps, officer adhai clear-ah solla mudiyum. So specific follow-up adhai fix pannum.",
+        "b": "Parents-ku pora message-la start time thappu-na accuracy fail, readers thaanaa paathukka vendiya chinna detail illa. Tone mattum nalla irundha draft ready aagaadhu.",
+        "c": "Idhu overreaction. Errors specific-ah irukku, easy-ah sollalaam, revision irukkuradhe adhukku dhaan. Fix-ku Claude-kitta illaadha decision illa facts venum-na dhaan oru aal thevai.",
+        "d": "Trim panna length fix aagum, aana wrong time appadiye irukkum. Draft-ah brief-oda mattum illaama fact sheet-odayum compare panna dhaan adhu kedaikkum."
+      },
+      "takeaway": "Draft-ah brief-odayum source-odayum compare panni judge pannu. Fixes enna-nu solla mudinja adhukku revision podhum, thirumba ezhudha thevai illa."
+    },
+    "q-2.1-02": {
+      "sourceHash": "d926b5df92b2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Brief-ku yetha maadhiri irukku, source-oda match aagudhu, team-ku pora low-risk message dhaan. Innum rounds panna time dhaan adhigam aagum, quality illa.",
+        "b": "Draft miss aagumbodhu versions-ah compare panradhu help aagalaam. Idhu already velai seiyudhu, so extra versions padikka vendiyadha mattum kootum.",
+        "c": "Coordinator already notes-oda check pannitaanga, adhu dhaan unmaiyaana test. Claude thannoda message-ah thaane review panna independent-ah edhuvum seraadhu.",
+        "d": "Actions meeting-laye agree aachu, message adhai appadiye solludhu. Team-ku short follow-up-ku sign-off thevai illa; approval steps high-stakes outputs-ku."
+      },
+      "takeaway": "Draft brief-ku yetha maadhiri irundhu source-oda match aana, use panna ready. Extra rounds time-ah kootum, quality-ah illa."
+    },
+    "q-2.1-03": {
+      "sourceHash": "d561ec9f2713",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Modhalla source-oda accuracy paakkanum: rule-ah maathina safeguarding checklist, checklist-e illaadhadha vida mosam.",
+        "b": "Correct. 12 pages-ah oru page-ku kuraicha gaps vara chance adhigam. Inga completeness-um accuracy alavukku mukkiyam.",
+        "c": "Easy-ah padikka mudiyuradhu mukkiyam dhaan, aana oru rule miss aacha illa maaricha-nu volunteer-aala solla mudiyaadhu. Adhukku policy-oda compare pannanum.",
+        "d": "Presentation kadaisi polish. Checklist correct-ah, complete-ah-nu adhu sollaadhu.",
+        "e": "Tempting, aana adhu Claude thannoda velai pathi thaane solradhu, check illa. Page-la oru step miss aanaalum list complete-ah theriyalaam."
+      },
+      "takeaway": "Policy summary-na, readability illa polish-ku munnadi accuracy, completeness-ah source-oda check pannu."
+    },
+    "q-2.1-04": {
+      "sourceHash": "2466b86e71e9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Style guide-na output follow panna vendiya professional standard. Breaches specific-ah irukku, sonna Claude fix pannidum.",
+        "b": "Brand style guide-na avanga avanga viruppam illa; store copy follow panna vendiya standard. Ban panna phrases-ah publish panna adhu fail.",
+        "c": "Idhu overreaction. Padhinaalu descriptions nalla irukku, aaru breaches-ah easy-ah sollalaam. Revision fast, nalla velaiyum appadiye irukkum.",
+        "d": "Adhe request-ah thirumba anuppina enna thappu nadandhuchu-nu Claude-ku theriyaadhu, so adhe breaches thirumba varalaam. Break aana rule enna-nu sollu."
+      },
+      "takeaway": "House style guide maadhiri un field standards-um check-la oru part. Nee kaatta mudiyura breaches-na revision."
+    },
+    "q-2.1-05": {
+      "sourceHash": "f9349daacd83",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. General rule correct, aana employee-oda unmaiyaana kelvikku endha source-layum badhil illa. Adhukku HR-la authority irukkuravanga decision edukkanum.",
+        "b": "Tempting, yen-na reply-la leave pathi sollanum. Aana handbook-la edhuvum illa, so Claude oru rule-ah uruvaakki company policy maadhiri kaattum.",
+        "c": "Accurate-ah irukkuradhum fit for purpose-ah irukkuradhum onnu illa. Employee thannoda situation pathi kettaanga, indha reply avangalukku thappaana badhil kudukkalaam.",
+        "d": "Vera employers panradhu indha company-oda policy illa. Adhai use panna, HR kelvikku vera yaaro rule vechu badhil sonna maadhiri aagum."
+      },
+      "takeaway": "Answer-ku endha source-layum illaadha decision illa fact venum-na, meedhi evlo accurate-ah irundhaalum draft-ku oru aal venum."
+    },
+    "q-2.1-06": {
+      "sourceHash": "f39be47d177b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Report-la enna miss aachu-nu manager clear-ah solla mudiyum, so specific follow-up adhai fix pannum.",
+        "b": "Correct. Rendu serious risks-ah paakkaamaye andha recommendation vandhuchu. Committee munnadi adhukku badhil solla vendiyadhu manager dhaan.",
+        "c": "Numbers, length match aaguradhu brief-la oru part mattum dhaan. Committee-ku romba thevaiyaana risks dhaan report-la miss aagudhu.",
+        "d": "AI use pathi open-ah irukkuradhu nalla practice, aana oru note miss aana risks-aiyo weak recommendation-aiyo fix pannaadhu.",
+        "e": "Claude thannoda velaiya thaane confirm panradhu independent check illa, adhoda first time escalated tab-ah miss pannadhe adhu dhaan. Gap enga irukku-nu manager-ku theriyum."
+      },
+      "takeaway": "Nee solla mudiyura gaps-ah revision-la fix pannu, nee accountable-ah irukkura judgment calls-ah unkitte vechuko."
+    },
+    "q-2.2-01": {
+      "sourceHash": "eebb79d33d43",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Yaarum kudukkaadha specific study, number-na invent pannadhaa irukkalaam. Original-ah kandupudikkuradhu mattum dhaan theriya vazhi.",
+        "b": "Claude thannoda claim-ah thaane confirm panradhu independent illa, adhu add panra link-um thappaa irukkalaam. Study-ah coordinator dhaan kandupudikkanum.",
+        "c": "Study-la andha result vandhuchu-nu staff-ku innum solra maadhiri dhaan, andha study illaamaye irukkalaam. Check pannaadha claim-ah soft-ah sonnaalum adhu unmai aagaadhu.",
+        "d": "Low stakes-na light review okay, aana uruvaakkina research-ah thirumba solradhu okay illa. Oru claim check panna sila minutes podhum."
+      },
+      "takeaway": "Nee kudukkaadha specific citation vandha, adhai nambura munnadi kandupudichu check pannanum."
+    },
+    "q-2.2-02": {
+      "sourceHash": "04bc231e939c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Contract dhaan source, adhu kaila irukku. Andha clause-ah direct-ah check panradhu fast, doubt-um theerndhidum.",
+        "b": "Quote clause-ah kandupudikka help aagum, aana adhu innum Claude ezhudhina text dhaan, quote-um thappaa irukkalaam. Contract-ah open panni clause-ah padi.",
+        "c": "Vera supplier-oda terms indha contract-la enna irukku-nu sollaadhu. Check indha contract-oda dhaan pannanum.",
+        "d": "Claude-oda rendu answers match aaguradhu independent confirmation illa; rendum adhe maadhiri reading-la irundhu varudhu. Contract mattum dhaan unmaiyaana check."
+      },
+      "takeaway": "Claim unkitta irukkura document-la irundhu vandha, andha document-laye verify pannu, Claude answer-la illa."
+    },
+    "q-2.2-03": {
+      "sourceHash": "008ea5f43159",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Draft solradhu source-la nijamaa irundha dhaan citation-ku madhippu. Adhai padikkuradhu dhaan check.",
+        "b": "Correct. Department thannoda sondha recommendations-ku authority, so independent-ah check panna vendiyadhu avanga website-la.",
+        "c": "Adhigam citations-na adhigam proof illa. Ovvoru pudhu onnaiyum check pannanum, adhoda original claims confirm aagaadhu.",
+        "d": "Link open aanaalum adhu claim-ah support pannaama irukkalaam, illa vera edhaavadhu sollalaam. Page-la enna irukku-nu padikkanum.",
+        "e": "Pudhu chat-naalum Claude-ah Claude-e check pannudhu. Independent confirmation-na answer-ku veliya irukkura source."
+      },
+      "takeaway": "Cited claim-ah verify panna source-aiye padi. Velai seiyura link, niraiya citations, illa Claude-oda sondha check adhai confirm pannaadhu."
+    },
+    "q-2.2-04": {
+      "sourceHash": "d5e865b4e033",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Contradiction-na at least oru claim thappu. Emails dhaan source, so adhu clear pannidum.",
+        "b": "Claude thappaana version-ah select panni rendaiyum match aakkidalaam. Edhu unmai-nu project manager-ku theriyanum, adhu emails-la mattum dhaan irukku.",
+        "c": "Idhu munnadi vandha statement-ah vechukkum, unmaiyaanadha illa. Spending nijamaa plan-ah vida adhigam-na sponsor-ku thappaana picture pogum.",
+        "d": "Badhil already paste panna emails-la irukku, so ippove confirm pannalaam. Therinja contradiction-ah anuppuradhu problem-ah adutthavanga mela podradhu dhaan."
+      },
+      "takeaway": "Output thannaiye contradict panna, source-ah paathu settle pannu, Claude-ah select panna sollaadha."
+    },
+    "q-2.2-05": {
+      "sourceHash": "517a96fafcae",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Quote source-oda match aaganum. Director indha promise-ah pannave illa, transcript-la avanga nijamaa sonna vaarthai irukku, adhai use pannalaam.",
+        "b": "Tempting, aana problem quotation marks illa. Director andha promise-ah pannave illa, paraphrase-um pannaanga-nu dhaan solludhu.",
+        "c": "Staffing pathi general-ah pesuradhu job cuts irukkaadhu-nu promise panradhu illa. Director kudukkaadha commitment-ah staff adhai padippaanga.",
+        "d": "Problem-ah manager already kandupudichitaanga, adhai uruvaakkinadhe Claude dhaan. Adhu thirumba check pannaalum independent illa; transcript dhaan independent."
+      },
+      "takeaway": "Quote source-oda word to word match aaganum. Speaker sollave illaadha claim-ah vaarthaiya maathi kaapaatha mudiyaadhu."
+    },
+    "q-2.2-06": {
+      "sourceHash": "3a612c4fb759",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rule podra agency dhaan authoritative source. Anga direct-ah check panna rule, date rendum confirm aagum.",
+        "b": "Correct. Secondary sources pazhasa illa simplify pannadha irukkalaam. Avanga mattum solra claims policy-kulla pora munnadi official backing venum.",
+        "c": "Sources onna onnu copy pannum, so moonum adhe sonnaalum ellaame ore thappula irundhu vandhirukkalaam. Agreement-ah vida authority mukkiyam.",
+        "d": "Law firm article nalla background-ah irukkalaam, aana adhu innum vera yaaroda summary dhaan. Unmaiyaana rule agency page-la irukku.",
+        "e": "Ippadi panna judgment, check rendaiyum answer ezhudhina tool-kitte vittuta maadhiri. Endha source official-nu manager-aala paakka mudiyum, open panna mudiyum."
+      },
+      "takeaway": "Kandippaa correct-ah irukka vendiya facts-ah authoritative original source-la confirm pannu. Vera sources onnukonnu agree aaguradhu proof illa."
+    },
+    "q-2.2-07": {
+      "sourceHash": "7c905e62b54a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Notes dhaan source. Reasons-ah count panna pay nijamaa first-ah, illa workload, flexibility vittu pocha-nu theriyum. Younger staff pathi claim, notes support panna mattum dhaan irukkanum.",
+        "b": "Tempting, aana Claude thannoda velaiya thaane judge pannudhu. Notes-ku pogaama summary-la enna vittu pochu-nu adhaala solla mudiyaadhu, summary balanced-ah illaamaye adhoda badhil balanced-ah theriyalaam.",
+        "c": "Soft wording problem-ah fix pannaadhu, maraikkum avlo dhaan. Polite-ah ezhudhina summary-um workload, flexibility-ah vidalaam, notes support pannaadha younger staff assumption mela nikkalaam.",
+        "d": "AI use pathi solradhu nalladhu dhaan, aana andha note problem-ah leadership-kitta thallidum. Notes-ah check panni, one-sided picture-ah partner ippove kandupudichu fix pannalaam."
+      },
+      "takeaway": "Output-la bias-ah source-oda dhaan check pannanum: enna vittuchu, source support pannaadha claim edhaavadhu oru group pathi solludha?"
+    },
+    "q-2.2-08": {
+      "sourceHash": "3b99ffa2d85a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude training oru cutoff date-la ninnudum, so appuram maarina rule miss aagalaam. Platform-oda sondha page ippo enna apply aagudhu-nu kaattum.",
+        "b": "Correct. Search panna Claude pazhaya knowledge-ku badhila current pages vechu velai seiyum, andha pages-ah open panna numbers confirm aagum.",
+        "c": "Claude thannoda answer-ah thaane confirm panradhu check illa. Pazhasaana number pathiyum adhu adhe confidence-oda sollum.",
+        "d": "Rendu answers-um adhe training-la irundhu varalaam, so match aanaalum rendum pazhasaa irukkalaam.",
+        "e": "Last year brief-um pazhasu dhaan. Appo enna velai senjidhuchu-nu adhu kaattum, ippo platforms enna accept pannum-nu illa."
+      },
+      "takeaway": "Claude training-ku cutoff date irukku, so kaalathoda maarura edhaiyum current source-oda check pannu."
+    },
+    "q-2.3-01": {
+      "sourceHash": "bc18856fd785",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu private, low-stakes list, ovvoru item-um coordinator dhaan panna poraanga, so light review podhum. Notes-la irundhu Claude edhaavadhu thappaa eduthirundha quick read-la kedaikkum.",
+        "b": "Personal to-do list-ku idhu romba adhigamaana effort. Ovvoru item pannumbodhu coordinator-ku andha details eppadiyum theriyum.",
+        "c": "Vera yaaroda authority illa expertise thevaiyaana velaikku dhaan escalation. Private to-do list-ku rendum thevai illa.",
+        "d": "Light review-na review-e illa-nu artham illa. Thappaa padicha oru note coordinator-ah thappaana task pinnadi oda vekkalaam, oru glance adhai pudichidum."
+      },
+      "takeaway": "Un sondha use-ku irukkura low-stakes drafts-ku light review podhum, aana oru thadava paakkanum."
+    },
+    "q-2.3-02": {
+      "sourceHash": "bfe11006ef7f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu aayirakkanakkaana customers-ku pogudhu, delivery pathi promises pannudhu. So facts-ah verify pannanum, usual approval-um venum.",
+        "b": "Claude thirumba ezhudhumbodhu details-ah maathalaam, so draft-la dates-ah schedule-oda innum check pannanum. Adhoda idhu external message.",
+        "c": "Ippadi pannaalum check pannaadha dates unmaiyaana customers-ku pogudhu. Mistakes-ah anuppura munnadiye pudikkanum, first readers moolamaa illa.",
+        "d": "Proofread surface errors-ah pudikkum, wrong delivery date-ah illa. Risk facts-layum promises-layum irukku."
+      },
+      "takeaway": "Promises panra external messages-ku facts-ah verify pannanum, usual sign-off venum, summa proofread podhaadhu."
+    },
+    "q-2.3-03": {
+      "sourceHash": "8302967d8c8d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Staff indha details-ah vechu avanga sondha panathula mudivu edupaanga, so ovvonnum approved source-oda match aaganum.",
+        "b": "Correct. Pension rules-ah accurate-ah explain panna adhoda owner-oda expertise, authority venum. Inga escalate panradhu proper review-la oru part.",
+        "c": "Clear wording mukkiyam dhaan, aana financial rule-ah simplify panna adhoda artham maaralaam. Numbers, rules-ah modhalla check pannanum.",
+        "d": "AI use pathi sonnaalum responsibility maaraadhu. Email correct-ah irukka HR accountable, readers illa.",
+        "e": "Source approve aana draft adhoda match aagum-nu artham illa. Claude details-ah vidalaam illa maathalaam, so email-aiye check pannanum."
+      },
+      "takeaway": "Makkal panam, health illa jobs vishayathula output-ah vechu act pannuvaanga-na, ovvoru detail-aiyum source-oda verify pannu, owner-ah review panna vei."
+    },
+    "q-2.3-04": {
+      "sourceHash": "f50e48707959",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Letters families-ku pogudhu, binding terms irukku, thirumba edukka kashtam. Internal notes-ah team eppadiyum discuss pannum.",
+        "b": "Equal time fair-ah theriyum, aana risks equal illa. Thappu nadandha evlo nashtam-nradha poruthu review time irukkanum.",
+        "c": "Template layout-ah set pannum, adhukkulla irukkura facts-ah illa. Offer letter-la wrong fee illa deadline, rough note-ah vida romba periya nashtam.",
+        "d": "Ippadi panna romba risky output-ah draft panna tool-e check pannum. Families-ku poradhukku officer accountable."
+      },
+      "takeaway": "Thappu nadandha romba nashtam aagura edathula un review time-ah podu: external, binding, undo panna kashtamaanadhu."
+    },
+    "q-2.3-05": {
+      "sourceHash": "e69560aae7d4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Thappu-nu therinjadha fix pannu, appuram escalate pannu: breach pathi public statement-ku authority, full picture irukkuravanga sign-off venum.",
+        "b": "Tempting, yen-na facts ippo correct-ah irukku. Aana public breach statement-la legal, reputation risk irukku, so release-ku munnadi approval venum.",
+        "c": "Oru line false-nu manager-ku already theriyum. Therinja thappa appadiye anuppuradhu innoruthar pudippaanga-nu vidradhu dhaan. Modhalla correct pannu, appuram escalate pannu.",
+        "d": "Ippadi panna draft-ah fix pannaama, timing-ah draft mela depend panna vekkura maadhiri. Statement ippo edhu unmai-nu sollanum, approval vazhiyaa poganum."
+      },
+      "takeaway": "Thappu-nu therinjadha fix pannu, high-stakes public statements-ah release-ku munnadi authority irukkuravangalukku escalate pannu."
+    },
+    "q-2.3-06": {
+      "sourceHash": "421a4b2922d2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Indha request company-ah pudhu terms-ku commit pannudhu, so ovvoru number, reference-aiyum sources-oda verify pannanum.",
+        "b": "Correct. Contract maathuradhu, fee add panradhu company-ah commit pannum. Andha authority irukkura person veliya pora munnadi approve pannanum.",
+        "c": "First pass-ah idhu help aagalaam, aana independent check illa: Claude thannoda velaiya thaane review pannudhu. Terms-ah manager innum verify pannanum.",
+        "d": "Label pottaalum client check pannaadha terms-ah nambaama iruppaanga-nu illa. Company-ah commit panra edhuvum modhalla verify aagi approve aaganum.",
+        "e": "Nalla writing mukkiyam dhaan, aana proofread wrong fee-aiyo thappaa quote panna clause-aiyo pudikkaadhu. Risk anga dhaan irukku."
+      },
+      "takeaway": "Un organization-ah commit panra edhuvum veliya pora munnadi, terms-ah neeye verify pannu, andha authority irukkuravanga approval vaangu."
+    },
+    "q-2.4-01": {
+      "sourceHash": "d582cf042237",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Content correct, aana indha channel-ku phone-la easy-ah puriyura short message, details-ku oru pointer venum.",
+        "b": "Problem accuracy illa, fit. Chat channel-la neelamaana summary-ah skip panradhu easy, so key change-ah yaarume padikkaama irukkalaam.",
+        "c": "Tables-ah phone-la padikka kashtam, adhoda full policy innum adhula dhaan irukku. Channel-ku andha oru key change, short-ah venum.",
+        "d": "Details-ku document useful-ah irukkalaam, aana verum link kuduthaa enna maarichu-nu yaarukkum theriyaadhu. Channel-la key point-e irukkanum."
+      },
+      "takeaway": "Output-ah channel-ku yetha maadhiri maathu: chat channel-ku key point irukkura short message venum, full summary illa."
+    },
+    "q-2.4-02": {
+      "sourceHash": "84d6f730d457",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Periya data file-la irundhu exact numbers code-la irundhu varanum, adhu ovvoru row-aiyum ore maadhiri process pannum.",
+        "b": "Written reply-la 900 rows kanakku podumbodhu dhaan slips varum, thannoda kanakka thaane check pannaalum adhu reliable aagaadhu. Counting code pannanum.",
+        "c": "Finance-ku exact numbers venum. Estimate evlo reasonable-ah theriyaalum adhu podhaadhu.",
+        "d": "Numbers correct aana appuram dhaan format. Reliable illaadha numbers irukkura polished summary innum reliable illa."
+      },
+      "takeaway": "Numbers exact-ah irukkanum-na, data-la irundhu code vechu calculate panna Claude-kitta kelu."
+    },
+    "q-2.4-03": {
+      "sourceHash": "bb9f66faf0ad",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Parents newsletter-ah quick-ah padippaanga. Oru simple finding, avanga panna mudiyura oru vishayam, avangalukku thevai adhu dhaan.",
+        "b": "Correct. Talking points kekkuradhukku, padikka illa. Ovvoru number irukkura short lines solla easy, follow pannavum easy.",
+        "c": "Full table parents-ku thevaiyaanadha vida adhigam, edhu mukkiyam, enna pannanum-nu adhu sollaadhu. Facts-ah appadiye vei, form-ah maathu.",
+        "d": "Two-minute spoken slot-la padikkuradhu attention-ah split pannum, verum link edhu mukkiyam-nu sollaadhu. Staff-ku key points venum.",
+        "e": "Facts consistent-ah irukkuradhu mukkiyam, aana printed newsletter-kum spoken slot-kum ore shape set aagaadhu. Facts-ah appadiye vei, form-ah maathu."
+      },
+      "takeaway": "Adhe content-ah ovvoru edathukkum yetha maadhiri shape pannu: newsletter-ku simple, short; meeting-ku short-ah solra lines."
+    },
+    "q-2.4-04": {
+      "sourceHash": "04c29781b625",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Thirumba thirumba edit panra, thirumba adhukku vara, share panra content-kaaga dhaan artifacts irukku. Indha schedule correct-ah adhu dhaan.",
+        "b": "Oru thadavaikku velai seiyum, aana ovvoru week changes-kum latest reply-ah thedi copy pannanum. Chat-kulla pudhanji pona reply-ah vechukkavum share pannavum kashtam.",
+        "c": "Spreadsheet-la data irukkum, aana teacher Claude-oda schedule-ah adjust pannitte irukka nenaikkuraanga. Chat-la schedule maarina odane paste panna copy pazhasu aagidum, appo rendu versions-ah match pannitte irukkanum.",
+        "d": "Adhu vera audience, vera velai. Students-ku weekly messages thevai padalaam, aana teacher-oda working schedule-ku edit, share panna mudiyura form venum."
+      },
+      "takeaway": "Thirumba thirumba edit panra, thirumba adhukku vara, share panra content-ku artifact use pannu."
+    },
+    "q-2.4-05": {
+      "sourceHash": "8fd3b168e8e2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Oru total thappu-na andha method-ah namba mudiyaadhu, so ovvoru number-aiyum data-la irundhu compute panni, appuram spot-check pannanum.",
+        "b": "Meedhi totals-um adhe unreliable method-la irundhu dhaan vandhuchu. Check panra varaikkum thappaanadhum correct-ah dhaan therinjidhuchu.",
+        "c": "Manager-ku edhechaiyaa kedaicha oru error-ah mattum idhu fix pannum. Meedhiyum adhe way-la dhaan vandhuchu, adhuvum thappaa irukkalaam.",
+        "d": "Committee checking step illa, slide wrong numbers-ah innum official-ah kaattum. Modhalla numbers-ah correct pannu."
+      },
+      "takeaway": "Calculate panna oru number thappaa irundha, method-ah maathu: ella numbers-aiyum code vechu compute panna sollu, appuram spot-check pannu."
+    },
+    "q-2.4-06": {
+      "sourceHash": "987fd410e2e2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Thirumba thirumba panra task-oda steps, rules Skill-la irukkum, so instructions thirumba type pannaamaye deck ovvoru thadavaiyum adhe layout-la varum.",
+        "b": "Correct. Format-ah automate panna time save aagum, aana deck-la enna irukku-nradhukku team innum accountable.",
+        "c": "Bold titles konjam help aagum, aana coordinator ovvoru quarter-um ovvoru slide-aiyum kaiyaala dhaan build pannanum, so decks innum maaritte irukkum.",
+        "d": "Onnume illaadhadhukku idhu better, aana instructions-ah kaiyaala thirumba thirumba kudukkuradhaala dhaan adhu maaridudhu. Skill adhe rules-ah ella quarter-kum ore edathula vechukkum.",
+        "e": "Idhu leadership-ku results eppadi pogudhu-nradha maathudhu, brand template-ah vittududhu, layout problem-ah solve pannala."
+      },
+      "takeaway": "Ovvoru thadavaiyum oru set template follow panna vendiya documents-ku, adhai build panna Skill use pannu, adhula enna irukku-nu innum review pannu."
+    }
+  }
+}

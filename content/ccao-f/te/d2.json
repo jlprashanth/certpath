@@ -1,0 +1,415 @@
+{
+  "lang": "te",
+  "domainId": "d2",
+  "lessons": {
+    "l-2.1-01": {
+      "sourceHash": "9e6515e179e8",
+      "reviewed": false,
+      "title": "Ready aa, revise cheyyala, leda manishiki ivvala",
+      "sections": {
+        "inShort": "Draft ni judge cheyyadam ante teacher rubric choosi marks veyyadam laantidi, handwriting neat ga undani kaadu. Nuvvu adigina daanitho compare cheyyi, tarvatha sort cheyyi: use cheyyadaniki ready, inko pass kaavali, leda oka manishi kaavali.",
+        "plainWords": "Oka fact miss ayina, requirement skip chesina, reader ni tappuga ardham chesukunna kooda Claude smooth ga ne raastundi. So \"chadavadaniki baagundi\" ante adi pedda ga em cheppadu. Output ni ee moodu vaatitho compare chesi judge cheyyi:\n• The brief: nuvvu adigindi chesinda, correct reader ki, correct length lo, correct format lo?\n• The sources: nuvvu ichina material tho match avutunda, facts add cheyyakunda, teeseyyakunda?\n• Professional standards: nee field lo normal rules ni pass avutunda, style guide, policies, leda kaavalsina legal wording laantivi?\n\nCheck chesetappudu ee naalugu qualities choodu: accurate (facts correct), complete (kaavalsindi edi miss avvaledu), relevant (padding leda topic ki sambandham leni parts levu), fit for purpose (ee reader ki kaavalsina pani chestundi).\n\nTarvatha daanni ee moodu piles lo okati lo pettu:\n• Ready to use: brief ki taggattu undi, sources tho match ayyindi. Maha ayithe chinna edits.\n• Needs revision: problem ento nuvvu cheppithe Claude fix cheyyagaladu, tone, length, miss ayina section, leda nuvvu choopinchagalige wrong fact laantivi.\n• Needs a person: fix ki Claude daggara leni decision, knowledge leda authority kaavali, policy decision, nuvvu ichina ye source lo leni fact, leda evaro sign off cheyyalsina wording laantivi.\n\nYe pile o telisthe next step kooda telustundi: use cheyyi, specific feedback ivvu, leda aa part ni nuvve teesuko (leda daani owner ki ivvu).",
+        "examples": [
+          {
+            "title": "HR: parental-leave FAQ",
+            "body": "Situation: attach chesina leave policy nunchi Claude oka FAQ draft chesindi. Chadavadaniki baagundi. Kaani oka answer lo leave ni moodu blocks ga split cheyyochu ani undi, policy lo rendu ani undi. Inko answer part-time staff ki rules ela pani chestayo explain chestondi, policy lo daani gurinchi asalu em ledu.\n\nVerdict: wrong number ki revision kaavali: Claude ki policy clause choopinchu. Part-time answer ki oka manishi kaavali: rule ento policy owner decide cheyyali.",
+            "why": "Source tho compare chesthe wrong number dorukutundi, cheppithe Claude daanni fix cheyyagaladu. Part-time answer ye source lo ledu, so daaniki better prompt kaadu, decision kaavali."
+          },
+          {
+            "title": "QA: release meeting ki test summary",
+            "body": "Situation: oka tester ee week test results paste chesi, release meeting kosam one-page summary adigaru. Summary correct length lo undi, chadavadam kooda easy. Kaani \"all 48 test cases passed\" ani undi. Results lo ayithe 46 pass, 2 blocked.\n\nVerdict: needs revision. Tester aa rendu blocked cases perlu cheppi, okkokkati enduku block ayindo reason tho list cheyyamani Claude ni adugutaru. Release cheyyala vadda anedi team decision e.",
+            "why": "Summary ni results tho compare chesthe, meeting ekkuva depend ayye claim lo ne tappu dorukutundi. Problem nuvvu choopinchagalige fact, so oka specific follow-up tho twaraga fix avutundi."
+          },
+          {
+            "title": "Operations: canteen notice",
+            "body": "Situation: Friday canteen early ga close avutundi ani staff ki moodu lines notice kaavali. Operations coordinator facilities email use chesi adigaru. Draft lo date, time, alternative anni correct, short ga undi, simple words lo undi.\n\nVerdict: okasari quick ga chadivi use cheyyochu. Inka rounds avasaram ledu.",
+            "why": "Brief tho, source tho match ayye short, low-risk notice ante pani ayipoyinatte. Ekkada aapalo teliyadam kooda output ni judge cheyyadam lo part e."
+          }
+        ],
+        "ruleOfThumb": "Draft ki marks veyyalsindi brief, sources, nee field standards batti, chadavadaniki entha baagundo batti kaadu.",
+        "commonTrap": "Smooth writing ni quality ki proof ani anukovadam. Inko trap: prathi daanni malli Claude ke pampadam. Fix ki decision, miss ayina fact, leda oka manishi maatrame ivvagalige sign-off kaavali ante, inko prompt raasina adi raadu."
+      }
+    },
+    "l-2.2-01": {
+      "sourceHash": "08ede723b147",
+      "reviewed": false,
+      "title": "Claim ni check cheyyi, confidence ni kaadu",
+      "sections": {
+        "inShort": "Claude sontham ga puttinchina vishayanni kooda anthe confident ga cheppagaladu, eppudu vellani place ki confident ga daari cheppe friend laaga. Specific claim meeda depend ayye mundu, nijamaina source lo check cheyyi.",
+        "plainWords": "Detail solid ayina, invent chesindi ayina, paathadi ayina Claude ade confident voice lo cheptundi. Problems mostly ee konni chotla kanipistayi:\n• Citations: nijam laaga anipinche study, article leda report, kaani adi asalu undadu, leda unna kooda Claude cheppindi andulo undadu.\n• Confident specifics: exact numbers, dates, perlu, quotes, percentages, mukhyam ga nee sources lo lenivi.\n• Outdated facts: Claude training oka cutoff date daggara aagipotundi, so prices, rules, job titles, product details tarvatha maari undochu. Web search cheyyanappudu inka jagratta ga undu.\n• Inconsistencies: paragraphs madhya maaripoye number, leda sontha table ke opposite ga unna summary.\n• Bias: oka vishayam lo oka side ne full picture laaga choopinchadam, leda oka group gurinchi unfair assumptions.\n\nCheck cheyyadaniki moodu ways:\n• Source check: nuvvu Claude ki ichina document open chesi, prathi key claim venaka unna passage kanukko.\n• Citation review: prathi cited link leda reference open cheyyi. Adi nijanga unda, Claude cheppindi andulo unda?\n• Independent confirmation: nee sources lo leni claims ki, authoritative source ni nuvve check cheyyi, official website leda original report laantidi.\n\nClaude ni \"Is this accurate?\" ani adagadam verification kaadu. Adi tanatho taane agree avvochu, leda oka detail fix chesi inkoti add cheyyochu. Check cheyyadam ante answer ki bayata unna daanini choodadam.\n\nPrathi word check cheyyakkarledu. Evaraina follow ayye leda malli cheppe vaati meeda focus cheyyi: numbers, perlu, quotes, dates, inka aascharyam ga anipinchevi. Oka claim ni confirm cheyyalekapothe, teesey leda unconfirmed ani mark cheyyi.",
+        "examples": [
+          {
+            "title": "Education: asalu leni book unna reading list",
+            "body": "Situation: teenagers kosam climate change meeda aaru books, authors tho, okko daaniki one-line summary tho kaavalani oka teacher Claude ni adigaru.\n\nCheck: teacher prathi title ni library catalog lo search chesaru. Aidu nijamainavi. Oka title-author pair ekkada ledu.\n\nGood move: daanni teesesi, Claude ni replacement adigi, adi kooda search chesi choodali.",
+            "why": "Titles, authors ante invent ayye chance unna confident specifics ki perfect example. Students vethakadam start cheyyaka munde, oka quick catalog search fake ni pattukuntundi."
+          },
+          {
+            "title": "QA: invent chesina error code unna bug report",
+            "body": "Situation: fail ayina login test gurinchi rough notes paste chesi, bug report raayamani oka tester Claude ni adigaru. Report chadavadaniki baagundi, kaani andulo \"error code AUTH-401\", \"fails in about 30% of attempts\" ani undi. Notes lo ayithe screen meeda \"Login failed\" ani maatrame vachindi, tester moodu saarlu try chesthe prathi sari fail ayindi ani undi.\n\nGood move: report ni notes tho line by line compare cheyyi, error code teesey, percentage badulu nijanga choosindi pettu: \"failed 3 out of 3 tries\".",
+            "why": "Developers exact details meeda pani chestaru, so invent chesina error code vaallani wrong place lo vethikistundi. Prathi specific ni tester sontha notes tho check chesthe, report lo nijanga jarigindi maatrame untundi."
+          },
+          {
+            "title": "Communications: speech lo oka number",
+            "body": "Situation: hospital volunteer evening kosam Claude raasina draft speech lo \"Our volunteers gave 14,000 hours last year.\" ani undi. Communications officer ichina notes lo aa number ledu.\n\nGood move: hospital records nunchi asalu number kosam volunteer coordinator ni adugu, ade use cheyyi. Claude number ni Claude ne confirm cheyyamani adagaku.",
+            "why": "Aa number ekkadi nunchi vachindo officer choopinchaleru, so bayata source maatrame daanni confirm cheyyagaladu. Claude tanatho taane agree avvadam proof kaadu."
+          }
+        ],
+        "ruleOfThumb": "Claim entha specific ga, entha important ga unte, nuvve open chesi choosina source daaniki antha avasaram.",
+        "commonTrap": "Citation undani, precise number undani, leda confident tone undani claim ni nammadam. Invented details daakkunedi correct ga akkade. Opposite trap: safe ga undadaniki prathi specific ni delete cheyyadam. Vaatini check cheyyi, confirm ayinavi unchu, migathavi teesey leda flag cheyyi."
+      }
+    },
+    "l-2.3-01": {
+      "sourceHash": "0787b34cdb7e",
+      "reviewed": false,
+      "title": "Risk ekkuva unte, check kooda ekkuva",
+      "sections": {
+        "inShort": "AI output review cheyyadam proofreading laantidi: neeku nuvvu raasukunna sticky note ki oka glance chaalu, sign chese contract ki prathi line chadavali. Adi wrong ayithe em avutundo daaniki taggattu check cheyyi, daani meeda nee peru undani gurthu pettuko.",
+        "plainWords": "Prathi output ki ade level review avasaram ledu. Brainstorm ni oka ganta check cheyyadam waste; customer contract ni quick ga skim cheyyadam trouble ni pilavadame. Entha deep ga review cheyyalo decide cheyyadaniki ee moodu prashnalu adugu:\n• Wrong ayithe em avutundi? Team note lo typo valla em kaadu. Price quote lo wrong number, safety step, leda formal letter lo tappu ayithe dabbu, nammakam, leda inka ekkuva pogottukovachu.\n• Evaru choostaru? Colleagues discuss chese internal draft rough ga undochu. Team bayataki velledi edaina, customers, public, regulators, leda senior leaders ki, full standard lo undali.\n• Evaru accountable? Evaru pampithe vaalladi e. \"Claude raasindi\" ante responsibility maaradu.\n\nTarvatha prathi part ki em kaavalo decide cheyyi:\n• Verify independently: facts, numbers, quotes, perlu, dates, legal, medical leda financial vishayalu, anni answer ki bayata unna source tho check cheyyi.\n• Correct: tone, gaps, nuvvu sontham ga leda follow-up tho fix cheyyagalige errors.\n• Escalate: nee daggara leni expertise leda authority kaavalsinavi, legal view, policy exception, leda organization tarapuna ichche promise laantivi. Bayataki velle mundu correct person tho review cheyinchu.\n\nLow-stakes, internal, easy ga fix ayye pani ki light review saripotundi. Output team bayataki vellina, manushula dabbu, health, jobs leda rights ni affect chesina, leda pampaka venakki teesukodam kashtam ayina, stakes perugutayi.",
+        "examples": [
+          {
+            "title": "Marketing: workshop ideas, oka ad claim",
+            "body": "Situation: oka marketing lead rendu panulaki Claude ni use chestunnaru: (1) internal workshop kosam iravai tagline ideas, (2) oka heater \"cuts energy bills by 30%\" ani cheppe print ad.\n\nGood move: taglines ni skim chesi workshop ki teesukellu. Ad ki ayithe, 30% ni company sontha test results tho check cheyyi, print ki velle mundu aa claim ni advertising claims sign off chese vaallaki pampu.",
+            "why": "Taglines meeda elago discussion jarugutundi, so rough list saripotundi. Public performance claim valla complaints leda legal trouble raavochu, so daaniki evidence, correct sign-off kaavali."
+          },
+          {
+            "title": "QA: button ki, refunds ki test cases",
+            "body": "Situation: oka tester rendu vaatiki test cases draft cheyyadaniki Claude ni use chestunnaru: (1) settings page lo button color, (2) checkout lo refunds ela calculate avutayi.\n\nGood move: button cases ni skim chesi run cheyyi. Refund cases ki, business rules nunchi prathi expected amount ni chetitho calculate cheyyi. Partial refunds gurinchi user story clear ga ledu, so Claude guess use cheyyakunda, aa rule ni confirm cheyyamani product owner ni adugu.",
+            "why": "Refund test lo expected amount wrong ayithe nijamaina money bug customers varaku vellochu, so aa cases ki full checks. Clear ga leni rule daani owner ki velthundi."
+          },
+          {
+            "title": "HR: talking points, oka employee letter",
+            "body": "Situation: oka HR advisor rendu vaatiki Claude ni use chestunnaru: (1) flexible hours gurinchi team discussion ki talking points, (2) fixed-term contract renew avvadu ani oka employee ki cheppe letter.\n\nGood move: talking points ni light ga edit cheyyi. Letter ki ayithe, prathi date, clause ni contract tho, policy tho check cheyyi, tarvatha pampe mundu HR manager tho review cheyinchu, policy lo undi ante legal advice kooda teesuko.",
+            "why": "Talking points internal, vaati meeda discussion untundi, so rough ga unna parledu. Letter okari job ni affect chestundi, daanni challenge kooda cheyyochu, so daaniki full checks, inkokari kallu kaavali. Pampina daaniki answer cheppalsindi advisor e."
+          }
+        ],
+        "ruleOfThumb": "Wrong ayithe entha nashtamo daaniki taggattu review cheyyi, nuvvu guarantee ivvalenidi escalate cheyyi.",
+        "commonTrap": "Claude drafts mostly baagane untayi kabatti annitiki ade quick look ivvadam. High-stakes pani lo errors miss avvadaniki kaaranam correct ga aa polished output e. Opposite trap: paareyabothunna brainstorm ni contract laaga review cheyyadam."
+      }
+    },
+    "l-2.4-01": {
+      "sourceHash": "1d0f4a6f4b93",
+      "reviewed": false,
+      "title": "Reader ki, channel ki taggattu shape",
+      "sections": {
+        "inShort": "Manchi content kooda wrong shape lo unte fail avutundi, neeku shopping list kaavali ante phone lo recipe chadivinattu. Evaru, ekkada use chestaro daaniki taggattu output ni shape cheyyi, numbers exact ga undali ante code use cheyyi.",
+        "plainWords": "Claude first answer ante raw material. Use chese mundu, evaru chaduvutaru, ekkada, tarvatha vaallu em chestaru ani adugu. Ade finding team chat lo moodu bullet points avvochu, board ki one-page brief avvochu, leda spreadsheet lo rows avvochu.\n\nAdapt cheyyadam ante oorike chinnadi cheyyadam kaadu. Reading level maarchadam, jargon teeseyyadam, action ni mundu pettadam, leda nee organization template ki fit cheyyadam kooda avvochu.\n\nTarvatha form select cheyyi:\n• Inline answer: chat lo reply. Quick answers ki, vere chota paste chese short text ki baaguntundi.\n• Artifact: chat pakkana open ayye document, table, diagram leda chinna tool. Daanni edit cheyyochu, malli daani daggariki raavochu, share cheyyochu.\n• Structured data: fixed columns unna table leda list, spreadsheet ki leda tracker ki ready ga.\n• Code-run calculation: numbers exact ga undali ante, data file nunchi totals, averages leda percentages laantivi, written reply lo kaakunda code tho calculate cheyyamani Claude ni adugu. Code prathi row ni oke laaga process chestundi, so manasulo lekkalu vesinappudu jarige slips undavu.\n• A document made with a Skill: neeku nijamaina file kaavali ante, Word document, slide deck leda spreadsheet laantidi, leda adi prathi sari nee organization template follow avvali ante, Skill aa rules ni Claude ki istundi, so prathi sari oke laaga build avutundi.\n\nNee claude.ai version lo feature perlu, menus vere ga undochu, kaani idea ade.",
+        "examples": [
+          {
+            "title": "Project management: oka update, moodu chotlaki",
+            "body": "Situation: project ippudu ekkada undo ane daani meeda Claude chesina detailed analysis oka project manager daggara undi.\n\nGood move: moodu versions adugu: (1) team chat channel ki moodu lines message, (2) sponsor ki artifact ga one-page summary, (3) tracker lo paste cheyyadaniki tasks, owners, due dates unna table.",
+            "why": "Facts ave, kaani prathi reader vaatini vere vere ga use chestaru. Shape ni channel ki match chesthe evaru malli raayakkarledu."
+          },
+          {
+            "title": "QA: test summary ki exact pass rates",
+            "body": "Before: \"What's the pass rate for each feature in this file?\"\n\nAfter: \"Use code to calculate the pass rate for each feature from this spreadsheet of 640 test results. Show the passed and total counts behind each rate, and give me the results as a table.\"\n\nTarvatha tester spreadsheet ni oka feature ki filter chesi, daani counts match avutunnaya ani check chestaru.",
+            "why": "Pass rates batti release decision teesukuntaru, so avi exact ga undali. Code prathi row ni count chestundi, counts choopinchadam valla tester oka number ni konni seconds lo check cheyyochu."
+          },
+          {
+            "title": "Operations: company template lo procedure",
+            "body": "Situation: Claude chat lo draft chesina kotha returns procedure oka operations manager daggara undi. Daanni company procedure template lo, standard headings, version box tho, Word document ga publish cheyyali.\n\nGood move: team procedure-template Skill use chesi document create cheyyamani Claude ni adugu, publish chese mundu content ni review cheyyi. Inka Skill lekapothe, Word file create cheyyamani adigi template ni describe cheyyi, idi tarachu vasthe Skill suggest cheyyi.",
+            "why": "Skill lo template rules untayi, so prathi sari explain cheyyakunda ne prathi procedure oke layout lo vastundi. Procedure lo em undo manager inka check chestaru."
+          }
+        ],
+        "ruleOfThumb": "Evaru use chestaru, ekkada, tarvatha em chestaru ani adugu; appudu form select cheyyi. Number exact ga undali ante, code tho calculate cheyinchu.",
+        "commonTrap": "Content correct ga undani Claude first answer ni direct ga email, slide leda report lo paste cheyyadam. Inko trap: Claude written reply lo vesina totals ni nammadam. Exact ga undalsina numbers ki code-run calculation adugu, tarvatha spot-check cheyyi."
+      }
+    }
+  },
+  "questions": {
+    "q-2.1-01": {
+      "sourceHash": "843868f0fd79",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu problems brief ki, source ki unna gaps, officer vaatini clear ga cheppagalaru. So specific follow-up tho fix avutayi.",
+        "b": "Parents ki velle message lo start time wrong ante accuracy fail ayinatte, readers sontham ga choosukovalsina chinna detail kaadu. Tone okkate baagunte draft ready avvadu.",
+        "c": "Idi overreaction. Errors specific ga unnayi, easy ga cheppochu, revision unnade daani kosam. Fix ki Claude daggara leni decision leda facts kaavalsi vachinappude manishi kaavali.",
+        "d": "Trim chesthe length fix avutundi, kaani wrong time alaage untundi. Draft ni brief tho maatrame kaakunda fact sheet tho kooda compare chesthene adi dorukutundi."
+      },
+      "takeaway": "Draft ni brief tho, source tho compare chesi judge cheyyi. Fixes ento cheppagaligithe daaniki revision chaalu, malli raayakkarledu."
+    },
+    "q-2.1-02": {
+      "sourceHash": "d926b5df92b2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Brief ki taggattu undi, source tho match avutundi, paiga team ki velle low-risk message. Inka rounds chesthe time perugutundi, quality kaadu.",
+        "b": "Draft miss ayinappudu versions compare cheyyadam help avvochu. Idi already pani chestondi, so extra versions chadavalsindi maatrame penchutayi.",
+        "c": "Coordinator already notes tho check chesaru, adi nijamaina test. Claude tana message ni tane review chesthe independent ga em add avvadu.",
+        "d": "Actions meeting lo already agree ayyayi, message vaatini alaage cheptondi. Team ki short follow-up ki sign-off akkarledu; approval steps high-stakes outputs kosam."
+      },
+      "takeaway": "Draft brief ki taggattu undi, source tho match ayithe, use cheyyadaniki ready. Extra rounds time ni penchutayi, quality ni kaadu."
+    },
+    "q-2.1-03": {
+      "sourceHash": "d561ec9f2713",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Modata source tho accuracy choodali: rule ni maarchesina safeguarding checklist, asalu checklist lekapovadam kanna worse.",
+        "b": "Correct. 12 pages ni oka page ki thaggisthe gaps vachche chance ekkuva. Ikkada completeness kooda accuracy antha important.",
+        "c": "Easy ga chadavagalagadam important e, kaani edaina rule miss ayinda leda maarinda ani volunteer cheppaleru. Daaniki policy tho compare cheyyali.",
+        "d": "Presentation chivari polish. Checklist correct ga unda, complete ga unda anedi adi cheppadu.",
+        "e": "Tempting, kaani adi Claude tana pani gurinchi tane cheppedi, check kaadu. Page lo oka step miss ayina kooda list complete ga kanipinchochu."
+      },
+      "takeaway": "Policy summary ayithe, readability leda polish kanna mundu accuracy, completeness ni source tho check cheyyi."
+    },
+    "q-2.1-04": {
+      "sourceHash": "2466b86e71e9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Style guide ante output follow avvalsina professional standard. Breaches specific ga unnayi, cheppithe Claude fix cheyyagaladu.",
+        "b": "Brand style guide ante istam vishayam kaadu; store copy follow avvalsina standard. Ban chesina phrases publish chesthe adi fail.",
+        "c": "Idi overreaction. Padnaalugu descriptions baagunnayi, aaru breaches easy ga cheppochu. Revision fast, manchi pani kooda alaage untundi.",
+        "d": "Ade request malli pampithe em tappu jarigindo Claude ki teliyadu, so ave breaches malli raavochu. Break ayina rule ento cheppu."
+      },
+      "takeaway": "House style guide laanti nee field standards kooda check lo part e. Nuvvu choopinchagalige breaches ante revision."
+    },
+    "q-2.1-05": {
+      "sourceHash": "f9349daacd83",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. General rule correct, kaani employee asalu prashna ki ye source lo answer ledu. Daaniki HR lo authority unna vaallu decision teesukovali.",
+        "b": "Tempting, endukante reply lo leave gurinchi cheppali. Kaani handbook lo em ledu, so Claude oka rule ni puttinchi company policy laaga choopistundi.",
+        "c": "Accurate ga undadam, fit for purpose ga undadam okati kaadu. Employee tana situation gurinchi adigaru, ee reply vaallaki wrong answer ivvochu.",
+        "d": "Vere employers em chestaro adi ee company policy kaadu. Daanni use chesthe, HR prashna ki vere vaalla rule tho answer ichinattu avutundi."
+      },
+      "takeaway": "Answer ki ye source lo leni decision leda fact kaavali ante, migathadi entha accurate ga unna draft ki oka manishi kaavali."
+    },
+    "q-2.1-06": {
+      "sourceHash": "f39be47d177b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Report lo em miss ayindo manager clear ga cheppagalaru, so specific follow-up tho fix avutundi.",
+        "b": "Correct. Rendu serious risks choodakunda ne aa recommendation vachindi. Committee mundu daaniki answer cheppalsindi manager e.",
+        "c": "Numbers, length match avvadam brief lo oka part maatrame. Committee ki ekkuva avasaram ayina risks e report lo miss ayyayi.",
+        "d": "AI use gurinchi open ga undadam manchi practice avvochu, kaani oka note miss ayina risks ni gaani weak recommendation ni gaani fix cheyyadu.",
+        "e": "Claude tana pani ni tane confirm cheyyadam independent check kaadu, paiga first time escalated tab ni miss chesindi ade. Gap ekkada undo manager ki telusu."
+      },
+      "takeaway": "Nuvvu cheppagalige gaps ni revision tho fix cheyyi, nuvvu accountable ayina judgment calls ni nee daggare unchuko."
+    },
+    "q-2.2-01": {
+      "sourceHash": "eebb79d33d43",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Evaru ivvani specific study, number ante invent chesindi avvochu. Original ni kanukkovadam okkate telusukune way.",
+        "b": "Claude tana claim ni tane confirm cheyyadam independent kaadu, adi add chese link kooda wrong avvochu. Study ni coordinator e kanukkovali.",
+        "c": "Study lo aa result vachindi ani staff ki inka cheptunnatte, aa study asalu undakapovachu. Check cheyyani claim ni soft ga cheppina adi nijam avvadu.",
+        "d": "Low stakes ayithe light review okay, kaani puttinchina research ni malli cheppadam kaadu. Oka claim check cheyyadaniki konni minutes chaalu."
+      },
+      "takeaway": "Nuvvu ivvani specific citation kanipisthe, daani meeda depend ayye mundu daanni kanukkoni check cheyyali."
+    },
+    "q-2.2-02": {
+      "sourceHash": "04bc231e939c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Contract e source, adi already daggare undi. Aa clause ni direct ga check cheyyadam fast, doubt kooda ayipotundi.",
+        "b": "Quote clause ni kanukkovadaniki help avutundi, kaani adi inka Claude raasina text e, quote kooda wrong avvochu. Contract open chesi clause chaduvu.",
+        "c": "Vere supplier terms ee contract lo em undo cheppavu. Check ee contract tho ne cheyyali.",
+        "d": "Claude rendu answers match avvadam independent confirmation kaadu; rendu ade rakam reading nunchi vachayi. Contract okkate nijamaina check."
+      },
+      "takeaway": "Claim nee daggara unna document nunchi vasthe, aa document lone verify cheyyi, Claude answer lo kaadu."
+    },
+    "q-2.2-03": {
+      "sourceHash": "008ea5f43159",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Draft cheppindi source lo nijanga unte ne citation ki value. Daanni chadavadame check.",
+        "b": "Correct. Department tana sontha recommendations ki authority, so independent ga check cheyyalsindi vaalla website lo.",
+        "c": "Ekkuva citations ante ekkuva proof kaadu. Prathi kotha daanni kooda check cheyyali, paiga original claims confirm avvavu.",
+        "d": "Link open ayina adi claim ni support cheyyakapovachu, leda vere edo cheppochu. Page lo em undo chadavali.",
+        "e": "Kotha chat ayina Claude ni Claude ye check chestondi. Independent confirmation ante answer ki bayata unna source."
+      },
+      "takeaway": "Cited claim ni verify cheyyadaniki source ne chaduvu. Pani chese link, ekkuva citations, leda Claude sontha check daanni confirm cheyyavu."
+    },
+    "q-2.2-04": {
+      "sourceHash": "d5e865b4e033",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Contradiction ante kaneesam oka claim wrong ani. Emails e source, so avi clear chestayi.",
+        "b": "Claude wrong version ni select chesi rendu match ayyela cheyyochu. Edi nijamo project manager ki teliyali, adi emails lo maatrame undi.",
+        "c": "Idi mundu vachina statement ni unchutundi, nijamaina daanni kaadu. Spending nijanga plan kanna ekkuva unte sponsor ki wrong picture velthundi.",
+        "d": "Answer already paste chesina emails lo undi, so ippude confirm cheyyochu. Telisina contradiction ni pampadam ante problem ni vere vaalla meeda veyyadame."
+      },
+      "takeaway": "Output tanaki tane contradict ayithe, source choosi settle cheyyi, Claude ni select cheyyamani adagaku."
+    },
+    "q-2.2-05": {
+      "sourceHash": "517a96fafcae",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Quote source tho match avvali. Director ee promise eppudu cheyyaledu, transcript lo vaalla asalu maatalu unnayi, avi use cheyyochu.",
+        "b": "Tempting, kaani problem quotation marks lo ledu. Director aa promise eppudu cheyyaledu, paraphrase kooda chesaru ane cheptundi.",
+        "c": "Staffing gurinchi general ga maatladadam ante job cuts undavu ani promise cheyyadam kaadu. Director eppudu ivvani commitment laaga staff daanni chaduvutaru.",
+        "d": "Problem ni manager already kanukkunnaru, asalu daanni puttinchindi Claude ne. Adi malli check chesina independent kaadu; transcript independent."
+      },
+      "takeaway": "Quote source tho word to word match avvali. Speaker eppudu cheppani claim ni maatalu maarchi kaapadalemu."
+    },
+    "q-2.2-06": {
+      "sourceHash": "3a612c4fb759",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rule pettina agency e authoritative source. Akkada direct ga check chesthe rule, date rendu confirm avutayi.",
+        "b": "Correct. Secondary sources paathavi leda simplify chesinavi avvochu. Vaallu maatrame cheppe claims policy loki velle mundu official backing kaavali.",
+        "c": "Sources okadaanni okati copy chestu untayi, so moodu ade cheppina kooda anni oke tappu nunchi vachi undochu. Agreement kanna authority important.",
+        "d": "Law firm article manchi background avvochu, kaani adi inka vere vaalla summary e. Asalu rule agency page lo undi.",
+        "e": "Ila chesthe judgment, check rendu answer raasina tool ke vadilesinattu. Ye source official o manager choodagalaru, open cheyyagalaru."
+      },
+      "takeaway": "Tappakunda correct ga undalsina facts ni authoritative original source lo confirm cheyyi. Vere sources okadaanitho okati agree avvadam proof kaadu."
+    },
+    "q-2.2-07": {
+      "sourceHash": "7c905e62b54a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Notes e source. Reasons count chesthe pay nijanga first aa, leda workload, flexibility miss ayyaya anedi telustundi. Younger staff gurinchi claim, notes support chesthene undali.",
+        "b": "Tempting, kaani Claude tana pani ni tane judge chesukuntundi. Notes ki vellakunda summary lo em miss ayindo adi cheppaledu, summary balanced ga lekapoyina daani answer balanced ga vinipinchochu.",
+        "c": "Soft wording problem ni fix cheyyadu, daachestundi anthe. Polite ga raasina summary kooda workload, flexibility ni vadileyyochu, notes support cheyyani younger staff assumption meeda ne undochu.",
+        "d": "AI use gurinchi cheppadam manchide, kaani aa note problem ni leadership ki pass chestundi. Notes check chesi, one-sided picture ni partner ippude kanukkoni fix cheyyochu."
+      },
+      "takeaway": "Output lo bias ni source tho ne check cheyyi: em vadilesindi, source support cheyyani claim edaina oka group gurinchi chestonda?"
+    },
+    "q-2.2-08": {
+      "sourceHash": "3b99ffa2d85a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude training oka cutoff date daggara aagipotundi, so tarvatha maarina rule miss avvochu. Platform sontha page ippudu em apply avutundo choopistundi.",
+        "b": "Correct. Search chesthe Claude paatha knowledge badulu current pages nunchi pani chestundi, aa pages open chesthe numbers confirm avutayi.",
+        "c": "Claude tana answer ni tane confirm cheyyadam check kaadu. Paathadi ayina number gurinchi kooda adi anthe confident ga cheppagaladu.",
+        "d": "Rendu answers ade training nunchi raavochu, so match ayina rendu paathavi avvochu.",
+        "e": "Last year brief kooda paathade. Appudu em pani chesindo adi choopistundi, ippudu platforms em accept chestayo kaadu."
+      },
+      "takeaway": "Claude training ki cutoff date undi, so time tho maare vishayanni current source tho check cheyyi."
+    },
+    "q-2.3-01": {
+      "sourceHash": "bc18856fd785",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi private, low-stakes list, prathi item meeda coordinator e pani chestaru, so light review saripotundi. Notes nunchi Claude edaina tappuga teesukunte quick read lo dorukutundi.",
+        "b": "Personal to-do list ki idi chaala ekkuva effort. Prathi item cheseppudu coordinator ki aa details elago kanipistayi.",
+        "c": "Vere vaalla authority leda expertise kaavalsina pani ki escalation. Private to-do list ki rendu akkarledu.",
+        "d": "Light review ante review lekapovadam kaadu. Tappuga chadivina oka note coordinator ni wrong task venaka parigettinchochu, oka glance daanni pattukuntundi."
+      },
+      "takeaway": "Nee sontha use kosam unna low-stakes drafts ki light review chaalu, kaani okasari choodali."
+    },
+    "q-2.3-02": {
+      "sourceHash": "bfe11006ef7f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi velala customers ki velthundi, delivery gurinchi promises chestundi. So facts verify cheyyali, usual approval kooda teesukovali.",
+        "b": "Claude malli raasetappudu details maarchochu, so draft lo dates ni schedule tho inka check cheyyali. Paiga idi external message.",
+        "c": "Ila chesina check cheyyani dates nijamaina customers ki velthayi. Mistakes ni pampe munde pattukovali, first readers dwara kaadu.",
+        "d": "Proofread surface errors ni pattukuntundi, wrong delivery date ni kaadu. Risk facts lo, promises lo undi."
+      },
+      "takeaway": "Promises chese external messages ki facts verify cheyyali, usual sign-off kaavali, oorike proofread chaaladu."
+    },
+    "q-2.3-03": {
+      "sourceHash": "8302967d8c8d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Staff ee details batti tama sontha dabbu tho decisions teesukuntaru, so prathi okati approved source tho match avvali.",
+        "b": "Correct. Pension rules ni accurate ga explain cheyyadaniki vaati owner expertise, authority kaavali. Ikkada escalate cheyyadam proper review lo part.",
+        "c": "Clear wording important e, kaani financial rule ni simplify chesthe daani meaning maaripovachu. Numbers, rules ni mundu check cheyyali.",
+        "d": "AI use gurinchi cheppina responsibility maaradu. Email correct ga undadaniki HR accountable, readers kaadu.",
+        "e": "Source approve ayinantha maatrana draft daanitho match avutundi ani kaadu. Claude details ni vadileyyochu leda maarchochu, so email ne check cheyyali."
+      },
+      "takeaway": "Manushulu dabbu, health leda jobs vishayam lo output batti act chestaru ante, prathi detail ni source tho verify cheyyi, owner tho review cheyinchu."
+    },
+    "q-2.3-04": {
+      "sourceHash": "f50e48707959",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Letters families ki velthayi, binding terms untayi, venakki teesukodam kashtam. Internal notes ni team elago discuss chestundi.",
+        "b": "Equal time fair ga anipistundi, kaani risks equal kaadu. Tappu jarigithe entha nashtamo daani batti review time undali.",
+        "c": "Template layout ni set chestundi, daanilo facts ni kaadu. Offer letter lo wrong fee leda deadline, rough note kanna chaala ekkuva nashtam.",
+        "d": "Ila chesthe anniti kanna risky output ni draft chesina tool e check chestundi. Families ki velledaaniki officer accountable."
+      },
+      "takeaway": "Tappu jarigithe ekkuva nashtam unna chota nee review time pettu: external, binding, undo cheyyadam kashtam ayinavi."
+    },
+    "q-2.3-05": {
+      "sourceHash": "e69560aae7d4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Wrong ani telisinadi fix cheyyi, tarvatha escalate cheyyi: breach gurinchi public statement ki authority, full picture unna vaalla sign-off kaavali.",
+        "b": "Tempting, endukante facts ippudu correct ga unnayi. Kaani public breach statement lo legal, reputation risk untundi, so release mundu approval kaavali.",
+        "c": "Oka line false ani manager ki already telusu. Telisina tappu ni alaage pampadam ante inkokaru pattukuntarani vadileyyadam. Mundu correct cheyyi, tarvatha escalate cheyyi.",
+        "d": "Ila chesthe draft ni fix cheyyakunda, timing ne draft meeda depend chesinattu. Statement ippudu nijam ento cheppali, approval nunchi vellali."
+      },
+      "takeaway": "Wrong ani telisinadi fix cheyyi, high-stakes public statements ni release mundu authority unna vaallaki escalate cheyyi."
+    },
+    "q-2.3-06": {
+      "sourceHash": "421a4b2922d2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ee request company ni kotha terms ki commit chestundi, so prathi number, reference ni sources tho verify cheyyali.",
+        "b": "Correct. Contract maarchadam, fee add cheyyadam company ni commit chestayi. Aa authority unna person bayataki velle mundu approve cheyyali.",
+        "c": "First pass ga idi help avvochu, kaani independent check kaadu: Claude tana pani ni tane review chestondi. Terms ni manager inka verify cheyyali.",
+        "d": "Label pettina client check cheyyani terms meeda depend avvakunda aagadu. Company ni commit chesedi edaina mundu verify ayyi approve avvali.",
+        "e": "Manchi writing important e, kaani proofread wrong fee ni gaani tappuga quote chesina clause ni gaani pattukoledu. Risk akkade undi."
+      },
+      "takeaway": "Nee organization ni commit chesedi edaina bayataki velle mundu, terms ni nuvve verify cheyyi, aa authority unna vaalla approval teesuko."
+    },
+    "q-2.4-01": {
+      "sourceHash": "d582cf042237",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Content correct, kaani ee channel ki phone lo easy ga ardham ayye short message, details ki oka pointer kaavali.",
+        "b": "Problem accuracy kaadu, fit. Chat channel lo pedda summary ni skip cheyyadam easy, so key change evaru chadavakapovachu.",
+        "c": "Tables phone lo chadavadam kashtam, paiga policy antha inka andulo ne untundi. Channel ki oka key change, short ga kaavali.",
+        "d": "Details ki document useful avvochu, kaani oorike link isthe em maarindo evariki teliyadu. Channel lo key point e undali."
+      },
+      "takeaway": "Output ni channel ki taggattu maarchu: chat channel ki key point unna short message kaavali, full summary kaadu."
+    },
+    "q-2.4-02": {
+      "sourceHash": "84d6f730d457",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Pedda data file nunchi exact numbers code nunchi raavali, adi prathi row ni oke laaga process chestundi.",
+        "b": "Written reply lo 900 rows lekka vesthe slips jarigedi akkade, tana lekkalu tane check chesina avi reliable avvavu. Counting code cheyyali.",
+        "c": "Finance ki exact numbers kaavali. Estimate entha reasonable ga kanipinchina adi saripodu.",
+        "d": "Numbers correct ayyaake format. Reliable kaani numbers unna polished summary inka reliable kaadu."
+      },
+      "takeaway": "Numbers exact ga undali ante, data nunchi code tho calculate cheyyamani Claude ni adugu."
+    },
+    "q-2.4-03": {
+      "sourceHash": "bb9f66faf0ad",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Parents newsletter ni quick ga chaduvutaru. Oka simple finding, vaallu cheyyagalige oka pani, vaallaki kaavalsindi ade.",
+        "b": "Correct. Talking points vinedi, chadivedi kaadu. Okko number unna short lines cheppadam easy, follow avvadam kooda easy.",
+        "c": "Full table parents ki avasaram ayina daanikanna ekkuva, em important, em cheyyali anedi adi cheppadu. Facts ade unchu, form maarchu.",
+        "d": "Two-minute spoken slot lo chadavadam attention ni split chestundi, oorike link em important o cheppadu. Staff ki key points kaavali.",
+        "e": "Facts consistent ga undadam important, kaani printed newsletter ki, spoken slot ki oke shape set avvadu. Facts ade unchu, form maarchu."
+      },
+      "takeaway": "Ade content ni prathi chotuki taggattu shape cheyyi: newsletter ki simple, short; meeting ki short ga cheppe lines."
+    },
+    "q-2.4-04": {
+      "sourceHash": "04c29781b625",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Malli malli edit chese, malli daani daggariki vachche, share chese content kosame artifacts unnayi. Ee schedule correct ga ade.",
+        "b": "Okasari ki pani chestundi, kaani prathi week changes ki latest reply vethiki copy cheyyali. Chat lo daagipoyina reply ni unchukovadam, share cheyyadam kashtam.",
+        "c": "Spreadsheet lo data untundi, kaani teacher Claude tho schedule ni adjust chestu undali anukuntunnaru. Chat lo schedule maaragane paste chesina copy paathadi avutundi, appudu rendu versions ni match chestu undali.",
+        "d": "Adi vere audience, vere pani. Students ki weekly messages kaavochu, kaani teacher working schedule ki edit, share cheyyagalige form kaavali."
+      },
+      "takeaway": "Malli malli edit chese, malli daani daggariki vachche, share chese content ki artifact use cheyyi."
+    },
+    "q-2.4-05": {
+      "sourceHash": "8fd3b168e8e2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Oka total wrong ante aa method ni nammalemu ani, so prathi number ni data nunchi compute chesi, tarvatha spot-check cheyyali.",
+        "b": "Migatha totals kooda ade unreliable method nunchi vachayi. Check chese varaku wrong ayinadi kooda correct ga ne kanipinchindi.",
+        "c": "Manager ki anukokunda dorikina oka error ne idi fix chestundi. Migathavi kooda ade way lo vachayi, avi kooda wrong avvochu.",
+        "d": "Committee checking step kaadu, slide wrong numbers ni inka official ga choopistundi. Mundu numbers correct cheyyi."
+      },
+      "takeaway": "Calculate chesina oka number wrong ayithe, method maarchu: anni numbers ni code tho compute cheyinchu, tarvatha spot-check cheyyi."
+    },
+    "q-2.4-06": {
+      "sourceHash": "987fd410e2e2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Malli malli chese task ki steps, rules Skill lo untayi, so instructions malli type cheyyakunda deck prathi sari ade layout lo vastundi.",
+        "b": "Correct. Format automate chesthe time save avutundi, kaani deck lo em undo daaniki team inka accountable.",
+        "c": "Bold titles konchem help avutayi, kaani coordinator prathi quarter prathi slide ni chetitho ne build cheyyali, so decks inka maarutu untayi.",
+        "d": "Em lekapovadam kanna better, kaani instructions ni chetitho malli malli ivvadam valle avi maaripotayi. Skill ave rules ni prathi quarter ki oke chota unchutundi.",
+        "e": "Idi leadership ki results ela velthayo maarustundi, brand template ni vadilestundi, layout problem ni solve cheyyadu."
+      },
+      "takeaway": "Prathi sari oka set template follow avvalsina documents ki, vaatini build cheyyadaniki Skill use cheyyi, vaatilo em undo inka review cheyyi."
+    }
+  }
+}
