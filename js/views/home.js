@@ -5,6 +5,7 @@ import { courseProgress, getDeviceFlag, setDeviceFlag } from '../store.js';
 import { courseStats } from '../learning.js';
 import { messageView } from './common.js';
 import { languagePicker } from './language.js';
+import { PICKER_EVERYWHERE } from '../translate.js';
 
 const SAFARI_TIP_FLAG = 'safariTipDismissed';
 
@@ -69,7 +70,7 @@ export default async function home() {
       h('p', { class: 'lead' }, t('homeIntro')),
       safariTip(),
       h('ul', { class: 'card-list', role: 'list' }, cards),
-      languagePicker(),
+      PICKER_EVERYWHERE ? languagePicker() : null,
       h('p', { class: 'muted small center' }, h('a', { href: '#/about' }, t('unofficialShort')))),
   };
 }

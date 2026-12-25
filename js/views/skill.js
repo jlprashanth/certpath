@@ -5,7 +5,7 @@ import { courseProgress, updateCourse } from '../store.js';
 import { recordAnswer, answersLeftToClear, pickSkillQuestions, nextSkill } from '../learning.js';
 import { withCourse, coursePath, notFound, scenarioName } from './common.js';
 import { questionView } from './question.js';
-import { localizeLesson, localizeQuestion } from '../translate.js';
+import { PICKER_EVERYWHERE, localizeLesson, localizeQuestion } from '../translate.js';
 import { currentTranslation, languagePicker, tagLang, translationNote } from './language.js';
 
 export default async function skillView({ params }) {
@@ -95,7 +95,7 @@ export default async function skillView({ params }) {
         h('p', { class: 'eyebrow' }, t('lessonEyebrow', { skill: skill.id, minutes: lesson.estimatedMinutes })),
         heading,
         lesson.reviewed === false ? h('p', { class: 'draft-note' }, t('lessonNotReviewed')) : null,
-        languagePicker({ compact: true, onChange: changeLanguage }),
+        PICKER_EVERYWHERE ? languagePicker({ compact: true, onChange: changeLanguage }) : null,
         body,
         h('div', { class: 'actions' },
           h('button', {

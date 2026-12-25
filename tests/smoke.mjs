@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { keepEndings } from '../js/translate.js';
+import { keepEndings, PICKER_EVERYWHERE } from '../js/translate.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -275,14 +275,31 @@ async function run() {
     await page.getByRole('heading', { name: te.title }).waitFor();
     assert.equal(await page.locator('.big-idea p').getAttribute('lang'), 'te-Latn');
     await page.getByText('Draft Tenglish translation').waitFor();
-    // Switching on the lesson redraws in place: focus and open examples are kept.
-    await page.locator('details.example-item summary').nth(2).click();
-    await page.getByRole('radio', { name: 'Tenglish' }).focus();
-    await page.keyboard.press('ArrowRight');
+    const pickLanguage = async (name) => {
+      await page.goto(`${BASE}#/settings`);
+      await page.getByRole('radio', { name, exact: true }).check();
+    };
+    if (PICKER_EVERYWHERE) {
+      // Switching on the lesson redraws in place: focus and open examples are kept.
+      await page.locator('details.example-item summary').nth(2).click();
+      await page.getByRole('radio', { name: 'Tenglish' }).focus();
+      await page.keyboard.press('ArrowRight');
+    } else {
+      // Trial: only Settings has the picker.
+      assert.equal(await page.locator('.lang-picker').count(), 0, 'no picker on a lesson');
+      await page.goto(BASE);
+      await page.getByRole('heading', { name: 'Your courses' }).waitFor();
+      assert.equal(await page.locator('.lang-picker').count(), 0, 'no picker on Home');
+      await pickLanguage('Tanglish');
+      await page.getByText(/^Trial:/).waitFor();
+      await page.goto(`${BASE}#/course/ccao-f/skill/${lesson.skillId}`);
+    }
     await page.getByRole('heading', { name: keepEndings(ta.title) }).waitFor();
     await page.locator('.big-idea').getByText(keepEndings(ta.sections.inShort)).waitFor();
-    assert.equal(await page.evaluate(() => document.activeElement.value), 'ta', 'the picker keeps focus');
-    assert.deepEqual(await page.locator('details.example-item').evaluateAll((els) => els.map((el) => el.open)), [true, false, true]);
+    if (PICKER_EVERYWHERE) {
+      assert.equal(await page.evaluate(() => document.activeElement.value), 'ta', 'the picker keeps focus');
+      assert.deepEqual(await page.locator('details.example-item').evaluateAll((els) => els.map((el) => el.open)), [true, false, true]);
+    }
     // Question and options in English, explanations in Tanglish.
     await page.getByRole('button', { name: /Start questions/ }).click();
     const stem = await page.locator('.stem').innerText();
@@ -296,9 +313,11 @@ async function run() {
     // A domain that isn't translated yet falls back to English and says so.
     await page.goto(`${BASE}#/course/ccar-f/skill/${ccar.skills[0].id}`);
     await page.getByText('This lesson isn’t in Tanglish yet').waitFor();
-    await page.getByRole('radio', { name: 'English', exact: true }).check();
-    await page.getByText('This lesson isn’t in Tanglish yet').waitFor({ state: 'detached' });
-    step('lesson language: Tenglish and Tanglish offline, switch in place, English questions, English fallback');
+    await pickLanguage('English');
+    await page.goto(`${BASE}#/course/ccao-f/skill/${lesson.skillId}`);
+    await page.getByRole('heading', { name: lesson.title }).waitFor();
+    assert.equal(await page.locator('.lesson [lang$="-Latn"], .lesson .draft-note').count(), 0, 'English lessons have no translated text or notes');
+    step('lesson language: Tenglish and Tanglish offline, English questions, English fallback');
     await context.setOffline(false);
 
     // ---- Mock exam ----

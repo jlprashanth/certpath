@@ -35,6 +35,7 @@ export default {
   // Lesson language
   languageTitle: 'Lesson language',
   languageHint: 'For lessons and answer explanations. Tenglish is Telugu and Tanglish is Tamil, written in English letters. Questions stay in English.',
+  languageTrial: 'Trial: these translations are still being checked, and only some lessons have them so far.',
   langEn: 'English',
   langTe: 'Tenglish',
   langTa: 'Tanglish',

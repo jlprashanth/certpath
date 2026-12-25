@@ -4,7 +4,7 @@ import { h } from '../dom.js';
 import { t } from '../i18n.js';
 import { loadTranslation } from '../data.js';
 import { getDevicePref, setDevicePref } from '../store.js';
-import { LANGUAGES, languageOf, keepEndings } from '../translate.js';
+import { LANGUAGES, PICKER_EVERYWHERE, languageOf, keepEndings } from '../translate.js';
 
 const PREF = 'language';
 let uid = 0;
@@ -35,7 +35,9 @@ export function languagePicker({ compact = false, onChange = () => {} } = {}) {
         },
       }),
       h('span', {}, t(l.nameKey))))),
-    compact ? null : h('p', { class: 'muted small', id: `${name}-hint` }, t('languageHint')));
+    compact ? null : h('div', { id: `${name}-hint` },
+      h('p', { class: 'muted small' }, t('languageHint')),
+      PICKER_EVERYWHERE ? null : h('p', { class: 'muted small' }, t('languageTrial'))));
 }
 
 /** A short note for a draft or missing translation, or null. `kind` is 'lesson' or 'why'. */

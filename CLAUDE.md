@@ -131,6 +131,9 @@ Read `docs/LANGUAGE-STYLE.md` before writing any.
 - After writing new items run `node scripts/stamp-translations.mjs`. If you change
   a lesson or question in English, update both translations and re-stamp its id.
 - New translations are `reviewed: false` until the owner has checked them.
+- **Trial:** the language picker is only in Settings, because the app has live
+  users. `PICKER_EVERYWHERE` in `js/translate.js` puts it on Home and lessons
+  too; turn it on only when the owner says so.
 
 ## CCAR-F (Architect) differences
 

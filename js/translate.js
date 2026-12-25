@@ -11,6 +11,12 @@ export const LANGUAGES = [
   { code: 'ta', tag: 'ta-Latn', nameKey: 'langTa' },
 ];
 
+/**
+ * Trial switch. false: the picker is only in Settings, marked as a trial.
+ * true: it is also on Home and on every lesson, without the trial line.
+ */
+export const PICKER_EVERYWHERE = false;
+
 export const languageOf = (code) => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
 
 /** A translation with nothing in it: every lookup falls back to English. */
