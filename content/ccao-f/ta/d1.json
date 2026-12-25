@@ -1,0 +1,318 @@
+{
+  "lang": "ta",
+  "domainId": "d1",
+  "lessons": {
+    "l-1.1-01": {
+      "sourceHash": "b733dd3bfc77",
+      "reviewed": false,
+      "title": "Claude-ah pudhu colleague maadhiri brief pannu",
+      "sections": {
+        "inShort": "Claude-na first day velaikku vandha brilliant helper maadhiri: velai super-ah seiyum, aana nee sonnadhu mattum dhaan adhukku theriyum. So idhu yaarukku, unakku enna venum, edha use pannanum-nu adhukku sollu.",
+        "plainWords": "Claude velai nalla dhaan seiyum. Aana un job enna, un organization enna, idha yaaru padippaanga-nu nee sollalena adhukku theriyaadhu. Nee vittutta ovvoru vishayathaiyum adhu guess panna vendiyadhu dhaan. Guess panna answer generic-ah varum: paakka neat-ah irukkum, aana unakku correct-ah set aagaadhu.\n\nSo request anuppuradhukku munnadi, nalla answer-ku thevaiyaana indha vishayam ellaam irukka-nu oru thadava check pannu:\n• Goal: result edhukku, adhukku appuram enna nadakkanum.\n• Audience: yaaru padippaanga, avangalukku already enna theriyum.\n• Task: exact-ah enna seiyanum.\n• Source material: endha files illa facts use pannanum, adhai mattum dhaan use pannanuma.\n• Constraints: length, tone, deadline, vera edhai avoid pannanum.\n• Output format: email-ah, table-ah, bullet points-ah, one-page letter-ah.\n• Examples: style-ah vaarthaila solradha vida kaatradhu easy-na, unakku pudicha pazhaya pieces onnula irundhu moonu varaikkum kudu. Edha copy pannanum-nu sollu: style-ah, facts-ah illa.\n• Role or perspective: yaaroda angle-la paakkanum-nradhu answer-ah maathum-na, adhaiyum sollu. Example: \"review this as our compliance lead would.\"\n\nOvvoru thadavaiyum idhu ellaame thevai padaadhu. Oru pudhu colleague-ku enna theriyanum-nu unnaiye kettuko. Andha answers first message-laye irundha, un time nalla draft-ah innum better aakka pogum, nee enna solla vandha-nu explain panna illa.",
+        "examples": [
+          {
+            "title": "HR: pudhusa join panravangalukku welcome email",
+            "body": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the three people who start next Monday. The goal is that they arrive on time, relaxed and ready. Use only the details in the attached first-day sheet. Keep it warm and plain, under 200 words, and end with a short 'What to bring' list.\"",
+            "why": "Pudhu version-la, oru pudhu colleague kekkura kelvikku ellaam already badhil irukku: idhu yaarukku, edhukku, endha facts use pannanum, endha shape-la irukkanum. Ippo Claude idhula edhaiyum guess panna thevai illa."
+          },
+          {
+            "title": "QA: developers-ku nijamaa use aagura bug report",
+            "body": "Before: \"Write a bug report for the checkout problem.\"\n\nAfter: \"Write a bug report for our developers, who know the app well but didn't see this happen. Use only my steps and the error message below, and don't guess at the cause. Use our team's bug-report format: title, steps to reproduce, expected result, actual result, browser. My steps: added two items to the cart, entered code SPRING10, pressed Pay, on Chrome. Error shown: 'Payment could not be processed.'\"",
+            "why": "Yaaru padippaanga, team format enna-nu sonnadhaala, useful report eppadi irukkum-nu Claude-ku theriyudhu. Tester-oda steps, error message mattum use pannu-nu sonnadhaala, Claude cause-ah guess panni developers-ah thappaana direction-la anuppaadhu."
+          },
+          {
+            "title": "Operations: oru procedure mela second opinion",
+            "body": "Before: \"Check this new returns procedure.\"\n\nAfter: \"Review this returns procedure as our warehouse shift supervisor would: someone who has to run it at 6 a.m. with two staff. List any step that would be hard to follow on a busy shift, and suggest simpler wording for each.\"",
+            "why": "\"Check this\"-na mostly grammar fixes mattum dhaan varum. Role kuduthaa yaaroda kannula paakkanum-nu Claude-ku theriyum, so andha procedure-ah nijamaa follow panravangalukku mukkiyamaana problems-ah adhu thedum."
+          }
+        ],
+        "ruleOfThumb": "Velai aarambikkuradhukku munnadi pudhu colleague unkitta edhaavadhu kekka vendi irundha, adhoda badhila prompt-laye podu.",
+        "commonTrap": "Prompt-ah neelamaakkuradhu illa \"be accurate\"-nu add panradhu progress maadhiri theriyum, aana Claude-ku pudhusa edhuvum kudukkala. Role nijamaana point of view kondu vandha help aagum, reviewer angle maadhiri. Aana Claude-ah \"world-class expert\"-nu koopittaa mattum adhukku theriyaadha facts vandhudaadhu. Result-ah romba maathuradhu Claude guess panna mudiyaadha vishayangal dhaan: un audience, un goal, un facts, un limits."
+      }
+    },
+    "l-1.2-01": {
+      "sourceHash": "7e19a7c95a5c",
+      "reviewed": false,
+      "title": "Periya velai: oru nerathula oru stage",
+      "sections": {
+        "inShort": "Periya velai-na full dinner samaikkura maadhiri: ellaathaiyum ore paathirathula poda maatta illa. Oru dish oru dish-ah pannu, adutha dish aarambikkuradhukku munnadi taste paaru.",
+        "plainWords": "Sila velai ore request-ku romba perusu, illa romba mix aagi irukkum. \"Research our options, compare them, write a recommendation and draft the email\"-na ore nerathula naalu vidhamaana velai kekkura. Ovvoru part-kum attention kuraiyum, aarambathula nadandha mistake amaidhiyaa adhukku appuram vara ellaathulayum poidum.\n\nSo velaiya stages-ah split pannu, adutha stage-ku pora munnadi ovvonnaiyum check pannu. Common order idhu: modhalla plan illa outline, appuram ovvoru part-ah build panradhu, kadaisila polish. Ovvoru check-layum direction maatha unakku chance irukku. Appo innum full draft ezhudhala, so maathuradhu easy.\n\nOvvoru vidha task-kum vera vera prompt venum:\n• Research: enna kandupidikkanum-nu sollu, ovvoru fact-um enga irundhu vandhuchu-nu kelu.\n• Analysis: data, criteria kudu, answer-ku eppadi vandhuchu-nu steps kaatta sollu.\n• Drafting: audience, tone, length sollu.\n• Brainstorming: niraiya vidhamaana ideas kelu, appuram follow-up-la adhai filter pannu.\n\nVelai niraiya sittings-la nadandhaalum, illa niraiya per serndhu pannaalum, Project use pannu. Appo un files, standing instructions ovvoru thadavaiyum angaye ready-ah irukkum.",
+        "examples": [
+          {
+            "title": "Project management: team offsite",
+            "body": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, stages-ah:\n1. \"Here are our goals, team size and budget. Suggest three offsite formats with pros and cons.\" Checkpoint: onnu select pannu.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: timings-ah fix pannu.\n3. \"Write a short invitation based on the agreed agenda.\"",
+            "why": "Modhalla format-ah select panradhaala, agenda, invitation rendume nee edutha decision mela build aagum, Claude-oda guess mela illa. Invitation-ku munnadi timings-ah fix panna, rendum match aagum."
+          },
+          {
+            "title": "QA: pudhu feature-ku test plan",
+            "body": "Before: \"Write a test plan and all the test cases for our new 'save for later' feature.\"\n\nAfter, stages-ah:\n1. \"Here is the user story for 'save for later' in the shopping cart. Outline the areas we should test, one line each.\" Checkpoint: Claude miss panna oru area-va add pannu (login pannaadha shoppers), scope-la illaadha onna eduthudu.\n2. \"Write test cases, with steps and expected results, for the first area in the agreed outline.\" Checkpoint: adhai user story-oda compare panni check pannu, appuram ovvoru area-kum idhaiye repeat pannu.\n3. \"From the approved test cases only, write a short regression checklist to run before each release.\"",
+            "why": "Test areas mela modhallaye agree pannadhaala, feature-la endha part-um miss aagaadhu, edhuvum rendu thadava test aagaadhu. Checklist-ah kadaisila, approve aana cases-la irundhu build panna, adhula nee already review panna checks mattum dhaan irukkum."
+          },
+          {
+            "title": "Operations: deliveries yen late aagudhu",
+            "body": "Before: \"Look at this delivery data, tell us why we're late and write a note to the director.\"\n\nAfter, stages-ah:\n1. \"Here is last quarter's delivery log. Find the main causes of late deliveries and show how you counted them.\" Checkpoint: rendu numbers-ah log-oda compare panni paaru.\n2. \"Using only the checked findings, suggest three fixes with pros and cons.\" Checkpoint: rendu select pannu.\n3. \"Write a half-page note to the operations director recommending those two fixes.\"",
+            "why": "Edhaiyum ezhudhuradhukku munnadiye numbers check panna, oru counting mistake confident recommendation-ah maarradha thadukkalaam. Ovvoru stage-kum adhukku thevaiyaana prompt-um kedaikkum: analysis-ku method, note-ku reader."
+          }
+        ],
+        "ruleOfThumb": "Request-la \"and then\" oru thadavaikku mela vandha, adhu mostly onnu illa, pala prompts. Ovvoru result-aiyum check pannitu adhu mela build pannu.",
+        "commonTrap": "Velaiya split pannitu, steps naduvula result-ah paakkaama vidradhu. Ovvoru stage-aiyum nijamaa check panna dhaan stages help aagum, illana modhal mistake kadaisi varaikkum pogum. Idhukku opposite trap-um irukku: chinna, simple velaiya thevai illaadha steps-ah odaikkuradhu."
+      }
+    },
+    "l-1.3-01": {
+      "sourceHash": "35bb4d7197e8",
+      "reviewed": false,
+      "title": "Answer miss aana: gap enga-nu kandupudi",
+      "sections": {
+        "inShort": "Weak answer-na GPS unna thappaana street-ku kootitu pona maadhiri: pala nerathula thappu GPS-oda illa, nee type panna address-oda. Un request-la enna miss aachu-nu kandupudichu, adhai fix pannu.",
+        "plainWords": "Weak answer vandhuchu-na, adhu mostly un request pathi oru clue, Claude kettu pochu-nu artham illa. So edhaiyum maathuradhukku munnadi, enna miss aachu-nu kandupudi. Niraiya problems indha naalu gaps-la onnula irundhu varum:\n• Missing context: Claude-ku oru fact theriyala, so guess pannuchu.\n• Ambiguous instruction: un vaarthaikku onnukku mela artham varum.\n• Missing constraint: edha avoid pannanum illa edhu appadiye irukkanum-nu nee sollala.\n• Wrong strategy: andha task-ku vera approach thevai, stages illa example maadhiri.\n\nAppuram un next move-ah select pannu:\n• Iterate: answer mostly correct-ah irundha, adhe chat-la reply pannu. Exact-ah enna maathanum, yen maathanum-nu sollu.\n• Edit an earlier message: problem aarambathula irukkura ore message-la irukku, adhukku appuram irukkuradhu perusa thevai illa-na, andha message-ah fix pannu. Chat anga irundhu continue aagum, adhukku appuram vandha replies ini andha chat-oda part illa. Un claude.ai version-ah poruthu, adhukku thirumba switch panna mudiyalaam, illa adhu poiyum irukkalaam.\n• Restart: chat aarambathula nadandha mistake mela-ye build aagittu irukku, aana appuram senja niraiya velai unakku venum-na, pudhu chat open pannu. Andha velaiyaiyum carry panra better prompt-oda aarambi.\n• Change approach: thirumba thirumba chinna changes pannaalum help aagala-na, task-ah split panna vendi irukkalaam, illa vera material thevai padalaam.",
+        "examples": [
+          {
+            "title": "HR: romba formal-ah irukkura training reminder",
+            "body": "Weak result: training reminder romba stiff-ah irukku, romba neelamaavum irukku.\n\nGap: idhu friendly team-ku anuppura quick chat message-nu prompt-la sollala (missing context).\n\nFix, adhe chat-la iterate panni: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
+            "why": "Draft mostly correct-ah dhaan irukku, so miss aana context-ah solra oru follow-up podhum. Thirumba modhalla irundhu aarambicha, already nalla irukkura parts-um poidum."
+          },
+          {
+            "title": "QA: last sprint story-la irundhu vandha test cases",
+            "body": "Weak result: password-reset screen test cases pathi chat-la moonu rounds aachu, aana team eduthutta security-question step-ah ovvoru version-um innum test pannitu dhaan irukku.\n\nGap: first message-la theriyaama last sprint user story paste aagiduchu (missing context: correct-aana source).\n\nFix, first message-ah edit panni: current user story-ah pottu thirumba send pannu. Claude anga irundhu fresh-ah answer pannum, pazhaya test cases chat-la irundhu poidum.",
+            "why": "Problem aarambathula irukkura ore message-la irundhuchu, adhukku appuram vechukka vendiyadhu onnum illa. Ovvoru test case-ah correct pannitu irukkuradha vida, andha message-ah fix panradhu fast, clean-um kooda."
+          },
+          {
+            "title": "Project management: pazhaya date-ke thirumba pora launch plan",
+            "body": "Weak result: oru mani neram product launch plan pannaalum, ovvoru pudhu timeline-um chat aarambathulaye maarina pazhaya launch date-ke pogudhu.\n\nGap: pazhaya date innum conversation-laye irukku, so evlo thadava correct pannaalum adhu thirumba thirumba varudhu (wrong strategy: patch panradhu ini velai seiyala).\n\nFix, restart panni: idhu varaikkum edutha decisions-ah list panna Claude-kitta kelu, andha list-ah check pannu, appuram andha decisions, correct date irukkura prompt-oda pudhu chat open pannu.",
+            "why": "Aaramba message-ah edit panna oru mani neram edutha decisions poidum. Fresh prompt-na nalla velaiya vechukkum, pazhaya date-ah vittudum."
+          }
+        ],
+        "ruleOfThumb": "Fix panra munnadi gap-ku oru per vei. \"Make it better\"-na feedback illa; \"the readers are parents, not teachers\"-na feedback.",
+        "commonTrap": "Ketta vishayatha maathaama regenerate amukkuradhu, model maathuradhu, illa \"be more accurate\"-nu add panradhu. Gap innum request-laye irundha, pudhu answer-um mostly adhe maadhiri miss aagum. Innoru trap: chat thirumba thirumba aaramba mistake-ku pogumbodhu, adhaiye thirumba thirumba correct pannitu irukkuradhu. Andha message-ah fix pannu, illa restart panni vechukka vendiyadha carry pannu."
+      }
+    }
+  },
+  "questions": {
+    "q-1.1-01": {
+      "sourceHash": "d79428de682f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Summary accurate-ah dhaan irundhuchu, aana thappaana reader-ku target aachu. Audience yaaru, purpose enna-nu solradhu prompt-la irukkura unmaiyaana gap-ah fix pannum.",
+        "b": "Tempting-ah irukkum, aana problem length illa. Chinna summary-um adhe alavukku technical-ah irukkalaam.",
+        "c": "Model ketta velaiya senjidhuchu. Prompt-la audience sollala, vera model-aalayum adha guess panna mudiyaadhu.",
+        "d": "Idea reasonable dhaan, aana technical summary appadiye irukkum, padikka vendiyadhu innum adhigam aagum. Short meeting-ku konjam munnadi padikkura board members-ku, avangalukkaagavum andha decision-kaagavum ezhudhina summary venum. Adhaavadhu avanga dhaan audience-nu prompt-la sollanum."
+      },
+      "takeaway": "Output correct-ah irundhum use aagala-na, prompt-la audience, goal sollirukka-nu check pannu."
+    },
+    "q-1.1-02": {
+      "sourceHash": "f640518f7482",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu source enna-nu solludhu, clear limit vekkudhu. So Claude gaps-ah invented details vechu fill pannaadhu.",
+        "b": "Correct. Web team-ku oru specific format venum, so prompt-la adhai clear-ah sollanum.",
+        "c": "Tempting, yen-na rivals pages-la common questions theriyum. Aana product sheet mattum use panna vendiya draft-kulla vera companies-oda claims vandhudum. Adhaala facts mix aagura illa invent aagura chance adhigam.",
+        "d": "Indha maadhiri pugazhradhaala perusa use illa. Role tone-ku help pannalaam, aana inga irukkura rendu unmaiyaana thevaiyaiyum idhu thodala: facts enga irundhu varanum, team-ku endha format venum.",
+        "e": "FAQ-ah web team paste pannuvaanga, aana padikkuradhu customers. Developers-kaaga ezhudhina answers thappaana readers-ku pogum. Web team-ku thevai correct format, avanga audience aagura avasiyam illa."
+      },
+      "takeaway": "Facts ore edathula irundhu varanum, result oru specific edathula fit aaganum-na, rendaiyum prompt-la podu: source, format."
+    },
+    "q-1.1-03": {
+      "sourceHash": "a681f1f2c1c0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Indha facts Claude-ku theriyaadhu, so generic ad ezhudhuchu. Miss aana context-ah add panna dhaan adhu specific aagum.",
+        "b": "Examples style-kum layout-kum help aagum, aana indha ad already neat-ah irukku. Vera company sample-la indha company-oda hours, pay, setting irukkaadhu. Adhoda Claude andha company details-ah eduthukkura chance-um irukku.",
+        "c": "Role tone-ku help pannalaam, aana 'expert recruiter'-aalayum hours, pay, workplace-ah uruvaakka mudiyaadhu. Miss aana facts dhaan gap.",
+        "d": "Ad endha site-la varudhu-nradhu length-aiyum layout-aiyum maathalaam. Aana inga problem enna-na indha ad endha company-kum set aagum. Site per sonnaalum, indha company pathi, indha job pathi Claude-ku edhuvum theriyaadhu."
+      },
+      "takeaway": "Output generic-ah vandhuchu-na, unakku mattum theriyura context prompt-la mostly miss aagirukku."
+    },
+    "q-1.1-04": {
+      "sourceHash": "18873325ac8b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Writing nalla dhaan irundhuchu, format dhaan gap. Exact structure sollitta, first thadavaiye fit aagura draft varum.",
+        "b": "Useful background dhaan, aana \"short and easy to scan\"-na layout-ah Claude innum guess pannanum. Officer-ku exact structure theriyum, so adhai sollidanum.",
+        "c": "Last month writing nalla irundhuchu, so gap content-la illa, layout-la. Facts-ah bullets-ah kuduthaa headline length-o, two-sentence intro-vo Claude-ku theriyaadhu.",
+        "d": "Officer-ku layout already theriyum. Adhai follow-up-kaaga vecha ovvoru maasamum oru extra round aagum. First prompt-laye potta andha rework irukkaadhu."
+      },
+      "takeaway": "Unakku venumgura format already theriyum-na, appuram fix pannaadha, prompt-laye podu."
+    },
+    "q-1.1-05": {
+      "sourceHash": "b64deaa2b9e6",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy kudukkala-na, enna maarichu-nu Claude guess pannanum. Source enna-nu solli, adhukku mattum limit panradhu romba mukkiyam.",
+        "b": "Correct. Indha context Claude-ku theriyaadhu, letter eppadi ezhudhanum-nradhaiye idhu maathum.",
+        "c": "Tempting, muzhusa waste-um illa: role tone set panna help pannalaam. Aana letter school-la irundhu dhaan-nu already clear. Policy-la enna irukku, last time parents yen upset aanaanga-nu role-aala solla mudiyaadhu. Andha rendu correct additions, Claude thaanaa fill panna mudiyaadha gaps-ah fill pannum.",
+        "d": "Tones-ah compare panradhu help aagalaam, aana andha moonu versions-la edhukkum policy-la enna irukku, parents yen upset-nu theriyaadhu. So moonum content-ah guess pannum. Gap fill aagaadhu, padikka vendiyadhu mattum moonu madangu aagum.",
+        "e": "Prompt-la already one-page limit irukku, idhu adhukku against. Adhoda policy illaama Claude answers-ah guess pannanum."
+      },
+      "takeaway": "Periya improvement unakku mattum theriyura vishayathula irundhu varum: source facts, appuram request-ku pinnadi irukkura situation."
+    },
+    "q-1.1-06": {
+      "sourceHash": "10f285451148",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu Claude guess panna mudiyaadha context, constraints. Idhu illana, manager use panna mudiyaadha pudhu systems illa periya teams-ah suggest pannalaam.",
+        "b": "Prompt-la role already irukku. Innum periya role kuduthaalum, errors yen varudhu, limits enna-nu Claude-ku theriyaadhu.",
+        "c": "Yaaru padippaanga-nu solradhu wording-ku help aagum. Aana errors mostly wrong labels-nu, software budget illa-nu Claude-ku innum theriyaadhu. Team use panna mudiyaadha pudhu systems-ah adhu innum suggest pannalaam.",
+        "d": "Format already clear-ah irukku. Table pathi innum details kuduthaalum unmaiyaana gap fill aagaadhu: errors yen varudhu, team-aala enna panna mudiyaadhu."
+      },
+      "takeaway": "Role, task, format set aana appuram, miss aaguradhu mostly un context, constraints dhaan. Innum periya role illa innum format detail illa."
+    },
+    "q-1.1-07": {
+      "sourceHash": "eec9d9c31653",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Request already Claude-kitta irundhuchu. Yaaroda questions varum-nu dhaan adhukku theriyala. Andha point of view, avangalukku edhu mukkiyam-nu sonnadhaala, Claude general concerns-ku badhila cost, risk mela focus pannum.",
+        "b": "Adhe general angle-la irundhu innum questions ketta, mostly innum general questions dhaan varum. Gap point of view-la irukku, number-la illa.",
+        "c": "Suggested answers rehearsal-ku help aagum, aana Claude endha questions yosikkudhu-nradhu maaraadhu. Finance director angle illaama, table-layum adhe general questions dhaan irukkum.",
+        "d": "Vera committee minutes-la vera aalungaloda concerns irukkum, indha finance director-odadhu illa. Manager-ku thevaiyaana point of view varaadhu, noise mattum adhigam aagum."
+      },
+      "takeaway": "Unakku oru particular angle venum-na, Claude-ku andha role illa point of view kudu, enna paakkanum-nu sollu."
+    },
+    "q-1.1-08": {
+      "sourceHash": "98982c12f8f8",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Style-ah vaarthaila solradhu kashtam-na, describe panradha vida kaatradhu better. Konjam nalla examples kuduthaa, copy panna vendiya rhythm, word choice Claude-ku kedaikkum. Andha note-aala pazhaya facts ulla varaadhu.",
+        "b": "Prompt-la tone already describe pannitaanga, appovum style kedaikkala. Innum adjectives add pannaalum, museum adhula enna solla varudhu-nu Claude guess dhaan pannanum.",
+        "c": "Claude innum andha style-ah paakkave illa. So oru guess-ku badhila anju guesses varum, padikka vendiyadhum adhigam aagum.",
+        "d": "Prompt-la readers yaaru-nu already irukku, drafts avangalukku set aagudhu. Miss aanadhu museum-oda sondha style, adhu survey-la theriyaadhu."
+      },
+      "takeaway": "Style-ah describe panradha vida kaatradhu easy-na, Claude-ku rendu illa moonu nalla examples kudu, adhula irundhu enna copy pannanum-nu sollu."
+    },
+    "q-1.2-01": {
+      "sourceHash": "3dd8648adf58",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu naalu vera vera vidhamaana velai. Stages-ah panni, ovvonnukkum appuram check panna, ovvoru part-kum proper attention kedaikkum.",
+        "b": "Thorough-ah pannu-nu kettaalum problem maaraadhu: ore request-la niraiya different tasks adaichu vechirukkaanga.",
+        "c": "Numbers potta Claude ella part-aiyum cover panna help aagum, aana idhu innum ore reply-la naalu velai. Comparison adhu mela build aaguradhukku munnadi research-ah check panna chance illa.",
+        "d": "Research, comparison-ah skip panna, recommendation-ku pinnadi solid-ah edhuvum irukkaadhu."
+      },
+      "takeaway": "Ore request-la pala vidhamaana velai mix aana, adhai stages-ah split panni ovvonnaiyum check pannu."
+    },
+    "q-1.2-02": {
+      "sourceHash": "85aa82587788",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Shared Project-la open panra ovvoru chat-layum ellaarukkum adhe files, adhe standing instructions irukkum. So yaarum adhai thirumba kudukka thevai illa, ovvoru part-um adhe material-la irundhu aarambikkum.",
+        "b": "Correct. Outline mela modhallaye agree panna parts ellaam consistent-ah irukkum. Ovvoru part-ah check panna modhal mistakes spread aagaadhu.",
+        "c": "Tempting, aana oru periya request-la ovvoru part-kum attention kuraiyum, naduvula checkpoint irukkaadhu. Consistency shared sources, outline-la irundhu varum.",
+        "d": "Idhu ore sitting-ku velai seiyalaam. Aana pala weeks, moonu per-na idhu slow, thappum easy-ah nadakkum: oru file miss aanaalum illa pazhasa irundhaalum parts vera vera pakkam poidum. Shared Project-la ellaarukkum ore set material irukkum.",
+        "e": "Policies illana Claude adhai guess pannanum. Appo content, tone rendum parts naduvula maaripora chance adhigam."
+      },
+      "takeaway": "Pala parts irukkura velai, pala sittings-la illa pala per serndhu nadandha, shared material-ah Project-la pottu, parts-ah check panra stages-la build pannu."
+    },
+    "q-1.2-03": {
+      "sourceHash": "2eade4a5dd53",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Outline-na kammiyaana effort-la oru checkpoint. Mudinja article-ah thirumba ezhudhuradha vida, angaye direction-ah fix panradhu romba easy.",
+        "b": "Ippadi panna ezhudhi mudicha appuram dhaan problems theriyum. Direction maatha adhu dhaan romba costly-aana time.",
+        "c": "Rendu versions-layum adhe thappaana direction irukkalaam. Plan-ah lead shape panra checkpoint innum illa.",
+        "d": "Lead manasula enna irukku-nu avanga sollalena Claude-ku theriyaadhu. Thappaana direction-ah pudikkuradhu, outline stage-la lead avangale panra check dhaan."
+      },
+      "takeaway": "Checkpoint-ah seekirame vei: full piece ezhudhuradhukku munnadi plan illa outline-ah approve pannu."
+    },
+    "q-1.2-04": {
+      "sourceHash": "e24e775ca6fc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Per vekkuradhu brainstorming task: modhalla niraiya vidhamaana options generate pannu, appuram thani step-la adhai filter pannu.",
+        "b": "Idhu innum ore answer dhaan kekkudhu, so compare panna edhuvum illa. Brainstorming-la modhalla quantity, appuram choice-na better.",
+        "c": "Idhu creative task-ah research task maadhiri treat pannudhu. Adhoda popular competitor per-ah copy panna, thaniyaa theriyanum-ngura point-e poidum.",
+        "d": "Reason sonnadhaala mattum per better aagaadhu. Ore option irundha team select panna innum edhuvum illa."
+      },
+      "takeaway": "Task-ku yetha maadhiri approach-ah maathu: brainstorming-na modhalla niraiya vidhamaana options kelu, appuram filter pannu."
+    },
+    "q-1.2-05": {
+      "sourceHash": "ee526549bc66",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Release evlo nalla irukkum-nradhu adhula irukkura quotes-ah poruthadhu. Extraction-ku appuram checkpoint irundha, misquote fact maadhiri release-la pogaama nikkum.",
+        "b": "Correct. Quotes edukkavum, release ezhudhavum prompt-la vera vera vishayam venum. Ovvoru stage-kum yetha prompt ezhudhina rendu output-um better-ah varum.",
+        "c": "Tempting, aana idhu checkpoint-ah eduthudum. Misquote yaarum paakkaamaye release-kum posts-kum poidum.",
+        "d": "Adhukkulla misquote polished text-la marainjidum, posts-layum already irukkalaam. Ezhudhuradhukku munnadi quotes-ah check panradhu easy, safe-um kooda.",
+        "e": "Indha stages vera vera vidhamaana velai. Onnukkaaga ezhudhina prompt innonnukku thevaiyaanadha kudukkaadhu."
+      },
+      "takeaway": "Multi-step velaila, oru step-la irundhu adutha step-ku pora edathula result-ah check pannu, ovvoru step prompt-aiyum andha velaikku yetha maadhiri ezhudhu."
+    },
+    "q-1.2-06": {
+      "sourceHash": "e00a7b7b835c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu chinna, single task, thevaiyaana material ellaam kaila irukku. Oru nalla prompt podhum. Extra stages velaiya kootum, quality-ah illa.",
+        "b": "Thirumba thirumba vara velaikku illa pala sessions irukkura velaikku Project worth. Already paste panna notes-la irundhu oru short note-ku-na, set-up dhaan adhigam aagum, result better aagaadhu.",
+        "c": "Task ore request-ku romba perusa illa romba mix-ah irundha dhaan stages help aagum. Idhu appadi illa, so extra rounds manager-ah slow dhaan pannum.",
+        "d": "Periya illa clear-ah illaadha tasks-ku modhalla planning useful. Inga task, material rendum clear, so use illaama oru round adhigam aagum."
+      },
+      "takeaway": "Velai ore request-ku romba perusa illa romba mix-ah irundha dhaan stages-ah split pannu, ella task-kum illa."
+    },
+    "q-1.3-01": {
+      "sourceHash": "36cd7f26d9bc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. List edhukku-ngura context miss aachu, adhu dhaan gap. Adhai direct-ah solradhu cause-ah fix pannum, list-la meedhi appadiye irukkalaam.",
+        "b": "Cause-ah purinjukkuradhu nalla pazhakkam, aana inga adhu already clear: owners-o dates-o prompt kekkave illa. Yen-nu ketta oru round adhigam aagum, list-ku enna venum-nu sonna fix aagum.",
+        "c": "Idhu oru list-ku thevaiyaanadha ella chat-kum rule maadhiri aakkudhu. Unmaiyaana gap indha list pathina context, adhu indha request-laye irukkanum.",
+        "d": "Model engayum stuck aagala, list edhukku-nu adhukku yaarum sollala. Fix request-la irukku, model-la illa."
+      },
+      "takeaway": "Request maaralena result-um perusa maaraadhu: gap-ah fix pannu, summa regenerate pannaadha."
+    },
+    "q-1.3-02": {
+      "sourceHash": "4b2626f3cdae",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Goal, audience illaadhadhaala, leadership ketta vishayathula focus pannaama Claude ellaathaiyum samamaa summarize pannuchu.",
+        "b": "Correct. Indha requirement coordinator-ku mattum dhaan theriyum. Sollalena, results-ah split panna Claude-ku reason illa.",
+        "c": "Quotes summary-ah innum convincing-ah aakkalaam, aana focus-ah maathaadhu. Goal, department split illana, shifts pathi kammiyaa irukkura adhe mixed summary-la irundhu dhaan quotes varum.",
+        "d": "Project ongoing velaikku help aagum, aana leadership-ku enna venum-nu Claude-ku sollaadhu. Gaps request-laye irundhuchu.",
+        "e": "Role tone-ah konjam maathalaam, aana shifts mela focus-aiyo department split-aiyo adhaala kudukka mudiyaadhu."
+      },
+      "takeaway": "Output vera question-ku answer maadhiri irundha, prompt-la goal illa requirement edhaavadhu miss aagirukka-nu paaru."
+    },
+    "q-1.3-03": {
+      "sourceHash": "a55ab494cddc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idhu missing constraint. Edha vechukkanum-nu sollaama \"shorter\"-na, edha edukkalaam-nu Claude decide pannum.",
+        "b": "Length fix illa. \"keep both quotes\"-nu oru chinna line podhum. Andha line illaama neelamaana prompt ezhudhinaalum fix aagaadhu.",
+        "c": "Idhu romba vague, idha vechu enna seiyanum-nu theriyaadhu. Endha parts-ah thoda koodaadhu-nu Claude-ku innum theriyaadhu.",
+        "d": "Chat history-aala idhu nadandhuchu-nu kaattura clue edhuvum illa. Adhe request-oda pudhu chat open pannaalum adhe gap irukkum."
+      },
+      "takeaway": "Maatha koodaadha onna Claude eduthaalo illa maathinaalo, edhu appadiye irukkanum-nu request-la mostly sollirukka maattaanga."
+    },
+    "q-1.3-04": {
+      "sourceHash": "ba50c15c7a65",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Chat innum aarambathula ketta jokes mela-ye build aagudhu, so clean restart adhai eduthudum. Agree panna outline-ah pudhu prompt-la potta nalla velai appadiye irukkum.",
+        "b": "Idhai already pala thadava try pannitaanga. Aaramba request innum conversation-la irukku, so thirumba thirumba varum.",
+        "c": "Regenerate pannaalum aaramba request chat-la irundhu pogaadhu. Luck-la oru version nalla vandhaalum, appuram vara drafts-ku problem appadiye irukkum.",
+        "d": "Tempting, yen-na andha message-ah edit panna jokes request nijamaave poidum. Aana chat anga irundhu continue aagum, so appuram agree panna outline ini chat-oda part illa (claude.ai version-ah poruthu, adhu poiyum irukkalaam). Fresh prompt-na outline-ah vechukittu pazhaya tone-ah vittudalaam."
+      },
+      "takeaway": "Chat aaramba mistake mela-ye build aagudhu-na, vechukka vendiyadha carry panra prompt-oda restart pannu. Chat correct track-la irundha iterate pannu."
+    },
+    "q-1.3-05": {
+      "sourceHash": "af879ce1f6c1",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude-kitta facts illa, so guess vechu gap-ah fill pannuchu. Facts kuduthaa cause-e poidum.",
+        "b": "Correct. Idhu missing constraint. Sollaadha brand rules-ah Claude-aala follow panna mudiyaadhu.",
+        "c": "Tempting, aana rules enna, unmaiyaana discount enna-nu Claude-ku theriyaadhu. Sollave illaadha vishayatha self-check-aala pudikka mudiyaadhu.",
+        "d": "Prompt-la illana, indha sale-oda discount-o banned hashtags-o endha model-kum theriyaadhu.",
+        "e": "Idhu checking-ah easy aakkum, aana causes-ah fix pannaadhu. Unmaiyaana discount, banned hashtags Claude-ku innum theriyaadhu. So table-la adhe mistakes varum, innum clear-ah theriyum, avlo dhaan."
+      },
+      "takeaway": "Invented details, break aana rules-na mostly context, constraints miss aagirukku-nu artham, model weak-nu illa."
+    },
+    "q-1.3-06": {
+      "sourceHash": "ede8a5820bc9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu rounds specific feedback kuduthum help aagala, yen-na indha task ore request-ku romba perusu. Adhai split panradhu dhaan fix, innum chinna chinna changes illa.",
+        "b": "Tempting, yen-na specific feedback mostly velai seiyum. Aana avanga already rendu thadava kuduthum use aagala. So problem wording-la illa: task ore reply-ku romba perusu.",
+        "c": "Project instructions-aiyum files-aiyum ready-ah vechukkum, aana feedback already chat-laye irundhuchu. Problem enna-na full three-day course-ah ore reply-la adaikkuraanga, Project adhai maathaadhu.",
+        "d": "Ore request-ku romba perusaana task-ah role fix pannaadhu. Course innum ore reply-la dhaan adaichirukkum."
+      },
+      "takeaway": "Thirumba thirumba chinna changes pannaalum help aagala-na, approach-ah maathu. Pala nerathula adhu task-ah split panradhu dhaan."
+    }
+  }
+}

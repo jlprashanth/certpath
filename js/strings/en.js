@@ -32,6 +32,16 @@ export default {
   storageWasCorrupt: 'Your saved progress couldn’t be read, so CertPath started fresh. A copy of the damaged data was kept on this device.',
   storageFromNewerVersion: 'Your saved progress was made by a newer version of CertPath. Update the app to keep using it. CertPath started fresh for now and kept a copy.',
 
+  // Lesson language
+  languageTitle: 'Lesson language',
+  languageHint: 'For lessons and answer explanations. Tenglish is Telugu and Tanglish is Tamil, written in English letters. Questions stay in English.',
+  langEn: 'English',
+  langTe: 'Tenglish',
+  langTa: 'Tanglish',
+  translationMissingLesson: 'This lesson isn’t in {language} yet, so it’s shown in English.',
+  translationMissingWhy: 'These explanations aren’t in {language} yet, so they’re shown in English.',
+  translationDraft: 'Draft {language} translation — not yet checked.',
+
   // Home
   homeTitle: 'Your courses',
   homeIntro: 'Short lessons, practice questions with clear explanations, and hands-on missions. Works offline.',

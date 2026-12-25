@@ -11,6 +11,8 @@ import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { oddOneOut, reasonGap, openerCues, OPENER_MIN_OPTIONS, OPENER_GAP_POINTS, REASON_GAP_POINTS } from './answer-cues.mjs';
 import { itemCodeProblems, questionTagProblems, taskCoverage, MIN_QUESTIONS_PER_TASK } from './content-rules.mjs';
+import { translationProblems } from './translation-rules.mjs';
+import { LANGUAGES } from '../js/translate.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -107,6 +109,7 @@ function requireFields(file, where, obj, spec) {
 const coursesPath = join(ROOT, 'content', 'courses.json');
 const coursesDoc = readJson(coursesPath);
 const coverageTables = [];
+const translationRows = []; // coverage per translated file
 
 if (coursesDoc) {
   const file = rel(coursesPath);
@@ -253,6 +256,8 @@ function checkCourse(entry, coursePath) {
     }
   }
 
+  checkTranslations(file, course, courseDir, listed);
+
   for (const s of skills.values()) {
     if (s.lessons === 0) warn(file, `skill ${s.id} "${s.title}" has no lesson`);
   }
@@ -267,6 +272,59 @@ function checkCourse(entry, coursePath) {
     }
   }
   coverageTables.push({ course, skills, lengthStats, taskRows, taskStatements });
+}
+
+// ---------- Translations (content/<course>/<lang>/dN.json) ----------
+function checkTranslations(file, course, courseDir, domainFiles) {
+  const translations = course.translations ?? {};
+  if (!isObj(translations)) return err(file, '"translations" must be an object: { "<lang>": ["d1.json", …] }');
+  const langs = LANGUAGES.map((l) => l.code).filter((c) => c !== 'en');
+  for (const lang of Object.keys(translations)) {
+    if (!langs.includes(lang)) err(file, `translations: unknown language "${lang}" (known: ${langs.join(', ')})`);
+  }
+  for (const lang of langs) {
+    const names = translations[lang] ?? [];
+    if (!Array.isArray(names)) {
+      err(file, `translations.${lang} must be an array of file names`);
+      continue;
+    }
+    const dir = join(courseDir, lang);
+    for (const f of existsSync(dir) ? readdirSync(dir) : []) {
+      if (f.endsWith('.json') && !names.includes(f)) warn(rel(join(dir, f)), `not listed in course.json translations.${lang}, so the app will never load it`);
+    }
+    for (const name of names) {
+      if (!domainFiles.has(name)) {
+        err(file, `translations.${lang} lists "${name}", which is not in domainFiles`);
+        continue;
+      }
+      const path = join(dir, name);
+      const doc = readJson(path);
+      const english = existsSync(join(courseDir, name)) ? readJson(join(courseDir, name)) : null;
+      if (!doc || !english) continue;
+      const tf = rel(path);
+      if (!requireFields(tf, 'file', doc, { lang: 'string', domainId: 'string', lessons: 'object', questions: 'object' })) continue;
+      if (doc.lang !== lang) err(tf, `lang is "${doc.lang}" but the file is in the "${lang}" folder`);
+      if (doc.domainId !== english.domainId) err(tf, `domainId is "${doc.domainId}" but the English file has "${english.domainId}"`);
+      const row = { code: course.code, lang, name, drafts: 0 };
+      for (const [kind, key] of [['lesson', 'lessons'], ['question', 'questions']]) {
+        const items = new Map((Array.isArray(english[key]) ? english[key] : []).map((it) => [it?.id, it]));
+        for (const [id, x] of Object.entries(doc[key])) {
+          if (!items.has(id)) {
+            err(tf, `${key}: "${id}" does not exist in the English file`);
+            continue;
+          }
+          const p = translationProblems(kind, items.get(id), x);
+          for (const e of p.errors) err(tf, `${id}: ${e}`);
+          for (const w of p.warnings) warn(tf, `${id}: ${w}`);
+          if (x?.reviewed === false) row.drafts++;
+        }
+        const missing = [...items.keys()].filter((id) => !(id in doc[key]));
+        if (missing.length) warn(tf, `not translated yet: ${missing.join(', ')}`);
+        row[key] = `${items.size - missing.length} of ${items.size}`;
+      }
+      translationRows.push(row);
+    }
+  }
 }
 
 // Lesson format: inShort + 2–3 examples with title, body and why (errors since M5).
@@ -491,6 +549,11 @@ for (const { course, lengthStats } of coverageTables) {
       warn(s.file, `options starting with "${w.word}" are right ${w.correct} of ${w.count} times (${pct(w.correctPct)}) against ${pct(op.overallPct)} overall; vary how right and wrong options start`);
     }
   }
+}
+
+if (translationRows.length) {
+  console.log('\nTranslations');
+  for (const r of translationRows) console.log(`  ${r.code} ${r.lang}/${r.name}: ${r.lessons} lessons, ${r.questions} questions, ${r.drafts} still draft`);
 }
 
 if (warnings.length) {

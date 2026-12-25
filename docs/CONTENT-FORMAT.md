@@ -11,6 +11,8 @@ content/
   ccao-f/
     course.json           ← exam facts, domains, skills, list of domain files
     d1.json … d6.json     ← lessons, questions and missions for one domain
+    te/d1.json …          ← Tenglish text for that domain (optional)
+    ta/d1.json …          ← Tanglish text for that domain (optional)
 ```
 
 Run `node scripts/check-content.mjs` after every change. It fails on the
@@ -340,3 +342,49 @@ in `tests/answer-cues.test.mjs`). A "reason clause" is any match of
   40 points (e.g. "Check…" options that are nearly always right).
 
 It also prints a coverage table (lessons / questions / missions per skill).
+
+---
+
+## Translations: `content/<course>/<lang>/dN.json`
+
+Lessons and answer explanations can also be shown in Tenglish (`te`, romanized
+Telugu) or Tanglish (`ta`, romanized Tamil). How to write them is in
+[LANGUAGE-STYLE.md](LANGUAGE-STYLE.md). List the files in `course.json`:
+
+```json
+"translations": { "te": ["d1.json"], "ta": ["d1.json"] }
+```
+
+A translation file has the same name as the English file and holds text only,
+keyed by item id and option id:
+
+```json
+{
+  "lang": "te",
+  "domainId": "d1",
+  "lessons": {
+    "l-1.1-01": {
+      "sourceHash": "…", "reviewed": false, "title": "…",
+      "sections": { "inShort": "…", "plainWords": "…", "examples": [{ "title": "…", "body": "…", "why": "…" }], "ruleOfThumb": "…", "commonTrap": "…" }
+    }
+  },
+  "questions": {
+    "q-1.1-01": { "sourceHash": "…", "reviewed": false, "whys": { "a": "…", "b": "…" }, "takeaway": "…" }
+  }
+}
+```
+
+- Stems, options and right answers are never translated: the app always takes
+  them from the English file. Missions are not translated yet.
+- An item that is missing or incomplete is shown in English, with a short note.
+- `reviewed: false` shows a "draft translation" note. Set it to `true` once a
+  speaker has checked the item.
+- `sourceHash` records which English text the translation was made from.
+  `node scripts/stamp-translations.mjs` fills it in for new items. When the
+  English changes, the check warns; update the translation, then re-stamp it
+  with `node scripts/stamp-translations.mjs <id>`.
+
+The check **fails** on unknown languages, files, items or options; missing
+parts; Telugu or Tamil script; a different number of list items; and code that
+differs from the English. It **warns** on items not translated yet, changed
+English, and numbers that got lost.

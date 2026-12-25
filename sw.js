@@ -3,7 +3,7 @@
 // RELEASE: bump APP_VERSION for every deploy. The cache name comes from it,
 // so a new version installs a fresh cache, users see "New version available",
 // and old caches are deleted once they update.
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.2.0';
 const CACHE = `certpath-${APP_VERSION}`;
 
 // The app shell. `node scripts/check-content.mjs` fails if a file in js/,
@@ -22,11 +22,13 @@ const SHELL = [
   './js/richtext.js',
   './js/store.js',
   './js/sw-client.js',
+  './js/translate.js',
   './js/strings/en.js',
   './js/views/about.js',
   './js/views/common.js',
   './js/views/course.js',
   './js/views/home.js',
+  './js/views/language.js',
   './js/views/missions.js',
   './js/views/mock.js',
   './js/views/progress.js',
@@ -68,7 +70,8 @@ async function precacheContent(cache) {
     }
     await cache.put(courseUrl, r.clone());
     const course = await r.json();
-    await cache.addAll(course.domainFiles.map((f) => fresh(`./${c.path}${f}`)));
+    const translated = Object.entries(course.translations ?? {}).flatMap(([lang, names]) => names.map((f) => `${lang}/${f}`));
+    await cache.addAll([...course.domainFiles, ...translated].map((f) => fresh(`./${c.path}${f}`)));
   }
 }
 

@@ -199,6 +199,27 @@ export function setDeviceFlag(name) {
   } catch { /* best effort: the tip may show again next time */ }
 }
 
+// Small settings for this device (e.g. the lesson language), kept apart from
+// progress like the flags above.
+const PREF_PREFIX = 'certpath.pref.';
+const prefs = new Map(); // so a choice still works when storage is blocked
+
+export function getDevicePref(name) {
+  if (prefs.has(name)) return prefs.get(name);
+  try {
+    return localStorage.getItem(PREF_PREFIX + name);
+  } catch {
+    return null;
+  }
+}
+
+export function setDevicePref(name, value) {
+  prefs.set(name, value);
+  try {
+    localStorage.setItem(PREF_PREFIX + name, value);
+  } catch { /* best effort: lasts until the app is closed */ }
+}
+
 export function approxSizeKb() {
   return Math.max(1, Math.round(JSON.stringify(state).length / 1024));
 }

@@ -4,7 +4,9 @@ An unofficial, offline-capable study app for Claude certification exams.
 Short lessons, scenario questions that explain **every** option, a review
 list that brings mistakes back on later days, a progress report by domain,
 hands-on missions to try in claude.ai, and a timed, exam-length **mock exam**
-scored by domain like the real score report.
+scored by domain like the real score report. Lessons and answer explanations
+can also be read in Tenglish (romanized Telugu) or Tanglish (romanized Tamil)
+where a translation exists; questions stay in English.
 
 It's a Progressive Web App (PWA): open it in Safari on an iPhone, tap
 **Share → Add to Home Screen**, and it runs full-screen and works offline.
@@ -36,6 +38,7 @@ css/app.css             all styles (light + dark)
 js/
   app.js                router, app chrome, startup
   data.js               loads and indexes course content
+  translate.js          lesson languages: puts translations over the English
   learning.js           review schedule, stats, "what's next"
   mock.js               mock exam: weighted draw, scoring, clock
   store.js              localStorage, migrations, export/import
@@ -49,6 +52,7 @@ content/
   courses.json          course list
   ccao-f/course.json    exam facts, domains, skills
   ccao-f/d1.json … d6   lessons, questions, missions per domain
+  ccao-f/te/, ccao-f/ta/ Tenglish and Tanglish text for a domain file
   ccar-f/course.json    exam facts, scenarios, task statements, skills
   ccar-f/d1.json … d5   lessons, questions, missions per domain
 icons/                  original app icons (regenerate: npm run icons)
@@ -56,6 +60,8 @@ scripts/
   check-content.mjs     content validator + coverage table
   content-rules.mjs     code-fence, scenario and task-statement rules
   answer-cues.mjs       answer-giveaway checks
+  translation-rules.mjs translation checks
+  stamp-translations.mjs marks which English text a translation was made from
   serve.mjs             local server that mimics GitHub Pages' /certpath/
   make-icons.mjs        renders icons/*.png from the SVG design
 tests/
@@ -63,8 +69,10 @@ tests/
   answer-cues.test.mjs  unit tests for the answer-giveaway checks
   richtext.test.mjs     unit tests for the code/paragraph parser
   content-rules.test.mjs unit tests for fence, scenario and coverage rules
+  translation.test.mjs  unit tests for lesson languages
   smoke.mjs             browser smoke test with iPhone emulation
 docs/CONTENT-FORMAT.md  JSON format reference
+docs/LANGUAGE-STYLE.md  how to write Tenglish and Tanglish
 ```
 
 ## Run locally

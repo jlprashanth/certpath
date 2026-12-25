@@ -4,6 +4,7 @@ import { loadCourses, loadCourse } from '../data.js';
 import { courseProgress, getDeviceFlag, setDeviceFlag } from '../store.js';
 import { courseStats } from '../learning.js';
 import { messageView } from './common.js';
+import { languagePicker } from './language.js';
 
 const SAFARI_TIP_FLAG = 'safariTipDismissed';
 
@@ -68,6 +69,7 @@ export default async function home() {
       h('p', { class: 'lead' }, t('homeIntro')),
       safariTip(),
       h('ul', { class: 'card-list', role: 'list' }, cards),
+      languagePicker(),
       h('p', { class: 'muted small center' }, h('a', { href: '#/about' }, t('unofficialShort')))),
   };
 }

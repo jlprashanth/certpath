@@ -1,8 +1,11 @@
 // Loads course content from /content. All paths are relative, so the app
 // works at any base path (e.g. https://<user>.github.io/<repo>/).
 
+import { emptyTranslation, mergeTranslation } from './translate.js';
+
 let coursesPromise = null;
 const courseCache = new Map();
+const translationCache = new Map(); // "<courseId>/<lang>" -> promise
 
 async function getJson(url) {
   const res = await fetch(url);
@@ -31,6 +34,26 @@ export function loadCourse(courseId) {
     courseCache.set(courseId, p);
   }
   return courseCache.get(courseId);
+}
+
+/**
+ * A course's texts in another language, from the files course.json lists under
+ * "translations". Never fails: whatever is missing is shown in English.
+ */
+export function loadTranslation(course, lang) {
+  const names = course.translations?.[lang] ?? [];
+  if (names.length === 0) return Promise.resolve(emptyTranslation(lang));
+  const key = `${course.id}/${lang}`;
+  if (!translationCache.has(key)) {
+    translationCache.set(key, Promise.all(names.map((f) => getJson(`${course.entry.path}${lang}/${f}`)))
+      .then((files) => mergeTranslation(lang, files))
+      .catch((e) => {
+        console.warn(e);
+        translationCache.delete(key); // try again next time
+        return emptyTranslation(lang);
+      }));
+  }
+  return translationCache.get(key);
 }
 
 async function buildCourse(courseId) {

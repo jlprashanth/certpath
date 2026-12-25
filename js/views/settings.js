@@ -1,6 +1,7 @@
 // Settings: export (code + file), import (paste code), reset.
 import { h, toast } from '../dom.js';
 import { t } from '../i18n.js';
+import { languagePicker } from './language.js';
 import { exportCode, exportJson, parseImport, replaceState, reset, approxSizeKb, StoreError } from '../store.js';
 
 /** Inline "are you sure?" row instead of window.confirm (more reliable in iOS home-screen apps). */
@@ -78,6 +79,7 @@ export default async function settingsView({ rerender }) {
     heading,
     node: h('section', { class: 'stack' },
       heading,
+      languagePicker(),
       h('section', { class: 'card stack-sm', 'aria-labelledby': 'backup-h' },
         h('h2', { id: 'backup-h' }, t('backupTitle')),
         h('p', { class: 'muted' }, t('backupIntro')),

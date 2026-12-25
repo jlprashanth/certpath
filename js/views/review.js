@@ -5,12 +5,15 @@ import { courseProgress, updateCourse } from '../store.js';
 import { recordAnswer, answersLeftToClear, reviewQueue } from '../learning.js';
 import { withCourse, coursePath, scenarioName } from './common.js';
 import { questionView } from './question.js';
+import { localizeQuestion } from '../translate.js';
+import { currentTranslation } from './language.js';
 
 const MAX_PER_SESSION = 10;
 
 export default async function reviewView({ params }) {
   const { course, error } = await withCourse(params.courseId);
   if (error) return error;
+  const tr = await currentTranslation(course);
 
   const container = h('div', { class: 'flow' });
   const view = { title: t('reviewTitle'), back: coursePath(course), focusMode: true, heading: null, node: container };
@@ -52,6 +55,11 @@ export default async function reviewView({ params }) {
     };
   }
 
+  function questionProps(q) {
+    const loc = localizeQuestion(q, tr);
+    return { question: loc.item, explained: loc };
+  }
+
   function run(qids) {
     const results = [];
     const outcomes = [];
@@ -59,7 +67,7 @@ export default async function reviewView({ params }) {
       if (i >= qids.length) return show(doneStep(results, outcomes));
       const q = course.questionsById.get(qids[i]);
       show(questionView({
-        question: q,
+        ...questionProps(q),
         eyebrow: t('reviewEyebrow', { n: i + 1, total: qids.length }),
         scenario: scenarioName(course, q),
         onSubmit: (isCorrect) => {

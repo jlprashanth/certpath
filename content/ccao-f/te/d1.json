@@ -1,0 +1,318 @@
+{
+  "lang": "te",
+  "domainId": "d1",
+  "lessons": {
+    "l-1.1-01": {
+      "sourceHash": "b733dd3bfc77",
+      "reviewed": false,
+      "title": "Claude ni kotha colleague laaga brief cheyyi",
+      "sections": {
+        "inShort": "Claude ante first day office ki vachina brilliant helper laantidi: pani super ga chestundi, kaani nuvvu cheppindi maatrame daaniki telusu. So adi evari kosam, neeku em kaavali, em use cheyyali anedi daaniki cheppu.",
+        "plainWords": "Claude pani baagane chestundi. Kaani nee job enti, nee organization enti, adi evaru chaduvutaru anedi nuvvu cheppakapothe daaniki teliyadu. Nuvvu vadilesina prathi vishayam adi guess cheyyalsi vastundi. Guess chesthe answer generic ga vastundi: choodadaniki neat ga untundi, kaani neeku correct ga set avvadu.\n\nSo request pampe mundu, manchi answer ki kaavalsina ee vishayalu unnaya ani okasari check cheyyi:\n• Goal: result denikosam, tarvatha em jaragali.\n• Audience: evaru chaduvutaru, vaallaki already em telusu.\n• Task: exact ga em cheyyali.\n• Source material: ye files leda facts use cheyyali, vaatiki maatrame stick avvala.\n• Constraints: length, tone, deadline, inka em avoid cheyyali.\n• Output format: email aa, table aa, bullet points aa, one-page letter aa.\n• Examples: style ni maatallo cheppadam kanna choopinchadam easy ayithe, neeku nachina paatha pieces okati nunchi moodu varaku ivvu. Em copy cheyyalo kooda cheppu: style ni, facts ni kaadu.\n• Role or perspective: evari angle nunchi choodali anedi answer ni maarusthe, adi cheppu. Example: \"review this as our compliance lead would.\"\n\nPrathi sari ivanni avasaram undavu. Oka kotha colleague ki em teliyali ani ninnu nuvve adugu. Aa answers first message lone unte, nee time manchi draft ni inka better cheyyadaniki velthundi, nuvvu em cheppalanukunnavo explain cheyyadaniki kaadu.",
+        "examples": [
+          {
+            "title": "HR: kothaga join ayye vaallaki welcome email",
+            "body": "Before: \"Write a welcome email for new hires.\"\n\nAfter: \"I'm an HR advisor at a 60-person design agency. Write a welcome email to the three people who start next Monday. The goal is that they arrive on time, relaxed and ready. Use only the details in the attached first-day sheet. Keep it warm and plain, under 200 words, and end with a short 'What to bring' list.\"",
+            "why": "Kotha version lo, oka kotha colleague adige prashnalanni already cover ayyayi: idi evari kosam, enduku, ye facts use cheyyali, ye shape lo undali. Ippudu Claude veetilo edi guess cheyyakkarledu."
+          },
+          {
+            "title": "QA: developers ki nijanga panikochche bug report",
+            "body": "Before: \"Write a bug report for the checkout problem.\"\n\nAfter: \"Write a bug report for our developers, who know the app well but didn't see this happen. Use only my steps and the error message below, and don't guess at the cause. Use our team's bug-report format: title, steps to reproduce, expected result, actual result, browser. My steps: added two items to the cart, entered code SPRING10, pressed Pay, on Chrome. Error shown: 'Payment could not be processed.'\"",
+            "why": "Evaru chaduvutaro, team format ento cheppadam valla, useful report ela untundo Claude ki telustundi. Tester steps ki, error message ki maatrame stick avvamani cheppadam valla, Claude cause ni guess chesi developers ni wrong direction lo pampadu."
+          },
+          {
+            "title": "Operations: oka procedure meeda second opinion",
+            "body": "Before: \"Check this new returns procedure.\"\n\nAfter: \"Review this returns procedure as our warehouse shift supervisor would: someone who has to run it at 6 a.m. with two staff. List any step that would be hard to follow on a busy shift, and suggest simpler wording for each.\"",
+            "why": "\"Check this\" ante mostly grammar fixes maatrame vastayi. Role ivvadam valla evari kallatho choodalo Claude ki telustundi, so aa procedure ni nijanga follow ayye vaallaki important ayina problems ni adi vethukutundi."
+          }
+        ],
+        "ruleOfThumb": "Pani start chese mundu kotha colleague ninnu edaina adagalsi vasthe, daani answer ni prompt lone pettu.",
+        "commonTrap": "Prompt ni penchadam leda \"be accurate\" ani add cheyyadam progress laaga anipistundi, kaani Claude ki kothaga em ivvatledu. Role nijamaina point of view testhe help avutundi, reviewer angle laaga. Kaani Claude ni \"world-class expert\" ani pilichinantha maatrana daaniki teliyani facts raavu. Result ni ekkuva maarchedi Claude guess cheyyaleni vishayale: nee audience, nee goal, nee facts, nee limits."
+      }
+    },
+    "l-1.2-01": {
+      "sourceHash": "7e19a7c95a5c",
+      "reviewed": false,
+      "title": "Pedda panulu: okkokka stage ga cheyyi",
+      "sections": {
+        "inShort": "Pedda pani ante full dinner vandadam laantidi: anni oke ginne lo veseyyavu kada. Okkokka dish cheyyi, next daaniki velle mundu taste choodu.",
+        "plainWords": "Konni panulu oke request ki chaala peddavi, leda chaala rakaala pani mix ayyi untayi. \"Research our options, compare them, write a recommendation and draft the email\" ante okesari naalugu rakaala pani adugutunnav. Prathi part ki attention taggutundi, modatlo jarigina mistake silent ga tarvatha vachche annitiloki vellipotundi.\n\nSo pani ni stages ga split cheyyi, next daaniki velle mundu prathi stage ni check cheyyi. Common order idi: modata plan leda outline, tarvatha okkokka part build cheyyadam, chivarlo polish. Prathi check daggara neeku direction maarche chance untundi. Appatiki full draft inka raayaledu kabatti, maarchadam easy.\n\nOkko rakam task ki okko rakam prompt kaavali:\n• Research: em kanukkovalo cheppu, prathi fact ekkadi nunchi vachindo adugu.\n• Analysis: data, criteria ivvu, answer ki ela vachindo steps choopinchamani adugu.\n• Drafting: audience, tone, length cheppu.\n• Brainstorming: chaala rakaala ideas adugu, tarvatha follow-up lo vaatini filter cheyyi.\n\nPani chaala sittings lo jarigithe leda chaala mandi involve ayithe, Project use cheyyi. Appudu nee files, standing instructions prathi sari akkade ready ga untayi.",
+        "examples": [
+          {
+            "title": "Project management: team offsite",
+            "body": "Before: \"Plan our team offsite, write the agenda and draft the invitation.\"\n\nAfter, stages ga:\n1. \"Here are our goals, team size and budget. Suggest three offsite formats with pros and cons.\" Checkpoint: okati select cheyyi.\n2. \"Using the second format, draft a one-day agenda.\" Checkpoint: timings fix cheyyi.\n3. \"Write a short invitation based on the agreed agenda.\"",
+            "why": "Modata format select cheyyadam valla, agenda, invitation rendu nuvvu teesukunna decision meeda build avutayi, Claude guess meeda kaadu. Invitation ki mundu timings fix chesthe, rendu match avutayi."
+          },
+          {
+            "title": "QA: kotha feature ki test plan",
+            "body": "Before: \"Write a test plan and all the test cases for our new 'save for later' feature.\"\n\nAfter, stages ga:\n1. \"Here is the user story for 'save for later' in the shopping cart. Outline the areas we should test, one line each.\" Checkpoint: Claude miss chesina area okati add cheyyi (login avvani shoppers), scope lo lenidi okati teesey.\n2. \"Write test cases, with steps and expected results, for the first area in the agreed outline.\" Checkpoint: vaatini user story tho compare chesi check cheyyi, tarvatha prathi area ki ide repeat cheyyi.\n3. \"From the approved test cases only, write a short regression checklist to run before each release.\"",
+            "why": "Test areas meeda modate agree avvadam valla, feature lo ye part miss avvadu, edi rendu saarlu test avvadu. Checklist ni chivarlo, approve ayina cases nunchi build chesthe, daanilo nuvvu already review chesina checks maatrame untayi."
+          },
+          {
+            "title": "Operations: deliveries enduku late avutunnayi",
+            "body": "Before: \"Look at this delivery data, tell us why we're late and write a note to the director.\"\n\nAfter, stages ga:\n1. \"Here is last quarter's delivery log. Find the main causes of late deliveries and show how you counted them.\" Checkpoint: rendu numbers ni log tho compare chesi choodu.\n2. \"Using only the checked findings, suggest three fixes with pros and cons.\" Checkpoint: rendu select cheyyi.\n3. \"Write a half-page note to the operations director recommending those two fixes.\"",
+            "why": "Edaina raayaka munde numbers check chesthe, counting mistake okati confident recommendation laaga maarakunda aaputundi. Prathi stage ki daaniki kaavalsina prompt kooda dorukutundi: analysis ki method, note ki reader."
+          }
+        ],
+        "ruleOfThumb": "Request lo \"and then\" okasari kanna ekkuva vasthe, adi mostly okati kaadu, chaala prompts. Prathi result ni check chesaake daani meeda build cheyyi.",
+        "commonTrap": "Pani ni split chesi, steps madhya result ni choodakapovadam. Prathi stage ni nijanga check chesthene stages help avutayi, lekapothe modati mistake chivari daaka velthundi. Deeniki opposite trap kooda undi: chinna, simple pani ni avasaram leni steps ga virigottadam."
+      }
+    },
+    "l-1.3-01": {
+      "sourceHash": "35bb4d7197e8",
+      "reviewed": false,
+      "title": "Answer miss ayithe: gap ekkada undo kanukko",
+      "sections": {
+        "inShort": "Weak answer ante GPS ninnu wrong street ki teesukellinattu: chaala saarlu tappu GPS di kaadu, nuvvu type chesina address di. Nee request lo em miss ayindo kanukkoni, adi fix cheyyi.",
+        "plainWords": "Weak answer vachindi ante mostly adi nee request gurinchi oka clue, Claude paadaipoyindi ani kaadu. So edaina maarche mundu, em miss ayindo kanukko. Chaala problems ee naalugu gaps lo okati nunchi vastayi:\n• Missing context: Claude ki oka fact teliyadu, so guess chesindi.\n• Ambiguous instruction: nee maatalaki okati kanna ekkuva meanings vastayi.\n• Missing constraint: em avoid cheyyalo leda em alaage undalo nuvvu cheppaledu.\n• Wrong strategy: aa task ki vere approach kaavali, stages leda example laaga.\n\nTarvatha nee next move select cheyyi:\n• Iterate: answer mostly correct ga unte, ade chat lo reply ivvu. Exact ga em maarchalo, enduku maarchalo cheppu.\n• Edit an earlier message: problem modatlo unna oke message lo undi, daani tarvatha unnavi pedda ga avasaram lekapothe, aa message ni fix cheyyi. Chat akkadi nunchi continue avutundi, daani tarvatha vachina replies ika aa chat lo part kaavu. Nee claude.ai version batti, vaatiki malli switch avvagalavemo, leda avi poyi undochu.\n• Restart: chat modati mistake meede build avutu unte, kaani tarvatha chesina chaala pani neeku kaavali ante, kotha chat open cheyyi. Aa pani ni kooda carry chese better prompt tho start cheyyi.\n• Change approach: malli malli chinna changes chesina help avvakapothe, task ni split cheyyalemo, leda vere material kaavalemo.",
+        "examples": [
+          {
+            "title": "HR: mari formal ga unna training reminder",
+            "body": "Weak result: training reminder chaala stiff ga undi, chaala pedda ga kooda undi.\n\nGap: idi friendly team ki pampe quick chat message ani prompt lo cheppaledu (missing context).\n\nFix, ade chat lo iterate chesi: \"This is a chat message to my own team, who know each other well. Keep it under 50 words and casual, and keep the date and room.\"",
+            "why": "Draft mostly correct ga ne undi, so miss ayina context ni cheppe oka follow-up saripotundi. Malli modati nunchi start chesthe, already baagunna parts kooda potayi."
+          },
+          {
+            "title": "QA: last sprint story nunchi vachina test cases",
+            "body": "Weak result: password-reset screen test cases gurinchi chat lo moodu rounds ayyayi, kaani team teesesina security-question step ni prathi version inka test chestune undi.\n\nGap: first message lo porapaatuna last sprint user story paste ayindi (missing context: correct source).\n\nFix, first message ni edit chesi: current user story petti malli send cheyyi. Claude akkadi nunchi fresh ga answer istundi, paatha test cases chat nunchi potayi.",
+            "why": "Problem modatlo unna oke message lo undi, daani tarvatha unchukovalsindi em ledu. Okko test case ni correct chestu povadam kanna, aa message ni fix cheyyadam fast, clean kooda."
+          },
+          {
+            "title": "Project management: malli paatha date ki velle launch plan",
+            "body": "Weak result: product launch gurinchi oka ganta plan chesaka kooda, prathi kotha timeline chat modatlone maarina paatha launch date ke velthondi.\n\nGap: paatha date inka conversation lone undi, so enni saarlu correct chesina adi malli malli vastondi (wrong strategy: patch cheyyadam ika pani cheyyatledu).\n\nFix, restart chesi: ippati varaku teesukunna decisions list cheyyamani Claude ni adugu, aa list ni check cheyyi, tarvatha aa decisions, correct date unna prompt tho kotha chat open cheyyi.",
+            "why": "Modati message ni edit chesthe oka ganta decisions potayi. Fresh prompt ayithe manchi pani ni unchutundi, paatha date ni vadilestundi."
+          }
+        ],
+        "ruleOfThumb": "Fix chese mundu gap ki peru pettu. \"Make it better\" ante feedback kaadu; \"the readers are parents, not teachers\" ante feedback.",
+        "commonTrap": "Adigindi maarchakunda regenerate nokkadam, model maarchadam, leda \"be more accurate\" ani add cheyyadam. Gap inka request lone unte, kotha answer kooda mostly alaage miss avutundi. Inko trap: chat malli malli modati mistake ki velthunte, daanne malli malli correct chestu undadam. Aa message ni fix cheyyi, leda restart chesi unchukovalsindi carry cheyyi."
+      }
+    }
+  },
+  "questions": {
+    "q-1.1-01": {
+      "sourceHash": "d79428de682f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Summary accurate ga ne undi, kaani wrong reader ki target ayindi. Audience evaro, purpose ento cheppadam prompt lo unna asalu gap ni fix chestundi.",
+        "b": "Tempting ga untundi, kaani problem length kaadu. Chinna summary kooda anthe technical ga undochu.",
+        "c": "Model adigindi chesindi. Prompt lo audience cheppaledu, vere model kooda adi guess cheyyaledu.",
+        "d": "Idea reasonable ga ne undi, kaani technical summary alaage untundi, chadavalsindi inka perugutundi. Short meeting ki just mundu chadive board members ki, vaalla kosam, aa decision kosam raasina summary kaavali. Ante vaalle audience ani prompt lo cheppali."
+      },
+      "takeaway": "Output correct ga undi kaani panikiraakapothe, prompt lo audience, goal cheppava ledha ani check cheyyi."
+    },
+    "q-1.1-02": {
+      "sourceHash": "f640518f7482",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi source ento cheptundi, clear limit pedutundi. So Claude gaps ni invented details tho fill cheyyadu.",
+        "b": "Correct. Web team ki oka specific format kaavali, so prompt lo adi clear ga cheppali.",
+        "c": "Tempting, endukante rivals pages lo common questions kanipistayi. Kaani product sheet maatrame use cheyyalsina draft loki vere companies claims vastayi. Daani valla facts mix ayye leda invent ayye chance perugutundi.",
+        "d": "Ilanti pogadtha valla pedda upayogam undadu. Role tone ki help avvochu, kaani ikkada unna rendu nijamaina needs ni idi touch cheyyadu: facts ekkadi nunchi raavali, team ki ye format kaavali.",
+        "e": "FAQ ni web team paste chestundi, kaani chadivedi customers. Developers kosam raasthe answers wrong readers ki velthayi. Web team ki kaavalsindi correct format, vaallu audience avvadam kaadu."
+      },
+      "takeaway": "Facts oke chota nunchi raavali, result oka specific place lo fit avvali ante, rendu prompt lo pettu: source, format."
+    },
+    "q-1.1-03": {
+      "sourceHash": "a681f1f2c1c0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ee facts Claude ki teliyavu, so generic ad raasindi. Miss ayina context add chesthene ad specific ga avutundi.",
+        "b": "Examples style ki, layout ki help avutayi, kaani ee ad already neat ga undi. Vere company sample lo ee company hours, pay, setting undavu. Paiga Claude aa company details ni teesukune chance undi.",
+        "c": "Role tone ki help avvochu, kaani 'expert recruiter' kooda hours, pay, workplace ni puttinchaledu. Miss ayina facts e asalu gap.",
+        "d": "Ad ye site lo vastundo anedi length ni, layout ni maarchochu. Kaani ikkada problem enti ante ee ad ye company ki ayina set avutundi. Site peru cheppina, ee company gurinchi, ee job gurinchi Claude ki em teliyadu."
+      },
+      "takeaway": "Output generic ga vachindi ante, mostly neeku maatrame telisina context prompt lo miss ayindi ani."
+    },
+    "q-1.1-04": {
+      "sourceHash": "18873325ac8b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Writing baagane undi, format e gap. Exact structure cheppesthe, first time ke fit ayye draft vastundi.",
+        "b": "Useful background e, kaani \"short and easy to scan\" ante layout ni Claude inka guess cheyyali. Officer ki exact structure telusu, so adi cheppeyyali.",
+        "c": "Last month writing baagane undi, so gap content lo kaadu, layout lo. Facts ni bullets ga isthe headline length gaani, two-sentence intro gaani Claude ki teliyadu.",
+        "d": "Officer ki layout already telusu. Daanni follow-up kosam aapithe prathi nela oka extra round avutundi. First prompt lone pedithe aa rework undadu."
+      },
+      "takeaway": "Neeku kaavalsina format already telisthe, tarvatha fix cheyyadam kaadu, prompt lone pettu."
+    },
+    "q-1.1-05": {
+      "sourceHash": "b64deaa2b9e6",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy ivvakapothe, em maarindo Claude guess cheyyali. Source ento cheppi, daaniki maatrame limit cheyyadam chaala important.",
+        "b": "Correct. Ee context Claude ki teliyadu, idi letter ela raayalo maarchestundi.",
+        "c": "Tempting, poorthiga waste kooda kaadu: role tone set cheyyadaniki help avvochu. Kaani letter school nunche ani already clear ga undi. Policy lo em undo, last time parents enduku upset ayyaro role cheppaledu. Aa rendu correct additions Claude sontham ga fill cheyyaleni gaps ni fill chestayi.",
+        "d": "Tones compare cheyyadam help avvochu, kaani aa moodu versions lo edaniki policy lo em undo, parents enduku upset ayyaro teliyadu. So moodu content ni guess chestayi. Gap fill avvadu, chadavalsindi maatram moodu rettlu avutundi.",
+        "e": "Prompt lo already one-page limit undi, idi daaniki against. Paiga policy lekunda Claude answers guess cheyyali."
+      },
+      "takeaway": "Ekkuva improvement neeku maatrame telisina vaati nunchi vastundi: source facts, inka request venaka unna situation."
+    },
+    "q-1.1-06": {
+      "sourceHash": "10f285451148",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ivi Claude guess cheyyaleni context, constraints. Ivi lekapothe, manager use cheyyaleni kotha systems leda pedda teams suggest cheyyochu.",
+        "b": "Prompt lo role already undi. Inka goppa role ichina, errors enduku vastunnayo, limits ento Claude ki teliyadu.",
+        "c": "Evaru chaduvutaro cheppadam wording ki help avutundi. Kaani errors mostly wrong labels ani, software budget ledu ani Claude ki inka teliyadu. Team use cheyyaleni kotha systems ni adi inka suggest cheyyochu.",
+        "d": "Format already clear ga undi. Table gurinchi inka details ichina asalu gap fill avvadu: errors enduku vastunnayi, team em cheyyaledu."
+      },
+      "takeaway": "Role, task, format set ayyaka, miss ayyedi mostly nee context, constraints. Inka goppa role leda inka format detail kaadu."
+    },
+    "q-1.1-07": {
+      "sourceHash": "eec9d9c31653",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Request already Claude daggara undi. Daaniki teliyanidi, evari nunchi questions vastayo. Aa point of view, aa person ki em important anedi cheppadam valla, Claude general concerns kaakunda cost, risk meeda focus chestundi.",
+        "b": "Ade general angle nunchi inka questions adigithe, mostly inka general questions e vastayi. Gap point of view lo undi, number lo kaadu.",
+        "c": "Suggested answers rehearsal ki help avutayi, kaani Claude ye questions aalochistundo adi maaradu. Finance director angle lekunda, table lo kooda ave general questions untayi.",
+        "d": "Vere committee minutes lo vere vaalla concerns untayi, ee finance director vi kaadu. Manager ki kaavalsina point of view raadu, noise maatrame perugutundi."
+      },
+      "takeaway": "Neeku oka particular angle kaavali ante, Claude ki aa role leda point of view ivvu, em choodalo kooda cheppu."
+    },
+    "q-1.1-08": {
+      "sourceHash": "98982c12f8f8",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Style ni maatallo cheppadam kashtam ayithe, describe cheyyadam kanna choopinchadam better. Konni manchi examples isthe, copy cheyyalsina rhythm, word choice Claude ki dorukutayi. Aa note valla paatha facts loniki raavu.",
+        "b": "Prompt lo tone already describe chesaru, ayina style pattukoledu. Inka adjectives add chesina, museum vaatitho em cheppalanukuntondo Claude guess cheyyalsinde.",
+        "c": "Claude inka aa style ni chooda ne ledu. So oka guess badulu aidu guesses vastayi, chadavalsindi kooda perugutundi.",
+        "d": "Prompt lo readers evaro already undi, drafts vaallaki set avutunnayi. Miss ayindi museum sontha style, adi survey lo kanipinchadu."
+      },
+      "takeaway": "Style ni describe cheyyadam kanna choopinchadam easy ayithe, Claude ki rendu leda moodu manchi examples ivvu, vaati nunchi em copy cheyyalo cheppu."
+    },
+    "q-1.2-01": {
+      "sourceHash": "3dd8648adf58",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ivi naalugu vere vere rakaala panulu. Stages ga chesi, prathi daani tarvatha check chesthe, prathi part ki sarigga attention dorukutundi.",
+        "b": "Thorough ga cheyyamani adigina problem maaradu: oke request lo chaala different tasks kukkesaru.",
+        "c": "Numbers pettadam valla Claude ye part ni miss avvakunda untundi, kaani idi inka oke reply lo naalugu panulu. Comparison daani meeda build avvaka munde research ni check chese chance undadu.",
+        "d": "Research, comparison skip chesthe, recommendation venaka solid ga em undadu."
+      },
+      "takeaway": "Oke request lo chaala rakaala pani mix ayithe, daanni stages ga split chesi okkokkati check cheyyi."
+    },
+    "q-1.2-02": {
+      "sourceHash": "85aa82587788",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Shared Project lo open chese prathi chat lo andariki ave files, ave standing instructions untayi. So evaru vaatini malli ivvakkarledu, prathi part oke material nunchi start avutundi.",
+        "b": "Correct. Outline meeda modate agree ayithe parts anni consistent ga untayi. Prathi part ni check chesthe modati mistakes spread avvavu.",
+        "c": "Tempting, kaani oka pedda request lo prathi part ki attention taggutundi, madhyalo checkpoint undadu. Consistency shared sources, outline nunchi vastundi.",
+        "d": "Idi oke sitting ki pani cheyyochu. Kaani chaala weeks, mugguru manushulu ante idi slow, mistakes kooda easy ga jarugutayi: oka file miss ayina leda paathadi ayina parts okkokkati okko daari pattukuntayi. Shared Project lo andariki oke set material untundi.",
+        "e": "Policies lekapothe Claude vaatini guess cheyyali. Appudu content, tone rendu parts madhya maaripoye chance ekkuva."
+      },
+      "takeaway": "Chaala parts unna pani, chaala sittings lo leda chaala mandi tho jarigithe, shared material ni Project lo petti, parts ni check chese stages ga build cheyyi."
+    },
+    "q-1.2-03": {
+      "sourceHash": "2eade4a5dd53",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Outline ante takkuva effort tho ayye checkpoint. Full ayina article ni malli raayadam kanna, akkade direction fix cheyyadam chaala easy.",
+        "b": "Ila chesthe writing antha ayyaake problems telustayi. Direction maarchadaniki adi anniti kanna costly time.",
+        "c": "Rendu versions lo kooda ade wrong direction undochu. Plan ni lead shape chese checkpoint inka ledu.",
+        "d": "Lead manasulo em undo vaallu cheppakapothe Claude ki teliyadu. Wrong direction ni pattukunedi, outline stage lo lead sontham ga chese check e."
+      },
+      "takeaway": "Checkpoint ni modatlone pettu: full piece raayaka munde plan leda outline ni approve cheyyi."
+    },
+    "q-1.2-04": {
+      "sourceHash": "e24e775ca6fc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Peru pettadam brainstorming task: modata chaala rakaala options generate cheyyi, tarvatha inko step lo vaatini filter cheyyi.",
+        "b": "Idi inka oke answer adugutondi, so compare cheyyadaniki em undadu. Brainstorming lo modata quantity, tarvatha choice ayithe better.",
+        "c": "Idi creative task ni research task laaga treat chestondi. Paiga popular competitor peru copy chesthe, different ga kanipinchali anna point e potundi.",
+        "d": "Reason cheppinantha maatrana peru better avvadu. Oke option unte team ki select cheyyadaniki inka em undadu."
+      },
+      "takeaway": "Task ki taggattu approach maarchu: brainstorming ayithe modata chaala rakaala options adugu, tarvatha filter cheyyi."
+    },
+    "q-1.2-05": {
+      "sourceHash": "ee526549bc66",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Release entha baaguntundo daanilo unna quotes meeda depend avutundi. Extraction tarvatha checkpoint unte, misquote fact laaga release loki vellakunda aagutundi.",
+        "b": "Correct. Quotes teeyadaniki, release raayadaniki prompt lo vere vere vishayalu kaavali. Prathi stage ki taggattu prompt raasthe rendu outputs better ga vastayi.",
+        "c": "Tempting, kaani idi checkpoint ni teesestundi. Misquote evaru choodakunda ne release loki, posts loki vellipotundi.",
+        "d": "Appatiki misquote polished text lo daagipotundi, posts lo kooda already undochu. Raayaka munde quotes check cheyyadam easy, safe kooda.",
+        "e": "Ee stages vere vere rakaala panulu. Okati kosam raasina prompt inko daaniki kaavalsindi ivvadu."
+      },
+      "takeaway": "Multi-step pani lo, oka step nunchi inko step ki velle chota result ni check cheyyi, prathi step prompt ni aa pani ki taggattu raayi."
+    },
+    "q-1.2-06": {
+      "sourceHash": "e00a7b7b835c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi chinna, single task, kaavalsina material antha already undi. Oka manchi prompt saripotundi. Extra stages pani penchutayi, quality ni kaadu.",
+        "b": "Malli malli vachche pani ki leda chaala sessions unna pani ki Project worth. Already paste chesina notes nunchi oka short note ki ayithe, set-up perugutundi kaani result better avvadu.",
+        "c": "Task oke request ki mari pedda ga leda mari mix ga unnappude stages help avutayi. Idi ala kaadu, so extra rounds manager ni slow chestayi anthe.",
+        "d": "Pedda leda clear ga leni tasks ki modata planning useful. Ikkada task, material rendu clear ga unnayi, so upayogam lekunda oka round perugutundi."
+      },
+      "takeaway": "Pani oke request ki mari pedda ga leda mari mix ga unnappude stages ga split cheyyi, prathi task ki kaadu."
+    },
+    "q-1.3-01": {
+      "sourceHash": "36cd7f26d9bc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. List denikosamo ane context miss ayindi, ade gap. Adi direct ga cheppadam cause ni fix chestundi, list lo migathadi alaage undochu.",
+        "b": "Cause ardham chesukovadam manchi alavate, kaani ikkada adi already clear: owners gaani, dates gaani prompt adagaledu. Enduku ani adigithe oka round perugutundi, list ki em kaavalo cheppithe fix avutundi.",
+        "c": "Idi oka list ki kaavalsina vishayanni prathi chat ki rule laaga chestundi. Asalu gap ee list gurinchina context, adi ee request lone undali.",
+        "d": "Model ekkada stuck avvaledu, list denikosamo daaniki evaru cheppaledu anthe. Fix request lo undi, model lo kaadu."
+      },
+      "takeaway": "Request maarakapothe result kooda pedda ga maaradu: gap ni fix cheyyi, oorike regenerate cheyyaku."
+    },
+    "q-1.3-02": {
+      "sourceHash": "4b2626f3cdae",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Goal, audience lekapovadam valla, leadership adigina vishayam meeda focus cheyyakunda Claude annitini samaanam ga summarize chesindi.",
+        "b": "Correct. Ee requirement coordinator ki maatrame telusu. Cheppakapothe, results ni split cheyyadaniki Claude ki reason ledu.",
+        "c": "Quotes summary ni inka convincing ga cheyyochu, kaani focus ni maarchavu. Goal, department split lekapothe, shifts gurinchi takkuva unna ade mixed summary nunchi quotes vastayi.",
+        "d": "Project ongoing pani ki help avutundi, kaani leadership ki em kaavalo Claude ki cheppadu. Gaps request lone unnayi.",
+        "e": "Role tone ni konchem maarchochu, kaani shifts meeda focus ni gaani, department split ni gaani ivvaledu."
+      },
+      "takeaway": "Output vere question ki answer laaga unte, prompt lo goal leda requirement edaina miss ayindemo choodu."
+    },
+    "q-1.3-03": {
+      "sourceHash": "a55ab494cddc",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi missing constraint. Em unchalo cheppakunda \"shorter\" ante, em teeseyyocho Claude decide chestundi.",
+        "b": "Length fix kaadu. \"keep both quotes\" ane oka chinna line saripotundi. Aa line lekunda pedda prompt raasina fix avvadu.",
+        "c": "Idi mari vague, daani meeda em action teesukovalo teliyadu. Ye parts touch cheyyakoodado Claude ki inka teliyadu.",
+        "d": "Chat history valla ila jarigindi ani cheppe clue em ledu. Ade request tho kotha chat open chesina ade gap untundi."
+      },
+      "takeaway": "Maarchakoodanidi Claude teesesina leda maarchesina, em alaage undalo request lo cheppi undaru."
+    },
+    "q-1.3-04": {
+      "sourceHash": "ba50c15c7a65",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Chat inka modatlo adigina jokes meede build avutondi, so clean restart daanni teesestundi. Agree ayina outline ni kotha prompt lo pedithe manchi pani alaage untundi.",
+        "b": "Idi already chaala saarlu try chesaru. Modati request inka conversation lone undi, so malli malli vastundi.",
+        "c": "Regenerate chesina modati request chat nunchi podu. Luck tho oka version baaga vachina, tarvatha drafts ki problem alaage untundi.",
+        "d": "Tempting, endukante aa message ni edit chesthe jokes request nijanga ne potundi. Kaani chat akkadi nunchi continue avutundi, so tarvatha agree ayina outline ika chat lo part kaadu (claude.ai version batti, adi poyi kooda undochu). Fresh prompt ayithe outline ni unchi, paatha tone ni vadileyyochu."
+      },
+      "takeaway": "Chat modati mistake meede build avutu unte, unchukovalsindi carry chese prompt tho restart cheyyi. Chat correct track lo unte iterate cheyyi."
+    },
+    "q-1.3-05": {
+      "sourceHash": "af879ce1f6c1",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude daggara facts levu, so guess tho gap fill chesindi. Facts isthe cause e potundi.",
+        "b": "Correct. Idi missing constraint. Cheppani brand rules ni Claude follow avvaledu.",
+        "c": "Tempting, kaani rules ento, nijamaina discount ento Claude ki teliyadu. Eppudu cheppani vishayanni self-check pattukoledu.",
+        "d": "Prompt lo lekapothe, ee sale discount gaani, banned hashtags gaani ye model ki teliyavu.",
+        "e": "Idi checking ni easy chestundi, kaani causes ni fix cheyyadu. Nijamaina discount, banned hashtags Claude ki inka teliyavu. So table lo ave mistakes vastayi, inka clear ga kanipistayi anthe."
+      },
+      "takeaway": "Invented details, break ayina rules ante mostly context, constraints miss ayyayi ani, model weak ani kaadu."
+    },
+    "q-1.3-06": {
+      "sourceHash": "ede8a5820bc9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu rounds specific feedback ichina help avvaledu, endukante ee task oke request ki mari pedda. Daanni split cheyyadame fix, inka chinna chinna changes kaadu.",
+        "b": "Tempting, endukante specific feedback mostly pani chestundi. Kaani vaallu already rendu saarlu ichina upayogam ledu. So problem wording lo kaadu: task oke reply ki mari pedda.",
+        "c": "Project instructions ni, files ni ready ga unchutundi, kaani feedback already chat lone undi. Problem enti ante full three-day course ni oke reply lo kukkutunnaru, Project adi maarchadu.",
+        "d": "Oke request ki mari pedda ayina task ni role fix cheyyadu. Course inka oke reply lo kukkinatte untundi."
+      },
+      "takeaway": "Malli malli chinna changes chesina help avvakapothe, approach maarchu. Chaala saarlu ante task ni split cheyyadam."
+    }
+  }
+}

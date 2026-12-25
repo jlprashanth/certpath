@@ -11,6 +11,8 @@ import {
   answersToRecord, shouldDiscard, domainPct, MOCK_TARGET_PCT, MOCK_HISTORY_MAX,
 } from '../mock.js';
 import { withCourse, coursePath, scenarioName } from './common.js';
+import { localizeQuestion } from '../translate.js';
+import { currentTranslation, tagLang, translationNote } from './language.js';
 
 const LETTERS = 'ABCDEFGHIJ';
 const WARN_AT_MINUTES = [30, 10, 5, 1];
@@ -22,6 +24,7 @@ function formatDate(iso) {
 export default async function mockView({ params }) {
   const { course, error } = await withCourse(params.courseId);
   if (error) return error;
+  const tr = await currentTranslation(course); // only for the explanations in the results
 
   const container = h('div', { class: 'flow mock' });
   const view = { title: t('mockTitle'), back: coursePath(course), focusMode: true, heading: null, node: container };
@@ -371,8 +374,10 @@ export default async function mockView({ params }) {
 
   // One question in the results: verdict, the stem, every option marked with its "why", and the takeaway.
   function reviewItem(last, qid, i) {
-    const q = course.questionsById.get(qid);
-    if (!q) return null;
+    const english = course.questionsById.get(qid);
+    if (!english) return null;
+    const explained = localizeQuestion(english, tr);
+    const q = explained.item;
     const ok = Boolean(last.result.perQuestion[qid]);
     const chosen = new Set(last.answers[qid] ?? []);
     const order = (last.optionOrder[qid] ?? q.options.map((o) => o.id))
@@ -385,6 +390,7 @@ export default async function mockView({ params }) {
       scenarioName(course, q) ? h('p', { class: 'scenario-label' }, scenarioName(course, q)) : null,
       h('div', { class: 'stem' }, paragraphs(q.stem)),
       chosen.size === 0 ? h('p', { class: 'warn-text' }, t('mockUnanswered')) : null,
+      translationNote(explained, 'why'),
       h('ol', { class: 'options', role: 'list' }, order.map((o, k) => h('li', {
         class: `option-item ${o.correct ? 'is-correct' : 'is-incorrect'}${chosen.has(o.id) ? ' is-chosen' : ''}`,
       },
@@ -396,8 +402,8 @@ export default async function mockView({ params }) {
           h('span', { 'aria-hidden': 'true' }, o.correct ? '✓ ' : '✗ '),
           o.correct ? t('optionCorrect') : t('optionIncorrect'),
           chosen.has(o.id) ? h('span', { class: 'chosen-tag' }, t('optionYourChoice')) : null),
-        h('div', { class: 'why' }, paragraphs(o.why)))))),
-      h('section', { class: 'takeaway' }, h('h3', {}, t('takeaway')), paragraphs(q.takeaway))));
+        h('div', { class: 'why' }, tagLang(paragraphs(o.why), explained.tag)))))),
+      h('section', { class: 'takeaway' }, h('h3', {}, t('takeaway')), tagLang(paragraphs(q.takeaway), explained.tag))));
   }
 
   // On open: an attempt whose time ran out while the app was closed is scored now.

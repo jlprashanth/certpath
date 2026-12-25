@@ -33,15 +33,20 @@ Users are beginners: plain English, short screens, fast.
   (each returns `{ title, node, heading, back, focusMode }`)
 - `js/richtext.js` parser for paragraphs, `inline code` and fenced code
   blocks (used by `js/dom.js` and the content check)
+- `js/translate.js` lesson languages (pure) · `js/views/language.js` picker,
+  saved choice and draft / not-translated notes
 - `js/data.js` content loading · `js/learning.js` review queue + stats ·
   `js/mock.js` mock exam (weighted draw, scoring, clock; pure functions) ·
   `js/store.js` localStorage, `SCHEMA_VERSION`, migrations, export/import
-- `content/courses.json`, `content/<course>/course.json`, `content/<course>/dN.json`
+- `content/courses.json`, `content/<course>/course.json`, `content/<course>/dN.json`,
+  `content/<course>/<te|ta>/dN.json` (translations)
 - `scripts/check-content.mjs`, `scripts/serve.mjs`, `scripts/make-icons.mjs`
 - `scripts/answer-cues.mjs` (answer-giveaway checks used by the content check)
 - `scripts/content-rules.mjs` (code fences, ```json parsing, scenario and
   task-statement coverage rules used by the content check)
-- `tests/learning.test.mjs`, `tests/mock.test.mjs`, `tests/answer-cues.test.mjs`,
+- `scripts/translation-rules.mjs`, `scripts/stamp-translations.mjs` (translation
+  checks and source fingerprints)
+- `tests/translation.test.mjs`, `tests/learning.test.mjs`, `tests/mock.test.mjs`, `tests/answer-cues.test.mjs`,
   `tests/richtext.test.mjs`, `tests/content-rules.test.mjs` (node:test, all
   run by `npm test`), `tests/smoke.mjs` (Playwright)
 - Full format reference: `docs/CONTENT-FORMAT.md`
@@ -114,6 +119,18 @@ fails otherwise. Content files are discovered automatically.
 - `reviewed: true` once an independent review session, or the owner's master
   review, has checked the item against the official guide; leave doubtful
   items `false`. New items start `false`.
+
+## Tenglish / Tanglish translations
+
+Read `docs/LANGUAGE-STYLE.md` before writing any.
+
+- Romanized Telugu (`te`) and Tamil (`ta`): casual, like friends talking.
+- Translated: lessons, each option's `why`, takeaways. **Always English:**
+  question stems, options, mock exam questions, sample prompts, exam terms, UI.
+- Translations are text-only overlays; right answers live only in the English file.
+- After writing new items run `node scripts/stamp-translations.mjs`. If you change
+  a lesson or question in English, update both translations and re-stamp its id.
+- New translations are `reviewed: false` until the owner has checked them.
 
 ## CCAR-F (Architect) differences
 

@@ -3,6 +3,7 @@
 import { h, focusEl, paragraphs, inlineRich } from '../dom.js';
 import { t } from '../i18n.js';
 import { shuffle } from '../learning.js';
+import { tagLang, translationNote } from './language.js';
 
 const LETTERS = 'ABCDEFGHIJ';
 let uid = 0;
@@ -10,6 +11,7 @@ let uid = 0;
 /**
  * @param {object} opts
  * @param {object} opts.question   question from content
+ * @param {{tag:string|null,status:string}} [opts.explained]  language of the whys and takeaway (from localizeQuestion)
  * @param {string} opts.eyebrow    e.g. "Question 1 of 3"
  * @param {string} [opts.scenario] scenario name shown above the stem (e.g. "Scenario 3: …"), if the question has one
  * @param {(isCorrect:boolean)=>{outcome:string,left:number}} opts.onSubmit  records the answer; returns the review
@@ -17,7 +19,7 @@ let uid = 0;
  * @param {string} opts.nextLabel  label for the button after feedback
  * @param {()=>void} opts.onNext
  */
-export function questionView({ question: q, eyebrow, scenario = null, onSubmit, nextLabel, onNext }) {
+export function questionView({ question: q, explained = { tag: null, status: 'english' }, eyebrow, scenario = null, onSubmit, nextLabel, onNext }) {
   const id = `q${++uid}`;
   const multi = q.selectCount > 1;
   const options = q.shuffleOptions === false ? q.options : shuffle(q.options);
@@ -90,7 +92,7 @@ export function questionView({ question: q, eyebrow, scenario = null, onSubmit, 
           h('span', { 'aria-hidden': 'true' }, o.correct ? '✓ ' : '✗ '),
           o.correct ? t('optionCorrect') : t('optionIncorrect'),
           chosen ? h('span', { class: 'chosen-tag' }, t('optionYourChoice')) : null),
-        h('div', { class: 'why' }, paragraphs(o.why))));
+        h('div', { class: 'why' }, tagLang(paragraphs(o.why), explained.tag))));
     }
     submit.remove();
     counter?.remove();
@@ -106,10 +108,11 @@ export function questionView({ question: q, eyebrow, scenario = null, onSubmit, 
       isCorrect ? t('resultCorrect') : t('resultIncorrect'));
     const result = h('div', { class: 'feedback' },
       resultHeading,
-      outcomeText ? h('p', { class: 'muted' }, outcomeText) : null);
+      outcomeText ? h('p', { class: 'muted' }, outcomeText) : null,
+      translationNote(explained, 'why'));
     const takeaway = h('section', { class: 'takeaway', 'aria-labelledby': `${id}-tk` },
       h('h3', { id: `${id}-tk` }, t('takeaway')),
-      paragraphs(q.takeaway));
+      tagLang(paragraphs(q.takeaway), explained.tag));
     const next = h('button', { class: 'btn primary block', type: 'button', onclick: onNext }, nextLabel);
 
     // Verdict above the options; every option's "why" inline; takeaway last.

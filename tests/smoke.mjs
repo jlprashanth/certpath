@@ -12,6 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { keepEndings } from '../js/translate.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -20,6 +21,7 @@ const { webkit, chromium, devices } = require('playwright');
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const BASE = `http://localhost:${PORT}/certpath/`;
 const d1 = JSON.parse(readFileSync(join(ROOT, 'content/ccao-f/d1.json'), 'utf8'));
+const translated = Object.fromEntries(['te', 'ta'].map((l) => [l, JSON.parse(readFileSync(join(ROOT, `content/ccao-f/${l}/d1.json`), 'utf8'))]));
 // The progress page counts questions across the whole course, not just Domain 1.
 const course = JSON.parse(readFileSync(join(ROOT, 'content/ccao-f/course.json'), 'utf8'));
 const totalQuestions = course.domainFiles
@@ -260,6 +262,43 @@ async function run() {
     await page.reload();
     await page.getByRole('heading', { name: nextLesson.title }).waitFor();
     step('works offline after the first load (navigate + reload)');
+
+    // ---- Lesson language (still offline: translations are cached with the content) ----
+    const exported = await page.evaluate(() => localStorage.getItem('certpath.progress'));
+    await page.goto(`${BASE}#/settings`);
+    await page.getByRole('radio', { name: 'Tenglish' }).check();
+    assert.equal(await page.evaluate(() => localStorage.getItem('certpath.progress')), exported, 'the language is not part of progress');
+    await page.goto(`${BASE}#/course/ccao-f/skill/${lesson.skillId}`);
+    await page.reload();
+    const te = translated.te.lessons[lesson.id];
+    const ta = translated.ta.lessons[lesson.id];
+    await page.getByRole('heading', { name: te.title }).waitFor();
+    assert.equal(await page.locator('.big-idea p').getAttribute('lang'), 'te-Latn');
+    await page.getByText('Draft Tenglish translation').waitFor();
+    // Switching on the lesson redraws in place: focus and open examples are kept.
+    await page.locator('details.example-item summary').nth(2).click();
+    await page.getByRole('radio', { name: 'Tenglish' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('heading', { name: keepEndings(ta.title) }).waitFor();
+    await page.locator('.big-idea').getByText(keepEndings(ta.sections.inShort)).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.value), 'ta', 'the picker keeps focus');
+    assert.deepEqual(await page.locator('details.example-item').evaluateAll((els) => els.map((el) => el.open)), [true, false, true]);
+    // Question and options in English, explanations in Tanglish.
+    await page.getByRole('button', { name: /Start questions/ }).click();
+    const stem = await page.locator('.stem').innerText();
+    const asked = d1.questions.find((q) => q.stem === stem);
+    assert.ok(asked, 'the question stays in English');
+    for (const o of asked.options.filter((x) => x.correct)) await page.getByText(o.text, { exact: true }).click();
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await page.getByRole('heading', { name: /Correct!/ }).waitFor();
+    for (const o of asked.options) await page.locator('.why').getByText(keepEndings(translated.ta.questions[asked.id].whys[o.id]), { exact: true }).waitFor();
+    await page.locator('.takeaway').getByText(keepEndings(translated.ta.questions[asked.id].takeaway)).waitFor();
+    // A domain that isn't translated yet falls back to English and says so.
+    await page.goto(`${BASE}#/course/ccar-f/skill/${ccar.skills[0].id}`);
+    await page.getByText('This lesson isn’t in Tanglish yet').waitFor();
+    await page.getByRole('radio', { name: 'English', exact: true }).check();
+    await page.getByText('This lesson isn’t in Tanglish yet').waitFor({ state: 'detached' });
+    step('lesson language: Tenglish and Tanglish offline, switch in place, English questions, English fallback');
     await context.setOffline(false);
 
     // ---- Mock exam ----
