@@ -1,0 +1,307 @@
+{
+  "lang": "ta",
+  "domainId": "d3",
+  "lessons": {
+    "l-3.1-01": {
+      "sourceHash": "5f64ac7a7f2a",
+      "reviewed": false,
+      "title": "Velaikku correct tool",
+      "sections": {
+        "inShort": "Claude capability select panradhu bag pack panra maadhiri: trip-ku thevaiyaanadha eduthuko, unkitta irukkura ellaathaiyum illa. Modhalla plain chat kudukka mudiyaadhadhu task-ku enna venum-nu sollu, appuram adha kudukkura oru tool-ah add pannu.",
+        "plainWords": "Niraiya tasks-ku plain chat mattum podhum. Chat kudukka mudiyaadha onnu task-ku thevai-na, appo vera onnukku po:\n• Plain chat: oru one-off question illa draft, Claude-ku thevaiyaana ellaathaiyum nee paste panna mudinja.\n• Project: nee thirumba thirumba vara velai, ovvoru thadavaiyum adhe files (adhoda knowledge), standing instructions-oda.\n• Artifact: nee edit pannitte irukkura, thirumba vara illa share panra edhuvum, document, table illa chinna tool maadhiri. Adhu chat pakkathula open aagum.\n• Research: niraiya sources collect panni, compare panni, cite panna vendiya question. Oru quick fact-ku web search panra ordinary chat podhum.\n• Code-run analysis: data file-la irundhu exact numbers illa charts, illa unmaiyaana Excel, Word, PowerPoint, PDF file.\n• Skill: endha chat-layum ovvoru thadavaiyum ore maadhiri follow panna vendiya procedure illa template.\n• Connector: Google Drive, Gmail illa calendar maadhiri app-la irundhu live information, pazhasaagura pasted copy-ku badhila.\n• Memory: un pathi, un velai pathi context, oru chat-la irundhu innoru chat-ku pogum, so nee thirumba solla thevai illa.\n\nTools-ah serthum use pannalaam. Weekly report-ku standing instructions-ku Project, indha week data-ku connector, totals-ku code use pannalaam. Aana ovvoru extra tool-um setup-ah kootum, un plan usage-ah adhigam edukkum, so velai mudiyura alavukku chinna set-ah select pannu.\n\nIdhula mostly ella plans-layum irukku. Research-ku paid plan venum, office-la-na edhu on-la irukkanum-nu un admin decide pannuvaanga. Pergal, menus claude.ai versions-ku yetha maadhiri maarum, aana idea adhe dhaan.",
+        "examples": [
+          {
+            "title": "QA: ovvoru sprint-kum release test summary",
+            "body": "Situation: oru QA lead ovvoru rendu weeks-kum adhe release summary ezhudhuraanga: export panna results file-la irundhu ovvoru feature-oda pass rates, team format-la.\n\nGood move: summary format, team-oda quality bar-ah instructions-ah pottu oru Project set up pannu. Ovvoru sprint-um, anga oru chat-la pudhu results file upload panni, pass rates-ah code vechu calculate panna Claude-kitta kelu, appuram summary kelu.",
+            "why": "Maaraadha vishayam Project-la irukkum, so lead adhai thirumba explain panna thevai illa. Code numbers-ah exact-ah kudukkum. Results file ovvoru sprint-um maarum, so adhu chat-kulla pogum, Project knowledge-kulla illa."
+          },
+          {
+            "title": "Marketing: quick fact-ah, unmaiyaana scan-ah?",
+            "body": "Situation: oru marketing manager-ku rendu venum: rival-oda oru product current list price, appuram anju rivals avangala eppadi position pannuraanga-nu overview, sources-oda.\n\nGood move: andha oru price-ah ordinary chat-la kelu, Claude web search pannum, adhu kudukkura link-ah open pannu. Five-rival overview-ku Research use pannu, appuram key citations-ah open pannu.",
+            "why": "Oru fact-ku onnu rendu searches podhum. Niraiya sources collect panni compare panna vendiya questions-kaaga dhaan Research irukku, adhoda citations-aala overview-ah check pannalaam."
+          },
+          {
+            "title": "HR: one-off reply",
+            "body": "Situation: start date-ah oru week maatha ketta oru employee-ku HR advisor short-ah, kind-ah reply pannanum. Adhukku Project set up panna oru colleague suggest pannaanga.\n\nGood move: plain chat use pannu. Request, facts (pudhu date okay, manager othukittaanga) paste panni, moonu sentence reply kelu.",
+            "why": "Claude-ku thevaiyaanadhu ellaam ore message-la fit aagum, indha task thirumba varaadhu. Project setup-ah kootum, reply-ah better aakkaadhu."
+          }
+        ],
+        "ruleOfThumb": "Plain chat kudukka mudiyaadhadhu task-ku enna venum-nu kelu. Edhuvum illana chat-laye iru; edhaavadhu irundha, andha gap-ah fill panra oru tool-ah add pannu.",
+        "commonTrap": "Powerful-ah theriyura tool-ku poradhu: sila seconds-la check panna mudiyura fact-ku Research, illa one-off email-ku Project. Opposite trap: chat-aala mudiyaadha velaiya adhu kitta vaanguradhu, periya spreadsheet totals-ah written reply-la poda solra maadhiri."
+      }
+    },
+    "l-3.2-01": {
+      "sourceHash": "b81083d7aa2f",
+      "reviewed": false,
+      "title": "Task-ku yetha model, effort",
+      "sections": {
+        "inShort": "Model select panradhu vehicle select panra maadhiri: quick velaikku bike, veedu maathuradhukku truck. Task evlo kashtam, evlo mukkiyam-nradhukku model-aiyum effort-aiyum match pannu. Address thappaa kuduthaa endha engine-um help pannaadhu-nu nyaabagam vechuko.",
+        "plainWords": "Send button pakkathula irukkura model menu-la moonu settings irukku:\n• Model: adhigam capable models kashtamaana reasoning-aiyum, periya detailed material-aiyum better-ah handle pannum. Fast, light models seekiram answer pannum, un plan usage-ah kammiyaa edukkum. Idha ezhudhura nerathula menu-la Haiku, Sonnet, Opus maadhiri models irukku, sila plans-la innum vera irukku. Unakku theriyuradhu un plan-ah poruthu, office-la-na un admin-ah poruthu irukkum.\n• Effort: ovvoru reply-kum Claude evlo velai podum-nu. Adhigam effort-na innum thorough, aana slow, plan-um seekiram theerum. Routine tasks-ku low illa medium podhum.\n• Thinking: sila models-la, answer panra munnadi Claude-ah reason panna vidra switch. Latest models-la adhu eppovum on-laye irukkum, so kammiyaa yosikkanum-na kammi effort select pannu.\n\nIdha chat-la eppo venaalum maathalaam; next reply-la irundhu change apply aagum.\n\nEppadi select panradhu:\n• Go bigger (innum capable model, innum effort): task-ku pala steps reasoning venum, periya illa onnukonnu match aagaadha material-ah jaakiradhaiyaa padikkanum, illa mistake nadandha nashtam adhigam-nra bodhu.\n• Go lighter: task routine, thirumba thirumba varadhu illa low stakes-ah irukkumbodhu, illa niraiya quick answers thevai-nra bodhu. Lighter setting velai senja, adhu dhaan correct choice, compromise illa.\n• Diagnose first. Claude-kitta facts, instructions illa correct file illaadhadhaala output thappaa irundha, periya model-o adhigam effort-o adhai fix pannaadhu. Context-ah fix pannu.\n\nUn choice-ah defend panna ready-ah iru: vera option-na quality, speed illa usage-la evlo nashtam?",
+        "examples": [
+          {
+            "title": "QA: titles neat panradha, risk decision-ah?",
+            "body": "Situation: oru tester-ku rendu velai irukku. Onnu: 150 test-case titles-ah team-oda \"Feature – action – expected result\" pattern-ku thirumba ezhudhuradhu. Rendu: onnukonnu match aagaadha requirement notes, last sprint bug list-ah vechu, release-la endha areas-ah modhalla test pannanum-nu decide panradhu.\n\nGood move: titles-ku low effort-la fast, light model use panni, konjam spot-check pannu. Test priorities-ku plan-la irukkura most capable model-ah, adhigam effort-la use panni, adhoda reasoning-ah review pannu.",
+            "why": "Titles maathuradhu ore simple pattern, so depth-ah vida speed mukkiyam. Risks-ah rank panradhu-na onnukonnu othu pogaadha sources-ah weigh panradhu, anga dhaan deep reasoning use aagum."
+          },
+          {
+            "title": "Operations: quick shift reminders",
+            "body": "Situation: oru operations coordinator week-ku around 20 short shift reminders anuppuraanga, ovvonnum oru per, date, location vechu. Idhu varaikkum most capable model-ah high effort-la use pannitu irukkaanga.\n\nGood move: oru week reminders-ku low effort-la fast model try panni, last week-odadhoda compare pannu. Adhe alavukku nalla irundha, lighter setting-aiye vechuko.",
+            "why": "Simple, thirumba thirumba vara task-ku deep reasoning thevai illa. Lighter setting fast, usage-um save aagum, adhu podhum-nu comparison kaattudhu."
+          },
+          {
+            "title": "Education: problem model illaadhappo",
+            "body": "Situation: oru teacher unit plan ketta generic-ah vandhuchu. Most capable model-ku, maximum effort-ku maarina, innum neelamaana plan vandhuchu, aana adhe alavukku generic.\n\nGood move: normal setting-ku poi, miss aanadha add pannu: curriculum standards, class reading level, lessons evlo, last unit-la students enna kathukittaanga.",
+            "why": "Class pathiyo standards pathiyo Claude-ku theriyala, adhaala dhaan plan generic-ah vandhuchu. Prompt-la illaadha facts-ah adhigam effort kudukka mudiyaadhu."
+          }
+        ],
+        "ruleOfThumb": "Kashtam, high-stakes: perusukku po. Routine, thirumba thirumba varadhu: light-ah po. Facts miss-ah: prompt-ah fix pannu, model-ah illa.",
+        "commonTrap": "Maximum effort-la biggest model dhaan ellaathukkum safe default-nu nenaikkuradhu. Adhu slow, plan-ah seekiram theerkkum, pala nerathula oru laabamum illa. Innoru trap: Claude-ku thevaiyaana facts illa instructions prompt-la illaadhappo model-ah kurai solradhu."
+      }
+    },
+    "l-3.3-01": {
+      "sourceHash": "9501562be9a3",
+      "reviewed": false,
+      "title": "Claude context-ah clean-ah vei",
+      "sections": {
+        "inShort": "Context-na desk maadhiri: adhu mela evlo piles irukko, thevaiyaanadha thedradhu avlo kashtam. Fresh start, summary vechu clear pannu, romba naal irukka vendiyadha Project-la podu, memory-ah neat-ah vei, edhuvum irukka koodaadhu-na incognito chat use pannu.",
+        "plainWords": "Chat-la irukkura ellaame active-ah dhaan irukkum. Neelamaana chat-la aaramba mistakes, vittutta ideas, pazhaya numbers pudhu answers-kulla thirumba varalaam. Neelamaana chats un plan usage-aiyum adhigam edukkum, edam venum-nu claude.ai pazhaya parts-ah condense pannalaam, so details blur aagalaam.\n\nNee panna mudinjadhu:\n• Restart: chat vazhi maari pona, pazhaya mistake-ah thirumba thirumba senja, illa nee vera task-ku pona, pudhu chat aarambi.\n• Summarize: restart panra munnadi, decisions, open questions-oda short summary kudukka Claude-kitta kelu, adhai check pannu, pudhu chat-la paste pannu.\n• Persist to a Project: unakku thirumba thirumba thevaiyaanadha (key files, standing instructions, decisions running list) Project-la podu. Project-la irukkura chats onna onnu paakkaadhu, so munnadi kondu poga vendiyadhu edhuvum adhoda knowledge-la illa instructions-la irukkanum.\n• Rely on memory: un role, un team, ongoing velai maadhiri context-ah Claude nyaabagam vechu, pudhu chats-kulla kondu varum. Ovvoru Project-kum sondha memory irukku, vera Projects-la irundhu thaniyaa, aana default-ah Projects-ku veliya irukkura chats-layum Claude adhai use pannalaam. Thaniyaa irukkanum-na, Project memory settings-la \"Use account memory\"-ah off pannu. Memory useful background, exact facts record illa.\n\nMemory-ah neat-ah vei. Appappo Settings-la Claude enna nyaabagam vechirukku-nu paaru, thappaa irukkuradha fix pannu, pazhasa delete pannu. Edhaavadhu nyaabagam vechuka illa marakka solli chat-layum Claude-kitta sollalaam.\n\nEdhuvum irukka koodaadhu-na incognito chat use pannu. Adhu un chat history-layo memory-layo save aagaadhu, un memory-ah use-um pannaadhu. Adhu Projects-ku veliya mattum dhaan velai seiyum, adhoda un rules vendaam-nu solra data-ah share pannalaam-nu adhukku artham illa. Memory vendaam aana chat irukkanum-na, first message-ku munnadi andha oru chat-ku memory off pannu. Incognito maadhiri illaama adhu un history-la irukkum, un pazhaya chats search pannumbodhu Claude adhai kandupudikkum.",
+        "examples": [
+          {
+            "title": "QA: fix aana bug-ah thirumba thirumba kondu vara triage chat",
+            "body": "Situation: oru QA lead moonu weeks-ah ore chat-la bug triage pannuraanga. First week-laye fix panni close panna login bug-ah Claude innum list pannitte irukku.\n\nGood move: open bugs, idhu varaikkum edutha decisions-ah list panna Claude-kitta kelu. Andha list-ah bug tracker-oda compare panni correct pannu, appuram andha list-oda pudhu chat aarambi. Triage ovvoru week-um nadakkuradhaala, andha list-ah Project knowledge-la vechu, ovvoru session-kum appuram update pannu.",
+            "why": "Close aana bug weeks kanakkaana messages-la pudhanji irukku, so thirumba thirumba varudhu. Check panna summary unmaiyaanadha munnadi kondu pogum, kuppaiya vittudum."
+          },
+          {
+            "title": "HR: pazhasaa pona memory",
+            "body": "Situation: last year leave policy pathiyum, company vittu pona oru manager pathiyum Claude thirumba thirumba solludhu-nu oru HR advisor gavanichaanga.\n\nGood move: Settings-la memory page open panni, pazhaya policy, pazhaya manager entries-ah kandupudichu, edit illa delete pannu. Current policy-ah HR Project knowledge-la vei, anga Claude approved version-ah padikkum.",
+            "why": "Pazhaya chats-la vandhadhu memory-la irukkum, vishayam maarumbodhu adhukku theriyaadhu. Quick review panna pazhaya details staff email-kulla pogura munnadiye poidum."
+          },
+          {
+            "title": "Operations: kashtamaana customer call-ku practice",
+            "body": "Situation: pudhu staff-ah coach panra munnadi, oru customer support lead kashtamaana call practice panna nenaikkuraanga. Uruvaakkina per, order, complaint vechu angry customer maadhiri nadikka Claude-kitta kekkuraanga.\n\nGood move: incognito chat aarambi, role-play pannu, velai senja phrases-ah team notes-ku copy pannu, chat-ah close pannu.",
+            "why": "Incognito chat chat history-layo memory-layo save aagaadhu, so uruvaakkina customer, complaint appuram Claude suggestions-la unmaiyaana velai facts maadhiri varaadhu."
+          }
+        ],
+        "ruleOfThumb": "Neelamaagi vazhi maarina: summarize panni restart pannu. Thirumba thevai-na: Project-la podu. Un pathi-na: memory vechukkattum, adhai review pannu. Irukka koodaadhu-na: incognito.",
+        "commonTrap": "Prices illa policy rules maadhiri exact-ah irukka vendiya facts-ku memory-ah filing cabinet maadhiri use panradhu. Memory background mattum dhaan, adhu pazhasaagalaam. Innoru trap: incognito irundha confidential data share pannalaam-nu nenaikkuradhu. Edhu save aagum-nradha adhu control pannum, nee enna veliya solra-nradha illa."
+      }
+    }
+  },
+  "questions": {
+    "q-3.1-01": {
+      "sourceHash": "e76ab90a3202",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Indha task-ku niraiya current sources collect panni, compare pannanum, board check panna mudiyura citations-oda. Research irukkuradhe adhukku dhaan.",
+        "b": "Claude-oda sondha knowledge pazhasaa irukkalaam, check panna sources-um irukkaadhu. Pudhu trial results vandhutte irukku, adhoda board-ku ovvoru claim-kum source venum.",
+        "c": "Thirumba thirumba vara velaikkum, company-oda sondha context-kum Project help aagum. Inga thevai niraiya sources-la irundhu veliya evidence, adha Project kudukkaadhu.",
+        "d": "Staff survey employees-ku enna venum-nu kaattum, vera employers-kitta enna nadandhuchu-nu illa. Board kelvikku adhaala badhil solla mudiyaadhu."
+      },
+      "takeaway": "Question-ku niraiya current sources collect panni, compare panni, cite pannanum-na Research use pannu."
+    },
+    "q-3.1-02": {
+      "sourceHash": "8bb92c2d23eb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Periya file-la irundhu exact numbers code-la irundhu varanum, adhu ovvoru row-aiyum ore maadhiri process pannum. Adhe results-la irundhu code chart-um pannidum.",
+        "b": "Research web-la irundhum, connect panna apps-la irundhum information collect pannum. Data already analyst file-la irukku; thevai exact calculation.",
+        "c": "Sample estimate dhaan kudukkum, slide-ku thevaiyaana exact rates illa. Adhoda first 200 rows meedhi maadhiri irukkum-nu endha guarantee-um illa.",
+        "d": "Written reply-la 2,400 rows kanakku podumbodhu dhaan slips varum. Kaiyaala panna chart adhukku keezha irukkura numbers alavukku dhaan nalla irukkum."
+      },
+      "takeaway": "Data file-la irundhu exact numbers illa charts venum-na, code use panna Claude-kitta kelu."
+    },
+    "q-3.1-03": {
+      "sourceHash": "4987b3d9508c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Instructions, reference documents maaraadhu, so adhu Project-la irukkanum, anga ovvoru chat-um adhai use pannalaam.",
+        "b": "Correct. Log dhinamum maarudhu. Pazhasaagura copy-ku badhila connector current version-ah padikkum.",
+        "c": "Idhu velai seiyum, aana ovvoru week-um oru manual step adhigam aagum. Yaarum edukkalena last week copy knowledge-laye irukkum, Claude rendaiyum mix pannalaam. Connector current log-ah direct-ah padikkum.",
+        "d": "Memory un pathi, un velai pathi general context-ah kondu pogum; report-oda exact instructions vekka adhu illa. Project instructions andha Project-la ovvoru chat-kum apply aagum.",
+        "e": "Report company-oda sondha log-la irundhu delivery performance pathi, suppliers public news pathi illa. Research time-aiyum usage-aiyum kootum, kelvikku badhil kudukkaadhu."
+      },
+      "takeaway": "Maaraadhadha Project-la podu, maaritte irukkura data-ku connector use pannu."
+    },
+    "q-3.1-04": {
+      "sourceHash": "e0f1c1951a43",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory irukkuradhe idhukku dhaan: un role, un aalunga, ongoing velai pathi context oru chat-la irundhu innoru chat-ku pogum. Projects maarumbodhu appappo review panna accurate-ah irukkum.",
+        "b": "Sambandham illaadha tasks-ku ore Project-na ellaam mix aagidum. Adhoda knowledge-ku add pannalena Project-la chats onna onnu paakkaadhu. Onnukonnu related-ana, clear-ah define panna velaikku Project set aagum.",
+        "c": "Skill oru vidha task-ah eppadi seiyanum-ngura procedure-ah vechukkum. Ovvoru week-um maarura un pathina facts-ku adhu illa.",
+        "d": "Idhu velai seiyum, aana avanga vendaam-nu nenaikkura repeat effort idhu dhaan. Edit pannitte irukkalena andha note ovvoru week-um pazhasaagum."
+      },
+      "takeaway": "Un pathi, un velai pathi context pudhu chats-ku varanum-na memory use pannu, adhu enna save pannudhu-nu review pannu."
+    },
+    "q-3.1-05": {
+      "sourceHash": "e0399b96a74b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Coordinator facts-ah paste panna mudiyura one-off reply-ku chat-ah vida adhigam edhuvum thevai illa.",
+        "b": "Correct. Artifact chat pakkathula open aagum, coordinator adhai edit pannitte irukkalaam, thirumba varalaam, share pannalaam. Oruthar update panni meedhi per padikkura schedule-ku adhu set aagum.",
+        "c": "Welcome speech-ku school-oda sondha message, tone venum, sources irukkura report illa. Research time-aiyum usage-aiyum kootum, speech-ah better aakkaadhu.",
+        "d": "Shared files-oda thirumba thirumba vara velaikku Project worth. Oru short reply-ku adhu setup-ah kootum, answer better aagaadhu.",
+        "e": "Memory chats naduvula un pathi general context-ah kondu pogum; seating plan maadhiri document vekkura edam illa. Plan-ah file-la illa artifact-la vei."
+      },
+      "takeaway": "Ovvoru task-aiyum adhukku thevaiyaanadhoda match pannu: one-off-ku chat, edit pannitte share panradhukku artifact, task ketta mattum periya tools."
+    },
+    "q-3.1-06": {
+      "sourceHash": "e13f4cd48cf9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Skill oru vidha task-oda procedure-ah vechukkum, andha task varumbodhu load aagum, chats, Projects rendulayum velai seiyum. Share panna ellaarukkum adhe version irukkum.",
+        "b": "Project instructions andha Project-kulla mattum dhaan apply aagum. Vera Projects-la illa ordinary chats-la ezhudhina summaries andha structure-ah follow pannaadhu.",
+        "c": "Memory personal, exact procedure vekka adhu illa. So results oruthar oruthar-ku vera maadhiri irukkum, update panna ore version irukkaadhu.",
+        "d": "Personal instructions ovvoru conversation-kum apply aagum, incident summaries-ku mattum illa. Adhoda ovvoruthar-um sondha copy vechirupaanga, structure maarumbodhu copies vera vera aagidum."
+      },
+      "takeaway": "Enga velai senjaalum ellaarum ore maadhiri follow panna vendiya procedure-ku, Project instructions illa personal settings-ku badhila shared Skill use pannu."
+    },
+    "q-3.2-01": {
+      "sourceHash": "17f1eb9d2caf",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Listings-ah oru fixed format-ku maathi review panna deep reasoning thevai illa. Lighter setting fast, plan-ah kammiyaa edukkum, modhal konjam check panna adhu podhumaa-nu therinjidum.",
+        "b": "Niraiya per padikkuradhaala task kashtam aagaadhu. Format fixed, assistant ovvoru listing-aiyum review pannuraanga, so maximum effort time-aiyum usage-aiyum kootum, laabam illa.",
+        "c": "Problems-ah reason panna thinking help aagum; dates-ah fixed format-ku copy panradhu appadi illa. Wrong date-ah pudikkuradhu anuppura munnadi panra skim dhaan.",
+        "d": "Maximum effort-ah vida better, aana indha simple format-ku thevaiyaanadha vida most capable model innum adhigam edukkum. Low effort-la light model innum fast-ah velaiya mudikkum."
+      },
+      "takeaway": "Simple, thirumba thirumba vara, low-stakes tasks-ku fast, light setting dhaan correct choice, compromise illa."
+    },
+    "q-3.2-02": {
+      "sourceHash": "394b9d3775a5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Inputs, instructions ellaam complete-ah irukku. Board vote-kaaga niraiya sources-aiyum onnukonnu link aana trade-offs-aiyum weigh pannanum, adhaala dhaan answer shallow-ah vandhuchu. Inga dhaan innum capable model, adhigam effort use aagum.",
+        "b": "Table layout-ah maathum, depth-ah illa. Adhe shallow reasoning-ah padikka easy aagum, avlo dhaan.",
+        "c": "Jaakiradhaiyaa yosikka Claude-kitta sonnaa, andha setting kudukkura reasoning alavu maaraadhu. Kashtamaana reasoning-kaaga irukkura setting-ah select pannu.",
+        "d": "Programs onna onnu depend pannudhu, so thani thani chats recommendation-ku thevaiyaana andha links-aiye maraichidum."
+      },
+      "takeaway": "Inputs complete-ah irundhum complex, high-stakes task-ku answer shallow-ah vandha, innum capable model-kum adhigam effort-kum maaru."
+    },
+    "q-3.2-03": {
+      "sourceHash": "4a02d52f313c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Indha company plan numbers chat-la illana Claude-ku theriyaadhu. Confident-ah irundhum, ovvoru try-kum maarura wrong numbers-na facts miss-nu artham, setting weak-nu illa.",
+        "b": "Endha model-kum indha company plan numbers theriyaadhu. Adhu prompt-la illa, so innoru model-um guess dhaan pannum.",
+        "c": "Problem-ah reason panna thinking help aagum, aana inga reason panna edhuvum illa: numbers prompt-laye illa.",
+        "d": "Claude thannoda guesses-ah edhoda compare pannum, onnume illaye. Unmaiyaana numbers plan documents-la irundhu varanum."
+      },
+      "takeaway": "Output un sondha facts-ah thappaa sonnaa, model illa effort maathura munnadi miss aana source-ah add pannu."
+    },
+    "q-3.2-04": {
+      "sourceHash": "d8c779262626",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Reformat panradhu, one-line reminder rendum routine. Lighter setting fast, quality kuraiyaama usage save aagum.",
+        "b": "Correct. Unmaiyaana consequences irukkura decision-kaaga plan-aiyum vendor emails-aiyum weigh pannanum. Adhigam capability, effort use aaguradhu anga dhaan.",
+        "c": "Routine tasks-ku maximum effort slow, plan-ah adhigam edukkum, aana reformat panna note-o reminder-o better aagaadhu.",
+        "d": "Review mukkiyam dhaan, aana draft pannaadha reasoning-ah adhaala add panna mudiyaadhu. Analysis-la oru risk miss aana reviewer modhalla irundhu thedanum.",
+        "e": "Effort-na Claude evlo thorough-ah velai seiyum-nu, answer evlo neelam-nu illa. Short analysis venum-na prompt-la short format kelu."
+      },
+      "takeaway": "Ovvoru task-kum setting select pannu: routine velaikku light, complex, high-stakes velaikku innum capable model, adhigam effort."
+    },
+    "q-3.2-05": {
+      "sourceHash": "3d9415117d25",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Indha choice indha task-la irundhu vandha evidence mela nikkudhu. Lighter setting adhe alavukku velai senja, innum capable-ana model cost-ah kootum, quality-ah illa.",
+        "b": "Correct. Speed, usage unmaiyaana costs, daily task-la andha savings dhinamum varum.",
+        "c": "Ella customer email-um low stakes illa, \"always\"-ngura vaarthai dhaan problem. Case indha task-oda test results mela nikkanum, ellaathukkum ore rule mela illa.",
+        "d": "Check safety net dhaan, aana model innum mukkiyam: weak setting-na colleague pudikka vendiya errors adhigam aagum. Lighter setting-ku unmaiyaana reason, test-la accuracy kuraiyala-nradhu dhaan.",
+        "e": "Appadi oru general rule illa. Evidence-na indha task mela panna test, light models pathi general claim illa."
+      },
+      "takeaway": "Model choice-ah indha task-oda quality, speed, cost pathi evidence vechu defend pannu. Adhe alavukku velai seiyura lighter setting dhaan better choice."
+    },
+    "q-3.2-06": {
+      "sourceHash": "85fccdcff14d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Prompt, documents complete-ah irukku. Oru definition-ah pala pages-ku appuram irukkura rule-oda link pannaadhadhaala dhaan misses varudhu. Adhu high-stakes velaila deep reasoning, anga innum capable model, adhigam effort use aagum. Advisor ovvoru item-aiyum innum check pannuvaanga.",
+        "b": "Check panradhu mukkiyam dhaan, aana yaarum list pannaadha conflict-ah pudikkuradhu kashtam. Subtle cases-ah miss panra setting romba kashtamaana velaiya reviewer-kitta vittudum.",
+        "c": "Conflict-na enna-nu prompt-la already irukku, theliva irukkuradha Claude kandupudikkudhu. Dhooramaa irukkura clauses-ah connect pannaadhadhaala misses varudhu, adhigam examples adhai fix pannaadhu.",
+        "d": "Hidden conflicts-ah uruvaakkuradhe andha definitions dhaan. Adhai eduthutta andha conflicts kandippaa miss aagum."
+      },
+      "takeaway": "Prompt, sources complete-ah irundhu, periya material-la jaakiradhaiyaana reasoning venum, stakes adhigam-na, innum capability, effort select pannu, review-um pannu."
+    },
+    "q-3.3-01": {
+      "sourceHash": "ed7aee581a80",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Chat-la munnadi irundha ellaame Claude use panna innum angaye irukku. Indha task-ku thevaiyaanadhu mattum irukkura pudhu chat, job ad-aiyum FAQ-aiyum pinnadi vittudum.",
+        "b": "Munnadi panna velai innum chat-la irukku, so thirumba thirumba leak aagum. Ovvoru thadavaiyum correct panradha vida clean start easy.",
+        "c": "Problem chat-la enna irukku-nradhu, ovvoru reply-kum Claude evlo kashtapadudhu-nu illa. Mix aana chat-la adhigam effort pottaalum meedhi tasks-la irundhu edukkum.",
+        "d": "Memory oru chat-la irundhu innoru chat-ku general context-ah kondu pogum. Indha chat-la irundhu meedhi tasks-ah adhu clear pannaadhu."
+      },
+      "takeaway": "Pudhu task-ku fresh chat aarambi, appo munnadi panna sambandham illaadha velai adhukulla leak aagaadhu."
+    },
+    "q-3.3-02": {
+      "sourceHash": "795d93ef0d01",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Incognito chat chat history-layo memory-layo save aagaadhu, memory-ah use-um pannaadhu, avangalukku thevai correct-ah adhu dhaan.",
+        "b": "Nee chat pannumbodhe memory update aagum, chat-ah delete pannaalum adhula irundhu already vandha memories pogaadhu. Incognito chat indha rendu problem-aiyum thadukkum.",
+        "c": "Oru message-ku Project-na romba setup, adhoda chats vera chats maadhiriye save aagum. Incognito chat ore step-la velaiya mudikkum.",
+        "d": "Memory pause panna chat memory-ku pogaadhu, aana history-la innum irukkum. Memory-ah thirumba on panna marakkuradhum easy."
+      },
+      "takeaway": "Chat save aaga koodaadhu, nyaabagam irukka koodaadhu-na, incognito chat use pannu."
+    },
+    "q-3.3-03": {
+      "sourceHash": "8ffc56b6743d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory-ah review panni wrong entries-ah fix panna cause-e poidum, adhukku appuram ovvoru chat-kum adhu apply aagum.",
+        "b": "Correct. Enna maathanum illa enna marakkanum-nu Claude-kitta solli chat-la irundhe memory update pannalaam, andha update appuram vara chats-kum pogum.",
+        "c": "Reset panna sila entries fix panradhukku Claude nyaabagam vechirukkura ellaame, useful context-um serthu, delete aagidum. Andha entries-ah edit illa delete panna podhum.",
+        "d": "Incognito chats memory-ah use pannaadhu, so bakery varaadhu, aana useful-anadhum edhuvum varaadhu. Wrong entries memory-laye irukkum.",
+        "e": "Idhu ovvoru prompt-aiyum patch pannum, aana wrong entries memory-laye irukkum. Andha line-ah marandha thirumba varum."
+      },
+      "takeaway": "Memory-la wrong details irundha, adha suthi pogaadha, Settings-la illa Claude-kitta solli andha entries-ah fix pannu."
+    },
+    "q-3.3-04": {
+      "sourceHash": "87d3b441982e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Project ovvoru chat-kum adhe files, adhe instructions kudukkum. Project-la chats onna onnu paakkaadhu, so knowledge-la irukkura decisions list-aala dhaan enna agree aachu-nu ovvoru pudhu chat-kum theriyum.",
+        "b": "Aaru weeks odura chat neelamaa, clutter-ah aagidum, aarambathula vittutta ideas thirumba varalaam.",
+        "c": "Memory un pathi, un velai pathi general context vechukkum, documents illa. Curriculum-aiyo agree aana ovvoru decision-aiyo adhu reliable-ah kondu pogaadhu.",
+        "d": "Pazhaya chats-ah search panna sila vishayam kedaikkalaam, aana ovvoru thadavaiyum Claude enna kandupudikkudhu-nradha poruthu results irukkum, curriculum-ah thirumba upload pannanum. Project rendaiyum ore edathula vechukkum."
+      },
+      "takeaway": "Niraiya sessions nadakkura velaikku files, standing instructions, decisions running list ellaathaiyum Project-la podu."
+    },
+    "q-3.3-05": {
+      "sourceHash": "5c6bf4a20b2a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Project-kulla Claude andha Project memory-oda Projects-ku veliya irukkura chats memory-aiyum use pannum. Client B details andha munnadi ordinary chats-la irundhu vandhuchu, so adhai delete panna source-e poidum.",
+        "b": "Correct. Account memory use pannaama irukka Project-ah set pannalaam. Appo Client A Project thannoda sondha memory-ah mattum depend pannum, clients muzhusaa thaniyaa irupaanga.",
+        "c": "Incognito chats Projects-kulla kedaikkaadhu, Project-ah vittu veliya vandha adhoda files, instructions poidum.",
+        "d": "Rendu clients-kum ore Project-na files, memory mix aaguradhu design-laye irukku. Oru instruction adhai reliable-ah undo panna mudiyaadhu.",
+        "e": "Cause model illa. Andha detail memory-la irundhu varudhu, memory kudukkuradha endha model-um use pannum."
+      },
+      "takeaway": "Thani velaiya thani Projects-la vei, account memory-la irundhu stray details-ah eduthudu, muzhusaa thaniyaa irukka vendiya Project-ku account memory use-ah niruthu."
+    },
+    "q-3.3-06": {
+      "sourceHash": "75e77fb13936",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Exact-ah irukka vendiya numbers, Claude ovvoru thadavaiyum padikkura approved source-la irukkanum, memory-la illa. Pazhaya entries-ah delete panna adhu thirumba varaadhu.",
+        "b": "Idhu memory-ah update pannum, aana memory background mattum dhaan, controlled record illa. Numbers thirumba maarumbodhu adhe problem varum, approved source-ah Claude-ku edhuvum kaattaadhu.",
+        "c": "Project-ku veliyayum Claude account memory-ah use pannum, default-ah Project memory-aiyum use pannalaam, so pazhaya numbers innum varalaam. Lead Project files-aiyum instructions-aiyum izhandhuduvaanga.",
+        "d": "Idhu memory kudukkura useful context-ah thooki podra maadhiri. Fix-na exact numbers-ku approved source, adhoda pazhaya entries-ah edukkuradhu."
+      },
+      "takeaway": "Exact-ah irukka vendiya facts-ah Project knowledge-la vei, memory-la illa, facts maarumbodhu pazhaya memories-ah eduthudu."
+    },
+    "q-3.3-07": {
+      "sourceHash": "1b412a057878",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Neelamaana chat-la aaramba decisions pudhanjidum illa condense aagidum. Check panna summary adhai munnadi kondu poi fresh chat-la mela podum, anga Claude adhai thirumba use pannum.",
+        "b": "Ippo nadakkuradhe adhu dhaan, ovvoru correction-um sila replies-ku appuram poidudhu. Chat valandhutte irukku, so adhe rules thirumba pudhanjidum.",
+        "c": "Clean start help aagum, aana summary illana pudhu chat-ku cap-o date-o already agree aana edhuvum theriyaadhu.",
+        "d": "Decisions chat-la irukku, aana Claude adhai ini reliable-ah use pannala, pazhaya parts condense aagirukkalaam. Check panna summary clutter illaama adhai vechukkum."
+      },
+      "takeaway": "Neelamaana chat aaramba decisions-ah marakka aarambicha, summary kelu, check pannu, pudhu chat-la continue pannu."
+    }
+  }
+}

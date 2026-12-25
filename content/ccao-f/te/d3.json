@@ -1,0 +1,307 @@
+{
+  "lang": "te",
+  "domainId": "d3",
+  "lessons": {
+    "l-3.1-01": {
+      "sourceHash": "5f64ac7a7f2a",
+      "reviewed": false,
+      "title": "Pani ki correct tool",
+      "sections": {
+        "inShort": "Claude capability select cheyyadam bag pack cheyyadam laantidi: trip ki kaavalsindi teesuko, nee daggara unnadantha kaadu. Mundu plain chat ivvalenidi task ki em kaavalo cheppu, tarvatha adi iche oka tool ni add cheyyi.",
+        "plainWords": "Chaala tasks ki plain chat okkate chaalu. Task ki chat ivvalenidi edaina kaavali ante appudu inko daani daggariki vellu:\n• Plain chat: oka one-off question leda draft, Claude ki kaavalsinadantha nuvvu paste cheyyagaligithe.\n• Project: nuvvu malli malli daggariki vachche pani, prathi sari ave files (daani knowledge), standing instructions tho.\n• Artifact: nuvvu edit chestu unde, malli vachche leda share chese edaina, document, table leda chinna tool laantidi. Adi chat pakkana open avutundi.\n• Research: chaala sources collect chesi, compare chesi, cite cheyyalsina question. Oka quick fact ki web search chese ordinary chat chaalu.\n• Code-run analysis: data file nunchi exact numbers leda charts, leda nijamaina Excel, Word, PowerPoint, PDF file.\n• Skill: ye chat lo ayina prathi sari oke laaga follow avvalsina procedure leda template.\n• Connector: Google Drive, Gmail leda calendar laanti app nunchi live information, paathadi ayipoye pasted copy badulu.\n• Memory: nee gurinchi, nee pani gurinchi context, oka chat nunchi inko chat ki velthundi, so nuvvu malli cheppakkarledu.\n\nTools ni kalipi kooda use cheyyochu. Weekly report ki standing instructions kosam Project, ee week data kosam connector, totals kosam code use cheyyochu. Kaani prathi extra tool setup ni penchutundi, nee plan usage ni ekkuva vaadutundi, so pani ayye antha chinna set ni select cheyyi.\n\nVeetilo chaala varaku anni plans lo untayi. Research ki paid plan kaavali, office lo ayithe em on lo undalo nee admin decide chestaru. Perlu, menus claude.ai versions batti maarutayi, kaani idea ade.",
+        "examples": [
+          {
+            "title": "QA: prathi sprint ki release test summary",
+            "body": "Situation: oka QA lead prathi rendu weeks ki ade release summary raastaru: export chesina results file nunchi prathi feature pass rates, team format lo.\n\nGood move: summary format, team quality bar instructions ga petti oka Project set up cheyyi. Prathi sprint, akkada oka chat lo kotha results file upload chesi, pass rates ni code tho calculate cheyyamani Claude ni adugu, tarvatha summary adugu.",
+            "why": "Maarani vishayalu Project lo untayi, so lead vaatini malli explain cheyyakkarledu. Code numbers ni exact ga istundi. Results file prathi sprint maarutundi, so adi chat loki velthundi, Project knowledge loki kaadu."
+          },
+          {
+            "title": "Marketing: quick fact aa, nijamaina scan aa?",
+            "body": "Situation: oka marketing manager ki rendu kaavali: rival yokka oka product current list price, inka aiduguru rivals tamani tamu ela position chesukuntunnaro overview, sources tho.\n\nGood move: oka price ni ordinary chat lo adugu, Claude web search cheyyagaladu, adi iche link ni open cheyyi. Five-rival overview ki Research use cheyyi, tarvatha key citations open cheyyi.",
+            "why": "Oka fact ki okati rendu searches chaalu. Chaala sources collect chesi compare cheyyalsina questions kosame Research undi, daani citations valla overview ni check cheyyochu."
+          },
+          {
+            "title": "HR: one-off reply",
+            "body": "Situation: start date ni oka week maarchamani adigina oka employee ki HR advisor short ga, kind ga reply ivvali. Daaniki Project set up cheyyamani oka colleague suggest chesaru.\n\nGood move: plain chat use cheyyi. Request, facts (kotha date okay, manager oppukunnaru) paste chesi, moodu sentences reply adugu.",
+            "why": "Claude ki kaavalsinadantha oke message lo fit avutundi, ee task malli raadu. Project setup ni penchutundi, reply ni maatram better cheyyadu."
+          }
+        ],
+        "ruleOfThumb": "Plain chat ivvalenidi task ki em kaavali ani adugu. Em lekapothe chat lone undu; edaina unte, aa gap ni fill chese oka tool ni add cheyyi.",
+        "commonTrap": "Powerful ga vinipinche tool daggariki velladam: konni seconds lo check cheyyagalige fact ki Research, leda one-off email ki Project. Opposite trap: chat tho adi cheyyaleni pani cheyinchadam, pedda spreadsheet totals ni written reply lo veyinchadam laaga."
+      }
+    },
+    "l-3.2-01": {
+      "sourceHash": "b81083d7aa2f",
+      "reviewed": false,
+      "title": "Task ki taggattu model, effort",
+      "sections": {
+        "inShort": "Model select cheyyadam vehicle select cheyyadam laantidi: quick pani ki bike, illu maaradaniki truck. Task entha kashtam, entha important anedaaniki model ni, effort ni match cheyyi. Address wrong ga isthe ye engine ayina help cheyyadu ani gurthu pettuko.",
+        "plainWords": "Send button pakkana unna model menu lo moodu settings untayi:\n• Model: ekkuva capable models kashtamaina reasoning ni, pedda detailed material ni better ga handle chestayi. Fast, light models twaraga answer istayi, nee plan usage ni takkuva vaadutayi. Idi raasetappatiki menu lo Haiku, Sonnet, Opus laanti models untayi, konni plans lo inka vere kooda. Neeku kanipinchevi nee plan batti, office lo ayithe nee admin batti untayi.\n• Effort: prathi reply ki Claude entha pani pedutundo. Ekkuva effort ante inka thorough, kaani slow, plan kooda twaraga ayipotundi. Routine tasks ki low leda medium saripotundi.\n• Thinking: konni models lo, answer iche mundu Claude ni reason cheyyaniche switch. Latest models lo adi eppudu on lone untundi, so takkuva aalochinchali ante takkuva effort select cheyyi.\n\nVeetini chat lo eppudaina maarchochu; next reply nunchi change apply avutundi.\n\nEla select cheyyali:\n• Go bigger (inka capable model, inka effort): task ki chaala steps reasoning kaavali, pedda leda okadaanitho okati match avvani material ni jagratta ga chadavali, leda mistake jarigithe nashtam ekkuva unnappudu.\n• Go lighter: task routine, malli malli vachchedi leda low stakes ayinappudu, leda chaala quick answers kaavalsinappudu. Lighter setting pani chesthe, ade correct choice, compromise kaadu.\n• Diagnose first. Claude daggara facts, instructions leda correct file lekapovadam valla output wrong ayithe, pedda model gaani ekkuva effort gaani daanni fix cheyyavu. Context ni fix cheyyi.\n\nNee choice ni defend cheyyadaniki ready ga undu: vere option ayithe quality, speed leda usage lo entha nashtam?",
+        "examples": [
+          {
+            "title": "QA: titles neat cheyyadam aa, risk decision aa?",
+            "body": "Situation: oka tester ki rendu panulu unnayi. Okati: 150 test-case titles ni team \"Feature – action – expected result\" pattern loki malli raayadam. Rendu: okadaanitho okati match avvani requirement notes, last sprint bug list choosi, release lo ye areas ni mundu test cheyyalo decide cheyyadam.\n\nGood move: titles ki low effort lo fast, light model use chesi, konni spot-check cheyyi. Test priorities ki plan lo unna most capable model ni, ekkuva effort tho use chesi, daani reasoning ni review cheyyi.",
+            "why": "Titles maarchadam oke simple pattern, so depth kanna speed important. Risks ni rank cheyyadam ante okadaanitho okati oppukoni sources ni weigh cheyyadam, akkada deep reasoning panikostundi."
+          },
+          {
+            "title": "Operations: quick shift reminders",
+            "body": "Situation: oka operations coordinator week ki around 20 short shift reminders pampistaru, prathi okati oka peru, date, location tho. Ippati varaku most capable model ni high effort tho use chestunnaru.\n\nGood move: oka week reminders ki low effort lo fast model try chesi, last week vaatitho compare cheyyi. Anthe baagunte, lighter setting ne unchu.",
+            "why": "Simple, malli malli vachche task ki deep reasoning akkarledu. Lighter setting fast, usage kooda save chestundi, adi saripotundani comparison choopistundi."
+          },
+          {
+            "title": "Education: problem model kaanappudu",
+            "body": "Situation: oka teacher unit plan adigithe generic ga vachindi. Most capable model ki, maximum effort ki maarithe, inka pedda plan vachindi, kaani anthe generic.\n\nGood move: normal setting ki velli, miss ayinavi add cheyyi: curriculum standards, class reading level, lessons enni, last unit lo students em nerchukunnaru.",
+            "why": "Class gurinchi gaani, standards gurinchi gaani Claude ki teliyadu, anduke plan generic ga vachindi. Prompt lo leni facts ni ekkuva effort ivvaledu."
+          }
+        ],
+        "ruleOfThumb": "Kashtam, high-stakes: pedda daaniki vellu. Routine, malli malli vachchedi: light ga vellu. Facts miss ayyaya: prompt ni fix cheyyi, model ni kaadu.",
+        "commonTrap": "Maximum effort lo biggest model ye annitiki safe default ani anukovadam. Adi slow, plan ni twaraga ayipogodutundi, chaala saarlu em laabham undadu. Inko trap: Claude ki kaavalsina facts leda instructions prompt lo lekapothe model ni blame cheyyadam."
+      }
+    },
+    "l-3.3-01": {
+      "sourceHash": "9501562be9a3",
+      "reviewed": false,
+      "title": "Claude context ni clean ga unchu",
+      "sections": {
+        "inShort": "Context ante desk laantidi: daani meeda enni piles unte, kaavalsindi vethakadam antha kashtam. Fresh start, summary tho clear cheyyi, ekkuva kaalam undalsindi Project lo pettu, memory ni neat ga unchu, em migalakoodadu ante incognito chat use cheyyi.",
+        "plainWords": "Chat lo unnadantha active ga ne untundi. Pedda chat lo modati mistakes, vadilesina ideas, paatha numbers kotha answers loki malli raavochu. Pedda chats nee plan usage ni kooda ekkuva vaadutayi, chotu kosam claude.ai paatha parts ni condense cheyyochu, so details blur avvochu.\n\nNuvvu cheyyagaliginavi:\n• Restart: chat daari tappithe, paatha mistake ni malli malli chesthe, leda nuvvu vere task ki velthe, kotha chat start cheyyi.\n• Summarize: restart chese mundu, decisions, open questions tho short summary ivvamani Claude ni adugu, daanni check cheyyi, kotha chat lo paste cheyyi.\n• Persist to a Project: neeku malli malli kaavalsinavi (key files, standing instructions, decisions running list) Project lo pettu. Project lo chats okadaanni okati choodavu, so mundhuku vellalsinadi edaina daani knowledge lo leda instructions lo undali.\n• Rely on memory: nee role, nee team, ongoing pani laanti context ni Claude gurthu pettukoni, kotha chats loki teesukuraagaladu. Prathi Project ki sontha memory untundi, vere Projects nunchi separate ga, kaani default ga Projects bayata unna chats lo kooda Claude daanni use cheyyochu. Separate ga undali ante, Project memory settings lo \"Use account memory\" ni off cheyyi. Memory useful background, exact facts record kaadu.\n\nMemory ni neat ga unchu. Appudappudu Settings lo Claude em gurthu pettukundo choodu, tappu unnavi fix cheyyi, paathavi delete cheyyi. Edaina gurthu pettukomani leda marchipommani chat lo kooda Claude ki cheppochu.\n\nEm migalakoodadu ante incognito chat use cheyyi. Adi nee chat history lo gaani memory lo gaani save avvadu, nee memory ni use kooda cheyyadu. Adi Projects bayata maatrame pani chestundi, paiga nee rules vaddani cheppe data ni share cheyyadam okay ani daani artham kaadu. Memory vaddu kaani chat undali ante, first message ki mundu aa oka chat ki memory off cheyyi. Incognito laaga kaakunda adi nee history lo untundi, nee paatha chats search chesinappudu Claude daanni kanukkogaladu.",
+        "examples": [
+          {
+            "title": "QA: fix ayina bug ni malli malli teese triage chat",
+            "body": "Situation: oka QA lead moodu weeks nunchi oke chat lo bug triage chestunnaru. First week lone fix chesi close chesina login bug ni Claude inka list chestune undi.\n\nGood move: open bugs, ippati varaku teesukunna decisions list cheyyamani Claude ni adugu. Aa list ni bug tracker tho compare chesi correct cheyyi, tarvatha aa list tho kotha chat start cheyyi. Triage prathi week jarugutundi kabatti, aa list ni Project knowledge lo unchi, prathi session tarvatha update cheyyi.",
+            "why": "Close ayina bug weeks messages lo daagipoyi undi, so malli malli vastundi. Check chesina summary nijamaina vaatini mundhuku teesukellutundi, cheththa ni vadilestundi."
+          },
+          {
+            "title": "HR: paathadi ayipoyina memory",
+            "body": "Situation: last year leave policy gurinchi, company vadilesina oka manager gurinchi Claude malli malli cheptondi ani oka HR advisor gamanincharu.\n\nGood move: Settings lo memory page open chesi, paatha policy, paatha manager entries ni kanukkoni, edit leda delete cheyyi. Current policy ni HR Project knowledge lo unchu, akkada Claude approved version ni chaduvutundi.",
+            "why": "Paatha chats lo vachinavi memory lo untayi, vishayalu maarinappudu daaniki teliyadu. Quick review chesthe paatha details staff email loki velle munde potayi."
+          },
+          {
+            "title": "Operations: kashtamaina customer call ki practice",
+            "body": "Situation: kotha staff ni coach chese mundu, oka customer support lead kashtamaina call practice cheyyali anukuntunnaru. Puttinchina peru, order, complaint tho angry customer laaga act cheyyamani Claude ni adugutaru.\n\nGood move: incognito chat start cheyyi, role-play cheyyi, pani chesina phrases ni team notes loki copy cheyyi, chat close cheyyi.",
+            "why": "Incognito chat chat history lo gaani memory lo gaani save avvadu, so puttinchina customer, complaint tarvatha Claude suggestions lo nijamaina pani facts laaga raavu."
+          }
+        ],
+        "ruleOfThumb": "Pedda ga ayyi daari tappithe: summarize chesi restart cheyyi. Malli kaavali ante: Project lo pettu. Nee gurinchi ayithe: memory ni unchukonivvu, daanni review cheyyi. Migalakoodadu ante: incognito.",
+        "commonTrap": "Prices leda policy rules laanti exact ga undalsina facts ki memory ni filing cabinet laaga use cheyyadam. Memory background maatrame, adi paathadi avvochu. Inko trap: incognito unte confidential data share cheyyochu ani anukovadam. Em save avutundo adi control chestundi, nuvvu em bayata pedutunnavo kaadu."
+      }
+    }
+  },
+  "questions": {
+    "q-3.1-01": {
+      "sourceHash": "e76ab90a3202",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ee task ki chaala current sources collect chesi, compare cheyyali, board check cheyyagalige citations tho. Research unnade daani kosam.",
+        "b": "Claude sontha knowledge paathadi avvochu, check cheyyadaniki sources kooda undavu. Kotha trial results vastune untayi, paiga board ki prathi claim ki source kaavali.",
+        "c": "Malli malli vachche pani ki, company sontha context ki Project help avutundi. Ikkada kaavalsindi chaala sources nunchi bayati evidence, adi Project ivvadu.",
+        "d": "Staff survey employees ki em kaavalo choopistundi, vere employers daggara em jarigindo kaadu. Board prashna ki adi answer ivvaledu."
+      },
+      "takeaway": "Question ki chaala current sources collect chesi, compare chesi, cite cheyyali ante Research use cheyyi."
+    },
+    "q-3.1-02": {
+      "sourceHash": "8bb92c2d23eb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Pedda file nunchi exact numbers code nunchi raavali, adi prathi row ni oke laaga process chestundi. Ade results nunchi code chart kooda cheyyagaladu.",
+        "b": "Research web nunchi, connect chesina apps nunchi information collect chestundi. Data already analyst file lo undi; kaavalsindi exact calculation.",
+        "c": "Sample estimate ne istundi, slide ki kaavalsina exact rates kaadu. Paiga first 200 rows migatha vaatila ne untayani em guarantee ledu.",
+        "d": "Written reply lo 2,400 rows lekka vesthe slips jarigedi akkade. Chetitho chesina chart daani kinda unna numbers antha baagane untundi."
+      },
+      "takeaway": "Data file nunchi exact numbers leda charts kaavali ante, code use cheyyamani Claude ni adugu."
+    },
+    "q-3.1-03": {
+      "sourceHash": "4987b3d9508c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Instructions, reference documents maaravu, so avi Project lo undali, akkada prathi chat vaatini use cheyyochu.",
+        "b": "Correct. Log roju maarutundi. Paathadi ayipoye copy badulu connector current version ni chaduvutundi.",
+        "c": "Idi pani chestundi, kaani prathi week oka manual step perugutundi. Evaraina teeseyyakapothe last week copy knowledge lone untundi, Claude rendu mix cheyyochu. Connector current log ni direct ga chaduvutundi.",
+        "d": "Memory nee gurinchi, nee pani gurinchi general context ni teesukellutundi; report exact instructions unchadaniki adi kaadu. Project instructions aa Project lo prathi chat ki apply avutayi.",
+        "e": "Report company sontha log nunchi delivery performance gurinchi, suppliers public news gurinchi kaadu. Research time ni, usage ni penchutundi, question ki answer ivvadu."
+      },
+      "takeaway": "Maarani vaatini Project lo pettu, maarutu unde data ki connector use cheyyi."
+    },
+    "q-3.1-04": {
+      "sourceHash": "e0f1c1951a43",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory unnade deeni kosam: nee role, nee manushulu, ongoing pani gurinchi context oka chat nunchi inko chat ki velthundi. Projects maarutunnappudu, appudappudu review chesthe accurate ga untundi.",
+        "b": "Sambandham leni tasks ki oke Project ante anni mix ayipotayi. Paiga knowledge ki add cheyyakapothe Project lo chats okadaanni okati choodavu. Okadaanitho okati related ayina, clear ga define ayina pani ki Project set avutundi.",
+        "c": "Skill oka rakam task ela cheyyalo procedure ni unchutundi. Prathi week maare nee gurinchi facts kosam adi kaadu.",
+        "d": "Idi pani chestundi, kaani vaallu vaddanukuntunna repeat effort ide. Edit chestu undakapothe aa note prathi week paathadi avutundi."
+      },
+      "takeaway": "Nee gurinchi, nee pani gurinchi context kotha chats loki raavali ante memory use cheyyi, adi em save chestundo review cheyyi."
+    },
+    "q-3.1-05": {
+      "sourceHash": "e0399b96a74b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Coordinator facts paste cheyyagalige one-off reply ki chat kanna ekkuva em akkarledu.",
+        "b": "Correct. Artifact chat pakkana open avutundi, coordinator daanni edit chestu undochu, malli daggariki raavochu, share cheyyochu. Okaru update chesi migathavaallu chadive schedule ki adi set avutundi.",
+        "c": "Welcome speech ki school sontha message, tone kaavali, sources unna report kaadu. Research time ni, usage ni penchutundi, speech ni better cheyyadu.",
+        "d": "Shared files tho malli malli vachche pani ki Project worth. Oka short reply ki adi setup ni penchutundi, answer better avvadu.",
+        "e": "Memory chats madhya nee gurinchi general context ni teesukellutundi; seating plan laanti document daachukune place kaadu. Plan ni file lo leda artifact lo unchu."
+      },
+      "takeaway": "Prathi task ni daaniki kaavalsina daanitho match cheyyi: one-off ki chat, edit chestu share chese daaniki artifact, task adigithene pedda tools."
+    },
+    "q-3.1-06": {
+      "sourceHash": "e13f4cd48cf9",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Skill oka rakam task procedure ni unchutundi, aa task vachinappudu load avutundi, chats lo, Projects lo rendu chotla pani chestundi. Share chesthe andariki ade version untundi.",
+        "b": "Project instructions aa Project lopale apply avutayi. Vere Projects lo leda ordinary chats lo raasina summaries aa structure ni follow avvavu.",
+        "c": "Memory personal, exact procedure unchadaniki adi kaadu. So results okokkaridi okko laaga untayi, update cheyyadaniki oke version undadu.",
+        "d": "Personal instructions prathi conversation ki apply avutayi, incident summaries ki maatrame kaadu. Paiga prathi okkaru sontha copy unchukuntaru, structure maarinappudu copies vere vere ga ayipotayi."
+      },
+      "takeaway": "Ekkada pani chesina andaru oke laaga follow avvalsina procedure ki, Project instructions leda personal settings kaadu, shared Skill use cheyyi."
+    },
+    "q-3.2-01": {
+      "sourceHash": "17f1eb9d2caf",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Listings ni oka fixed format loki maarchi review cheyyadaniki deep reasoning akkarledu. Lighter setting fast, plan ni takkuva vaadutundi, modati konni check chesthe adi saripotundo ledo telustundi.",
+        "b": "Chaala mandi chadivinantha maatrana task kashtam avvadu. Format fixed, assistant prathi listing ni review chestaru, so maximum effort time ni, usage ni penchutundi, laabham ledu.",
+        "c": "Problems ni reason cheyyadaniki thinking help avutundi; dates ni fixed format loki copy cheyyadam alaantidi kaadu. Wrong date ni pattukunedi pampe mundu chese skim.",
+        "d": "Maximum effort kanna better, kaani ee simple format ki kaavalsina daanikanna most capable model inka ekkuva vaadutundi. Low effort lo light model inka fast ga pani chestundi."
+      },
+      "takeaway": "Simple, malli malli vachche, low-stakes tasks ki fast, light setting e correct choice, compromise kaadu."
+    },
+    "q-3.2-02": {
+      "sourceHash": "394b9d3775a5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Inputs, instructions anni complete ga unnayi. Board vote kosam chaala sources ni, okadaanitho okati link ayina trade-offs ni weigh cheyyali, anduke answer shallow ga vachindi. Ikkade inka capable model, ekkuva effort panikostayi.",
+        "b": "Table layout ni maarustundi, depth ni kaadu. Ade shallow reasoning ni chadavadam easy avutundi anthe.",
+        "c": "Jagratta ga aalochinchamani Claude ni adigithe, aa setting iche reasoning entha anedi maaradu. Kashtamaina reasoning kosam unna setting select cheyyi.",
+        "d": "Programs okadaani meeda okati depend ayi unnayi, so separate chats recommendation ki kaavalsina aa links ne daachestayi."
+      },
+      "takeaway": "Inputs complete ga unna, complex, high-stakes task ki answer shallow ga vasthe, inka capable model ki, ekkuva effort ki maaru."
+    },
+    "q-3.2-03": {
+      "sourceHash": "4a02d52f313c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ee company plan numbers chat lo lekapothe Claude ki teliyavu. Confident ga unna, try chesina prathi sari maaripoye wrong numbers ante facts miss ayyayi ani, setting weak ani kaadu.",
+        "b": "Ye model ki ee company plan numbers teliyavu. Avi prompt lo levu, so inko model kooda guess chestundi.",
+        "c": "Problem ni reason cheyyadaniki thinking help avutundi, kaani ikkada reason cheyyadaniki em ledu: numbers prompt lo ne levu.",
+        "d": "Claude tana guesses ni denitho compare chestundi, em ledu ga. Asalu numbers plan documents nunchi raavali."
+      },
+      "takeaway": "Output nee sontha facts ni tappu ga cheppithe, model leda effort maarche mundu miss ayina source ni add cheyyi."
+    },
+    "q-3.2-04": {
+      "sourceHash": "d8c779262626",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Reformat cheyyadam, one-line reminder rendu routine. Lighter setting fast, quality taggakunda usage save chestundi.",
+        "b": "Correct. Nijamaina consequences unna decision kosam plan ni, vendor emails ni weigh cheyyali. Ekkuva capability, effort panikochchedi akkade.",
+        "c": "Routine tasks ki maximum effort slow, plan ni ekkuva vaadutundi, kaani reformat chesina note gaani reminder gaani better avvavu.",
+        "d": "Review important e, kaani draft cheyyani reasoning ni adi add cheyyaledu. Analysis lo oka risk miss ayithe reviewer modati nunchi vethakali.",
+        "e": "Effort ante Claude entha thorough ga pani chestundo, answer entha pedda ga untundo kaadu. Short analysis kaavali ante prompt lo short format adugu."
+      },
+      "takeaway": "Prathi task ki setting select cheyyi: routine pani ki light, complex, high-stakes pani ki inka capable model, ekkuva effort."
+    },
+    "q-3.2-05": {
+      "sourceHash": "3d9415117d25",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ee choice ee task nunchi vachina evidence meeda nilabadindi. Lighter setting anthe baaga pani chesthe, inka capable daani valla cost perugutundi, quality kaadu.",
+        "b": "Correct. Speed, usage nijamaina costs, daily task lo aa savings roju vastayi.",
+        "c": "Prathi customer email low stakes kaadu, \"always\" ane maata ye problem. Case ee task test results meeda nilabadali, andariki oke rule meeda kaadu.",
+        "d": "Check anedi safety net, kaani model inka important: weak setting ayithe colleague pattukovalsina errors perugutayi. Lighter setting ki asalu reason, test lo accuracy taggaledu ani.",
+        "e": "Alaanti general rule em ledu. Evidence ante ee task meeda chesina test, light models gurinchi general claim kaadu."
+      },
+      "takeaway": "Model choice ni ee task quality, speed, cost gurinchi evidence tho defend cheyyi. Anthe baaga pani chese lighter setting ye better choice."
+    },
+    "q-3.2-06": {
+      "sourceHash": "85fccdcff14d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Prompt, documents complete ga unnayi. Oka definition ni chaala pages tarvatha unna rule tho link cheyyakapovadam valle misses vastunnayi. Adi high-stakes pani lo deep reasoning, akkada inka capable model, ekkuva effort panikostayi. Advisor prathi item ni inka check chestaru.",
+        "b": "Check cheyyadam important e, kaani evaru list cheyyani conflict ni pattukovadam kashtam. Subtle cases miss chese setting anniti kanna kashtamaina pani ni reviewer ki vadilestundi.",
+        "c": "Conflict ante ento prompt lo already undi, clear ga unnavi Claude kanukkuntondi. Dooram ga unna clauses ni connect cheyyakapovadam valla misses vastunnayi, ekkuva examples daanni fix cheyyavu.",
+        "d": "Hidden conflicts ni srushtinchedi aa definitions e. Vaatini teesesthe aa conflicts kachchithanga miss avutayi."
+      },
+      "takeaway": "Prompt, sources complete ga undi, pedda material lo jagratta ga reasoning kaavali, stakes ekkuva ante, inka capability, effort select cheyyi, review kooda cheyyi."
+    },
+    "q-3.3-01": {
+      "sourceHash": "ed7aee581a80",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Chat lo mundu unnadantha Claude use cheyyadaniki inka akkade undi. Ee task ki kaavalsindi maatrame unna kotha chat, job ad ni, FAQ ni venakki vadilestundi.",
+        "b": "Mundu pani inka chat lone undi, so malli malli leak avutundi. Prathi sari correct cheyyadam kanna clean start easy.",
+        "c": "Problem chat lo em undo anedi, prathi reply ki Claude entha kashtapadutundo kaadu. Mix ayina chat lo ekkuva effort pettina migatha tasks nunchi teesukuntundi.",
+        "d": "Memory oka chat nunchi inko chat ki general context ni teesukellutundi. Ee chat nunchi migatha tasks ni adi clear cheyyadu."
+      },
+      "takeaway": "Kotha task ki fresh chat start cheyyi, appudu mundu chesina sambandham leni pani daaniloki leak avvadu."
+    },
+    "q-3.3-02": {
+      "sourceHash": "795d93ef0d01",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Incognito chat chat history lo gaani memory lo gaani save avvadu, memory ni use kooda cheyyadu, vaallaki kaavalsindi correct ga ade.",
+        "b": "Nuvvu chat chestunnappude memory update avutundi, chat delete chesina daani nunchi already vachina memories povu. Incognito chat ee rendu problems ni aaputundi.",
+        "c": "Oka message ki Project ante chaala setup, paiga daani chats vere chats laage save avutayi. Incognito chat oke step lo pani chestundi.",
+        "d": "Memory pause chesthe chat memory loki velladu, kaani history lo inka untundi. Memory malli on cheyyadam marchipovadam kooda easy."
+      },
+      "takeaway": "Chat save avvakoodadu, gurthu undakoodadu ante, incognito chat use cheyyi."
+    },
+    "q-3.3-03": {
+      "sourceHash": "8ffc56b6743d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory ni review chesi wrong entries fix chesthe cause e potundi, appati nunchi prathi chat ki adi apply avutundi.",
+        "b": "Correct. Em maarchalo leda em marchipovalo Claude ki cheppi chat nunche memory update cheyyochu, aa update tarvathi chats ki kooda velthundi.",
+        "c": "Reset chesthe konni entries fix cheyyadaniki Claude gurthu pettukunnadantha, useful context tho saha, delete avutundi. Aa entries ni edit leda delete cheyyadam chaalu.",
+        "d": "Incognito chats memory ni use cheyyavu, so bakery raadu, kaani useful ayinavi kooda em raavu. Wrong entries memory lone untayi.",
+        "e": "Idi prathi prompt ni patch chestundi, kaani wrong entries memory lone untayi. Aa line marchipothe malli vastayi."
+      },
+      "takeaway": "Memory lo wrong details unte, vaati chuttu tiragadam kaadu, Settings lo leda Claude ki cheppi aa entries ni fix cheyyi."
+    },
+    "q-3.3-04": {
+      "sourceHash": "87d3b441982e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Project prathi chat ki ave files, ave instructions istundi. Project lo chats okadaanni okati choodavu, so knowledge lo unna decisions list valle em agree ayyaro prathi kotha chat ki telustundi.",
+        "b": "Aaru weeks nadiche chat pedda ga, clutter ga ayipotundi, modatlo vadilesina ideas malli raavochu.",
+        "c": "Memory nee gurinchi, nee pani gurinchi general context unchutundi, documents kaadu. Curriculum ni gaani, agree ayina prathi decision ni gaani adi reliable ga teesukelladu.",
+        "d": "Paatha chats search chesthe konni dorakochu, kaani prathi sari Claude em kanukkuntundo daani batti results untayi, curriculum malli upload cheyyali. Project rendu oke chota unchutundi."
+      },
+      "takeaway": "Chaala sessions nadiche pani ki files, standing instructions, decisions running list anni Project lo pettu."
+    },
+    "q-3.3-05": {
+      "sourceHash": "5c6bf4a20b2a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Project lopala Claude aa Project memory tho paatu Projects bayata unna chats memory ni kooda use chestundi. Client B details aa mundu ordinary chats nunchi vachayi, so vaatini delete chesthe source e potundi.",
+        "b": "Correct. Account memory use cheyyakunda Project ni set cheyyochu. Appudu Client A Project tana sontha memory meeda maatrame depend avutundi, clients poorthiga separate ga untaru.",
+        "c": "Incognito chats Projects lopala undavu, Project nunchi bayataki velthe daani files, instructions potayi.",
+        "d": "Iddaru clients ki oke Project ante files, memory mix avvadam design lone undi. Oka instruction daanni reliable ga undo cheyyaledu.",
+        "e": "Cause model kaadu. Aa detail memory nunchi vastondi, memory ichindi ye model ayina use chestundi."
+      },
+      "takeaway": "Separate pani ni separate Projects lo unchu, account memory nunchi stray details teesey, poorthiga separate ga undalsina Project ki account memory use ni aapu."
+    },
+    "q-3.3-06": {
+      "sourceHash": "75e77fb13936",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Exact ga undalsina numbers, Claude prathi sari chadive approved source lo undali, memory lo kaadu. Paatha entries delete chesthe avi malli raavu.",
+        "b": "Idi memory ni update chestundi, kaani memory background maatrame, controlled record kaadu. Numbers malli maarinappudu ade problem, paiga approved source ni Claude ki edi choopinchadu.",
+        "c": "Project bayata kooda Claude account memory ni use chestundi, default ga Project memory ni kooda use cheyyochu, so paatha numbers inka raavochu. Lead Project files ni, instructions ni kooda pogottukuntaru.",
+        "d": "Idi memory iche useful context ni paaresinattu. Fix ante exact numbers ki approved source, paiga paatha entries teeseyyadam."
+      },
+      "takeaway": "Exact ga undalsina facts ni Project knowledge lo unchu, memory lo kaadu, facts maarinappudu paatha memories teesey."
+    },
+    "q-3.3-07": {
+      "sourceHash": "1b412a057878",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Pedda chat lo modati decisions daagipotayi leda condense avutayi. Check chesina summary vaatini mundhuku teesukelli fresh chat lo paina pedutundi, akkada Claude vaatini malli use cheyyagaladu.",
+        "b": "Ippudu jarugutunnadi ade, prathi correction konni replies tarvatha potondi. Chat perugutune undi, so ave rules malli daagipotayi.",
+        "c": "Clean start help avutundi, kaani summary lekapothe kotha chat ki cap gaani, date gaani, already agree ayinavi em teliyavu.",
+        "d": "Decisions chat lo unnayi, kaani Claude vaatini ika reliable ga use cheyyatledu, paatha parts condense ayi undochu. Check chesina summary clutter lekunda vaatini unchutundi."
+      },
+      "takeaway": "Pedda chat modati decisions ni marchipovadam start chesthe, summary adugu, check cheyyi, kotha chat lo continue avvu."
+    }
+  }
+}

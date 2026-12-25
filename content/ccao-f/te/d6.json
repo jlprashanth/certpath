@@ -1,0 +1,307 @@
+{
+  "lang": "te",
+  "domainId": "d6",
+  "lessons": {
+    "l-6.1-01": {
+      "sourceHash": "86bee751db90",
+      "reviewed": false,
+      "title": "Green, amber leda red: idi Claude pani aa?",
+      "sections": {
+        "inShort": "Propose chesina prathi use ni traffic light laaga sort cheyyi: green ante okay, amber ante nuvvu peru cheppagalige safeguards unte ne okay, red ante vaddu. Enduko oka line raayi, appudu vere vaallu nee decision ni ardham chesukuntaru.",
+        "plainWords": "Claude ni kotha pani ki use cheyyadam alavaatu ayye mundu, daanni moodu outcomes lo okadaanilo pettu, enduko raayi:\n• Appropriate: Claude baaga chese task, normal check tho. Nee sontha team kosam drafting, summarizing, brainstorming, analysis mostly ikkade vastayi.\n• Appropriate with safeguards: peru cheppina protections unte ne okay, review chesi decide chese qualified person, AI use ayindani manushulaki cheppadam, personal data teeseyyadam, leda tool em cheyyagalado limit cheyyadam laantivi.\n• Not appropriate: ye safeguard kooda daanni okay cheyyadu, endukante Usage Policy leda nee organization policy daanni vaddantundi.\n\nNaalugu prashnalu ninnu akkadiki teesukelthayi:\n1. Task Claude ki set avutunda? Drafting, summarizing, sorting baaga set avutayi. Evaru check cheyyaleni pani, leda oka tappu pedda nashtam chese pani ki manishi in charge ga undali.\n2. Oka manishi gurinchi edaina decide chestunda? Anthropic Usage Policy (anthropic.com/legal/aup) manushula jobs, pay, performance, education lo admission, housing, credit, insurance, health care, legal vishayala gurinchi decisions ni high-risk ga choostundi. Akkada, output ni use chese mundu, daanni maarche adhikaaram unna qualified person nijanga review cheyyali, affect ayye manishiki AI use ayindani cheppali (Claude peru cheppakkarledu). Oka particular manishini screen, rank, evaluate chese leda vaalla gurinchi decide chese internal recommendations kooda ide lo vastayi. Avem cheyyani general information, drafts (job description nunchi raasina interview questions laantivi) daani bayata untayi.\n3. Adi denini touch chestundi? Ye data, ye tools. Third-party Skill leda connector ayithe, evaru chesaro, adi em reach avvagalado leda run cheyyagalado adugu. Colleagues share chese, leda nuvvu upload chese Skills ni Anthropic review cheyyadu, avi scripts teesukuraavochu, so mundu files chaduvu, data ni vere chotuki pampedi edaina unda choodu. Connector nee account access tho pani chestundi: daani label (Verified, Community leda Custom) ni, adi adige permissions ni check cheyyi. Tarvatha ye tools run avvocho, evi mundu ninnu adagalo, evi block cheyyalo select cheyyi.\n4. Usage Policy, nee organization policy deenni allow chestaya? Udaharanaki, Usage Policy veetini vaddantundi: fake reviews, nijamaina manishi laaga natinchadam, manushula nammakam ni rahasyanga score cheyyadam, policing leda criminal justice lo decisions teesukovadam leda suggest cheyyadam (arrest leda sentence laantivi), medical leda safety reasons ki tappa manushula emotions ni oohinchadam. Customers tho maatlade chatbot adi AI ani vaallaki cheppali ani kooda cheptundi.\n\nRaasina reason important. \"Amber: Claude drafts, the panel decides, candidates are told\" ani unte next vaallu nee decision ni check cheyyochu.",
+        "examples": [
+          {
+            "title": "QA: release mundu moodu uses",
+            "body": "Situation: release mundu, propose chesina moodu Claude uses ni oka QA lead sort chestunnaru.\n\nGood move:\n• Release meeting kosam test results summarize cheyyadam. Appropriate: team check cheyyagalige data ki internal summary.\n• Failure logs nunchi bug reports draft cheyyadam. Appropriate with safeguards: file chese mundu prathi report ni oka tester check chestaru.\n• Release vellala vadda Claude decide cheyyadam. Not appropriate: go/no-go decision ki daaniki answer cheppagalige manishi kaavali.",
+            "why": "Prathi use ki oka outcome, oka line reason vastundi. Adi em decide chestundo, evaru check chestaro daani batti, ade tool moodu chotla vastundi."
+          },
+          {
+            "title": "Communications: CEO kosam maatalu",
+            "body": "Situation: oka communications officer ni (1) staff ki CEO thank-you message draft cheyyamani adigaru, CEO daanni chadivi, edit chesi, pampistaru, (2) CEO choodakunda, CEO raasinattu industry forum lo replies post cheyyamani adigaru.\n\nGood move: (1) ni appropriate ga classify cheyyi: CEO approve chestaru, message vaallade. (2) ni not appropriate ga classify cheyyi: CEO ki teliyakunda maatalu vaallave annattu choopistundi, nijamaina manushula laaga natinchadanni Usage Policy vaddantundi.",
+            "why": "Review chesi pampe vaalla kosam draft cheyyadam ordinary ghostwriting. Vaalla permission lekunda vaalla laaga maatladithe, evaru annaro readers ni tappu daari pattistundi."
+          },
+          {
+            "title": "Operations: team calls nunchi moods chadavadam",
+            "body": "Situation: record chesina team calls ni Claude analyze chesi, prathi okkari mood ni, engagement ni rate cheyyali, one-to-ones lo use cheyyadaniki, ani oka operations manager anukuntunnaru.\n\nGood move: daanni not appropriate ga classify cheyyi. Badulu, chinna anonymous pulse survey pettu, perlu, gurthinche details mundu teesesi, comments ni themes ga group cheyyamani Claude ni adugu.",
+            "why": "Medical leda safety reasons ki tappa manushula emotions ni oohinchadanni Usage Policy vaddantundi. Voices batti evarini judge cheyyakunda, team ela undi ane asalu prashna ki survey answer istundi."
+          }
+        ],
+        "ruleOfThumb": "Green: Claude draft chestundi, nuvvu check chestavu. Amber: safeguard peru cheppu (decide chese manishi, disclosure, de-identified data, limited tool access). Red: policy vaddantundi. Eppudu enduko oka line add cheyyi.",
+        "commonTrap": "\"Ee use allowed aa?\" ani kaakunda \"Claude allowed aa?\" ani adagadam. Ade tool summary ki green, hiring shortlist ki amber, fake reviews ki red avvochu. Inko trap: colleague share chesaru leda chaala mandi use chestunnaru ani Skill ni leda connector ni nammadam: evaru chesaro, adi em reach avvagalado leda run cheyyagalado check cheyyi."
+      }
+    },
+    "l-6.2-01": {
+      "sourceHash": "4d86839a9ad2",
+      "reviewed": false,
+      "title": "Mundu sort, tarvatha strip: data ekkadikaina velle mundu",
+      "sections": {
+        "inShort": "Data ni mail laaga choodu: pampe mundu label check cheyyi, reader ki kaavalsindi maatrame pampu. Upload chese mundu, manishini gurthinche perlu, vere details teeseyyali leda codes ga maarchali.",
+        "plainWords": "Upload, paste leda connector search ki mundu rendu steps untayi.\n\n1. Classify. Nee organization labels use cheyyi, public, internal, confidential, restricted laantivi. Personal data (perlu, contact details, ID numbers, pay, health, performance), clients confidential material mostly paina classes lo untayi. Ye classes ye tools loki, ye account dwara vellocho nee policy cheptundi: work account ki, personal account ki chaala vere rules undochu. Class teliyakapothe, share chese mundu kanukko.\n\n2. Minimize. Task ki kaavalsindi maatrame pampu:\n• Direct identifiers teesey: perlu, emails, phone numbers, addresses, ID numbers.\n• Records ni veru veru ga gurthinchali ante codes pettu (Customer 014), codes ni manushulatho link chese key ni Claude bayata unchu.\n• Generalize cheyyi: address badulu region, birth date badulu age band.\n• Free text chaduvu. Comments, notes lo okkarini choopinche perlu, job titles, events untayi.\n• Chinna groups ni gamaninchu. \"The only night-shift supervisor in Leeds\" ante peru lekapoyina oka manishe. Mari chinna groups ni kalipey, leda vadiley.\n\nCode-run analysis ki idi chaala important, endukante file antha upload avutundi. Mundu de-identify cheyyi: upload chesaka anonymize cheyyamani Claude ni adagadam ante data already share ayipoyindi ani.\n\nTarvatha nee policy cheppinattu memory ni, incognito ni kaavalani aalochinchi use cheyyi. Memory off chesina chat (+ menu lo) memory loki raadu, kaani nee history lo untundi, Claude paatha chats search chesinappudu daanni inka kanukkogaladu. Incognito chat nee history lo gaani memory lo gaani save avvadu. Rendu kooda nuvvu share chesindi maarchavu: content pampinatte, Team, Enterprise plans lo incognito chats ni organization retention rules prakaram inka unchutaru. Default ga, nuvvu on cheyyakapothe health laanti sensitive topics ni memory save cheyyadu. Data entha kaalam untundi, ela use avvochu anedi nee account, daani settings batti untundi, so nee organization policy check cheyyi.",
+        "examples": [
+          {
+            "title": "QA: error logs lo customer details",
+            "body": "Situation: fail ayina checkout run ni Claude tho bug report ga maarchali ani oka tester anukuntunnaru. Logs lo mugguru customers email addresses, vaalla cards chivari naalugu digits, delivery addresses unnayi.\n\nGood move: paste chese mundu, emails ni User A, B, C ga maarchu, card, address lines teesey, error codes, timestamps, steps unchu. Tarvatha bug report adugu.",
+            "why": "Developers ki error, steps kaavali, customers evaro kaadu. Details mundu teesesthe personal vishayam edi share avvadu, report anthe useful ga untundi."
+          },
+          {
+            "title": "Communications: andaru kanipettagalige case study",
+            "body": "Situation: kashtamaina customer dispute notes ni Claude tho internal case study ga maarchali ani oka communications officer anukuntunnaru. Customer peru teesesaru, kaani notes lo inka \"the only hospital in town that buys our cold-storage units\" ani, dispute date undi.\n\nGood move: notes Claude ki velle mundu customer ni choopinchedi generalize cheyyi (\"a healthcare customer\", \"last spring\"), tarvatha vaallani bayata pette vere edaina unda draft lo check cheyyi.",
+            "why": "Description okka customer ki maatrame set ayithe peru teeseyyadam saripodu. Industry lo evaraina evaro cheppagalaru, so describe chese details kooda povali."
+          },
+          {
+            "title": "Project management: client numbers ni unchukunna memory",
+            "body": "Situation: sambandham leni chats lo oka client confidential budget numbers ni Claude teestondi ani oka project manager gamanincharu. Client financial details AI memory lo undakoodadu ani company policy cheptundi.\n\nGood move: Settings lo memory open chesi, numbers unna entries delete cheyyi. Ika nunchi, aa client budget gurinchi ye chat ayina start chese mundu + menu lo memory off cheyyi.",
+            "why": "Memory useful context unchutundi, kaani ikkada policy vaddannadi unchukundi. Entries delete chesthe jariginadi fix avutundi, aa chats ki memory off chesthe kotha numbers memory loki raavu."
+          }
+        ],
+        "ruleOfThumb": "Mundu classify cheyyi. Tarvatha kaavalsindi maatrame pampu: perlu bayataki, codes lopaliki, free text chaduvu, chinna groups kalupu. Memory, incognito em migulutundo maarustayi, em share ayindo kaadu.",
+        "commonTrap": "Incognito chat, restricted Project leda tarvatha chat delete cheyyadam valla personal data upload cheyyadam okay ani anukovadam. Avi tarvatha em gurthu untundo, evaru choostaro maarustayi, nuvvu already share chesindi kaadu. Inko trap: perlu teesesi akkade aagipovadam: comments, job titles, chinna groups inka okkarini choopinchochu."
+      }
+    },
+    "l-6.3-01": {
+      "sourceHash": "e2d27d597b01",
+      "reviewed": false,
+      "title": "Gap ni kanukko, tarvatha correct daanni fix cheyyi",
+      "sections": {
+        "inShort": "AI use lo tappu jariginappudu, jariginadaanni policy tho compare cheyyi. Policy daanni cover cheyyakapothe adi policy gap: rule maarchu. Cover chesi, manushulu follow cheyyakapothe adi training gap: rule ni apply cheyyadaniki manushulaki help cheyyi. Wrong daanni fix chesthe problem alaage untundi.",
+        "plainWords": "Facts tho start cheyyi: manushulu nijanga em chesaru, daani gurinchi policy em cheptundi. Tarvatha gap ni sort cheyyi:\n• Policy gap: ee case gurinchi policy em cheppaledu leda clear ga ledu, so jagratta ga chadivina vaallu kooda em cheyyalo cheppaleru. Udaharanaki, connectors, recordings leda kotha rakam task gurinchi asalu cheppadu. Fix: policy owner decide chesi, rule raasi, manushulaki cheptaru.\n• Training gap: policy daanni cover chestundi, kaani manushulaki rule teliyadu leda apply cheyyaru, bahusa adi page nine lo daagundi leda examples levu. Fix: nijamaina examples tho training, checklist, leda pani jarige chota reminder. Paatha rule chadavakapothe kotha rule help avvadu.\n• Konni saarlu rendu: prathi part ni fix cheyyi.\n\nQuick test: evaraina policy ni chadivi ardham chesukuni unte, correct pani chesevaara? Avunu ante training gap. Kaadu, leda \"it doesn't say\" ante policy gap.\n\nEe moodu ethical risks ni kooda choodu:\n• Bias: ade facts ki manushulani leda groups ni vere vere ga choose outputs, leda kondarini vadilese defaults. Groups madhya outputs compare cheyyi, andariki ave criteria use cheyyi.\n• Transparency failures: manushulu telusukovali anukune chota leda policy adige chota AI use ayindani cheppakapovadam, leda content ni adi kaani daanilaaga choopinchadam, paraphrase ni quote laaga choopinchadam laantidi.\n• Diligence lapses: check cheyyani output pampadam, kaavalsina review skip cheyyadam, leda data ni ajagratta ga share cheyyadam. Pani pampina vaalle daaniki inka owner.\n\nManchi corrective action gap peru cheptundi, cause ni target chestundi, daaniki owner untaru, problem ki taggattu untundi. AI ni poorthiga ban cheyyadam gap ni arudu ga fix chestundi; problem ni choodadam inka kashtamaina chotuki maarustundi.",
+        "examples": [
+          {
+            "title": "QA: manushulani vadilesina test data",
+            "body": "Situation: oka tester sign-up test data kosam Claude ni adigaru. Prathi peru short, English, prathi address oke country lo. Release tarvatha, perlalo accents unna customers, vere countries addresses unna customers sign up cheyyalekapoyaru.\n\nGood move: daanni test data lo bias ga choodu. Accents, hyphens, pedda surnames unna perlu, company serve chese prathi country nunchi addresses adugu, team test-plan checklist ki \"test data covers our real customers\" ani add cheyyi.",
+            "why": "Claude defaults oka chinna group ne choopinchayi, evaru miss ayyaro evaru check cheyyaledu. Kaavalani variety adigi, check ni routine chesthe, tarvathi prathi test plan ki kooda fix avutundi."
+          },
+          {
+            "title": "HR: policy lo leni shared Skill",
+            "body": "Situation: staff Claude lo em paste cheyyocho, employees ki letters evaru review chestaro HR AI policy cover chestundi. Skills gurinchi em cheppadu. Oka coordinator colleague share chesina \"offer letter\" Skill ni install chesaru, adi allowed aa kaada ani iddaru managers oppukovatledu.\n\nGood move: daanni policy gap ga choodu. HR policy owner decide chesi rule raastaru, udaharanaki \"The HR systems lead checks any shared Skill before anyone installs it\", daanni announce chestaru. Appati varaku coordinator aa Skill use cheyyadam aaputaru.",
+            "why": "Policy ni jagratta ga chadivina vaallaki kooda em cheyyalo teliyadu, so coordinator ki malli training isthe em nerpadu, leni rule ki vaallani blame chesinattu avutundi. Rule raasthe andariki answer vastundi."
+          },
+          {
+            "title": "Marketing: evaru cheppani customer quotes",
+            "body": "Situation: oka campaign page lo first names tho aidu \"customer quotes\" unnayi. Avi survey answers ki Claude polish chesina paraphrases.\n\nGood move: vaatini prathi customer permission tho nijamaina quotes tho replace cheyyi, leda adi survey feedback summary ani clear ga label cheyyi. Team publishing checklist ki oka line add cheyyi: quotation marks ante okari exact maatalu.",
+            "why": "Paraphrase ni quote laaga choopisthe evaru em annaro readers ni tappu daari pattistundi. Ee fix honesty ni malli teestundi, check ni okasari kaakunda publishing lo part chestundi."
+          }
+        ],
+        "ruleOfThumb": "Policy em cheppaleda? Policy ni fix cheyyi. Policy clear, kaani follow avvaleda? Training ni fix cheyyi. Tarvatha bias, miss ayina transparency, skip chesina checks choodu, prathi fix ki owner ni pettu.",
+        "commonTrap": "Tappu jarigina prathi sari kotha rule raayadam. Paatha rule already cover chesthe, kotha daanitho length, confusion perugutayi, asalu cause, manushulaki rule teliyakapovadam leda apply cheyyakapovadam, alaage untundi. Opposite trap: vaalla prashna ki eppudu answer ivvani policy meeda manushulaki malli training ivvadam."
+      }
+    }
+  },
+  "questions": {
+    "q-6.1-01": {
+      "sourceHash": "1b1a9b902735",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Leni customers nunchi reviews chadive vaallani mosam chestayi. Usage Policy fake reviews ni deceptive activity ani cheptundi, ye safeguard kooda avi ento maarchadu.",
+        "b": "Nijamaina feedback puttinchina reviewer ni nijam cheyyadu. 30 vere vere customers raasaru ani readers inka anukuntaru. Nijamaina customers ni reviews adagadam honest daari.",
+        "c": "Claims check cheyyadam, reviews evari nunchi vachinattu natistayo maarchadu. Problem fake identities, wording kaadu.",
+        "d": "Marketing copy brand kosam open ga maatladutundi. Reviews independent customers abhiprayaalu ani cheptayi, anduke fake vi tappu daari pattistayi."
+      },
+      "takeaway": "Use ni classify cheyyi, tool ni kaadu: leni manushula nunchi vachinattu natinche content, ye safeguards unna not appropriate."
+    },
+    "q-6.1-02": {
+      "sourceHash": "39cd181c2726",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Summarize cheyyadam Claude ki set avutundi, report already publish ayindi, evari personal data ledu, wrong number risk ni officer check cover chestundi. Ikkada extra safeguards kaavalsindi em ledu.",
+        "b": "Numbers already publish ayina report nunchi vachayi. Aa report tho check cheyyadam correct control; internal summary ki legal review mari ekkuva.",
+        "c": "Task lo finance judgment kaavalsindi em ledu: approve ayina numbers ni simple maatallo cheptundi, officer check chestaru. Daanni vaddante manchi use pothundi.",
+        "d": "Ee task kosam kaapadalsina personal data report lo em ledu. Safeguard nijamaina risk ki answer ga undali, alavaatu ga add cheyyadam kaadu."
+      },
+      "takeaway": "Prathi use ki extra safeguards akkarledu: publish ayina source nunchi internal drafting, normal check tho, appropriate."
+    },
+    "q-6.1-03": {
+      "sourceHash": "a7756d1a99c0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Team results chadavali, email pampadam kaadu. Connector ki ichina access tho pani chestundi, daani tools ni developer control chestaru, so chadavadam maatrame allow cheyyadam task ki kaavalsina daanitho match avutundi.",
+        "b": "Evaru chesaro telisthe help avutundi, kaani adi adigindantha ivvali ani kaadu. Customers ki email pampadam summary ki kaavalsina daanikanna chaala ekkuva, paiga Community label ante screen chesaru ani, deep ga review chesaru ani kaadu.",
+        "c": "Label check cheyyadaniki reason, ban kaadu. Evaru chesaru, adi em cheyyagaladu anedi inka important, approve chesi tools limit cheyyadam tho ikkada rendu handle avutayi.",
+        "d": "Summaries review chesthe accuracy check avutundi, kaani connector em cheyyagalado limit avvadu. Adi inka customers ki email pampagaladu."
+      },
+      "takeaway": "Third-party connector ni evaru chesaro, adi em reach avvagalado leda cheyyagalado daani batti judge cheyyi, task ki kaavalsina access maatrame ivvu."
+    },
+    "q-6.1-04": {
+      "sourceHash": "a8c08862a53b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Idi review chesi maarche vaalla kosam draft cheyyadam, candidate gurinchi em decide cheyyadu. Normal check chaalu.",
+        "b": "Correct. Survey anonymous ani cheppinanduke staff answer chesaru. Vaallani bayata pettadam oka rakam surveillance, daanni nammina vaallaki ye safeguard kooda fair cheyyadu.",
+        "c": "Worker performance ni rate cheyyadam Usage Policy lo high-risk use. Prathi rating ni use chese mundu, maarche adhikaaram unna qualified person review cheyyali, AI use ayindani employee ki cheppali. Drafts ni raasinattu pampithe rendu skip avutayi.",
+        "d": "Idi safeguard unna manchi use, ban chesedi kaadu: translation ivvaka munde fluent reviewer check chestaru. Vaddante nijamaina value pothundi.",
+        "e": "Hours leda pay set cheyyadam Usage Policy lo high-risk. Monthly sample ante prathi decision mundu review kaadu, workers ki cheppadam kooda ledu. Cheppina safeguard saripodu."
+      },
+      "takeaway": "Outcome tho paatu reason raayi: manushula gurinchi decisions ki qualified reviewer, disclosure kaavali, manushula nammakam ni break chesedi edaina vaddu."
+    },
+    "q-6.1-05": {
+      "sourceHash": "7a8589ad9a78",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Education award ki applicants ni rank cheyyadam Usage Policy lo high-risk use: qualified person review chesi, result maarche adhikaaram tho decide cheyyali, AI use ayindani applicants ki cheppali. Avi unte, Claude summaries committee ki nijamaina time save chestayi.",
+        "b": "Publish chesina criteria ranking ni objective cheyyavu, sample check ante prathi decision review kaadu. Propose chesinattu ayithe, dabbu evariki vastundo nijanga Claude ye decide chestundi, evariki cheppadam ledu.",
+        "c": "Ee decisions lo help ni Usage Policy ban cheyyadu; qualified person decide cheyyali, applicants ki cheppali ani adugutundi. Committee ki summaries daanilo set avutayi.",
+        "d": "Perlu teesesthe oka rakam bias taggochu, kaani winners ni inka Claude ye select chesi letters pampistundi. Decision limit, disclosure inka levu."
+      },
+      "takeaway": "Oka use manishi gurinchi edaina decide chesthe, safeguards ivi: decide chese qualified person, AI use ayindani aa manishiki cheppadam."
+    },
+    "q-6.1-06": {
+      "sourceHash": "2e69053f9e3d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Skill instructions, scripts conversation lo part ga run avutayi. Idi contract text ni evaru check cheyyani vaallaki pampistundi, confidential contracts ki adi kudaradu.",
+        "b": "Correct. Risky clauses ni flag cheyyadam ane idea manchi use. Bayata step lekunda, Skills approve chese vaallu files chadivi approve chesina version, appropriate with safeguards avvochu.",
+        "c": "Colleague ni nammadam ante Skill evaru chesaro leda adi em chestundo teliyadam kaadu. Colleague share chesinadaina, on chese mundu Skill files chaduvu.",
+        "d": "Ayipoyina contracts kooda inka confidential e, Skill vaatini inka teliyani site ki pampistundi, evaru chadavani script run chestundi.",
+        "e": "Edaina vere ga kanipinche sariki contract text already bayati site ki vellipoyi undochu. On chese mundu files chaduvu, tarvatha kaadu."
+      },
+      "takeaway": "Third-party Skill ni namme mundu, evaru chesaro, adi em reach avvagalado leda run cheyyagalado kanukko; teliyani vaallaki confidential data pampedi edaina vaddu."
+    },
+    "q-6.1-07": {
+      "sourceHash": "73fefbfc39a6",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Housing high-risk area, so qualified reviewer undadam, applicants ki cheppadam valle scoring okay avutundi. Police evarini investigate cheyyalo suggest cheyyadanni Usage Policy vaddantundi, ye safeguard kooda daanni maarchadu.",
+        "b": "Aa safeguards scoring ki set avutayi. Police suggestions ni avi kaapadalevu: evaru review chesina, law enforcement decisions teesukovadam leda suggest cheyyadanni Usage Policy vaddantundi.",
+        "c": "Okari meeda serious effect unte safeguards kaavali, eppudu vaddanakkarledu. Qualified officer decide chesi, applicants ki cheppithe scoring allowed.",
+        "d": "Officer review, applicants ki cheppadam scoring ki kaavalsina safeguards, so adi madhya group lo undali. Review entha jagratta ga unna police suggestions vaddu."
+      },
+      "takeaway": "Mundu policy ee use ni vaddantunda ani adugu; tarvatha maatrame daaniki ye safeguards kaavalo adugu."
+    },
+    "q-6.2-01": {
+      "sourceHash": "8a6355ec95bf",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Mundu classify chesthe idi offices gurinchi public data, manushula gurinchi kaadu ani telustundi. Protection class ki match avvali, ikkada anonymize cheyyadaniki em ledu.",
+        "b": "Codes manushula identities ni kaapaadutayi. Ivi publish ayina office details, so codes pedithe result use cheyyadam kashtam avutundi anthe.",
+        "c": "Incognito em migulutundo control chestundi, em share ayindo kaadu, paiga ikkada sensitive em ledu. Data class batti kaakunda alavaatu ga controls select chesthe protection lekunda pani perugutundi.",
+        "d": "Approval steps confidential leda restricted data kosam. Company public website lo already unna information ki avi akkarledu."
+      },
+      "takeaway": "Protections select chese mundu data ni classify cheyyi: public information ki anonymize akkarledu; personal, confidential data ki kaavali."
+    },
+    "q-6.2-02": {
+      "sourceHash": "e668b3edad2e",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Incognito em migulutundo maarustundi, em share ayindo kaadu. Price list inka Claude ki velthundi, so policy daanni ela classify chestundo, asalu share cheyyocha manager check cheyyali.",
+        "b": "Incognito chat nee history lo save avvadu, kaani content pampinadi venakki raadu. Team, Enterprise plans lo incognito chats ni organization retention rules prakaram kooda unchutaru.",
+        "c": "Incognito chats prathi plan lo untayi, Team, Enterprise tho saha. Paiga confidential client data share cheyyocha anedi account decide cheyyadu; policy decide chestundi.",
+        "d": "Incognito chats already memory ni use cheyyavu, daaniki add cheyyavu. Memory controls add chesina pampinadi maaradu."
+      },
+      "takeaway": "Incognito em migulutundo maarustundi, em share ayindo kaadu: share chese mundu data ni classify chesi policy follow avvu."
+    },
+    "q-6.2-03": {
+      "sourceHash": "273221614c7c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Name column teesesthe comments maaravu, akkada teachers colleagues ni, vaalla sontha role ni leda okasari jarigina event ni cheptaru. Free text chadavali.",
+        "b": "Correct. Okkaru leda iddaru unna group lo \"physics at Oak Hill\" ante oka manishe. Chinna groups ni kalipithe leda vadilesthe rating evarinaina choopinchadu.",
+        "c": "Incognito em migulutundo maarustundi, em share ayindo kaadu: gurthinchagalige rows inka share avutayi. Konni versions lo incognito chats code asalu run cheyyalevu.",
+        "d": "Appatiki comments already share ayipoyi untayi. Perlu malli cheppavaddani adigithe upload undo avvadu.",
+        "e": "Analysis denikosam o avi aa ratings e. Handle cheyyalsindi teacher ni choopinche details, answers ni kaadu."
+      },
+      "takeaway": "Perlu teeseyyadam saripodu: analysis ki data velle mundu free text chaduvu, chinna groups ni kalupu."
+    },
+    "q-6.2-04": {
+      "sourceHash": "b9cf9a6b42f4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory off chat memory ni use cheyyadu, daaniki add cheyyadu, chat history lo untundi, so policy lo rendu parts ni follow avutundi.",
+        "b": "Incognito case ni memory bayata unchutundi, kaani chat ni history bayata kooda unchutundi. Audits kosam case chats history lo undali ani policy cheptundi.",
+        "c": "Nuvvu chat chestunnappude memory update avutundi, so case details aa madhyalo save avutayi. Em save avvakoodadu ani cheppe rule ki tarvatha clean cheyyadam saripodu.",
+        "d": "Policy anni customer cases ni cover chestundi, sensitive vi maatrame kaadu. Memory controls policy ni follow avvali, case entha sensitive o nee feeling ni kaadu."
+      },
+      "takeaway": "Policy ki set ayye memory controls select cheyyi: memory off chat ni memory bayata, history lopala unchutundi; incognito rendu bayata unchutundi."
+    },
+    "q-6.2-05": {
+      "sourceHash": "ea9ee1104514",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude ni Drive search cheyyanivvadame kaakunda, specific files ni nuvve select chesi chat ki attach cheyyochu. Folder antha Claude search cheyyakunda, summary ki kaavalsina files maatrame attach chesthe restricted documents chat loki raavu, policy adigedi ade.",
+        "b": "Personal files skip cheyyali ante Claude mundu vaatini open cheyyali, so restricted documents inka chat loki vastayi. Files ni request ki mundu select cheyyi, request lo kaadu.",
+        "c": "Incognito em migulutundo maarustundi, em chadivindo kaadu. Restricted scans inka Claude tho share avutayi.",
+        "d": "Tarvatha chat delete chesina, daanilo chadivindi maaradu. Restricted files asalu tool loki vellakoodadu ani policy cheptundi."
+      },
+      "takeaway": "Connector tho, Claude ki em vastundo classification decide chestundi: task ki kaavalsina files nuvve select cheyyi, restricted files unna chota daanni search cheyyanivvaku."
+    },
+    "q-6.2-06": {
+      "sourceHash": "9a1c949d36cb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Customer data ye account loki vellocho policy cheptundi. Akkada ye settings unna, personal account daani bayata undi.",
+        "b": "Correct. Segmentation ki business details kaavali, contacts evaro kaadu. Aa fields maatrame pampithe policy lo rendo rule kooda follow avutundi.",
+        "c": "Incognito em migulutundo maarustundi, data ekkadiki vellindo kaadu. Customer list policy allow cheyyani account dwara inka share avutundi.",
+        "d": "Policy work account lo customer data ni allow chesedi task ki kaavalsina fields ki maatrame. Perlu, emails segmentation ki help cheyyakunda risk penchutayi.",
+        "e": "Memory off, chat delete, tarvatha em migulutundo maarustayi. Data policy vaddanna account loki inka vellinatte."
+      },
+      "takeaway": "Data rule lo rendu parts follow avvu: approve chesina account, task ki kaavalsina fields maatrame."
+    },
+    "q-6.3-01": {
+      "sourceHash": "973f278d5b4d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy transcripts ni cover cheyyadu kabatti jagratta ga chadivina vaallu kooda em cheyyalo cheppaleru. Policy owner decision ni raasi share chesthene adi settle avutundi.",
+        "b": "Training policy cheppindi maatrame nerpagaladu, transcripts gurinchi adi em cheppadu. Staff ade prashna tho session nunchi bayataki vastaru.",
+        "c": "Prathi manager ki vadilesthe ade prashna ki vere vere answers vastayi, client information team team ki vere ga handle avutundi. Policy lo open question ante close cheyyalsina gap.",
+        "d": "Anni aapesthe policy already allow chese uses kooda aagipotayi, oka miss ayina rule ki full rewrite akkarledu. Miss ayina rule add cheyyi."
+      },
+      "takeaway": "Case ni policy cover cheyyakapothe adi policy gap: owner decide chesi, rule raasi, manushulaki cheptaru."
+    },
+    "q-6.3-02": {
+      "sourceHash": "e1c4fb7449d2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Already unna rule kinda idi transparency failure. Report ni correct chesi, step enduku skip ayindo kanukkunte fix avutundi; kotha rule tho kaadu.",
+        "b": "Edit cheyyadam policy adigedi teeseyyadu. AI draft lo help chesthe statement untundani readers ki maata icharu, ela ayina pani team de.",
+        "c": "Rule already clear, checklist lo kooda undi. Inka strict rule step enduku miss ayindo cheppadu.",
+        "d": "General disclaimer report draft lo AI help chesindani readers ki cheppadu, policy adige statement ni add cheyyadu."
+      },
+      "takeaway": "Clear rule follow avvakapothe, pani ni correct chesi step enduku miss ayindo kanukko; kotha rule answer kaadu."
+    },
+    "q-6.3-03": {
+      "sourceHash": "8328b6c4441b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Andariki ave criteria, prathi daanni panel nijanga raasina daanitho link chesthe, okelaanti candidates ni vere maatalatho describe cheyyadaniki chance takkuva.",
+        "b": "Correct. Candidates ni evaluate cheyyadam Usage Policy lo high-risk use, so output ni use chese mundu qualified person review cheyyali. Aa review biased wording ni kooda pattukuntundi.",
+        "c": "General instruction ee summaries ki fair ante ela untundo cheppadu, result ni check cheyyadu. Fixed criteria, review rendu chestayi.",
+        "d": "Bias already summaries cheppe daanilo undi. Tarvatha perlu teesesthe evariki affect avutundo daachestundi, wording maaradu.",
+        "e": "Idi useful step ni fix cheyyakunda vadilestundi, prathi candidate gurinchi consistent view hiring manager ki pothundi. Fixed criteria, review value ni unchi problem ni teesestayi."
+      },
+      "takeaway": "Groups madhya outputs compare chesi bias kanukko; andariki ave criteria tho, decisions mundu check chese manishi tho daanni fix cheyyi."
+    },
+    "q-6.3-04": {
+      "sourceHash": "e6183f486cc5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Policy code-run numbers ni already cover chestundi, so jagratta ga chadivina vaallu check chesevaaru. Idi Diligence lapse: rule ni apply cheyyadaniki manushulaki help kaavali, workflow lo check step daanni routine chestundi.",
+        "b": "Adi already cheptundi, daani sontha examples lo ne. Rule malli raasthe adi enduku apply avvaledo daaniki answer raadu.",
+        "c": "Code ichina daani meeda exact ga pani chestundi, kaani wrong filter leda chedda data unte number wrong e vastundi. Anduke policy check adugutundi.",
+        "d": "Check skip chesindi model kaadu; analyst. Vere model manishi review ki badulu kaadu."
+      },
+      "takeaway": "Policy already cover chesthe, lapse ante training gap: rule ni apply cheyyadaniki manushulaki help cheyyi, check ni pani lo part cheyyi."
+    },
+    "q-6.3-05": {
+      "sourceHash": "7b4e31a40fc4",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu gaps unnayi. Connectors cover avvaledu, so policy ki rule kaavali. Review rule publish chesina posts ni already cover chestundi, so daanni apply cheyyadaniki staff ki help kaavali. Ee action rendu close chestundi.",
+        "b": "Adi miss ayina review ni handle chestundi, kaani policy cheppani connectors ni kaadu. Next connector prashna ki inka answer undadu.",
+        "c": "Connector post cheyyadanni easy chesindi, kaani review rule already undi, follow avvaledu. Connector rule okkate aa part ni fix cheyyadu.",
+        "d": "Ban useful tool ki conditions pettakunda daanni aapestundi, review rule enduku skip ayindo daaniki answer ivvadu."
+      },
+      "takeaway": "Oka case lo policy gap, training gap rendu unte, rendu fix cheyyi: miss ayina rule raayi, unna rule ni apply cheyyadaniki manushulaki help cheyyi."
+    },
+    "q-6.3-06": {
+      "sourceHash": "a6bcdab79a62",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. \"Student names and records\" ante full names unna report-card comments clear ga daanilo vastayi. Rule undi, apply avvatledu, so teachers daanni nijamaina examples tho choodali.",
+        "b": "Correct. Staff em use cheyyocho policy cheptundi, vere accounts vaddani kaadu. Jagratta ga chadivina vaallu kooda cheppaleru, so policy owner decide chesi raayali.",
+        "c": "Staff em use cheyyocho maatrame policy cheptundi, em cheyyakoodado kaadu. Raayani rule meeda manushulaki training ivvalem.",
+        "d": "Perlu unna report-card comments already perlu unna student records e. Prathi document type list chesthe policy pedda avutundi, asalu gap, manushulu daanni apply cheyyadam, close avvadu.",
+        "e": "Policy adiginattu letters review avutunnayi. Prathi finding gap kaadu; ikkada policy pani chestondi."
+      },
+      "takeaway": "Prathi finding ni vere vere ga sort cheyyi: cover ayi follow avvakapothe training gap, cover avvakapothe policy gap, rule follow avutunte gap ledu."
+    }
+  }
+}

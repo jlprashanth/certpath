@@ -1,0 +1,392 @@
+{
+  "lang": "ta",
+  "domainId": "d5",
+  "lessons": {
+    "l-5.1-01": {
+      "sourceHash": "bb0e1876bd31",
+      "reviewed": false,
+      "title": "Instruction-ah, knowledge-ah, Skill-ah?",
+      "sections": {
+        "inShort": "Project set up panradhu pudhusa serndhavangalukku desk set up panra maadhiri: eppadi velai seiyanum-nu oru note (instructions), reference files irukkura shelf (knowledge), engeyum eduthuttu poga mudiyura playbook (Skill). Ovvonnaiyum adhu velai seiyura edathula vei, sambandham illaadha velaikku thani desk kudu.",
+        "plainWords": "Project-la ovvoru requirement-kum, adhu endha vagai vishayam-nu kelu:\n• Instructions: indha Project-la ovvoru chat-layum Claude eppadi behave pannanum. Audience, tone, format, rules, edhaavadhu miss aana enna pannanum. Short-ah, eppovum on-la.\n• Knowledge: Claude facts edukkura reference material, policy, price list, glossary illa approved template maadhiri. Files-ku theliva per vei.\n• Skill: task enga vandhaalum ore maadhiri run aaga vendiya procedure illa format, unakkum nee share pannavangalukkum. Request adhukku match aagumbodhu Skill load aagum, so pala Projects-la vara task-ku, illa indha Project-la appappo mattum vara task-ku adhu set aagum. Adhu script-um kondu varalaam, adhukku code execution on-la irukkanum.\n• This time's data and ask: indha rendum illa. Adhu request-la pogum.\n\nMemory-kum scope irukku. Ovvoru Project-kum sondha memory irukku. Project-la Claude andha Project memory-aiyum, Projects-ku veliya chats-la irundhu vandha un memory-aiyum use pannum, aana vera Projects memory-ah illa. Reverse-layum velai seiyum: default-ah, Projects-ku veliya irukkura un chats-la Claude Project memory-ah use pannalaam. Project velai muzhusaa thaniyaa irukkanum-na, Project memory settings-la \"Use account memory\"-ah off pannu. Project-ah maatha koodaadha oru chat-ku, what-if maadhiri, first message-ku munnadi + menu-la Memory-ah off pannu. Andha chat un history-la irukkum, so pazhaya chats search-la adhu innum kedaikkalaam. Incognito chats Projects-kulla kedaikkaadhu.\n\nSambandham illaadha velaiya thaniyaa vei. Rendu velaikku vera audiences, rules illa sources irundha, ovvonnukkum sondha Project kudu. Illana instructions \"if this, then that\"-aala nirambidum, endha files, rules apply aagum-nu Claude mix pannalaam.\n\nIdhu classic Projects pathi. Projects-oda pudhu version (beta-la) vera maadhiri velai seiyum, menus claude.ai versions-ku yetha maadhiri maarum.",
+        "examples": [
+          {
+            "title": "QA: test cases ezhudha oru Project",
+            "body": "Situation: online checkout user stories-ah test cases-ah maatha oru QA lead Project set up panraanga. Team innum moonu products-kum, adhoda sondha Projects-la test cases ezhudhum, ella edathulayum adhe table venum.\n\nGood move:\n• Instructions: \"Readers are manual testers. If a story doesn't say what should happen, list it under Questions for the product owner instead of guessing.\"\n• Knowledge: checkout business rules, per \"Checkout rules – v3, current\".\n• Skill: test-case table (ID, steps, expected result, priority), adhai eppadi nirappuradhu, team-oda share panni.",
+            "why": "Ovvoru piece-um adhu velai seiyura edathula irukku. Claude-ku facts-ah thevaiyaana rules knowledge-la, indha product behavior instructions-la, ella product-um use panra table naalu Projects-ku copy aagaama Skill-la ore edathula irukku."
+          },
+          {
+            "title": "HR: rendu velai, rendu Projects",
+            "body": "Situation: oru HR advisor job ads-kum employee grievances replies-kum ore Project use panraanga. Ads stiff-ah, romba thayangura maadhiri theriya aarambikkudhu, oru grievance reply-la upbeat recruiting phrases vandhuchu.\n\nGood move: adhai split pannu. \"Job ads\"-ku employer brand guide, lively tone. \"Employee relations replies\"-ku grievance policy, formal tone, case details andha Project-laye irukka \"Use account memory\" off panni.",
+            "why": "Rendu velaikkum readers, rules, sources vera. Thani Projects irundha oru velai instructions, files innonnukku leak aagaadhu."
+          },
+          {
+            "title": "Operations: nyaabagam irukka koodaadha what-if",
+            "body": "Situation: oru operations planner weekly delivery schedule-ah Project-la vechirukkaanga, memory on-la. \"what if the north depot closes for a month?\"-ngura made-up case-ah explore pannanum, aana Project appuram adhai fact-ah edukka koodaadhu.\n\nGood move: Project-la pudhu chat aarambichu, first message anuppura munnadi + menu-la Memory off pannu.",
+            "why": "Andha chat Project memory-ah use pannaadhu, adhukku add-um pannaadhu, so andha pretend closure-ah Claude fact-ah nyaabagam vechukkaadhu. Chat innum history-la irukkum, pazhaya chats search-la kedaikkalaam, so \"What-if: depot closed\" maadhiri theliva per vei. Project-kulla incognito chat option illa."
+          }
+        ],
+        "ruleOfThumb": "Claude eppadi act pannanum: instructions. Claude-ku enna theriyanum: knowledge. Engeyum ore maadhiri run aaga vendiya procedure: Skill. Indha thadava data: request. Ovvoru workstream-kum ore Project.",
+        "commonTrap": "Ellaathaiyum instructions-la podradhu: full policy, price list, report procedure. Instructions neelamaagi onnukonnu contradict aaga aarambikkum, facts update panna kashtam, procedure-ah vera edathula thirumba use panna mudiyaadhu. Innoru trap: sambandham illaadha velaikku ore periya Project, anga oru velai rules, files innonnukku leak aagum."
+      }
+    },
+    "l-5.2-01": {
+      "sourceHash": "ffa4fdaeafbe",
+      "reviewed": false,
+      "title": "Fixed copy-ah, live source-ah?",
+      "sections": {
+        "inShort": "Upload panna file photocopy maadhiri: fixed, approved, nee maathura varaikkum ellaarukkum adhe dhaan. Connector live source mela oru window maadhiri: eppovum current, aana drafts-um kaattum, ovvoruthar-um avanga sondha account open panna mudiyuradha mattum dhaan paappaanga.",
+        "plainWords": "Un sources-ah Claude-ku kudukka rendu ways irukku.\n• Upload a file: chat-ku illa Project knowledge-ku. Claude andha copy-la irundhu velai seiyum. Original maarumbodhu adhu maaraadhu. Approved version-ku unakku venumnadhu adhu dhaan, source maaritte irundha adhu problem. Shared Project-la ellaarukkum adhe file irukkum.\n• Connect the source: Google Drive illa Gmail maadhiri. Chat-la connector on-la irundha, nee kekkumbodhu Claude current version-ah padikkum. Aana anga irukkura ellaathaiyum padikkum, drafts, pazhaya versions-um serthu, adhoda use panravanga open panna mudiyuradha mattum dhaan paakkum. Ovvoruthar-um avanga account-ah connect pannuvaanga.\n\nOru kelvi kelu: enakku approved version venumaa, latest venumaa? Sign panna policy illa indha quarter approved price list: upload pannu. Dhinamum update aagura tracker, illa indha week emails: connect pannu.\n\nUploads-ah curate pannu:\n• Ovvoru document-kum ore current version. Pudhusa add pannumbodhu pazhasa eduthudu.\n• Adhu enna, endha version-nu solra pergal: \"Travel policy – approved Nov 2026\", \"policy_final2.pdf\" illa.\n• Pazhasum topic-ku sambandham illaadhadhum vendaam. Ovvoru extra file-um Claude thappaa quote panna mudiyura innonna add pannudhu.\n\nConnect panna sources-ah clean-ah vei:\n• Claude-ku exact file illa folder kaattu, email-na senders, subject words, date range sollu.\n• Drafts, pazhaya versions-ah Claude padikkura folder-ku veliya vei, illa adhukku theliva per vei.\n• Workflow run panra ovvoruthar-um avanga sondha account-la source open panna mudiyudhaa-nu check pannu.\n\nDrive-la irundhu add panna Google Docs-la jaakiradhai: adhu nambagamaana fixed copy illa. Private Project-la adhu appappo original-la irundhu refresh aagum, chat-kulla pick panna file eppadi behave pannum-ngradhu versions naduvula maarichu. Fixed copy venum-na, approved version-ah file-ah (udhaaranathukku PDF) export panni adhai upload pannu. Menus, options maarum, so adhai nambura munnadi un version enna pannudhu-nu check pannu.",
+        "examples": [
+          {
+            "title": "QA: edutha features-ku test cases",
+            "body": "Situation: oru test lead Drive connector on panni, team Drive folder-la irukkura requirements-la irundhu Claude vechu test cases ezhudhuraanga. Folder-la approved spec, rendu pazhaya drafts irukku, sila test cases edutha features-ah cover pannudhu.\n\nGood move: indha release-ku, approved spec-ah PDF-ah export panni, \"Checkout spec – approved v4\"-nu per vechu, Project knowledge-ku upload pannu. Appuram connector searches-la kedaikkaama irukka drafts-ah archive folder-ku maathu.",
+            "why": "Connector folder-la enna irukko adha padikkum, drafts-um serthu. Fixed approved copy, clean folder irundha, release aaguradha mattum tests cover pannum."
+          },
+          {
+            "title": "Operations: dhinamum maarura stock sheet",
+            "body": "Situation: oru warehouse supervisor Monday stock sheet-ah Project-ku upload pannaanga. Thursday-layum Claude reorder suggestions Monday levels-aiye use pannudhu.\n\nGood move: ovvoru chat-layum live stock sheet-ah Google Drive connector vechu padi, upload panna copy-ah eduthudu. Arudhaa maarura reorder rules-ah mattum uploaded file-ah vei.",
+            "why": "Stock levels dhinamum maarum, so live version dhaan mukkiyam. Rules approve aagi stable-ah irukku, so adhukku fixed copy set aagum."
+          },
+          {
+            "title": "Marketing: Gmail-la noise kuraikkuradhu",
+            "body": "Before: Gmail on-la, \"Summarize the feedback on the spring campaign.\" Summary-la newsletters, out-of-office replies, last year campaign ellaam mix aachu.\n\nAfter: \"Summarize feedback on the spring campaign from emails sent by the agency or the regional managers since March 1, with 'spring campaign' in the subject.\"",
+            "why": "Request eppadi kaattudho appadi dhaan Claude inbox-ah search pannum. Senders, subject words, dates indha campaign feedback illaadha ellaathaiyum veliya vekkum."
+          }
+        ],
+        "ruleOfThumb": "Approved version venumaa? Upload pannu. Latest venumaa? Connect pannu. Eppadi irundhaalum: ore current version, theliva pergal, pazhasu edhuvum vendaam, Claude quote panna koodaadhadhu edhuvum vendaam.",
+        "commonTrap": "Live-ah irukkuradhaala connector eppovum better-nu nenaikkuradhu. Live-na drafts, paadhi edits, folder-la illa inbox-la irukkura meedhi ellaamum dhaan, adhoda ovvoruthar access-ah poruthu irukkum. Opposite trap: seekiram maarura file-ah oru thadava upload panni adhu snapshot-nu marandhuduradhu."
+      }
+    },
+    "l-5.3-01": {
+      "sourceHash": "e6e1dc0fd42a",
+      "reviewed": false,
+      "title": "House rules oru thadava, inniku order ovvoru thadavaiyum",
+      "sections": {
+        "inShort": "Standing instructions house rules maadhiri; ovvoru request-um inniku order. House rules-ah oru thadava ezhudhu, edhaavadhu miss aana enna pannanum-nradhaiyum serthu, ovvoru request-layum indha thadava pudhusa irukkuradha mattum vei.",
+        "plainWords": "Project instructions andha Project-la ovvoru chat-kum apply aagum. Ovvoru thadavaiyum maaraadhadha adhula podu:\n• Audience: result-ah yaaru padippaanga.\n• Format: sections, length, layout.\n• Definitions: un terms-ku enna artham, \"on time means delivered by the promised date\" maadhiri.\n• Constraints: Claude enna pannanum, enna panna koodaadhu, \"use only the policy in the knowledge\" illa \"no prices\" maadhiri.\n• Missing information: edhaavadhu illana enna pannanum, \"write [TO CONFIRM] instead of guessing\" maadhiri.\n\nOvvoru request-layum maaruradha mattum podu: indha thadava data, indha thadava ask. Indha week offer maadhiri one-off detail standing instructions-la potta, adhu mudinja appuramum romba naal apply aagitte irukkum.\n\nVithiyaasamaana cases pathi munnadiye yosi. Vera yaaravadhu setup-ah nambura munnadi, adhukku vara asaadhaaranamaana inputs list pannu: kaali section, onnukonnu match aagaadha rendu facts, Project velaikku veliya irukkura question, miss aana number. Ovvonnaiyum decide panni oru line-la ezhudhi vei. Input normal-ah illaadhappo results-ah ore maadhiri vekkuradhu adhu dhaan.\n\nInstructions-ah short-ah, consistent-ah vei. Edhaavadhu thappaa pona innoru line add panna thonum. Naal poga poga lines onnukonnu contradict aagum (\"one page at most\", \"include the full background\"), edhu jeyikkum-nu Claude guess pannanum. Appappo thirumba padi: conflicts settle pannu, repeats eduthudu, neelamaana reference text-ah knowledge-kum, thirumba thirumba vara procedure-ah Skill-kum maathu.\n\nVera persistent instructions-um apply aagum:\n• Settings-la un sondha instructions (sila versions-la personal preferences-nu solluvaanga) un ella chats-kum apply aagum, Projects-um serthu. Unakku general-ah eppadi velai seiya pudikkum-nradhukku adhai use pannu, oru workflow rules-ku illa. Shared Project-la colleagues-ku un-odadhu irukkaadhu.\n• Memory pazhaya chats-la irundhu background add pannum.\n• Task match aagumbodhu Skill apply aagum.",
+        "examples": [
+          {
+            "title": "QA: steps miss aanappo bug reports",
+            "body": "Situation: bug reports-kaaga testers rough notes-ah Project-la paste panraanga. Bug-ah eppadi reproduce panradhu-nu notes-la illana, correct-ah theriyura steps-ah Claude thaanaa nirappidudhu.\n\nGood move: standing instructions-ku idhai add pannu: \"If the notes don't give steps to reproduce, write 'Steps: not provided – ask the tester'. Never invent steps. Severity uses our four levels: Blocker, Major, Minor, Cosmetic.\" Ovvoru request-layum notes mattum dhaan.",
+            "why": "Missing-information rule, severity definitions ovvoru thadavaiyum adhe, so adhu instructions-la irukkanum. Yaarum pannaadha steps pinnadi developers oduradhu ninnudum."
+          },
+          {
+            "title": "HR: munnadiye decide panna edge case",
+            "body": "Situation: oru HR team Project handbook-la irundhu managers policy questions-ku badhil solludhu. Sila questions handbook cover pannaadha contractors pathi, Claude avanga employees maadhiri badhil solludhu.\n\nGood move: oru line add pannu: \"If a question is about contractors, interns or anyone else the handbook doesn't cover, say so and refer the manager to HR. Don't apply employee rules.\"",
+            "why": "Andha odd case-ah oru thadava decide panna, policy support pannaadha confident answer-ku badhila, ovvoru manager-kum adhe safe answer kedaikkum."
+          },
+          {
+            "title": "Project management: valandhu pona instructions",
+            "body": "Situation: oru project office status-report Project-la 40 lines instructions irukku, oru fix-ku appuram oru fix-ah add pannaanga. Adhula \"one page at most\", \"describe every risk in full\" rendum irukku. Reports oru page-la irundhu naalu pages varaikkum maarudhu.\n\nGood move: adhai short set-ah thirumba ezhudhu: audience, format, definitions, missing-information rule. Clash-ah settle pannu (\"one page; list every risk, with detail only for red ones\"), aaru pages risk method-ah knowledge-ku maathu.",
+            "why": "Ovvoru point-kum ore clear rule irundha Claude guess panna edhuvum irukkaadhu, so reports ovvoru week-um adhe length-la, adhe shape-la varum."
+          }
+        ],
+        "ruleOfThumb": "Ovvoru thadavaiyum adhe: standing instructions. Indha thadava pudhusu: request. Vithiyaasamaana cases: munnadiye decide pannu. Conflicts: settle pannu, onnu mela onnu adukkaadha.",
+        "commonTrap": "Ovvoru odd result-aiyum instructions-la innoru line add panni fix panradhu. Adhu valandhu, onnukonnu contradict aagi, results innum predict panna mudiyaama poidum. Innoru trap: indha week data-vo one-off ask-o standing instructions-la podradhu, anga adhu appuram vara ovvoru chat-kum apply aagitte irukkum."
+      }
+    },
+    "l-5.4-01": {
+      "sourceHash": "9aa55cb81fb2",
+      "reviewed": false,
+      "title": "Nalla setup vazhi maarina, layer-ah kandupudi",
+      "sections": {
+        "inShort": "Munnadi velai senja setup thappaa poga aarambicha, adhula edho maarirukku. Mechanic car check panra maadhiri layers-ah onnu onnaa check pannu, maarina part-ah fix pannu. Pazhaya file-ah vera model fix pannaadhu.",
+        "plainWords": "Configure panna workflow-la layers irukku, yaarum gavanikkaamaye edhu venaalum maaralaam. Ovvonnukkum oru typical sign irukkum:\n• Instructions: yaaro edit pannaanga, illa pazhasoda clash aagura line add pannaanga. Sign: ellaaroda results-um ore maadhiri maarichu, kitta thatta ore date-la irundhu.\n• Knowledge freshness: file pazhasu, illa pazhaya, pudhu versions pakkathu pakkathula irukku. Sign: pazhaya facts, numbers illa pergal.\n• Skill version: shared Skill owner adhai update pannaanga, use panra ellaarukkum pudhu version varum. Sign: Project-la edit edhuvum illaama, ellaarukkum ore nerathula format illa procedure maarichu.\n• Accumulated memory: Claude pazhaya chats-la irundhu inga irukka koodaadhadha eduthukichu, one-off exception maadhiri. Sign: indha chat-la yaarum kudukkaadha details, adikkadi oruthar-ku mattum.\n• Connector access: connection-ah reconnect pannanum, file maarichu, illa oruthar account source-ah open panna mudiyala. Sign: live data miss aagudhu, mostly oruthar-ku.\n\nMoonu kelvi adhai narrow pannum: Eppo aarambichuchu? Thappaana results-la common enna? Ellaarukkumaa, oruthar-ku mattumaa? Sign-ah layer-oda match pannu, andha layer-ah fix pannu, correct answer unakku already therinja input-oda test pannu. Rendu vera signs-na fix panna vendiya rendu layers irukkalaam.\n\nVera model illa adhigam effort kashtamaana reasoning-ku help aagum. Pazhaya file, clash aagura instructions, wrong memory-ah adhu fix pannaadhu. Quick-ah irukkuradhaala tempting, aana cause-ah appadiye vittudum.\n\nDrift-ah seekiram pudikka: file pergalla dates podu, setup-la panna maatrangaloda short note vechuko, memory-ah appappo paaru, ovvoru maatrathukku appuramum try panna answer therinja oru test input vechuko.",
+        "examples": [
+          {
+            "title": "QA: raathirikku raathiri maarina test summaries",
+            "body": "Situation: Tuesday, ovvoru tester-oda weekly test summary-um pudhu section order-la vandhuchu, blocked tests count illa. Team Project-ah yaarum edit pannala.\n\nGood move: shared test-summary Skill owner-kitta adhu maaricha-nu kelu. Monday update aachu. Owner blocked count-ah thirumba potaanga, lead last week test results mela try panni, already anuppina summary-oda compare panraanga.",
+            "why": "Project-ah yaarum thodaama ellaarukkum ore nerathula maatram-na, Skill maadhiri shared layer pakkam kaattudhu. Summary therinja week mela try panna eppo fix aachu-nu theriyum."
+          },
+          {
+            "title": "Operations: oruthar report-la data miss",
+            "body": "Situation: oru logistics coordinator daily report-la shared tracking sheet-la irundhu vara carrier delays thideer-nu varala. Adhe Project run panra colleague-ku innum varudhu.\n\nGood move: coordinator Google Drive connector-ah check pannu. Reconnect-nu kaattudhu. Reconnect panna appuram, sheet open aagudhu, delays thirumba vandhuduchu-nu confirm panraanga.",
+            "why": "Oruthar-ku mattum affect aachu, miss aana part live source-la irundhu varudhu: adhu avanga connector illa access pakkam kaattudhu, shared setup pakkam illa."
+          },
+          {
+            "title": "Education: rule-ah maarina exception",
+            "body": "Situation: oru school admissions Project families-ku apply panna extra time offer panna aarambichuchu. Sila weeks munnadi, officer oru chat-la oru family-ku extension kuduthaanga, vera edhuvum maarala.\n\nGood move: andha Project-ku Claude enna nyaabagam vechirukku-nu review panni, extension pathi entry-ah delete pannu, instructions-la deadline rule irukkaa-nu check pannu.",
+            "why": "One-off decision-ah memory appuram vara chats-ku kondu poiduchu. Instructions, knowledge nalla dhaan irundhuchu, so adhai maathirundhaalum help aagirukkaadhu."
+          }
+        ],
+        "ruleOfThumb": "Pazhaya facts: knowledge. Ellaarukkum ore nerathula maarichu: instructions illa Skill. Yaarum kudukkaadha details: memory. Oruthar-ku live data miss: avanga connector. Andha layer-ah fix panni, answer therinjadhoda test pannu.",
+        "commonTrap": "Results drift aana udane vera model illa adhigam effort-ku poradhu, illa setup muzhusaiyum thirumba kattradhu. Rendum cause-ah kandupudikkaadhu. Modhalla enna maarichu-nu kandupudi, oru nerathula ore layer maathu, appo edhu fix pannuchu-nu theriyum."
+      }
+    }
+  },
+  "questions": {
+    "q-5.1-01": {
+      "sourceHash": "1fb148fb2c7f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Tone, format, sign-off-na Claude ovvoru thadavaiyum eppadi behave pannanum-nradhu, Project instructions irukkuradhe adhukku dhaan.",
+        "b": "Pala edathula thirumba use panra illa appappo mattum thevaiyaana procedure-ku Skill set aagum. Idhu oru Project eppovum eppadi behave pannanum-nu, so instructions dhaan simple, eppovum on-la irukkura edam.",
+        "c": "Sample tone-ku help pannalaam, aana knowledge reference material, rule illa. Claude sample content-ah copy pannalaam, sign-off-o paragraph length-o engayume sollala.",
+        "d": "Adhu manager-oda sondha ella chats-kum apply aagum, sambandham illaadhadhukkum. Project use panra meedhi pergalukku adhu kedaikkaadhu."
+      },
+      "takeaway": "Project-la ovvoru chat-layum Claude eppadi behave pannanum (audience, tone, format, sign-off)-nradhu Project instructions-ku pogum."
+    },
+    "q-5.1-02": {
+      "sourceHash": "572170620f90",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu clients-kum files, rules, aalunga vera. Thani Projects irundha ovvoru chat-um oru client material mattum load pannum, ovvoru Project-aiyum andha client mela velai seiyuravanga kitta mattum share pannalaam.",
+        "b": "Instructions Claude replies-ah shape pannum; Project files-ah yaaru open panna mudiyum-nu control pannaadhu. Contractor-ku Client A contract access innum irukkum.",
+        "c": "Client per solradhu style-ku help aagalaam, aana rendu clients files, instructions ovvoru chat-layum innum load aagum, contractor-ku Client A velai access innum irukkum.",
+        "d": "Velai mix aagura ways-la memory onnu mattum dhaan, access problem adhu illa: contractor rendu clients files, instructions-ah innum paappaanga."
+      },
+      "takeaway": "Vera aalunga, files, rules irukkura workstreams-ku ovvonnukkum sondha Project; yaaru enna paakkalaam-nu instructions control panna mudiyaadhu."
+    },
+    "q-5.1-03": {
+      "sourceHash": "990c6d7f6b9f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Ovvoru launch email-layum Claude facts edukka vendiya reference material idhu.",
+        "b": "Correct. Information miss aagumbodhu enna pannanum-ngura rule ovvoru thadavaiyum apply aagum, so adhu standing instructions-la irukkanum.",
+        "c": "Pala Projects-la ore maadhiri use panra format-ku Skill set aagum, task enga vandhaalum adhu load aagum. Ovvoru Project instructions-kum copy panna match pannitte irukka vendiya copies niraiya aagum.",
+        "d": "Indha numbers ovvoru week-um maarum. Indha thadava data request-la irukkanum; standing instructions maaraadhadha vechukkum.",
+        "e": "Memory chats-la irundhu vandha background, nambagamaana rules list illa. Banned words-ah instructions-la illa knowledge-la ezhudhanum."
+      },
+      "takeaway": "Edukka vendiya facts knowledge-la, eppovum on-la irukkura rules instructions-la, pala Projects-la use panra procedures Skill-la, indha week data request-la."
+    },
+    "q-5.1-04": {
+      "sourceHash": "a3979aac620c",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Memory off-oda aarambicha Project chat, Project memory-ah use pannaadhu, adhukku add-um pannaadhu, so venum-ne potta mistakes-ah coach-ku pudicha plan style-nu nyaabagam vechukkaadhu.",
+        "b": "Incognito chats Projects-ku veliya mattum dhaan velai seiyum. Project-kulla, andha oru chat-ku memory off panradhu indha velaiya seiyum.",
+        "c": "Chat-ah delete pannaalum adhula irundhu already save aana memory pogaadhu, so andha mistakes appuram vara plans-ah innum maathalaam.",
+        "d": "Adhu Project memory-aiyum un account memory-aiyum thaniyaa vekkum. Workshop chat Project-oda sondha memory-ku innum add pannum."
+      },
+      "takeaway": "Oru chat Project memory-ah maatha koodaadhu-na, first message-ku munnadi andha chat-ku memory off pannu; incognito Projects-kulla kedaikkaadhu."
+    },
+    "q-5.1-05": {
+      "sourceHash": "6387d10cc0d1",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Sources common-ah irukkuradhaala rendu workstreams onnu aagaadhu. Thani Projects ovvoru audience rules-aiyum thaniyaa vekkum; selavu enna-na, plan, data maarumbodhu rendu edathula update pannanum.",
+        "b": "Rendu sets rules-um ovvoru chat-layum load aagum, ovvoru thadavaiyum edhu apply aagum-nu Claude kandupudikkanum, so rendum blur aagalaam.",
+        "c": "Chats-ku sondha instructions illa. Project-la ovvoru chat-kum adhe instructions, knowledge dhaan varum, so workstreams nijamaa thaniyaa aagala.",
+        "d": "Velai mix aagura ways-la memory onnu mattum dhaan. Rendu velaikkum instructions, knowledge innum ore Project-la irukkum."
+      },
+      "takeaway": "Projects-ah audience, rules vechu piri, sources vechu illa; adhe file onnukku mela Projects-la irukkalaam."
+    },
+    "q-5.1-06": {
+      "sourceHash": "82dbf890ec25",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Pala Projects-la thirumba use panra, script irukkura procedure-ku dhaan Skill: ore version, ella edathulayum adhe.",
+        "b": "Correct. Request match aagumbodhu Skill load aagum, so instructions maadhiri ovvoru thadavaiyum scorecard steps load aagaama email chats clean-ah irukkum.",
+        "c": "Idhu Claude edukkura reference facts. Update panna easy-ah irukkura knowledge-la irukkanum.",
+        "d": "Idhu Project-la ovvoru chat-kum apply aagum, scorecards, emails rendukkum, instructions irukkuradhe adhukku dhaan.",
+        "e": "Idhu ovvoru month-um maarum, so ovvoru request-oda illa connector-la irundhu varanum, store panna setup-la irundhu illa."
+      },
+      "takeaway": "Enga thevai-naalum ore maadhiri run aaga vendiya, illa andha task varumbodhu mattum thevaiyaana procedure-ku Skill use pannu; eppovum on-la irukkura rules instructions-la, reference facts knowledge-la vei."
+    },
+    "q-5.2-01": {
+      "sourceHash": "44b6a43b2094",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Approved version-la irundhu export panna file, live document-la committee enna maathinaalum appadiye irukkum. Drive-la irundhu Google Doc-aiye add panna adhu live version-oda link aagi irukkum. File per-la school year potta version theliva irukkum.",
+        "b": "Document-la ippo next year edits irukku, so approve aagaadha rules-ah Claude quote pannalaam. Inga live version approved version illa.",
+        "c": "Summary-la details vittu pogum, adhoda instructions Claude eppadi behave pannanum-nradhukku, reference text-ku illa. Full approved copy knowledge-la irukkanum.",
+        "d": "Memory background vechukkum, full, exact policy illa. Parents-ku answers-ku approved text-e venum."
+      },
+      "takeaway": "Approved version venum, live document innum maaritte irukku-na, export panna fixed copy upload pannu."
+    },
+    "q-5.2-02": {
+      "sourceHash": "c0159f3c7e0b",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Theliva per irukkura ore current version irundha, Claude quote panna pazhaya plan edhuvum irukkaadhu.",
+        "b": "Indha pergalla irundhu edhu pudhusu-nu Claude reliable-ah solla mudiyaadhu, adhoda pazhaya plans knowledge-laye irukkum, anga innum quote aagalaam.",
+        "c": "Adhu yaaraavadhu problem-ah gavanikka help aagum, aana adhai edukkaadhu. Pudhusa serndhavangalukku innum pazhaya guides-la irundhu badhil kedaikkum.",
+        "d": "Folder-la adhe pazhaya versions irundha connector adhaiyum kandupudikkum. Fix-na ore current version, adhu enga irundhaalum."
+      },
+      "takeaway": "Uploads-ah curate pannu: ovvoru document-kum ore current version, theliva per-oda, pazhasu edhuvum illaama."
+    },
+    "q-5.2-03": {
+      "sourceHash": "3076379455fe",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Request kaattura maadhiri dhaan Claude inbox-ah search pannum. Per sonna senders, date range vera projects-aiyum pazhaya issues-aiyum veliya vekkum.",
+        "b": "Correct. Edhuvum ezhudhura munnadiye Claude enna kandupudichuchu-nu list kaattum, so vera client thread, pazhaya issue illa invoice notice-ah munnadiye eduthudalaam. Appo draft manager check panna threads mela mattum nikkum.",
+        "c": "Idhu ovvoru week-um romba manual velai, threads miss aaguradhu easy, kaiyaala select panna export-layum wrong irukkalaam. Search-ah narrow panna adhe velai mudiyum.",
+        "d": "Unakku edhu sambandham illa-nu nee sollalena Claude-ku theriyaadhu. Senders, dates illa subject words adhai theliva sollum.",
+        "e": "Innoru source adhigam material add pannum, kammi illa. Sambandham illaadha emails-ah Claude edukkuradha adhu niruthaadhu."
+      },
+      "takeaway": "Connect panna inbox-ah relevant-ah vei: search-ah per sonna senders, subject words, date range pakkam kaattu, draft-ku munnadi Claude enna kandupudichuchu-nu check pannu."
+    },
+    "q-5.2-04": {
+      "sourceHash": "ca713973b0fa",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Approved version-la irundhu export panna file-ku live sheet-oda appuram vara edits varaadhu, so announce pannaadha numbers ella answer-ku veliya irukkum. Results public aana appuram adhai replace panna current-ah irukkum.",
+        "b": "Sheet-ah paathu endha numbers announce aachu, edhu drafts-nu Claude solla mudiyaadhu. Announce pannaadha numbers innum adhukku kedaikkura edathula dhaan irukkum.",
+        "c": "Ovvoru copy-layum andha nimisham sheet-la irundhadhu ellaam irukkum, drafts-um serthu, adhoda officers vera vera versions-la irundhu velai seivaanga.",
+        "d": "Review help aagum, aana reviewer ovvoru thadavaiyum announce pannaadha numbers-ah gavanikkanum. Adhai source-la irundhe edukkuradhu dhaan fix."
+      },
+      "takeaway": "Live source-la innum approve aagaadha changes irukkumbodhu, adhu approve aagura varaikkum fixed, approved copy-la irundhu velai sei."
+    },
+    "q-5.2-05": {
+      "sourceHash": "742fef1e025f",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Answers approved rules mela nikkanum, yaaraavadhu replace pannaama fixed copy maaraadhu.",
+        "b": "Correct. Tracker copy naalaikke pazhasaagidum. Question-ku thevaiyaanappo connector current balances-ah padikkum.",
+        "c": "Current-oda pakkathula pazhaya versions irundha, ini apply aagaadha rule-ah Claude quote panna chance kudukkura maadhiri. Legal reasons-ku vecha files daily answers-ku noise.",
+        "d": "Pazhaya answers pazhaya rules mela irukkalaam, adhoda inbox-la question-ku sambandham illaadha vera pergaloda private vishayam irukku.",
+        "e": "Policy approved version-ah irukkanum. Yaaraavadhu maatratha approve panra munnadiye live document maaralaam; fixed copy maaraadhu."
+      },
+      "takeaway": "Approved rules: fixed upload. Dhinamum maarura data: connector. Pazhaya versions, sambandham illaadha mail: veliya vei."
+    },
+    "q-5.2-06": {
+      "sourceHash": "1f19b155a8c2",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Drafts, pazhaya calendars, notes-ah edutha Claude thappaa quote panninadhu poidum, theliva pergal correct file-ah kandupudikka help aagum.",
+        "b": "Drafts knowledge-laye irukkum, oru file maarina udane list pazhasaagidum. Current illaadhadha edukkuradhu simple, romba naal velai seiyum.",
+        "c": "Draft-oda latest version-um draft dhaan. Connector-um adhe adopt pannaadha units-ah dhaan kandupudikkum.",
+        "d": "Ovvoru chinna Project-layum innum drafts, pazhaya calendars, notes irukkum, adhoda endha Project use pannanum-nu teachers-ku theriyanum."
+      },
+      "takeaway": "Adhigam knowledge-na better knowledge illa: current, approved mattum vei, theliva pergaloda."
+    },
+    "q-5.3-01": {
+      "sourceHash": "9da035bd7f46",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Yaaraavadhu maathura varaikkum standing instructions ovvoru chat-kum apply aagum. Oru week-ku mattum unmaiyaana offer andha week requests-la irukkanum.",
+        "b": "Project instructions Project-la ovvoru chat-kum apply aagum, pudhusukkum serthu, so andha line apply aagitte irukkum.",
+        "c": "Ippo request, instructions rendum onnukonnu contradict aagum, extra line-ah marandhavangalukku pazhaya offer varum.",
+        "d": "Discount instructions-la irundhu varudhu, memory-la irundhu illa. Memory off pannaalum andha line angaye irukkum."
+      },
+      "takeaway": "Standing instructions ovvoru thadavaiyum unmaiyaanadha vechukkum; konja naal mattum irukkura details request-ku pogum."
+    },
+    "q-5.3-02": {
+      "sourceHash": "47c9e946bca5",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Missing information-ku standing rule, ovvoru thadavaiyum enna pannanum-nu Claude-ku exact-ah sollum, letter veliya pogura munnadi flag-aala gap easy-ah theriyum.",
+        "b": "Irukkura cost-ah eppadi ezhudhanum-nu sample kaattum. Cost miss aanappo enna pannanum-nu adhu sollaadhu.",
+        "c": "Idhu pannuradhu nalladhu dhaan, aana blanks innum varum, appo enna pannanum-nu Claude-ku edhuvum sollala. Rule setup-la irukkanum.",
+        "d": "Adhu reminder, gap-la enna ezhudhanum-ngura rule illa, adhoda ellaarum ovvoru thadavaiyum adhai add pannanum."
+      },
+      "takeaway": "Information miss aagumbodhu enna pannanum-nu standing instructions sollanum, appo Claude gaps-ah nirappaama flag pannum."
+    },
+    "q-5.3-03": {
+      "sourceHash": "54e083788d7d",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Audience, length limit ovvoru announcement-kum adhe dhaan.",
+        "b": "Correct. Ovvoru thadavaiyum apply aagura definition announcements-ah consistent-ah vekkum, \"mandatory\"-ah ishtathukku use panradha niruthum.",
+        "c": "Indha details ovvoru course-kum vera, so adhu ovvoru request-oda varum.",
+        "d": "One-off adjustment indha request-la irukkanum. Ovvoru announcement-um appadi irukkanum-nu team decide panna mattum dhaan adhu instructions-ku pogum.",
+        "e": "Idhu ovvoru quarter-um maarum. Indha maadhiri facts knowledge-la illa request-la irukkanum; standing instructions-la adhu sollaamaye pazhasaagidum."
+      },
+      "takeaway": "Audience, format, definitions standing; dates, sources, one-off tweaks request-oda varum."
+    },
+    "q-5.3-04": {
+      "sourceHash": "54d5c15be53a",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Settings-la un sondha instructions un ella chats-kum apply aagum, Projects-um serthu. Shared setup-la oruthar results mattum vera maadhiri irundha, avangalukku personal-anadha check pannu, avanga sondha instructions illa memory maadhiri. Shared Project rules-oda clash aagaama irukka personal instructions-ah general-ah vei.",
+        "b": "View access irukkura members Project-la adhe instructions-oda chat pannuvaanga. Access level editing-ah control pannum, endha instructions apply aagum-nu illa.",
+        "c": "Model pakkam edhuvum kaattala. Shared setup-la orutharai mattum affect panra pattern avangaloda setting pakkam kaattudhu.",
+        "d": "Project instructions Project-la ovvoru chat-kum apply aagum, yaaru aarambichaalum, eppo serndhaalum."
+      },
+      "takeaway": "Settings-la personal instructions andha aal-oda ella chats-kum apply aagum; shared Project-la oruthar results vera maadhiri irundha, adhai check pannu."
+    },
+    "q-5.3-05": {
+      "sourceHash": "a31807600742",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Extra items kandippaa vara pora case. Adhu enga poganum-nu decide panna ovvoru report-um adhai ore maadhiri handle pannum.",
+        "b": "Correct. Missing fields-ku rule irundha Claude gaps-ah guess vechu nirappaadhu, gaps kandupudikkavum easy.",
+        "c": "Examples typical notes-ku format fix pannum, adhu already velai senjidhuchu. Vithiyaasamaana note vandha enna pannanum-nu Claude-ku sollaadhu.",
+        "d": "Idhu decide pannaama problem-ah staff-kitta thallidum. Vithiyaasamaana notes innum vera vera shapes-la varum.",
+        "e": "Jaakiradhaiyaa iru-nu kettaa endha particular case-layum enna pannanum-nu sonna maadhiri illa. Odd cases-ku specific rules dhaan sollum."
+      },
+      "takeaway": "Rollout-ku munnadi, vithiyaasamaana cases (extra items, missing fields) list panni, ovvonnukkum ore rule ezhudhu."
+    },
+    "q-5.3-06": {
+      "sourceHash": "001b1fc23dc3",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Rendu rules-aiyum ore nerathula follow panna mudiyaadhu, so Claude ovvoru thadavaiyum vera onna select pannum. Agree aana ore rule, legal statement-ku mattum formal wording, meedhikku warm voice maadhiri, guesswork-ah eduthudum.",
+        "b": "Tie-break clash-ah appadiye vechu, talent lead rule-ah ella edathulayum sollaamaye vittudum. Ovvoru voice-um edhukku-nu settle panradhu ranking-ah vida clear.",
+        "c": "Capital letters unmaiyaana conflict-ah settle pannaadhu, adhoda ad-la ovvoru line-kum formal wording venum-nu theliva illa. Rendu owners-um ore rule-ku agree aaganum.",
+        "d": "Ovvoru ad-kum talent lead, legal adviser rendu per input-um venum, so endha Project-um thaniyaa correct-ah irukkaadhu. Clash-ah settle pannanum, pirikka koodaadhu."
+      },
+      "takeaway": "Standing instructions conflict aagumbodhu, conflict-ah settle panni ore rule ezhudhu; emphasis, tie-break lines adhai appadiye vittudum."
+    },
+    "q-5.4-01": {
+      "sourceHash": "337fd111b1d0",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Shared Skill use panra ellaarukkum owner update panna version automatic-ah varum. Ore naal ovvoru rep-kum adhe maatram, sales pakkam edhuvum edit pannaama vandhuchu-na, adhu anga dhaan kaattudhu.",
+        "b": "Memory ovvoruthar sondha chats-la irundhu varum. Ore naal ovvoru rep quotes-aiyum ore maadhiri adhu maathaadhu.",
+        "c": "Task raathirikku raathiri kashtam aagala. Ellaarukkum ore nerathula maatram-na shared layer, avanga ellaarum share panradhu Skill dhaan.",
+        "d": "Adhu ovvoru request-aiyum patch pannum, cause-ah appadiye vittudum, andha line-ah marandhavangalukku wrong prices varum. Modhalla enna maarichu-nu kandupudi."
+      },
+      "takeaway": "Un pakkam edhuvum edit pannaama ellaarukkum ore nerathula vandha maatram, update aana Skill maadhiri shared layer pakkam kaattudhu."
+    },
+    "q-5.4-02": {
+      "sourceHash": "da3f6c5f6323",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Connector ovvoruthar sondha account, permissions vazhiyaa padikkum. Sharing maarina udane oruthar-ku affect aachu, Claude sheet-ah open panna mudiyala, adhu andha aal-oda access pakkam kaattudhu.",
+        "b": "File-ah yaaru open panna mudiyum-nu instructions control pannaadhu, adhu Project-la ellaarukkum onnu dhaan. Meedhi rendu perum adhe instructions-oda innum correct answers vaanguraanga.",
+        "c": "Claude file open panna mudiyumaa-nu memory decide pannaadhu. \"Can't open the sheet\"-na access problem, Claude nyaabagam vechirukkuradhu illa.",
+        "d": "File-la problem irundha moonu staff-kum affect aagirukkum, meedhi rendu perum adhe sheet-la irundhu innum correct answers vaanguraanga."
+      },
+      "takeaway": "Oruthar-ku mattum live source pona, shared setup maathura munnadi andha aal-oda connection, access-ah check pannu."
+    },
+    "q-5.4-03": {
+      "sourceHash": "848974993cb3",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Recent-ah maarinadhu instructions mattum dhaan, timing-um match aagudhu. Udhaaranathukku, add panna length limit rendu signs-aiyum explain pannum.",
+        "b": "Model maarala, task kashtam aagala. Instructions dhaan maarichu, problem aarambikkura munnadi naal.",
+        "c": "Knowledge maarala. Innoru copy cause-ah thodaama duplicate-ah mattum add pannum.",
+        "d": "Idhu shared setup-ah fix pannaama ovvoru request-aiyum patch pannudhu, descriptions innum short-ah dhaan irukkum."
+      },
+      "takeaway": "Ellaarukkum results maarina, shared setup-la enna maarichu, eppo maarichu-nu check pannu; timing match aaguradhu strong clue."
+    },
+    "q-5.4-04": {
+      "sourceHash": "457ee1cb19ea",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Pazhaya terms pazhaya file-la irundhu varudhu. Pudhusa pakkathula vekkaama replace panna ore current version irukkum.",
+        "b": "Correct. Venue-ku pudhu emails pogura munnadi, setup thirumba correct-ah irukku-nu therinja answer kaattum.",
+        "c": "Email-la discussion, drafts-um irukkum, sign panna terms mattum illa. Approved contract knowledge-la fixed copy-ah irukkanum.",
+        "d": "Adhu kitta irundhadha Claude edhuvum miss pannala: Project-la irukkura ore contract last year-odadhu. Adhigam effort pazhaya file-ah fix panna mudiyaadhu.",
+        "e": "Pazhaya terms ovvoru chat-um padikkura knowledge-la irukkura contract-la irundhu varudhu. Memory clear pannaalum andha file angaye irukkum."
+      },
+      "takeaway": "Pazhaya facts knowledge pakkam kaattudhu: pazhaya file-ah replace pannu, appuram answer therinja question-oda test pannu."
+    },
+    "q-5.4-05": {
+      "sourceHash": "fcedadd42183",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Instructions maaraama, ovvoru writer-kum ore nerathula pudhu format vandhuchu-na shared Skill pakkam kaattudhu.",
+        "b": "Correct. Chat-la yaarum kudukkaadha detail oru writer-ku mattum theriyudhu-na, andha writer-oda sondha chats-la irundhu vandha memory pakkam kaattudhu.",
+        "c": "Knowledge file-na ovvoru writer drafts-kum poirukkum, oruthar-odadhu mattum illa.",
+        "d": "Personal instructions ovvoru writer-odadhu. Moonu perum ore naal ore maadhiri maathuradhu nadakka chance kammi; share panna ore Skill maarichu-na explain aagum.",
+        "e": "Instructions maarala, so adhu cause illa. Skill-oda sandai podra rules conflict-ah add pannum, fix pannaadhu."
+      },
+      "takeaway": "Rendu signs-na rendu layers irukkalaam: ellaarukkum maatram Skill maadhiri shared layer pakkam kaattudhu; oruthar mattum paakkura detail avanga memory pakkam kaattudhu."
+    },
+    "q-5.4-06": {
+      "sourceHash": "5651b716fafb",
+      "reviewed": false,
+      "whys": {
+        "a": "Correct. Claude padikkura source-la pudhusu draft dhaan, timing-um match aagudhu. Folder-la irundhu adhai edutha idhukku mattum illa, ella procedure-kum cause poidum.",
+        "b": "Claude-kitta procedures maadhiri theriyura rendu documents irukku. Edhu approve aachu-nu adhigam effort sollaadhu; draft-ah edukkuradhu sollum.",
+        "c": "Idhu ore procedure-ah patch pannudhu. Folder-la save panna next draft adhe problem kondu varum, process maarumbodhu andha line pazhasaagidum.",
+        "d": "Connector padikkura folder-la draft innum irukkum, so Claude innum rendu versions dhaan paakkum."
+      },
+      "takeaway": "Connect panna folder, adhula save pannadhu evlo clean-o avlo dhaan clean: Claude padikkura sources-la irundhu drafts-ah veliya vei."
+    }
+  }
+}
